@@ -35,16 +35,16 @@ U_Z = G_H + SLAB        # upper finished floor level (3.04)
 U_H = 2.44              # upper ceiling height
 EAVE_Z = U_Z + U_H + 0.15
 DOOR_W, DOOR_H = 0.81, 2.03
-RISE, RUN, RISERS = 0.19, 0.255, 16     # 16 x 0.19 = 3.04
+RISE, RUN = 0.19, 0.255                 # 16 risers x 0.19 = 3.04
 PITCH = 5 / 12
 PLAN_CUT = 1.5          # plan renders are cut this far above the floor, so door openings show
 
-# House body: X 0..12 (front to back), Y -6.5..8 (north to south).
-BX0, BX1, BY0, BY1 = 0.0, 12.0, -6.5, 8.0
-# Double-height foyer: no upper floor here.
-VOID = (0.0, 4.5, -1.5, 2.2)
-STAIR_X0 = 4.5 - (RISERS - 1) * RUN     # stair rises toward +X and lands at X = 4.5
-STAIR_Y0, STAIR_Y1 = 1.2, 2.2
+# House body: X 0..13.5 (front to back), Y -11.2..5 (north to south). The front door is at Y = 0.
+BX0, BX1, BY0, BY1 = 0.0, 13.5, -11.2, 5.0
+# Stairwell: the hole in the upper floor. U-shaped stair, entered from the kitchen-dining passage.
+STAIRWELL = (4.9, 7.2, -4.0, -1.05)
+STAIR_Y0 = STAIRWELL[2]
+LANDING_Y = STAIR_Y0 + 7 * RUN          # 8 risers up to the half landing, 8 more back to the top
 
 # ---- scene helpers -------------------------------------------------------------------
 
@@ -251,133 +251,167 @@ def build():
     names = resident_names()
 
     # ------------------------------------------------------------------ ground floor
+    # Left / right are as you walk in the front door (heading +X): left = +Y (south), right = -Y (north).
     g = Builder('KH_Ground_Walls', C['Ground'], M['clay'])
     # Exterior. Front and back span the full width; the side walls fit between them.
     g.wall('y', BX0, BY0, BY1, 0, G_H, EXT_T, '+', openings=[
-        (-4.2, -2.6, 0.90, 2.03),            # bedroom 1 window
+        (-10.6, -5.8, 0.0, 2.13),            # double garage door
+        (-4.2, -2.2, 0.90, 2.03),            # dining area window
         (-0.455, 0.455, 0.0, DOOR_H),        # front door (91 cm entry door)
-        (2.7, 7.5, 0.0, 2.13),               # double garage door
+        (2.1, 4.1, 0.90, 2.03),              # front living area window
     ])
     g.wall('y', BX1, BY0, BY1, 0, G_H, EXT_T, '-', openings=[
-        (-5.0, -2.0, 0.0, 2.03),             # living room slider to lanai
-        (-0.8, 1.6, 0.0, 2.03),              # beer-pong nook slider to lanai
-        (5.6, 7.2, 1.07, 2.03),              # kitchen window over the counter
+        (-10.6, -9.4, 0.90, 2.03),           # breakfast nook
+        (-8.2, -6.6, 1.07, 2.03),            # kitchen window over the sink
+        (-3.6, -0.6, 0.0, 2.03),             # main living room slider to the lanai
+        (2.0, 3.8, 0.90, 2.03),              # downstairs bedroom
     ])
     g.wall('x', BY0, BX0 + EXT_T, BX1 - EXT_T, 0, G_H, EXT_T, '+', openings=[
-        (1.2, 1.8, 1.40, 2.03),              # bath 1
-        (5.8, 7.0, 0.90, 2.03), (9.8, 11.0, 0.90, 2.03),   # living room, either side of the TV
+        (7.3, 7.9, 1.40, 2.03), (10.2, 12.0, 0.90, 2.03),      # laundry, nook
     ])
     g.wall('x', BY1, BX0 + EXT_T, BX1 - EXT_T, 0, G_H, EXT_T, '-', openings=[
-        (9.4, 10.9, 1.07, 2.03),             # kitchen side window
+        (1.5, 3.3, 0.90, 2.03), (6.2, 6.8, 1.40, 2.03), (10.4, 12.2, 0.90, 2.03),   # front living, bath, bedroom
     ])
-    # Bedroom 1 suite (Kelsey + Taran): X 0..5.2, Y -6.5..-1.5.
-    g.wall('x', -1.5, EXT_T, 5.2, 0, G_H)                                   # suite | foyer
-    g.wall('y', 5.2, BY0 + EXT_T, -1.5, 0, G_H, openings=[(-2.5, -2.5 + DOOR_W, 0, DOOR_H)])   # suite | living, bedroom door
-    g.wall('x', -4.7, EXT_T, 5.2, 0, G_H, openings=[(1.6, 1.6 + DOOR_W, 0, DOOR_H), (3.75, 3.75 + DOOR_W, 0, DOOR_H)])  # bath + closet doors
-    g.wall('y', 3.2, BY0 + EXT_T, -4.7, 0, G_H)                              # bath | closet
-    # Garage and service block.
-    g.wall('x', 2.2, EXT_T, 8.3, 0, G_H, 0.15, openings=[(6.9, 7.8, 0, DOOR_H)])   # garage/mud | foyer, opening to mud hall
-    g.wall('y', 6.5, 2.2, BY1 - EXT_T, 0, G_H, 0.15, openings=[(2.9, 2.9 + DOOR_W, 0, DOOR_H)])   # garage | service, door to garage
-    g.wall('y', 8.3, 2.2, BY1 - EXT_T, 0, G_H, openings=[(6.5, 6.5 + DOOR_W, 0, DOOR_H)])         # service | kitchen, laundry door
-    g.wall('x', 4.4, 6.5, 8.3, 0, G_H, openings=[(7.0, 7.0 + DOOR_W, 0, DOOR_H)])                 # mud hall | half bath
-    g.wall('x', 6.2, 6.5, 8.3, 0, G_H)                                                             # half bath | laundry
-    # Stair: solid flight along the garage wall, plus a raked guard on its open side.
-    for i in range(1, RISERS):
-        g.box(STAIR_X0 + (i - 1) * RUN, STAIR_X0 + i * RUN, STAIR_Y0, STAIR_Y1, 0, i * RISE)
-    gx = 4.39                                                  # guard stops where the loft half wall starts
-    gz = (gx - STAIR_X0) * RISE / RUN
-    g.prism([(STAIR_X0, 0.0), (gx, gz), (gx, gz + 0.95), (STAIR_X0, 0.95)], 'Y', STAIR_Y0 - 0.10, STAIR_Y0)
+    # Garage (right of the dining area) and the service rooms behind it.
+    g.wall('x', -5.2, EXT_T, 8.8, 0, G_H, 0.15, openings=[
+        (5.3, 5.3 + DOOR_W, 0, DOOR_H),      # door to the garage, off the passage
+        (7.3, 7.3 + DOOR_W, 0, DOOR_H),      # pantry
+    ])
+    g.wall('y', 6.5, BY0 + EXT_T, -5.2, 0, G_H, 0.15)                                             # garage | laundry + pantry
+    g.wall('y', 8.8, BY0 + EXT_T, -5.2, 0, G_H, openings=[(-10.0, -10.0 + DOOR_W, 0, DOOR_H)])    # laundry door, from the nook
+    g.wall('x', -8.2, 6.5, 8.8, 0, G_H)                                                           # laundry | pantry
+    # Front rooms either side of the foyer: wide cased openings, no doors.
+    g.wall('x', -1.2, EXT_T, 4.8, 0, G_H, openings=[(0.7, 2.9, 0, 2.2)])                          # dining | foyer
+    g.wall('x', 1.2, EXT_T, 4.8, 0, G_H, openings=[(0.7, 2.9, 0, 2.2)])                           # front living | foyer
+    g.wall('y', 4.8, -5.2, -0.9, 0, G_H, openings=[(-5.1, -4.1, 0, 2.2)])                         # dining | stairs; opening to the passage
+    g.wall('y', 4.8, 0.9, BY1 - EXT_T, 0, G_H)                                                    # front living | bath block
+    # Hallway straight ahead from the door: X 4.8..8.8, 1.8 m wide.
+    g.wall('x', -0.9, 4.8, 8.8, 0, G_H, openings=[(7.6, 7.6 + DOOR_W, 0, DOOR_H)])                # coat closet
+    g.wall('x', 0.9, 4.8, BX1 - EXT_T, 0, G_H, openings=[
+        (5.3, 5.3 + DOOR_W, 0, DOOR_H),      # half bath
+        (8.9, 8.9 + DOOR_W, 0, DOOR_H),      # downstairs bedroom: at the end of the hall, on the left
+    ])
+    # Stair block between the hall and the kitchen-dining passage.
+    g.wall('x', -4.0, 6.05, 8.8, 0, G_H)                                                          # passage | second flight + closet
+    g.wall('y', 7.3, -4.0, -0.9, 0, G_H)                                                          # stair | coat closet
+    g.wall('y', 8.8, -4.0, -0.9, 0, G_H)                                                          # closet | main living room
+    # Bath block and the downstairs bedroom, left of the hall.
+    g.wall('y', 6.6, 0.9, 2.8, 0, G_H)                                                            # half bath | bedroom closet
+    g.wall('x', 2.8, 4.8, 8.8, 0, G_H)                                                            # half bath + closet | bedroom bath
+    g.wall('y', 8.8, 0.9, BY1 - EXT_T, 0, G_H, openings=[(1.4, 1.4 + DOOR_W, 0, DOOR_H), (3.2, 3.2 + DOOR_W, 0, DOOR_H)])  # closet, bath
+    # U-shaped stair, entered from the passage: 8 risers south, landing, 8 risers back north.
+    for i in range(1, 8):
+        g.box(4.9, 6.0, STAIR_Y0 + (i - 1) * RUN, STAIR_Y0 + i * RUN, 0, i * RISE)
+    g.box(4.9, 7.2, LANDING_Y, STAIRWELL[3], 0, 8 * RISE)                                         # half landing
+    for i in range(1, 8):
+        g.box(6.1, 7.2, LANDING_Y - i * RUN, LANDING_Y - (i - 1) * RUN, 0, (8 + i) * RISE)
+    g.box(6.0, 6.1, STAIR_Y0, LANDING_Y, 0, U_Z + 0.95)                                           # wall between the two flights
     g.finish()
 
     gf = Builder('KH_Ground_Floor', C['Ground'], M['floor'])
     gf.box(BX0, BX1, BY0, BY1, -0.20, 0.0)
     gf.finish()
 
-    # Ground-floor ceiling = upper floor structure, everywhere except the foyer void.
+    # Ground-floor ceiling = upper floor structure, everywhere except the stairwell.
     gc = Builder('KH_Upper_FloorSlab', C['GroundCeil'], M['floor'])
-    gc.box(BX0, BX1, BY0, VOID[2], G_H, U_Z)
-    gc.box(BX0, BX1, VOID[3], BY1, G_H, U_Z)
-    gc.box(VOID[1], BX1, VOID[2], VOID[3], G_H, U_Z)
-    gc.box(BX0, BX0 + EXT_T, VOID[2], VOID[3], G_H, U_Z)     # keeps the front wall continuous through the void
+    gc.box(BX0, BX1, BY0, STAIRWELL[2], G_H, U_Z)
+    gc.box(BX0, BX1, STAIRWELL[3], BY1, G_H, U_Z)
+    gc.box(BX0, STAIRWELL[0], STAIRWELL[2], STAIRWELL[3], G_H, U_Z)
+    gc.box(STAIRWELL[1], BX1, STAIRWELL[2], STAIRWELL[3], G_H, U_Z)
     gc.finish()
 
     # Ground-floor furniture stand-ins (clay): enough to judge clearances and sightlines.
     f = Builder('KH_Ground_Furniture', C['Ground'], M['clay'])
-    f.box(8.9, 11.3, 3.0, 4.0, 0, 0.91)                       # kitchen island
-    for sx in (9.3, 10.1, 10.9):
-        f.cylinder(sx, 2.72, 0, 0.75, 0.19, 12)               # bar stools on the party side
-    f.box(9.0, 11.36, 7.16, 7.8, 0, 0.91)                     # counter run, south wall
-    f.box(11.16, 11.8, 4.9, 7.16, 0, 0.91)                    # counter run, back wall (sink under the window)
-    f.box(9.0, 9.3, 7.47, 7.8, 1.37, 2.2)                     # upper cabinets either side of the side window
-    f.box(11.0, 11.36, 7.47, 7.8, 1.37, 2.2)
-    f.box(11.0, 11.8, 4.05, 4.85, 0, 1.78)                    # fridge
-    f.box(9.9, 10.5, -1.40, 1.04, 0.70, 0.76)                 # beer-pong table top (2.44 x 0.61)
-    for lx, ly in ((9.95, -1.33), (10.45, -1.33), (9.95, 0.97), (10.45, 0.97)):
+    f.box(9.9, 12.3, -5.9, -4.9, 0, 0.91)                     # kitchen island, between kitchen and main living room
+    for sx in (10.3, 11.1, 11.9):
+        f.cylinder(sx, -4.62, 0, 0.75, 0.19, 12)              # bar stools on the living-room side
+    f.box(8.9, 9.54, -8.7, -6.1, 0, 0.91)                     # counter run, inner wall (range)
+    f.box(8.9, 9.25, -8.7, -6.1, 1.37, 2.2)                   # upper cabinets
+    f.box(8.9, 9.7, -6.05, -5.3, 0, 1.78)                     # fridge, beside the passage
+    f.box(12.86, 13.3, -8.7, -6.1, 0, 0.91)                   # counter run, back wall (sink under the window)
+    f.cylinder(11.2, -10.0, 0.70, 0.75, 0.60, 20).cylinder(11.2, -10.0, 0, 0.70, 0.06, 8)   # breakfast nook table
+    f.box(1.0, 3.44, -3.5, -2.89, 0.70, 0.76)                 # dining area: beer-pong table (2.44 x 0.61)
+    for lx, ly in ((1.07, -3.45), (3.37, -3.45), (1.07, -2.94), (3.37, -2.94)):
         f.box(lx - 0.03, lx + 0.03, ly - 0.03, ly + 0.03, 0, 0.70)
-    f.box(7.0, 9.8, -3.40, -2.45, 0, 0.42).box(7.0, 9.8, -2.70, -2.45, 0.42, 0.85)      # sectional, back to the party
-    f.box(6.05, 7.0, -5.0, -2.45, 0, 0.42).box(6.05, 6.30, -5.0, -2.45, 0.42, 0.85)     # sectional return
-    f.box(7.7, 8.9, -4.7, -4.1, 0, 0.40)                      # coffee table
-    f.box(7.4, 9.3, -6.3, -5.9, 0, 0.50)                      # TV console
-    f.box(7.63, 9.07, -6.3, -6.24, 0.95, 1.77)                # 65 inch TV
-    f.box(11.2, 11.75, -6.25, -5.2, 0, 0.95)                  # aux / DJ console in the lanai-wall corner
-    f.box(11.3, 11.7, -6.2, -5.85, 0.95, 1.75)                # speaker stack
-    f.box(1.3, 2.82, -3.53, -1.56, 0, 0.55).box(1.3, 2.82, -1.66, -1.56, 0.55, 1.1)      # bedroom 1: queen bed + headboard
-    f.box(4.55, 5.1, -4.5, -3.0, 0, 0.85)                     # bedroom 1: dresser
-    f.box(0.3, 1.0, -6.2, -4.85, 0, 0.55)                     # bath 1: tub
-    f.box(1.9, 3.1, -6.3, -5.8, 0, 0.85)                      # bath 1: vanity
-    f.box(7.6, 8.2, 5.0, 5.5, 0, 0.85)                        # half bath vanity
-    f.box(6.6, 7.3, 6.4, 7.7, 0, 0.9)                         # washer / dryer
-    f.box(5.45, 6.3, 5.0, 7.7, 0, 1.8)                        # garage: shelving, storage bay
-    f.box(5.6, 6.3, 4.1, 4.85, 0, 1.7)                        # garage: second fridge
-    f.box(3.6, 5.2, 6.6, 7.7, 0, 0.6).box(1.2, 3.2, 6.9, 7.7, 0, 1.0)   # garage: boxes in the storage bay
+    f.box(1.2, 3.4, 3.85, 4.8, 0, 0.42).box(1.2, 3.4, 4.55, 4.8, 0.42, 0.85)       # front living area: sofa
+    f.box(3.7, 4.5, 1.6, 2.4, 0, 0.42).box(1.8, 2.8, 2.6, 3.2, 0, 0.40)            # armchair, coffee table
+    f.box(10.0, 12.8, -2.3, -1.35, 0, 0.42).box(10.0, 12.8, -2.3, -2.05, 0.42, 0.85)   # main living room: sofa, back to the kitchen
+    f.box(10.8, 12.0, -0.75, -0.15, 0, 0.40)                  # coffee table
+    f.box(10.3, 12.2, 0.42, 0.82, 0, 0.50)                    # TV console on the bedroom wall
+    f.box(10.53, 11.97, 0.76, 0.82, 0.95, 1.77)               # 65 inch TV
+    f.box(12.75, 13.3, -0.45, 0.6, 0, 0.95)                   # aux / DJ console in the lanai-wall corner
+    f.box(12.85, 13.25, 0.2, 0.55, 0.95, 1.75)                # speaker stack
+    f.box(11.3, 13.2, 2.6, 3.97, 0, 0.55).box(13.2, 13.3, 2.6, 3.97, 0.55, 1.1)    # downstairs bedroom: bed + headboard
+    f.box(9.6, 11.1, 4.25, 4.8, 0, 0.85)                      # dresser
+    f.box(4.95, 5.5, 2.2, 2.7, 0, 0.85)                       # half bath vanity
+    f.box(4.95, 5.65, 3.0, 4.8, 0, 0.55).box(7.2, 8.6, 4.3, 4.8, 0, 0.85)          # bedroom bath: tub, vanity
+    f.box(6.65, 7.35, -11.0, -9.6, 0, 0.9)                    # washer / dryer
+    f.box(6.6, 7.0, -8.0, -5.5, 0, 1.8)                       # pantry shelving
+    f.box(5.6, 6.4, -10.9, -8.0, 0, 1.8)                      # garage: shelving
+    f.box(5.6, 6.35, -7.6, -6.85, 0, 1.7)                     # garage: second fridge
+    f.box(3.6, 5.2, -11.0, -9.9, 0, 0.6)                      # garage: boxes
     f.finish()
 
     # ------------------------------------------------------------------ upper floor
     u = Builder('KH_Upper_Walls', C['Upper'], M['clay'])
+    win = (0.90, 2.03)
     u.wall('y', BX0, BY0, BY1, U_Z, U_H, EXT_T, '+', openings=[
-        (-4.9, -3.1, 0.90, 2.03),            # bedroom 2
-        (-0.7, 0.7, 0.45, 2.0),              # high window over the front door, lights the foyer
-        (5.3, 7.1, 0.90, 2.03),              # bedroom 6
+        (-9.6, -7.8, *win), (-3.0, -1.2, *win), (1.6, 3.4, *win),                    # movie room, bedroom 6, bedroom 5
     ])
     u.wall('y', BX1, BY0, BY1, U_Z, U_H, EXT_T, '-', openings=[
-        (-5.1, -3.3, 0.90, 2.03), (-0.5, 1.3, 0.90, 2.03), (4.4, 6.2, 0.90, 2.03),   # bedrooms 3, 4, 5 look over the pool
+        (-9.9, -8.1, *win), (-7.0, -5.4, *win), (-3.1, -1.3, *win), (1.8, 3.6, *win),   # main bedroom x2, bedrooms 3 and 4
     ])
     u.wall('x', BY0, BX0 + EXT_T, BX1 - EXT_T, U_Z, U_H, EXT_T, '+', openings=[
-        (1.5, 3.0, 0.90, 2.03), (5.9, 6.5, 1.40, 2.03), (9.2, 10.7, 0.90, 2.03),     # bedroom 2, bath A, bedroom 3
+        (2.0, 3.5, *win), (7.3, 7.9, 1.40, 2.03), (10.2, 12.0, *win),                # movie room, main bath, main bedroom
     ])
     u.wall('x', BY1, BX0 + EXT_T, BX1 - EXT_T, U_Z, U_H, EXT_T, '-', openings=[
-        (2.0, 3.5, 0.90, 2.03), (9.2, 10.7, 0.90, 2.03),                             # bedroom 6, bedroom 5
+        (1.6, 3.4, *win), (5.7, 6.3, 1.40, 2.03), (7.9, 8.5, 1.40, 2.03), (10.5, 12.3, *win),   # bedroom 5, baths, bedroom 4
     ])
-    u.wall('x', -1.5, EXT_T, 4.5, U_Z, U_H)                                          # bedroom 2 | foyer void
-    u.wall('x', 2.2, EXT_T, 6.8, U_Z, U_H)                                           # closet + bath B | void and landing
-    u.wall('y', 4.5, BY0 + EXT_T, -1.5, U_Z, U_H, openings=[(-3.6, -3.6 + DOOR_W, 0, DOOR_H)])     # bedroom 2 door
-    u.wall('x', -4.2, 4.5, 8.0, U_Z, U_H, openings=[(5.5, 5.5 + DOOR_W, 0, DOOR_H)])              # bath A door
-    u.wall('y', 8.0, BY0 + EXT_T, BY1 - EXT_T, U_Z, U_H, openings=[
-        (-3.8, -3.8 + DOOR_W, 0, DOOR_H), (-0.2, -0.2 + DOOR_W, 0, DOOR_H), (3.2, 3.2 + DOOR_W, 0, DOOR_H)])   # bedrooms 3, 4, 5
-    u.wall('x', -1.9, 8.0, BX1 - EXT_T, U_Z, U_H)                                    # bedroom 3 | 4
-    u.wall('x', 2.7, 8.0, BX1 - EXT_T, U_Z, U_H)                                     # bedroom 4 | 5
-    u.wall('y', 6.8, 2.2, BY1 - EXT_T, U_Z, U_H, openings=[(2.9, 2.9 + DOOR_W, 0, DOOR_H), (4.7, 4.7 + DOOR_W, 0, DOOR_H)])  # bath B, bedroom 6
-    u.wall('x', 4.4, EXT_T, 6.8, U_Z, U_H, openings=[(1.5, 1.5 + DOOR_W, 0, DOOR_H)])              # bedroom 6 | its closet + bath B
-    u.wall('y', 4.5, 2.2, 4.4, U_Z, U_H)                                             # closet | bath B
-    u.wall('x', 6.0, 6.8, 8.0, U_Z, U_H, openings=[(7.0, 7.0 + DOOR_W, 0, DOOR_H)])  # linen closet at the end of the hall
-    u.box(4.39, 4.49, VOID[2] + INT_T / 2, STAIR_Y0, U_Z, U_Z + 1.06)                # half wall: loft overlooks the foyer
+    # Movie room over the garage, straight ahead at the top of the stairs.
+    u.wall('x', -5.2, EXT_T, 8.8, U_Z, U_H, openings=[(4.9, 6.3, 0, DOOR_H)])                     # double doorway
+    u.wall('y', 6.5, BY0 + EXT_T, -5.2, U_Z, U_H)                                                 # movie room | main bath + closet
+    # Main suite, left at the top of the stairs: bedroom over the kitchen, bath and closet beside it.
+    u.wall('x', -8.0, 6.5, 8.8, U_Z, U_H)                                                         # main bath | main closet
+    u.wall('y', 8.8, BY0 + EXT_T, -4.0, U_Z, U_H, openings=[
+        (-10.2, -10.2 + DOOR_W, 0, DOOR_H), (-7.2, -7.2 + DOOR_W, 0, DOOR_H), (-5.0, -5.0 + DOOR_W, 0, DOOR_H)])   # bath, closet, bedroom door
+    u.wall('x', -4.0, 8.8, BX1 - EXT_T, U_Z, U_H)                                                 # main bedroom | bedroom 3
+    # The other bedrooms, right at the top of the stairs.
+    u.wall('y', 3.0, -5.2, -4.0, U_Z, U_H)                                                        # end of the hall | bedroom 6 closet
+    u.wall('x', -4.0, EXT_T, 4.9, U_Z, U_H, openings=[(1.0, 1.0 + DOOR_W, 0, DOOR_H), (3.6, 3.6 + DOOR_W, 0, DOOR_H)])  # bedroom 6: closet, door
+    u.wall('y', 4.8, -4.0, BY1 - EXT_T, U_Z, U_H, openings=[(0.5, 0.5 + DOOR_W, 0, DOOR_H)])      # bedroom 5 door
+    u.wall('x', 0.0, EXT_T, 4.8, U_Z, U_H)                                                        # bedroom 6 | bedroom 5
+    u.wall('y', 8.8, -4.0, 0.4, U_Z, U_H, openings=[(-3.0, -3.0 + DOOR_W, 0, DOOR_H)])            # bedroom 3 door
+    u.wall('x', 0.4, 8.8, BX1 - EXT_T, U_Z, U_H)                                                  # bedroom 3 | bedroom 4
+    u.wall('y', 9.3, 0.4, BY1 - EXT_T, U_Z, U_H, openings=[(0.5, 0.5 + DOOR_W, 0, DOOR_H)])       # bedroom 4 door
+    u.wall('x', 1.6, 4.8, 9.3, U_Z, U_H, openings=[(5.6, 5.6 + DOOR_W, 0, DOOR_H), (7.8, 7.8 + DOOR_W, 0, DOOR_H)])     # baths A and B
+    u.wall('y', 7.2, 1.6, BY1 - EXT_T, U_Z, U_H)                                                  # bath A | bath B
+    u.wall('x', STAIRWELL[3], 4.8, 7.3, U_Z, U_H)                                                 # stairwell | linen
+    u.wall('y', 7.3, STAIRWELL[3], 0.4, U_Z, U_H)                                                 # linen | corridor
+    u.wall('x', 0.4, 4.8, 7.3, U_Z, U_H, openings=[(5.6, 5.6 + DOOR_W, 0, DOOR_H)])               # linen door
+    u.box(7.2, 7.3, STAIRWELL[2], STAIRWELL[3], U_Z, U_Z + 1.06)                                  # guard: corridor side of the stairwell
+    u.box(4.9, 6.05, STAIRWELL[2] - 0.05, STAIRWELL[2] + 0.05, U_Z, U_Z + 1.06)                   # guard: over the first flight
     u.finish()
 
     uf = Builder('KH_Upper_Furniture', C['Upper'], M['clay'])
-    def bed(x0, y0, along_x=True, w=1.37, l=1.9):
-        (uf.box(x0, x0 + l, y0, y0 + w, U_Z, U_Z + 0.55) if along_x else uf.box(x0, x0 + w, y0, y0 + l, U_Z, U_Z + 0.55))
+    def bed(x0, y0, w=1.37, l=1.9):
+        uf.box(x0, x0 + l, y0, y0 + w, U_Z, U_Z + 0.55)
     def desk(x0, x1, y0, y1):
         uf.box(x0, x1, y0, y1, U_Z + 0.70, U_Z + 0.75)
         for lx, ly in ((x0, y0), (x1 - 0.05, y0), (x0, y1 - 0.05), (x1 - 0.05, y1 - 0.05)):
             uf.box(lx, lx + 0.05, ly, ly + 0.05, U_Z, U_Z + 0.70)
-    bed(0.3, -3.2); desk(1.2, 2.4, -6.25, -5.65)              # bedroom 2
-    bed(9.9, -6.2); desk(8.15, 8.75, -5.9, -4.7)              # bedroom 3
-    bed(9.9, 1.2); desk(10.4, 11.6, -1.75, -1.15)             # bedroom 4 (the wake-up camera is on this bed)
-    bed(9.9, 6.3); desk(8.15, 8.75, 4.6, 5.8)                 # bedroom 5
-    bed(0.3, 6.3); desk(4.2, 5.4, 4.55, 5.15)                 # bedroom 6
-    uf.box(4.6, 5.5, -1.3, 0.6, U_Z, U_Z + 0.42).box(4.6, 4.8, -1.3, 0.6, U_Z + 0.42, U_Z + 0.85)   # loft futon against the half wall
-    uf.box(4.7, 5.4, -6.2, -4.5, U_Z, U_Z + 0.55).box(6.8, 7.9, -6.3, -5.8, U_Z, U_Z + 0.85)        # bath A: tub, vanity
-    uf.box(4.7, 5.4, 2.4, 4.2, U_Z, U_Z + 0.55).box(5.6, 6.6, 3.9, 4.3, U_Z, U_Z + 0.85)            # bath B: tub, vanity
+    bed(11.2, -8.6, w=1.93, l=2.03); uf.box(9.0, 9.55, -8.9, -7.4, U_Z, U_Z + 0.85)     # main bedroom: king bed, dresser
+    bed(11.4, -1.6); desk(8.95, 9.55, -1.5, -0.3)             # bedroom 3 (the wake-up camera is on this bed)
+    bed(11.4, 3.4); desk(9.45, 10.05, 3.0, 4.2)               # bedroom 4
+    bed(0.3, 3.4); desk(1.2, 2.4, 0.15, 0.75)                 # bedroom 5
+    bed(0.3, -1.6); desk(4.1, 4.7, -2.6, -1.4)                # bedroom 6
+    uf.box(6.36, 6.42, -10.3, -7.3, U_Z + 0.55, U_Z + 2.24)   # movie room: projector screen (3.0 m wide, 16:9)
+    uf.box(2.3, 3.25, -10.3, -7.3, U_Z, U_Z + 0.42).box(2.3, 2.55, -10.3, -7.3, U_Z + 0.42, U_Z + 0.85)    # front row sofa
+    uf.box(0.4, 1.9, -10.6, -7.0, U_Z, U_Z + 0.25)                                                         # riser for the back row
+    uf.box(0.6, 1.55, -10.3, -7.3, U_Z + 0.25, U_Z + 0.67).box(0.6, 0.85, -10.3, -7.3, U_Z + 0.67, U_Z + 1.10)
+    uf.box(3.9, 4.2, -8.95, -8.65, U_Z + U_H - 0.35, U_Z + U_H - 0.15)                                     # projector on the ceiling
+    uf.box(6.65, 7.35, -11.0, -9.2, U_Z, U_Z + 0.55).box(6.65, 7.15, -9.0, -8.15, U_Z, U_Z + 0.85)         # main bath: tub, vanity
+    uf.box(4.95, 5.65, 3.0, 4.8, U_Z, U_Z + 0.55).box(6.5, 7.05, 3.6, 4.8, U_Z, U_Z + 0.85)                # bath A
+    uf.box(8.5, 9.2, 3.0, 4.8, U_Z, U_Z + 0.55).box(7.35, 7.9, 3.6, 4.8, U_Z, U_Z + 0.85)                  # bath B
     uf.finish()
 
     uc = Builder('KH_Upper_Ceiling', C['UpperCeil'], M['clay'])
@@ -389,36 +423,38 @@ def build():
     r.hip_roof(BX0 - 0.45, BX1 + 0.45, BY0 - 0.45, BY1 + 0.45, EAVE_Z)
     r.finish()
 
+    LX = BX1 + 3.6                                             # outer edge of the lanai
     p = Builder('KH_Porch_Lanai', C['Ground'], M['clay'])
     p.box(-1.8, 0, -1.8, 1.8, -0.20, -0.02)                   # entry porch slab
     for py in (-1.6, 1.4):
         p.box(-1.75, -1.55, py, py + 0.2, -0.02, 2.6)         # porch posts
-    p.box(12.0, 15.6, BY0, 2.2, -0.20, -0.02)                 # lanai slab
-    for ly in (-6.4, -2.25, 2.0):
-        p.box(15.35, 15.55, ly, ly + 0.2, -0.02, 2.62)        # lanai posts
+    p.box(BX1, LX, -5.2, 2.4, -0.20, -0.02)                   # lanai slab, off the main living room
+    for ly in (-5.1, -1.5, 2.1):
+        p.box(LX - 0.25, LX - 0.05, ly, ly + 0.2, -0.02, 2.62)   # lanai posts
     p.finish()
     pr = Builder('KH_Porch_Lanai_Roofs', C['GroundCeil'], M['clay'])
-    pr.prism([(-2.0, 2.6), (2.0, 2.6), (0.0, 2.6 + 2.0 * PITCH)], 'X', -2.0, 0.0)           # front gable over the entry
-    pr.prism([(12.0, 2.95), (15.9, 2.62), (15.9, 2.74), (12.0, 3.07)], 'Y', BY0 - 0.3, 2.5)  # lanai roof
+    pr.prism([(-2.0, 2.6), (2.0, 2.6), (0.0, 2.6 + 2.0 * PITCH)], 'X', -2.0, 0.0)                 # front gable over the entry
+    pr.prism([(BX1, 2.95), (LX + 0.3, 2.62), (LX + 0.3, 2.74), (BX1, 3.07)], 'Y', -5.5, 2.7)      # lanai roof
     pr.finish()
 
     # ------------------------------------------------------------------ site
     lawn = Builder('KH_Lawn', C['Site'], M['lawn'])
-    lawn.box(-90, 60, -70, 70, -0.60, -0.15)
+    lawn.box(-90, 60, -75, 70, -0.60, -0.15)
     lawn.finish()
 
+    FIRE = (27.5, 6.8)                                         # firepit centre
     hard = Builder('KH_Hardscape', C['Site'], M['paving'])
-    hard.box(-10.6, 0, 2.4, 7.8, -0.25, -0.02)                # driveway
-    hard.box(-3.2, -1.8, -0.6, 0.6, -0.25, -0.06)             # front walk
-    hard.box(-3.2, -2.0, 0.6, 2.4, -0.25, -0.06)
-    hard.cylinder(26.0, 9.2, -0.25, -0.08, 2.2, 32)           # firepit paver circle
-    hard.box(12.6, 14.2, 8.6, 9.6, -0.25, -0.10)              # equipment pad
+    hard.box(-10.6, 0, -10.9, -5.5, -0.25, -0.02)             # driveway
+    hard.box(-3.2, -1.8, -0.6, 0.6, -0.25, -0.06)             # front walk: porch to driveway
+    hard.box(-3.2, -2.0, -5.5, -0.6, -0.25, -0.06)
+    hard.cylinder(*FIRE, -0.25, -0.08, 2.2, 32)               # firepit paver circle
+    hard.box(14.1, 15.7, 5.6, 6.6, -0.25, -0.10)              # equipment pad, south side yard
     hard.finish()
 
     deck = Builder('KH_PoolDeck', C['Site'], M['paving'])
-    deck.box(15.6, 26.5, -8.5, 5.5, -0.45, -0.02)
+    deck.box(LX, 28.0, -9.5, 4.5, -0.45, -0.02)
     deck_obj = deck.finish()
-    pool_outline = rounded_rect(18.6, 22.9, -6.0, 2.5, 1.6)   # 4.3 x 8.5 m
+    pool_outline = rounded_rect(20.1, 24.4, -7.0, 1.5, 1.6)   # 4.3 x 8.5 m
     cutter = Builder('KH_PoolCutter', C['Site'], M['paving'])
     cutter.prism(pool_outline, 'Z', -1.0, 0.5)
     apply_boolean_difference(deck_obj, cutter.finish())
@@ -427,38 +463,39 @@ def build():
     water.finish()
 
     street = Builder('KH_Street', C['Site'], M['asphalt'])
-    BULB = (-23.0, 2.5, 13.0)                                  # cul-de-sac centre x, y, radius
+    BULB = (-23.0, -5.5, 13.0)                                 # cul-de-sac centre x, y, radius
     street.cylinder(BULB[0], BULB[1], -0.30, -0.13, BULB[2], 48)
     street.box(-90, BULB[0] - 10, BULB[1] - 4.0, BULB[1] + 4.0, -0.30, -0.135)   # a hair lower: no shared face with the bulb
     street.finish()
 
     yard = Builder('KH_Yard', C['Site'], M['clay'])
     FENCE_H, FT = 1.8, 0.08
-    yard.box(3.0, 30.0, -11.0, -11.0 + FT, -0.15, FENCE_H)     # north fence
-    yard.box(3.0, 30.0, 13.0 - FT, 13.0, -0.15, FENCE_H)       # south fence
-    yard.box(30.0 - FT, 30.0, -11.0, 13.0, -0.15, FENCE_H)     # back fence
-    yard.box(3.0, 3.0 + FT, -11.0, BY0, -0.15, FENCE_H)        # north return to the house
-    yard.box(3.0, 3.0 + FT, BY1 + 1.1, 13.0, -0.15, FENCE_H)   # south return, gate gap beside the house
-    yard.cylinder(26.0, 9.2, -0.08, 0.32, 0.55, 20)            # firepit
+    FN, FS, FB = -15.5, 9.5, 31.5                              # north, south and back fence lines
+    yard.box(3.0, FB, FN, FN + FT, -0.15, FENCE_H)
+    yard.box(3.0, FB, FS - FT, FS, -0.15, FENCE_H)
+    yard.box(FB - FT, FB, FN, FS, -0.15, FENCE_H)
+    yard.box(3.0, 3.0 + FT, FN, BY0, -0.15, FENCE_H)           # north return to the house
+    yard.box(3.0, 3.0 + FT, BY1 + 1.1, FS, -0.15, FENCE_H)     # south return, gate gap beside the house
+    yard.cylinder(*FIRE, -0.08, 0.32, 0.55, 20)                # firepit
     for i in range(5):
         a = math.radians(200 + i * 62)
-        yard.rbox(26.0 + 1.55 * math.cos(a), 9.2 + 1.55 * math.sin(a), -0.08, 0.42, 0.6, 0.6, math.degrees(a))  # firepit chairs
-    POSTS = ((26.3, -8.3), (26.3, 5.3))
+        yard.rbox(FIRE[0] + 1.55 * math.cos(a), FIRE[1] + 1.55 * math.sin(a), -0.08, 0.42, 0.6, 0.6, math.degrees(a))  # firepit chairs
+    POSTS = ((27.8, -9.3), (27.8, 4.3))
     for px, py in POSTS:
         yard.box(px - 0.06, px + 0.06, py - 0.06, py + 0.06, -0.02, 3.0)   # string-light posts, far deck corners
-    yard.box(9.0, 9.9, 8.6, 9.5, -0.15, 0.85)                  # AC condenser
-    yard.box(12.8, 14.0, 8.7, 9.5, -0.10, 0.50)                # pool pump + filter
-    yard.box(-1.0, -0.15, -6.3, -2.2, -0.15, 1.0)              # viburnum hedge under the bedroom 1 window
-    yard.box(-11.4, -10.9, -6.6, -5.7, -0.15, 1.45)            # mailbox cluster
-    yard.box(-11.1, -11.0, -9.4, -8.5, 0.4, 1.3)               # HOA sign
-    yard.box(-11.3, -11.1, 10.4, 10.6, -0.15, 8.0).box(-13.3, -11.1, 10.45, 10.55, 7.85, 8.0)   # streetlight + arm
-    # Loungers on the deck.
-    for ly in (-7.6, -6.4):
-        yard.box(23.8, 25.7, ly, ly + 0.65, -0.02, 0.32)
+    yard.box(9.0, 9.9, 5.6, 6.5, -0.15, 0.85)                  # AC condenser
+    yard.box(14.3, 15.5, 5.7, 6.5, -0.10, 0.50)                # pool pump + filter
+    yard.box(-1.0, -0.15, -4.6, -1.9, -0.15, 1.0)              # viburnum hedge under the dining window
+    yard.box(-1.0, -0.15, 1.9, 4.6, -0.15, 1.0)                # and under the front living window
+    yard.box(-11.3, -10.8, -12.4, -11.5, -0.15, 1.45)          # mailbox cluster
+    yard.box(-11.1, -11.0, 7.0, 7.9, 0.4, 1.3)                 # HOA sign
+    yard.box(-11.3, -11.1, -13.1, -12.9, -0.15, 8.0).box(-13.3, -11.1, -13.05, -12.95, 7.85, 8.0)   # streetlight + arm
+    for ly in (-8.6, -7.4):
+        yard.box(25.3, 27.2, ly, ly + 0.65, -0.02, 0.32)       # loungers on the deck
     yard.finish()
 
     # String lights: zig-zag from the lanai fascia to the two far posts, with sag.
-    fascia = ((15.9, -6.3, 2.62), (15.9, -2.1, 2.62), (15.9, 2.0, 2.62))
+    fascia = ((LX + 0.3, -5.0, 2.62), (LX + 0.3, -1.4, 2.62), (LX + 0.3, 2.2, 2.62))
     runs = ((fascia[0], (*POSTS[0], 3.0)), ((*POSTS[0], 3.0), fascia[1]), (fascia[1], (*POSTS[1], 3.0)), ((*POSTS[1], 3.0), fascia[2]))
     bulbs = Builder('KH_StringLight_Bulbs', C['Site'], M['standin'])
     for i, (a, b) in enumerate(runs):
@@ -482,15 +519,15 @@ def build():
 
     # Vegetation masses.
     veg = Builder('KH_Vegetation', C['Veg'], M['lawn'])
-    veg.cylinder(-7.5, -6.8, -0.15, 7.2, 0.18, 10).sphere(-7.5, -6.8, 7.6, 2.3, 0.55)      # queen palm
-    veg.cylinder(-8.5, -9.8, -0.15, 2.4, 0.10, 8).sphere(-8.5, -9.8, 3.4, 1.7, 0.9)        # crape myrtle
-    veg.cylinder(35.0, -7.0, -0.15, 5.0, 0.45, 10).sphere(35.0, -7.0, 8.5, 6.0, 0.75)      # live oak behind the back fence
-    veg.cylinder(8.0, -17.0, -0.15, 4.5, 0.40, 10).sphere(8.0, -17.0, 7.5, 5.0, 0.75)      # neighbour's oak, north side
+    veg.cylinder(-5.0, 8.0, -0.15, 7.2, 0.18, 10).sphere(-5.0, 8.0, 7.6, 2.3, 0.55)        # queen palm
+    veg.cylinder(-3.0, 7.5, -0.15, 2.4, 0.10, 8).sphere(-3.0, 7.5, 3.4, 1.7, 0.9)          # crape myrtle
+    veg.cylinder(36.5, -9.0, -0.15, 5.0, 0.45, 10).sphere(36.5, -9.0, 8.5, 6.0, 0.75)      # live oak behind the back fence
+    veg.cylinder(8.0, -22.0, -0.15, 4.5, 0.40, 10).sphere(8.0, -22.0, 7.5, 5.0, 0.75)      # neighbour's oak, north side
     veg.finish()
 
     # Neighbouring houses as plain masses, for the street read.
     ctx = Builder('KH_Neighbours', C['Context'], M['context'])
-    for x0, x1, y0, y1, h in ((1, 13, 16.5, 29.5, 5.6), (1, 13, -29.0, -16.0, 5.6), (-34, -22, -27, -14.5, 3.0), (-35, -23, 19.5, 32, 5.6), (-48, -37, 12, 24, 3.0), (-48, -37, -19, -7, 5.6)):
+    for x0, x1, y0, y1, h in ((1, 13, 13.5, 26.5, 5.6), (1, 13, -33.0, -20.0, 5.6), (-34, -22, -35, -22.5, 3.0), (-35, -23, 11.5, 24, 5.6), (-48, -37, 4, 16, 3.0), (-48, -37, -27, -15, 5.6)):
         ctx.box(x0, x1, y0, y1, -0.15, h)
         ctx.hip_roof(x0 - 0.45, x1 + 0.45, y0 - 0.45, y1 + 0.45, h)
     ctx.finish()
@@ -504,35 +541,36 @@ def build():
         s.rbox(cx, cy, z, z + 0.62, length, width, yaw)
         c, sn = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         s.rbox(cx - 0.25 * c, cy - 0.25 * sn, z + 0.62, z + height - 0.18, length * 0.52, width * 0.9, yaw)
-    for x, y in ((10.0, -2.2), (10.45, -2.15), (10.0, 1.75), (10.45, 1.8),      # beer pong, both ends
-                 (9.3, 2.55), (11.6, 2.6), (6.2, -0.9), (10.8, -5.7),           # kitchen side of the nook, foyer edge, on aux
-                 (14.6, -5.6), (14.4, 0.6), (17.2, 1.0), (24.6, -3.6), (25.1, -4.3), # lanai, deck, by the loungers
-                 (23.4, 10.9), (27.4, 8.3), (-4.5, 5.15), (-6.5, 1.0)):         # firepit, driveway, lawn
-        person(x, y, -0.02 if x > 12 or x < 0 else 0.0)
-    person(5.9, -0.4, U_Z)                                       # one on the loft
-    s.box(7.2, 8.1, -1.0, -0.7, 0, 0.55).box(8.1, 8.35, -0.95, -0.75, 0.35, 0.72)   # Grizzly (about 60 cm at the shoulder)
-    car(-3.4, 3.8, 0); car(-4.0, 6.5, 0)                         # two sedans in the driveway
-    car(-4.6, -9.6, 14, 5.6, 2.05, 1.95, 0.25)                   # lifted pickup on the lawn
-    for ang in (250, 28, 72):                                    # more cars around the bulb
+    for x, y in ((3.9, -3.45), (3.9, -2.95), (4.2, -2.0),                       # beer pong: far end, one watching
+                 (9.4, -4.3), (12.6, -4.3), (9.3, -1.2), (12.35, 0.1),          # kitchen, main living room, on aux
+                 (16.3, 0.4), (15.8, 1.6), (18.7, 0.0), (26.1, -5.0), (26.6, -5.7),   # lanai, deck, by the loungers
+                 (25.0, 8.6), (28.9, 5.9), (-4.5, -8.25), (-6.5, 2.0)):         # firepit, driveway, lawn
+        person(x, y, -0.02 if x > BX1 or x < 0 else 0.0)
+    person(8.0, -2.0, U_Z)                                       # one in the upstairs corridor
+    s.box(9.5, 10.4, 0.1, 0.4, 0, 0.55).box(10.4, 10.65, 0.15, 0.35, 0.35, 0.72)    # Grizzly (about 60 cm at the shoulder)
+    car(-3.4, -9.6, 0); car(-4.0, -6.9, 0)                       # two sedans in the driveway
+    car(-4.4, 3.3, 0, 5.6, 2.05, 1.95, 0.25)                    # lifted pickup on the lawn
+    for ang in (250, 300, 100):                                  # more cars around the bulb
         a = math.radians(ang)
         car(BULB[0] + (BULB[2] - 1.3) * math.cos(a), BULB[1] + (BULB[2] - 1.3) * math.sin(a), ang + 90)
     s.finish()
 
     # ------------------------------------------------------------------ labels (plan renders only)
     L = M['label']
-    for text, x, y in (('GARAGE', 3.2, 5.1), ('FOYER', 2.0, -0.2), ('(double height)', 2.0, -0.75), ('BEDROOM 1', 2.4, -2.4),
-                       (names.get(1, ''), 3.4, -4.1), ('BATH', 1.5, -5.3), ('CLOSET', 4.2, -5.6), ('LIVING', 8.6, -5.3),
-                       ('AUX', 10.6, -5.9), ('BEER PONG', 9.1, -0.2), ('KITCHEN', 10.0, 6.0), ('MUD', 7.4, 3.2),
-                       ('HALF BATH', 7.4, 5.7), ('LAUNDRY', 7.6, 7.3), ('STAIR UP', 2.6, 1.7)):
+    for text, x, y in (('GARAGE', 3.2, -8.2), ('DINING AREA', 2.4, -2.0), ('(beer pong)', 2.4, -4.4), ('FOYER', 1.7, 0.0),
+                       ('FRONT LIVING', 2.4, 2.0), ('HALL', 6.6, 0.0), ('MAIN LIVING ROOM', 11.2, -3.3), ('AUX', 12.5, -1.0),
+                       ('KITCHEN', 11.2, -7.4), ('NOOK', 11.2, -9.0), ('BEDROOM 2', 11.0, 1.5), (names.get(2, ''), 11.0, 2.05),
+                       ('BATH', 6.8, 3.7), ('WC', 5.7, 1.6), ('CLOSET', 7.7, 1.85), ('STAIR UP', 5.45, -3.4), ('COATS', 8.05, -2.5),
+                       ('PASSAGE', 7.2, -4.6), ('PANTRY', 7.7, -6.7), ('LAUNDRY', 7.7, -9.0)):
         if text:
             label(text, x, y, PLAN_CUT - 0.05, C['Labels_Ground'], L, 0.30)
-    for text, x, y in (('LANAI', 13.8, -5.4), ('POOL', 20.75, -1.75), ('POOL DECK', 20.75, 4.3), ('FIREPIT', 26.0, 11.7),
-                       ('DRIVEWAY', -6.5, 5.1), ('CUL-DE-SAC', -22.0, 2.5), ('FRONT LAWN', -5.5, -9.5), ('SIDE YARD', 9.0, 10.5)):
+    for text, x, y in (('LANAI', 15.3, 1.7), ('POOL', 22.25, -2.75), ('POOL DECK', 22.5, 3.3), ('FIREPIT', 23.6, 6.8),
+                       ('DRIVEWAY', -6.5, -8.2), ('CUL-DE-SAC', -22.0, -5.5), ('FRONT LAWN', -6.0, 4.0), ('SIDE YARD', 9.0, 7.6)):
         label(text, x, y, PLAN_CUT - 0.05, C['Labels_Site'], L, 0.55)
-    for text, x, y in ((f'BR 2 - {names.get(2, "")}', 2.3, -4.6), (f'BR 3 - {names.get(3, "")}', 10.0, -3.4),
-                       (f'BR 4 - {names.get(4, "")}', 10.0, -0.3), (f'BR 5 - {names.get(5, "")}', 10.0, 4.6),
-                       (f'BR 6 - {names.get(6, "")}', 3.0, 5.6), ('LOFT', 6.2, -2.4), ('OPEN TO FOYER', 2.2, -0.4),
-                       ('BATH A', 6.3, -5.2), ('BATH B', 5.65, 3.0), ('CLOSET', 2.3, 3.3), ('LINEN', 7.4, 7.0), ('HALL', 7.4, 4.3)):
+    for text, x, y in (('MOVIE ROOM', 4.3, -6.3), ('SCREEN', 5.6, -8.8), (f'BR 1 - {names.get(1, "")}', 11.2, -9.6), ('MAIN BATH', 7.65, -10.3),
+                       ('CLOSET', 7.65, -6.6), ('HALL', 4.0, -4.6), (f'BR 3 - {names.get(3, "")}', 11.2, -3.0), (f'BR 4 - {names.get(4, "")}', 11.4, 2.3),
+                       (f'BR 5 - {names.get(5, "")}', 2.4, 2.3), (f'BR 6 - {names.get(6, "")}', 2.4, -3.0), ('BATH A', 6.0, 2.6),
+                       ('BATH B', 8.25, 2.6), ('LINEN', 6.05, -0.3), ('STAIR', 6.05, -2.6)):
         label(text, x, y, U_Z + PLAN_CUT - 0.05, C['Labels_Upper'], L, 0.30)
 
     # ------------------------------------------------------------------ light
@@ -560,9 +598,11 @@ def build():
         obj = bpy.data.objects.new('KH_Fill', light)
         obj.location = (x, y, z)
         C['InteriorLights'].objects.link(obj)
-    for x, y in ((2.6, -3.0), (8.6, -4.0), (7.0, 0.3), (10.3, 0.3), (10.0, 5.5), (3.2, 5.0), (7.4, 3.3), (1.6, -5.6)):
+    for x, y in ((2.4, -3.2), (2.4, 3.1), (2.4, 0.0), (6.8, 0.0), (11.2, -1.8), (11.2, -6.8), (11.2, -10.0), (6.8, -4.6),
+                 (3.2, -8.2), (11.2, 3.0), (6.8, 3.9), (5.7, 1.85), (7.65, -9.7)):
         fill(x, y, G_H - 0.05)
-    for x, y in ((2.3, -4.0), (10.0, -4.2), (10.0, 0.4), (10.0, 5.3), (3.4, 6.2), (6.2, -1.0), (7.4, 4.2), (2.2, 0.3), (6.2, -5.3), (5.6, 3.3)):
+    for x, y in ((3.2, -8.2), (11.2, -7.6), (7.65, -9.6), (7.65, -6.6), (6.0, -4.6), (8.05, -1.5), (7.0, 1.0), (11.2, -1.8),
+                 (11.4, 2.7), (2.4, 2.5), (2.4, -2.0), (6.0, 3.3), (8.25, 3.3), (6.05, -2.5)):
         fill(x, y, U_Z + U_H - 0.05)
 
     # ------------------------------------------------------------------ cameras
@@ -585,22 +625,23 @@ def build():
         cams[name] = {'obj': obj, 'ev': -0.6, 'profile': profile}
 
     FP = 1.68   # first-person eye height
-    camera('CAM_01_Street_Hero', (-20.5, -4.6, 1.7), (2.0, 0.9, 2.9), 30)
-    camera('CAM_02_Front_Door', (0.55, -0.25, FP), (12.0, -0.4, 1.35), 21, ev=0.5)
-    camera('CAM_03_Living_Aux', (5.75, -1.9, FP), (11.5, -5.3, 1.15), 21, ev=0.5)
-    camera('CAM_04_Kitchen_Island', (10.3, 6.8, FP), (10.0, 0.0, 1.0), 21, ev=0.5)
-    camera('CAM_05_BeerPong', (10.2, -1.8, 1.05), (10.2, 2.5, 0.9), 24, ev=0.5)
-    camera('CAM_06_Stairs_Landing', (5.4, 0.7, U_Z + FP), (0.3, 0.3, 1.3), 21, ev=0.5)
-    camera('CAM_07_Hallway_Up', (7.4, 5.75, U_Z + FP), (6.6, -4.0, U_Z + 1.3), 21, ev=-0.4)
-    camera('CAM_07b_Bedroom_Wake', (11.3, 1.9, U_Z + 0.98), (8.6, -1.2, U_Z + 1.15), 21, ev=0.5)
-    camera('CAM_08_Kelsey_Door', (4.35, -2.25, FP), (10.5, -0.9, 1.2), 21, ev=0.5)
-    camera('CAM_09_Lanai_Out', (12.5, -4.2, FP), (22.5, -1.2, 0.4), 21, ev=0.3)
-    camera('CAM_10_Pool_Back', (25.8, 1.5, 1.7), (12.0, -2.2, 2.4), 30)
-    camera('CAM_11_Firepit', (27.7, 10.6, 1.1), (17.5, 0.0, 1.5), 30)
-    camera('CAM_12_Garage_Drive', (5.6, 3.3, FP), (-12.0, 5.6, 1.0), 21, ev=0.3)
-    plan('PLAN_Site', 10.0, 0.75, 46.0, 'plan_ground', 0.0)
-    plan('PLAN_Ground', 7.0, 0.75, 29.0, 'plan_ground', 0.0)
-    plan('PLAN_Upper', 7.0, 0.75, 29.0, 'plan_upper', U_Z)
+    camera('CAM_01_Street_Hero', (-21.0, 5.5, 1.7), (2.0, -3.5, 2.9), 30)
+    camera('CAM_02_Front_Door', (0.55, 0.0, FP), (13.0, -0.6, 1.3), 21, ev=0.5)
+    camera('CAM_03_Living_Aux', (9.2, -3.9, FP), (13.2, -0.4, 1.15), 21, ev=0.5)
+    camera('CAM_04_Kitchen_Island', (11.1, -8.4, FP), (11.0, -1.5, 1.0), 21, ev=0.5)
+    camera('CAM_05_BeerPong', (0.7, -3.2, 1.05), (4.5, -3.2, 0.9), 24, ev=0.5)
+    camera('CAM_06_Stairs_Landing', (6.65, -4.7, U_Z + FP), (5.5, -2.0, 0.9), 21, ev=0.5)
+    camera('CAM_07_Hallway_Up', (3.3, -4.6, U_Z + FP), (8.8, -4.5, U_Z + 1.3), 21, ev=0.0)
+    camera('CAM_07b_Bedroom_Wake', (12.9, -0.9, U_Z + 0.98), (9.3, -2.6, U_Z + 1.15), 21, ev=0.5)
+    camera('CAM_08_Kelsey_Door', (8.95, -4.6, U_Z + FP), (3.0, -4.4, U_Z + 1.1), 21, ev=0.0)
+    camera('CAM_09_Lanai_Out', (14.0, -3.6, FP), (24.0, -1.5, 0.4), 21, ev=0.3)
+    camera('CAM_10_Pool_Back', (27.3, 0.5, 1.7), (13.5, -3.0, 2.4), 30)
+    camera('CAM_11_Firepit', (29.2, 8.2, 1.1), (19.0, -2.5, 1.5), 30)
+    camera('CAM_12_Garage_Drive', (5.6, -7.0, FP), (-12.0, -8.5, 1.0), 21, ev=0.3)
+    camera('CAM_13_Movie_Room', (0.9, -5.9, U_Z + FP), (6.4, -9.0, U_Z + 1.3), 21, ev=0.5)
+    plan('PLAN_Site', 10.0, -3.0, 48.0, 'plan_ground', 0.0)
+    plan('PLAN_Ground', 8.0, -3.1, 34.0, 'plan_ground', 0.0)
+    plan('PLAN_Upper', 8.0, -3.1, 34.0, 'plan_upper', U_Z)
 
     return scene, C, cams
 

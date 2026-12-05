@@ -4,7 +4,7 @@ Brief: [`docs/art-direction/AD-01_knight-house-hero-cell.md`](../../docs/art-dir
 
 ## Clay blockout (review gate 1)
 
-`blockout/build_blockout.py` builds the whole lot from code and renders the 13 review cameras
+`blockout/build_blockout.py` builds the whole lot from code and renders the 14 review cameras
 plus three labelled plans. Layout, scale and sightlines only: flat clay tones, no materials.
 
 ```
@@ -44,7 +44,7 @@ python art/house/lighting/lighting_presets.py --preset all --render key
 python art/house/lighting/lighting_presets.py --preset 11PM_Rager_Night --render CAM_10_Pool_Back
 ```
 
-`--render key` is the six gate-2 cameras (01, 03, 04, 09, 10, 11); `all` is all thirteen.
+`--render key` is the six gate-2 cameras (01, 03, 04, 09, 10, 11); `all` is all fourteen.
 `--no-fog` leaves out the humidity volume and roughly halves render time. `--sun 16 258` tries
 a different sun elevation and azimuth on a day preset without editing it (stills go to
 `<preset>_sun16/`). Stills land in
@@ -74,7 +74,8 @@ directly, and white balance is the view transform's colour temperature.
 - Metres. Origin is the front door threshold at ground-floor finished level.
 - `+X` runs into the house and is **west** (the backyard). The street is at `-X`.
 - `+Y` is **south** (the garage side). `+Z` is up.
-- Plans are drawn with the street on the left and the pool on the right; south is up.
+- Plans are drawn with the street on the left and the pool on the right; south is up, so walking in
+  the front door you move left to right and "your left" is toward the top of the drawing.
 - Orange solids are scale stand-ins (1.75 m people, cars, Grizzly) and do not ship.
 - Edit the layout in the script, not in a saved `.blend`: the script is the source of truth
   until the layout is approved.

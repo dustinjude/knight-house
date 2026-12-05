@@ -38,9 +38,9 @@ EXTERIOR = {'CAM_01_Street_Hero', 'CAM_09_Lanai_Out', 'CAM_10_Pool_Back', 'CAM_1
 # Which practicals are on, as a multiplier of the lamp's full output. Anything not named is off.
 RAGER = {
     'strings': 1, 'pool': 1, 'firepit': 1, 'streetlight': 1, 'porch': 1, 'lanai_fan': 1,
-    'living_fan': 1, 'living_lamp': 1, 'nook': 1, 'kitchen_cans': 1, 'undercab': 1, 'foyer': 1,
-    'mud': 1, 'half_bath': 1, 'laundry': 1, 'garage': 1, 'bed1_lamp': 1, 'tv': 1, 'led_strip': 1,
-    'loft': 1, 'hall_up': 1, 'bath_a': 1, 'bed3': 1, 'bed5': 1,
+    'foyer': 1, 'hall': 1, 'dining': 1, 'front_living': 1, 'living_fan': 1, 'living_lamp': 1,
+    'kitchen_cans': 1, 'undercab': 1, 'nook': 1, 'passage': 1, 'half_bath': 1, 'laundry': 1, 'garage': 1,
+    'tv': 1, 'led_strip': 1, 'projector': 1, 'hall_up': 1, 'bath_a': 1, 'bed3': 1, 'bed5': 1, 'bed1_lamp': 1,
 }
 PRESETS = {
     'Golden_Hour_PreGame': {
@@ -180,51 +180,65 @@ def build_rig(scene):
     water.data.materials.append(water_mat)
     rig.emitter('pool', water_mat, 1200 * LM / (math.pi * 34.0), 'pool water surface, about 1,200 lm leaving 34 m2, turquoise')
 
-    rig.point('firepit', (26.0, 9.2, 0.55), 900, 1900, radius=0.28)
-    rig.point('embers', (26.0, 9.2, 0.36), 30, 1500, radius=0.25)
+    rig.point('firepit', (27.5, 6.8, 0.55), 900, 1900, radius=0.28)
+    rig.point('embers', (27.5, 6.8, 0.36), 30, 1500, radius=0.25)
     # Cobra-head LED streetlight on the arm built in the blockout, plus the next one down the street.
-    rig.down('streetlight', (-13.2, 10.5, 7.8), 9000, 4000, cone_deg=150, radius=0.15)
-    rig.down('streetlight', (-62.0, -2.2, 7.8), 9000, 4000, cone_deg=150, radius=0.15)
+    rig.down('streetlight', (-13.2, -13.0, 7.8), 9000, 4000, cone_deg=150, radius=0.15)
+    rig.down('streetlight', (-62.0, -10.2, 7.8), 9000, 4000, cone_deg=150, radius=0.15)
     rig.point('porch', (-0.9, 0.0, 2.30), 800, 2700)
-    for y in (2.45, 7.75):                                                     # coach lights either side of the garage door
+    for y in (-10.85, -5.55):                                                  # coach lights either side of the garage door
         rig.point('porch', (-0.18, y, 1.95), 600, 2700)
-    rig.point('lanai_fan', (13.8, -2.2, 2.50), 1600, 2700, radius=0.12)
+    rig.point('lanai_fan', (15.3, -1.4, 2.50), 1600, 2700, radius=0.12)
 
     # --- ground floor
-    rig.point('living_fan', (8.6, -4.0, zg), 1600, 2700, radius=0.15)
-    rig.point('living_lamp', (6.45, -5.95, 1.50), 800, 2700, radius=0.12)        # floor lamp by the sectional
-    rig.point('nook', (10.2, 0.3, zg), 1600, 3000, radius=0.12)
-    for x, y in ((9.4, 3.5), (10.9, 3.5), (9.4, 5.9), (10.5, 5.9)):
+    rig.point('foyer', (2.4, 0.0, zg), 1600, 2700, radius=0.15)
+    rig.point('hall', (6.8, 0.0, zg), 800, 3000)
+    rig.point('dining', (2.4, -3.2, zg), 1600, 2700, radius=0.15)              # over the beer-pong table
+    rig.point('front_living', (2.4, 3.1, zg), 1600, 2700, radius=0.15)
+    rig.point('living_fan', (11.2, -1.8, zg), 1600, 2700, radius=0.15)         # main living room
+    rig.point('living_lamp', (9.6, -2.0, 1.50), 800, 2700, radius=0.12)        # floor lamp at the end of the sofa
+    for x, y in ((9.9, -7.6), (11.9, -7.6), (10.3, -5.4), (11.9, -5.4)):
         rig.down('kitchen_cans', (x, y, bb.G_H - 0.02), 700, 3000)
-    rig.strip('undercab', (10.18, 7.48, 1.36), 2.3, 0.10, 500, kelvin=2700)    # faces down by default
-    rig.point('foyer', (2.2, 0.3, 4.40), 2400, 2700, radius=0.20)              # chandelier in the double-height void
-    rig.point('mud', (7.4, 3.3, zg), 800, 3000)
-    rig.point('half_bath', (7.4, 5.3, zg), 800, 3000)
-    rig.point('laundry', (7.4, 7.1, zg), 800, 3000)
-    for y in (3.9, 6.4):
+    rig.strip('undercab', (9.25, -7.4, 1.36), 0.10, 2.4, 500, kelvin=2700)     # faces down by default
+    rig.point('nook', (11.2, -10.0, zg), 1600, 3000, radius=0.12)
+    rig.point('passage', (6.8, -4.6, zg), 800, 3000)
+    rig.point('half_bath', (5.7, 1.85, zg), 800, 3000)
+    rig.point('laundry', (7.65, -9.7, zg), 800, 3000)
+    for y in (-9.6, -6.8):
         rig.strip('garage', (3.2, y, bb.G_H - 0.06), 1.2, 0.15, 3200, kelvin=4000)
-    rig.point('bed1_lamp', (3.15, -1.85, 0.95), 450, 2700)                      # bedside lamp
-    rig.point('bed1', (2.6, -3.0, zg), 1600, 2700, radius=0.12)
-    rig.point('bath1', (1.6, -5.6, zg), 1200, 3000)
+    rig.point('bed2', (11.2, 3.0, zg), 1600, 2700, radius=0.12)                # downstairs bedroom
+    rig.point('bath_down', (6.8, 3.9, zg), 1200, 3000)
 
-    # TV: 65 inch panel just proud of the blockout box, facing the room (+Y).
+    # TV: 65 inch panel just proud of the blockout box, facing the room (-Y).
     me = bpy.data.meshes.new('KH_TV_Screen')
-    y = -6.235
-    me.from_pydata([(7.66, y, 0.98), (9.04, y, 0.98), (9.04, y, 1.74), (7.66, y, 1.74)], [], [(3, 2, 1, 0)])
+    y = 0.755
+    me.from_pydata([(10.56, y, 0.98), (11.94, y, 0.98), (11.94, y, 1.74), (10.56, y, 1.74)], [], [(0, 1, 2, 3)])
     tv_mat = emission_material('KH_TV_Screen', rgb=(0.55, 0.70, 1.0))
     me.materials.append(tv_mat)
     rig.coll.objects.link(bpy.data.objects.new('KH_TV_Screen', me))
     rig.emitter('tv', tv_mat, 150 * LM, '65 inch TV, average picture level, cool white')
     # Colour LED strip above the aux corner, washing up the two walls.
-    rig.strip('led_strip', (11.45, -5.9, 2.35), 0.6, 0.05, 350, rgb=(0.75, 0.10, 1.0), rot=(math.pi, 0, 0))
+    rig.strip('led_strip', (13.0, 0.3, 2.35), 0.6, 0.05, 350, rgb=(0.75, 0.10, 1.0), rot=(math.pi, 0, 0))
 
     # --- upper floor
-    for group, x, y in (('bed2', 2.3, -4.0), ('bed3', 10.0, -4.2), ('bed4', 10.0, 0.4), ('bed5', 10.0, 5.3), ('bed6', 3.4, 6.2)):
+    rig.point('bed1', (11.2, -7.6, zu), 1600, 2700, radius=0.12)               # main bedroom
+    rig.point('bed1_lamp', (10.9, -6.3, bb.U_Z + 0.95), 450, 2700)             # bedside lamp
+    rig.point('bath1', (7.65, -9.6, zu), 1200, 3000)
+    for group, x, y in (('bed3', 11.2, -1.8), ('bed4', 11.4, 2.7), ('bed5', 2.4, 2.5), ('bed6', 2.4, -2.0)):
         rig.point(group, (x, y, zu), 1600, 2700, radius=0.12)
-    rig.point('loft', (6.2, -1.0, zu), 1600, 2700, radius=0.12)
-    rig.point('hall_up', (7.4, 4.2, zu), 800, 3000)
-    rig.point('bath_a', (6.2, -5.3, zu), 1200, 3000)
-    rig.point('bath_b', (5.6, 3.3, zu), 1200, 3000)
+    rig.point('movie_room', (3.2, -8.2, zu), 1600, 2700, radius=0.12)
+    for x, y in ((6.0, -4.6), (8.05, -1.5), (7.0, 1.0)):
+        rig.point('hall_up', (x, y, zu), 600, 3000)
+    rig.point('bath_a', (6.0, 3.3, zu), 1200, 3000)
+    rig.point('bath_b', (8.25, 3.3, zu), 1200, 3000)
+    # Projector image on the movie-room screen (faces -X, into the room).
+    me = bpy.data.meshes.new('KH_Projector_Image')
+    x, z0 = 6.355, bb.U_Z
+    me.from_pydata([(x, -10.25, z0 + 0.60), (x, -7.35, z0 + 0.60), (x, -7.35, z0 + 2.19), (x, -10.25, z0 + 2.19)], [], [(3, 2, 1, 0)])
+    proj_mat = emission_material('KH_Projector_Image', rgb=(0.80, 0.85, 1.0))
+    me.materials.append(proj_mat)
+    rig.coll.objects.link(bpy.data.objects.new('KH_Projector_Image', me))
+    rig.emitter('projector', proj_mat, 45 * LM, 'projected image on the 3 m screen, about 45 nits average')
     return rig
 
 

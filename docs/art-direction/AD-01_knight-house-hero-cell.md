@@ -1,7 +1,7 @@
 # AD-01 · Kelsey's 6-Bedroom House — Hero Cell Art-Direction Brief
 
 **District:** 1 of 6 (`Knight House & Cul-de-Sac`, always-loaded hero cell of `WP_EastOrlando_UCF`)
-**Lane:** `lane-house-lookdev` · **Status:** clay blockout built, layout awaiting approval (gate 1)
+**Lane:** `lane-house-lookdev` · **Status:** clay blockout rebuilt from the real house's layout, awaiting approval (gate 1)
 **Pipeline step:** 2 of 6 (Blender blockout + Cycles stills), gate 1 of 4
 
 This brief fixes what the house *is* before any modelling, so the Cycles stills can be judged
@@ -49,20 +49,46 @@ and firepit read from everywhere, and there is no alpha-tested cage mesh across 
 preset and the street side of the house goes into shade. In scene coordinates that makes +X
 (into the house from the front door) west and +Y south.
 
-### Floor plan (proposal)
+### Floor plan (from the real house)
+
+The layout follows the owner's description of the real house, replacing the first proposal.
+"Left" and "right" are as you walk in the front door.
 
 Ground floor, 2.74 m ceilings:
-- Entry foyer with stairs, shoe pile, key hooks
-- Open living room with the aux/DJ corner against the lanai wall (sectional, 65" TV, console shelf, speaker stack)
-- Kitchen with island (bar stools), builder oak cabinets, speckled dark granite, white appliances except one newer stainless fridge
-- Dining nook used permanently as the beer-pong room (folding table, no dining furniture)
-- **Bedroom 1 — Kelsey and Taran** (owner's suite, own bath, door that locks, visibly the tidiest room; reads as a couple's room, two people's things)
-- Half bath, laundry closet, door to garage
-- Garage: one bay of storage and a second fridge, one bay kept clear
+- Front door into a foyer. **Left: front living area. Right: dining area** (wide openings, no doors)
+- **Straight ahead: a hallway.** At its end, **left is a bedroom** (with bath and closet) and
+  **right is the main living room** (sectional, 65" TV, aux/DJ corner against the lanai wall)
+- **Past the main living room is the kitchen** (island with bar stools, builder oak cabinets,
+  speckled dark granite, white appliances except one newer stainless fridge) with a breakfast nook
+- **Between the kitchen and the dining area** is a short passage: **the door to the garage one
+  way, the stairs the other way**. Pantry and laundry sit behind the garage
+- Two-car garage on the right of the house: one bay of storage and a second fridge
 
 Upper floor, 2.44 m ceilings:
-- Landing/loft with a futon (the overflow sleeping spot)
-- **Bedroom 2 — Jason**, **3 — Chance**, **4 — Julia**, **5 — Somaya**, **6 — Sara**, off a single hallway, two shared baths
+- **Straight ahead at the top of the stairs: the movie room** (projector, 3 m screen, two rows of
+  seating), over the garage
+- **Left: the main bedroom** (bedroom 1, Kelsey and Taran) with its own bath and closet
+- **Right: the other bedrooms** (3 to 6) and two shared baths
+
+### Blockout as built (gate 1, second pass)
+
+`art/house/blockout/build_blockout.py` builds this plan from code; `PLAN_Ground`, `PLAN_Upper`
+and `PLAN_Site` are the labelled drawings. Body footprint 13.5 x 16.2 m including the garage.
+The front door faces east onto the cul-de-sac; the backyard is west.
+
+Only the room relationships above come from the real house. These are assumptions, to be
+corrected from the plans:
+
+| Assumption | Built as |
+|---|---|
+| Sizes and proportions of every room | Typical for the house type |
+| Which side the garage is on | Right (north), beside the dining area, door facing the street |
+| Stair shape | U-shaped: up from the passage, half landing, back up to arrive facing the movie room |
+| Foyer height | Single storey |
+| Where beer pong lives | The dining area |
+| Number of upstairs bedrooms | Five: the main bedroom plus four, so one of the six is the downstairs bedroom |
+| Who has which room | 1 Kelsey and Taran (main, upstairs), 2 Jason (downstairs), 3 Chance, 4 Julia, 5 Somaya, 6 Sara |
+| Pool, lanai and firepit positions | Lanai off the main living room, pool west of it, firepit in the south-west corner |
 
 Room numbers come from `cast_seed.json`; which upstairs room belongs to whom can be swapped
 there at any time. Each bedroom gets a five-line dressing sheet (from you, see decision F) so
@@ -73,27 +99,6 @@ and any of the seven residents can be picked, so any of the six bedrooms can be 
 own: where they wake up, in first person, at close range. None of them can be a
 lower-detail background room, and each needs a clear wake-up spot on the bed and a readable
 "this is mine" corner (desk, wall, shelf) that the dressing sheet drives.
-
-### Blockout as built (gate 1)
-
-`art/house/blockout/build_blockout.py` builds this plan from code; `PLAN_Ground`, `PLAN_Upper`
-and `PLAN_Site` are the labelled drawings. Body footprint 12.0 × 14.5 m, about 290 m² of
-conditioned space over the two floors, plus the garage. The front door faces east onto the cul-de-sac.
-
-| Where | What |
-|---|---|
-| Ground, north-east | Bedroom 1 suite (Kelsey and Taran) with its own bath and closet; its door opens to the living room, not the foyer |
-| Ground, centre-front | Double-height foyer; a straight 16-riser stair runs up along the garage wall |
-| Ground, south-east | Two-car garage, front-load, second fridge inside |
-| Ground, centre-south | Mud hall from the garage, half bath, laundry |
-| Ground, south-west | Kitchen with the island; sink under the back window |
-| Ground, centre-west | Beer-pong nook, open to kitchen and living, slider to the lanai |
-| Ground, north-west | Living room: sectional with its back to the party, TV on the north wall, aux corner by the lanai slider |
-| Upper, north-east | Bedroom 2 (Jason), over bedroom 1 |
-| Upper, west side | Bedrooms 3 (Chance), 4 (Julia), 5 (Somaya) in a row over living, nook and kitchen; all three look at the pool |
-| Upper, south-east | Bedroom 6 (Sara) over the garage, the largest upstairs room, with a closet strip |
-| Upper, centre | Loft with a half wall over the foyer, bath A north, bath B and the hall south |
-| Back | Lanai under a shed roof off the living room and nook; open pool deck west of it; firepit circle in the south-west corner of the yard |
 
 Floors: 45 cm beige ceramic tile downstairs with darkened grout on the traffic lines, beige cut
 pile carpet upstairs with a few stains. Walls: flat builder off-white with scuffs at hip and
@@ -177,34 +182,35 @@ Game cameras decide the lenses, so stills are framed the way the player will see
 Sensor 36 mm. Mild barrel distortion and light vignette on the first-person lens only; no
 chromatic aberration, no lens dirt, restrained bloom (humidity fog does that job physically).
 
-### Review shot list (13 cameras, named in the .blend)
+### Review shot list (14 cameras, named in the .blend)
 
 | Camera | Framing |
 |---|---|
 | `CAM_01_Street_Hero` | From the cul-de-sac, three-quarter front, driveway and lawn overflow (the "arriving at the party" view) |
-| `CAM_02_Front_Door` | First-person at the entry looking in through the foyer to the lanai doors |
-| `CAM_03_Living_Aux` | Living room toward the aux/DJ corner and sliding doors |
-| `CAM_04_Kitchen_Island` | Across the island toward the beer-pong nook |
-| `CAM_05_BeerPong` | Table-end, low, the classic shot |
-| `CAM_06_Stairs_Landing` | From the loft looking down the stairwell |
-| `CAM_07_Hallway_Up` | Upstairs hallway, five doors |
+| `CAM_02_Front_Door` | First-person at the entry: front living left, dining right, hallway straight ahead |
+| `CAM_03_Living_Aux` | Main living room toward the aux/DJ corner and sliding doors |
+| `CAM_04_Kitchen_Island` | From the kitchen across the island into the main living room |
+| `CAM_05_BeerPong` | Table-end, low, the classic shot (dining area) |
+| `CAM_06_Stairs_Landing` | From the top of the stairs looking down the stairwell |
+| `CAM_07_Hallway_Up` | Upstairs hall: movie room right, stairwell left, main bedroom door at the end |
 | `CAM_07b_Bedroom_Wake` | First-person from the bed in one upstairs bedroom (the player's wake-up view; repeated per bedroom at the dressed-finals round) |
-| `CAM_08_Kelsey_Door` | Kelsey's bedroom doorway looking back at the party (her point of view on the noise) |
+| `CAM_08_Kelsey_Door` | Kelsey and Taran's doorway looking down the upstairs hall to the stairs (their point of view on the noise) |
 | `CAM_09_Lanai_Out` | From under the lanai to pool, strings and firepit |
 | `CAM_10_Pool_Back` | From the far deck corner back at the house (string lights in foreground) |
 | `CAM_11_Firepit` | Seated at the firepit, pool and house beyond |
 | `CAM_12_Garage_Drive` | Garage interior out to the driveway and street |
+| `CAM_13_Movie_Room` | Movie room from the doorway: screen, projector, two rows of seats |
 
 ## 6. Review gates (what you will be sent, in order)
 
-1. **Blockout, clay** — 13 cameras × 1 neutral sky. Checks plan, scale, sightlines, door and
+1. **Blockout, clay** — 14 cameras × 1 neutral sky. Checks plan, scale, sightlines, door and
    stair metrics. No materials. *You approve layout here; changing it later is expensive.*
 2. **Lighting on clay** — 6 key cameras (01, 03, 04, 09, 10, 11) × 4 presets. Checks that each
    preset reads with light alone.
 3. **Surfaces** — same 6 cameras × 2 presets (`Golden_Hour_PreGame`, `11PM_Rager_Night`) with
    the big five materials: stucco, tile, carpet, pavers, pool water.
-4. **Dressed finals** — 13 cameras × 4 presets, plus the wake-up view in each of the other five
-   bedrooms under two presets = 62 stills. These are the approved references
+4. **Dressed finals** — 14 cameras × 4 presets, plus the wake-up view in each of the other five
+   bedrooms under two presets = 66 stills. These are the approved references
    the UE5 Lumen match is judged against.
 
 Each round is rendered through Lanes (`--lane lane-house-lookdev --profile cycles-render`) so a
@@ -257,9 +263,9 @@ replacing or licensing before the game was ever distributed.
 |---|---|---|
 | A | Pool screen enclosure? | **Decided:** open deck, no cage |
 | B | Which way does the backyard face? | **Decided:** west |
-| C | Kelsey and Taran's room | Ground-floor owner's suite, bedroom 1 |
-| D | Storeys | Two (5 bedrooms up, 1 down) |
-| D2 | Which upstairs room is whose | 2 Jason, 3 Chance, 4 Julia, 5 Somaya, 6 Sara (the order you listed them) |
+| C | Kelsey and Taran's room | **Decided:** the main bedroom, upstairs to the left of the stairs |
+| D | Storeys | **Decided:** two; one bedroom down, the main bedroom, movie room and the other bedrooms up |
+| D2 | Which room is whose | Guess: 2 Jason (downstairs), 3 Chance, 4 Julia, 5 Somaya, 6 Sara. Needs your correction |
 | E | Season | Late September |
 | F | Five lines per bedroom: what is on the walls, the desk, the floor; tidy or wrecked; one object only that person would own | Needed before the surfaces round; the layout round can start without it |
 | G | Any reference photos of the real house / street you want matched | Optional; strongest single input for authenticity |
