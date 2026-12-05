@@ -107,7 +107,7 @@ export function startDaemon(cfg = loadConfig()) {
         // Killed by the pressure guard, not by its own failure.
         delete job.evicted;
         if (job.attempts <= cfg.memory.maxEvictionRetries) {
-          Object.assign(job, { status: 'queued', notBefore: Date.now() + 30000, startedAt: null, endedAt: null, exitCode: null });
+          Object.assign(job, { status: 'queued', waitReason: 'cooldown', notBefore: Date.now() + 30000, startedAt: null, endedAt: null, exitCode: null });
           event(`requeue ${job.id} after eviction`);
         } else {
           job.status = 'failed';
