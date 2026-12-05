@@ -614,7 +614,7 @@ HIDDEN = {
 }
 
 
-def render(scene, C, cams, names, out_dir, res, samples):
+def configure_cycles(scene, samples):
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
@@ -627,6 +627,10 @@ def render(scene, C, cams, names, out_dir, res, samples):
     scene.view_settings.look = 'None'
     scene.render.image_settings.file_format = 'PNG'
     scene.render.resolution_percentage = 100
+
+
+def render(scene, C, cams, names, out_dir, res, samples):
+    configure_cycles(scene, samples)
     os.makedirs(out_dir, exist_ok=True)
     for name in names:
         cam = cams[name]

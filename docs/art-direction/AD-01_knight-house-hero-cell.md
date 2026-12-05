@@ -126,7 +126,7 @@ compared like for like.
 | Key | Low sun raking across the pool deck | String lights + pool light + interior spill | Kitchen under-cabinet light, TV standby glow, streetlight through blinds | Hard overhead sun |
 | Sky | Warm haze, thin cirrus, peach to pale blue | Orlando light-pollution glow, low orange-grey cloud base | Same glow, lower, ground mist | Blown-out pale blue, building cumulus |
 | Fog / humidity | Medium: visible shafts through lanai and palm fronds | Heavy near practicals: halos on every bulb and the streetlamp | Heaviest: low mist on the lawn and street | Light haze only, strong aerial perspective past 150 m |
-| Exposure (EV100) | 12.5 | 3.5 exterior / 5 interior | 1.5 exterior / 3 interior | 14.5 |
+| Exposure (EV100) | 12.5 exterior / 9 interior | 3.5 exterior / 5 interior | 1.5 exterior / 3 interior | 14.5 exterior / 9.5 interior |
 | White balance | 5200 K (let it go warm) | 3800 K (strings stay warm, street stays cool) | 4300 K | 5800 K |
 | Practicals on | Strings just switched on, barely reading | Everything: strings, pool light, firepit, every interior lamp, TV, LED strip in the aux corner | Most off. One lamp left on, fridge light if open, firepit embers | None |
 | Wet surfaces | Dry | Splash-wet deck around the pool | Dew on cars and grass, wet footprints dried to outlines | Dry, harsh |
@@ -135,6 +135,31 @@ compared like for like.
 
 The dressing states are the same persistent-clutter system gameplay will use (Milestone 3), so
 the look-dev layouts double as its first test data.
+
+### The rig as built (gate 2)
+
+`art/house/lighting/lighting_presets.py` puts one physically scaled rig on the clay blockout;
+a preset only switches things on and off and sets sun, sky, fog, exposure and white balance.
+Lamp outputs are in lumens and the EV100 row above is applied as written (the conversion was
+measured in Cycles, see `art/house/README.md`), so the same numbers carry over to Unreal's
+physical light units and manual exposure.
+
+| Practical | Output | Colour |
+|---|---|---|
+| String lights | 60 lm per bulb, 72 bulbs | 2700 K |
+| Pool light | about 1,200 lm leaving the water surface | turquoise |
+| Firepit / embers | 900 lm / 30 lm | 1900 K / 1500 K |
+| Streetlight (cobra head) | 9,000 lm, downward | 4000 K |
+| Porch light, two garage coach lights | 800 lm, 600 lm each | 2700 K |
+| Room ceiling fixtures | 800–2,400 lm by room | 2700–3000 K |
+| Kitchen | four 700 lm downlights, 500 lm under-cabinet strip | 3000 K / 2700 K |
+| Garage | two 3,200 lm strips | 4000 K |
+| TV | 150 nits average | cool white |
+| Aux-corner LED strip | 350 lm | violet |
+
+Two additions to the table above came out of building it: the day presets needed an interior
+exposure (9 and 9.5), and the garage coach lights were added so the street side has a warm
+source at night besides the porch.
 
 Cycles setup for review stills: Nishita sky for the two daylight presets (air 1.0, dust 2.5–4,
 ozone 1.0), HDRI + emissive cloud base for night, homogeneous volume domain over the lot with

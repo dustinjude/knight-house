@@ -32,6 +32,36 @@ The CPU clay pass peaks well under 6 GB; `--mem 6G` instead of the profile is en
 
 Renders and saved `.blend` files are generated output and are git-ignored.
 
+## Lighting presets on clay (review gate 2)
+
+`lighting/lighting_presets.py` imports the blockout, removes its neutral review light and
+builds the practicals once. Each of the four presets (`Golden_Hour_PreGame`,
+`11PM_Rager_Night`, `230AM_Aftermath`, `Sunday_Noon_Recovery`) then sets sun, sky, which lamps
+are on, fog, exposure and white balance.
+
+```
+python art/house/lighting/lighting_presets.py --preset all --render key
+python art/house/lighting/lighting_presets.py --preset 11PM_Rager_Night --render CAM_10_Pool_Back
+```
+
+`--render key` is the six gate-2 cameras (01, 03, 04, 09, 10, 11); `all` is all thirteen.
+`--no-fog` leaves out the humidity volume and roughly halves render time. Stills land in
+`lighting/renders/<preset>/`.
+
+Light units were measured in Blender 4.5 / Cycles with a white diffuse plane, not assumed:
+
+| Light | Measured | Used as |
+|---|---|---|
+| Point, spot | intensity = watts / 4π W/sr (a spot is not concentrated by its cone) | watts = lumens / 683, scaled by 4π / cone solid angle for downlights |
+| Area | emitted flux = watts | watts = lumens / 683 |
+| Sun | strength = irradiance, W/m² | Nishita sky supplies the sun |
+| Emission | strength = radiance, W/m²/sr | bulbs, pool surface, TV |
+| Nishita sky, strength 1 | about 78,000 lux on the ground at 59° sun, 6,600 lux at 7° | used as is |
+| Sky `sun_rotation` | 0 puts the sun at +Y | rotation = compass azimuth + 180° |
+
+So `exposure = log2(683 / 1.2) − EV100 = 9.15 − EV100` applies the brief's EV100 values
+directly, and white balance is the view transform's colour temperature.
+
 ## Conventions
 
 - Metres. Origin is the front door threshold at ground-floor finished level.
