@@ -17,6 +17,7 @@ lumens / 683 for lamps, and for the camera
 so the EV100 column of the brief is applied as written.
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -104,6 +105,7 @@ class Rig:
         scene.collection.children.link(self.coll)
         self.lamps = {}          # group -> [(light datablock, full watts)]
         self.emitters = {}       # group -> (material, full radiance)
+        self.spec = []           # plain description of every practical, for the Unreal side
 
     def _add(self, group, light, loc, watts, kelvin, rot=None):
         light.energy = watts
@@ -120,6 +122,7 @@ class Rig:
     def point(self, group, loc, lumens, kelvin, radius=0.08):
         light = bpy.data.lights.new(f'KH_L_{group}', 'POINT')
         light.shadow_soft_size = radius
+        self.spec.append({'group': group, 'type': 'point', 'position': list(loc), 'lumens': lumens, 'kelvin': kelvin, 'sourceRadius': radius})
         return self._add(group, light, loc, lumens * LM, kelvin)
 
     def down(self, group, loc, lumens, kelvin, cone_deg=120.0, radius=0.05):
@@ -127,6 +130,8 @@ class Rig:
         light = bpy.data.lights.new(f'KH_L_{group}', 'SPOT')
         light.spot_size, light.spot_blend, light.shadow_soft_size = math.radians(cone_deg), 0.35, radius
         solid_angle = 2 * math.pi * (1 - math.cos(math.radians(cone_deg / 2)))
+        self.spec.append({'group': group, 'type': 'spot_down', 'position': list(loc), 'lumens': lumens, 'kelvin': kelvin,
+                          'coneDegrees': cone_deg, 'candela': round(lumens / solid_angle, 1), 'sourceRadius': radius})
         return self._add(group, light, loc, lumens * LM * 4 * math.pi / solid_angle, kelvin)
 
     def strip(self, group, loc, size_x, size_y, lumens, kelvin=None, rgb=None, rot=None):
@@ -134,10 +139,13 @@ class Rig:
         light.shape, light.size, light.size_y = 'RECTANGLE', size_x, size_y
         if rgb:
             light.color = rgb
+        self.spec.append({'group': group, 'type': 'rect', 'position': list(loc), 'size': [size_x, size_y], 'lumens': lumens,
+                          'kelvin': kelvin, 'rgb': list(rgb) if rgb else None, 'facing': 'up' if rot else 'down'})
         return self._add(group, light, loc, lumens * LM, kelvin, rot)
 
-    def emitter(self, group, material, radiance):
+    def emitter(self, group, material, radiance, note):
         self.emitters[group] = (material, radiance)
+        self.spec.append({'group': group, 'type': 'emissive', 'nits': round(radiance / LM, 1), 'note': note})
 
     def apply(self, on):
         for group, lamps in self.lamps.items():
@@ -163,14 +171,14 @@ def build_rig(scene):
     bulb_mat = emission_material('KH_Bulb_2700K', kelvin=2700, base=(0.5, 0.5, 0.5))
     bulbs.data.materials.clear()
     bulbs.data.materials.append(bulb_mat)
-    rig.emitter('strings', bulb_mat, 60 * LM / (4 * math.pi ** 2 * 0.045 ** 2))
+    rig.emitter('strings', bulb_mat, 60 * LM / (4 * math.pi ** 2 * 0.045 ** 2), '72 bulbs, 60 lm each, 2700 K, 4.5 cm spheres')
 
     # Pool light: about 1,200 lm leaves the water surface (34 m2) after absorption.
     water = bpy.data.objects['KH_PoolWater']
     water_mat = emission_material('KH_PoolWater_Lit', rgb=(0.10, 0.85, 0.80), base=(0.25, 0.55, 0.60))
     water.data.materials.clear()
     water.data.materials.append(water_mat)
-    rig.emitter('pool', water_mat, 1200 * LM / (math.pi * 34.0))
+    rig.emitter('pool', water_mat, 1200 * LM / (math.pi * 34.0), 'pool water surface, about 1,200 lm leaving 34 m2, turquoise')
 
     rig.point('firepit', (26.0, 9.2, 0.55), 900, 1900, radius=0.28)
     rig.point('embers', (26.0, 9.2, 0.36), 30, 1500, radius=0.25)
@@ -206,7 +214,7 @@ def build_rig(scene):
     tv_mat = emission_material('KH_TV_Screen', rgb=(0.55, 0.70, 1.0))
     me.materials.append(tv_mat)
     rig.coll.objects.link(bpy.data.objects.new('KH_TV_Screen', me))
-    rig.emitter('tv', tv_mat, 150 * LM)                                        # 150 nits average picture level
+    rig.emitter('tv', tv_mat, 150 * LM, '65 inch TV, average picture level, cool white')
     # Colour LED strip above the aux corner, washing up the two walls.
     rig.strip('led_strip', (11.45, -5.9, 2.35), 0.6, 0.05, 350, rgb=(0.75, 0.10, 1.0), rot=(math.pi, 0, 0))
 
@@ -293,6 +301,40 @@ def apply_preset(scene, rig, name, fog=True):
     vs.white_balance_tint = 10.0                         # Blender's neutral tint
 
 
+def export_json(rig, path):
+    """The rig and the presets as data, in real units, for the Unreal match (pipeline step 3)."""
+    data = {
+        'version': 1,
+        'generatedBy': 'art/house/lighting/lighting_presets.py --export-json',
+        'units': {
+            'position': 'metres in the Blender scene: +X west, +Y south, +Z up, origin at the front door threshold',
+            'toUnreal': 'centimetres, Y mirrored: (x * 100, -y * 100, z * 100)',
+            'sun': 'elevation and compass azimuth in degrees',
+            'exposure': 'EV100, manual',
+            'on': 'multiplier of the full output of each practical group; groups not listed are off',
+        },
+        'exteriorCameras': sorted(EXTERIOR),
+        'practicals': rig.spec,
+        'presets': {
+            name: {
+                'clock': p['clock'],
+                'sun': {'elevation': p['sun'][0], 'azimuth': p['sun'][1]} if 'sun' in p else None,
+                'moon': {'elevation': p['moon'][0], 'azimuth': p['moon'][1], 'lux': p['moon'][2]} if 'moon' in p else None,
+                'nightSkyNits': p.get('night_sky'),
+                'ev100': p['ev'],
+                'whiteBalanceKelvin': p['kelvin'],
+                'fogExtinctionPerMetre': p['fog'],
+                'groundMistExtinctionPerMetre': p.get('mist'),
+                'on': p['on'],
+            } for name, p in PRESETS.items()
+        },
+    }
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2)
+        f.write('\n')
+    print(f'[lighting] wrote {path}', flush=True)
+
+
 def exposure_for(preset, camera):
     where = 'exterior' if camera in EXTERIOR else 'interior'
     return EV_ZERO - PRESETS[preset]['ev'][where]
@@ -329,6 +371,7 @@ def main():
     ap.add_argument('--samples-night', type=int, default=384)
     ap.add_argument('--no-fog', action='store_true', help='leave out the humidity volume (much faster, flatter)')
     ap.add_argument('--save-blend', metavar='PATH', help='write the scene with the first preset applied')
+    ap.add_argument('--export-json', metavar='PATH', help='write the rig and presets as data for the Unreal side')
     args = ap.parse_args(argv)
 
     presets = list(PRESETS) if 'all' in args.preset else args.preset
@@ -339,6 +382,8 @@ def main():
     scene, C, cams = bb.build()
     rig = build_rig(scene)
     perspective = [n for n in cams if n.startswith('CAM_')]
+    if args.export_json:
+        export_json(rig, os.path.abspath(args.export_json))
     if args.save_blend:
         apply_preset(scene, rig, presets[0], not args.no_fog)
         scene.view_settings.exposure = exposure_for(presets[0], KEY_CAMERAS[0])

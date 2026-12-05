@@ -48,6 +48,11 @@ python art/house/lighting/lighting_presets.py --preset 11PM_Rager_Night --render
 `--no-fog` leaves out the humidity volume and roughly halves render time. Stills land in
 `lighting/renders/<preset>/`.
 
+`--export-json KnightHouseUE5/Content/Data/lighting_presets.json` writes the rig and the four
+presets as data in real units (lumens, candela, nits, kelvin, EV100, sun angles). That file is
+what the Unreal lighting gets built from in pipeline step 3, so both renderers start from the
+same numbers; regenerate it whenever the rig or a preset changes.
+
 Light units were measured in Blender 4.5 / Cycles with a white diffuse plane, not assumed:
 
 | Light | Measured | Used as |
