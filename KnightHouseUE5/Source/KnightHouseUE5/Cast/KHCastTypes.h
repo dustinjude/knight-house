@@ -3,20 +3,21 @@
 #include "CoreMinimal.h"
 #include "KHCastTypes.generated.h"
 
-/** One entry of a character's familyLinks[] in cast_seed.json. */
+/** One entry of a character's familyLinks[] or relationshipLinks[] in cast_seed.json. */
 USTRUCT(BlueprintType)
-struct FKHFamilyLink
+struct FKHCharacterLink
 {
 	GENERATED_BODY()
 
-	/** id of the related character. */
+	/** id of the other character. */
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	FName Id;
 
+	/** "sister", "partner", ... */
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	FString Relation;
 
-	/** True when the two back each other up in conflicts and gossip (Melanie and Lianna). */
+	/** Family only: true when the two back each other up in conflicts and gossip (Melanie and Lianna). */
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	bool bAlliance = false;
 };
@@ -43,12 +44,16 @@ struct FKHCharacterSeed
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	bool bIsResident = false;
 
-	/** 1-6 for the six human residents, 0 for everyone else. */
+	/** 1-6 for residents (partners share a number: Kelsey and Taran are both 1), 0 for everyone else. */
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	int32 BedroomNumber = 0;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
-	TArray<FKHFamilyLink> FamilyLinks;
+	TArray<FKHCharacterLink> FamilyLinks;
+
+	/** Romantic relationships, e.g. Kelsey <-> Taran ("partner"). */
+	UPROPERTY(BlueprintReadOnly, Category = "Cast")
+	TArray<FKHCharacterLink> RelationshipLinks;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	FName Archetype;
@@ -65,7 +70,7 @@ struct FKHCharacterSeed
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	FName Rig;
 
-	/** "hero" (full-fidelity resident rigs, Grizzly) or "variant" (reusable MetaHuman variants). */
+	/** "hero" (full-fidelity rigs: the seven residents and Grizzly) or "variant" (reusable MetaHuman variants). */
 	UPROPERTY(BlueprintReadOnly, Category = "Cast")
 	FName RigTier;
 

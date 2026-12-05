@@ -2,29 +2,65 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Knight House cast seed",
   "type": "object",
-  "required": ["version", "playerCharacterId", "house", "groups", "characters"],
+  "required": [
+    "version",
+    "playerSelection",
+    "house",
+    "groups",
+    "characters"
+  ],
   "properties": {
-    "version": { "type": "integer" },
-    "playerCharacterId": { "type": ["string", "null"], "description": "id of the character the player controls" },
-    "residentsConfirmed": { "type": "boolean" },
+    "version": {
+      "type": "integer"
+    },
+    "playerCharacterId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional override: set to an id to skip the picker. null = the player chooses at new game."
+    },
+    "residentsConfirmed": {
+      "type": "boolean"
+    },
     "house": {
       "type": "object",
-      "required": ["ownerId", "petId", "bedroomCount"],
+      "required": [
+        "ownerId",
+        "petId",
+        "bedroomCount"
+      ],
       "properties": {
-        "ownerId": { "type": "string" },
-        "petId": { "type": "string" },
-        "bedroomCount": { "type": "integer", "minimum": 1 }
+        "ownerId": {
+          "type": "string"
+        },
+        "petId": {
+          "type": "string"
+        },
+        "bedroomCount": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "groups": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "label"],
+        "required": [
+          "id",
+          "label"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "label": { "type": "string" },
-          "bridgeCharacterId": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "bridgeCharacterId": {
+            "type": "string"
+          }
         }
       }
     },
@@ -32,36 +68,167 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "group", "isResident", "bedroomNumber", "familyLinks", "archetype", "recklessLevel", "loyaltyBaseline", "metaHumanPreset"],
+        "required": [
+          "id",
+          "name",
+          "group",
+          "isResident",
+          "bedroomNumber",
+          "familyLinks",
+          "archetype",
+          "recklessLevel",
+          "loyaltyBaseline",
+          "metaHumanPreset"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Stable social-graph key. Never reuse or rename once save data exists." },
-          "name": { "type": "string" },
-          "disambiguation": { "type": "string", "description": "Required when two characters share a name" },
-          "group": { "type": "string" },
-          "isResident": { "type": "boolean" },
-          "bedroomNumber": { "type": ["integer", "null"], "minimum": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Stable social-graph key. Never reuse or rename once save data exists."
+          },
+          "name": {
+            "type": "string"
+          },
+          "disambiguation": {
+            "type": "string",
+            "description": "Required when two characters share a name"
+          },
+          "group": {
+            "type": "string"
+          },
+          "isResident": {
+            "type": "boolean"
+          },
+          "bedroomNumber": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
           "familyLinks": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "relation"],
+              "required": [
+                "id",
+                "relation"
+              ],
               "properties": {
-                "id": { "type": "string" },
-                "relation": { "type": "string" },
-                "alliance": { "type": "boolean", "description": "true = they back each other up in conflicts and gossip" }
+                "id": {
+                  "type": "string"
+                },
+                "relation": {
+                  "type": "string"
+                },
+                "alliance": {
+                  "type": "boolean",
+                  "description": "true = they back each other up in conflicts and gossip"
+                }
               }
             }
           },
-          "archetype": { "type": "string" },
-          "recklessLevel": { "type": "number", "minimum": 0, "maximum": 100 },
-          "loyaltyBaseline": { "type": "number", "minimum": 0, "maximum": 100 },
-          "rig": { "enum": ["metahuman", "quadruped_dog"] },
-          "rigTier": { "enum": ["hero", "variant"] },
-          "metaHumanPreset": { "type": ["string", "null"] },
-          "rigPreset": { "type": "string" },
-          "roles": { "type": "array", "items": { "type": "string" } },
-          "bridgesGroups": { "type": "array", "items": { "type": "string" } },
-          "roamZones": { "type": "array", "items": { "type": "string" } }
+          "archetype": {
+            "type": "string"
+          },
+          "recklessLevel": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "loyaltyBaseline": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rig": {
+            "enum": [
+              "metahuman",
+              "quadruped_dog"
+            ]
+          },
+          "rigTier": {
+            "enum": [
+              "hero",
+              "variant"
+            ]
+          },
+          "metaHumanPreset": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rigPreset": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bridgesGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roamZones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relationshipLinks": {
+            "type": "array",
+            "description": "Romantic relationships. Mirror each entry on the other character. Partners may share a bedroom.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "relation"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "relation": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "playerSelection": {
+      "type": "object",
+      "required": [
+        "eligible"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "choose_at_new_game"
+          ]
+        },
+        "eligible": {
+          "description": "Who can be picked as the player character at the start of a new game",
+          "oneOf": [
+            {
+              "enum": [
+                "residents",
+                "all_humans"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         }
       }
     }

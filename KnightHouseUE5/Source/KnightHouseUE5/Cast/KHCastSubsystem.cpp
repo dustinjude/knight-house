@@ -1,11 +1,13 @@
 #include "KHCastSubsystem.h"
 
+#include "KHProfileSave.h"
 #include "KnightHouseUE5.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -24,6 +26,33 @@ namespace
 		FString Value;
 		Obj->TryGetStringField(Field, Value); // stays empty for missing or null
 		return Value;
+	}
+
+	const TCHAR* const KHProfileSlot = TEXT("KH_Profile");
+	const FName KHDogRig(TEXT("quadruped_dog"));
+	const FName KHSelectResidents(TEXT("residents"));
+	const FName KHSelectAllHumans(TEXT("all_humans"));
+	const FName KHSelectList(TEXT("list"));
+
+	void ParseLinks(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field, TArray<FKHCharacterLink>& Out)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Array = nullptr;
+		if (!Obj->TryGetArrayField(Field, Array))
+		{
+			return;
+		}
+		for (const TSharedPtr<FJsonValue>& Value : *Array)
+		{
+			const TSharedPtr<FJsonObject>* LinkObj = nullptr;
+			if (Value.IsValid() && Value->TryGetObject(LinkObj))
+			{
+				FKHCharacterLink Link;
+				Link.Id = NameField(*LinkObj, TEXT("id"));
+				Link.Relation = StringField(*LinkObj, TEXT("relation"));
+				(*LinkObj)->TryGetBoolField(TEXT("alliance"), Link.bAlliance);
+				if (!Link.Id.IsNone()) { Out.Add(MoveTemp(Link)); }
+			}
+		}
 	}
 
 	bool ParseCharacter(const TSharedPtr<FJsonObject>& Obj, FKHCharacterSeed& Out)
@@ -49,22 +78,10 @@ namespace
 		Out.MetaHumanPreset = StringField(Obj, TEXT("metaHumanPreset"));
 		Out.RigPreset = StringField(Obj, TEXT("rigPreset"));
 
+		ParseLinks(Obj, TEXT("familyLinks"), Out.FamilyLinks);
+		ParseLinks(Obj, TEXT("relationshipLinks"), Out.RelationshipLinks);
+
 		const TArray<TSharedPtr<FJsonValue>>* Array = nullptr;
-		if (Obj->TryGetArrayField(TEXT("familyLinks"), Array))
-		{
-			for (const TSharedPtr<FJsonValue>& Value : *Array)
-			{
-				const TSharedPtr<FJsonObject>* LinkObj = nullptr;
-				if (Value.IsValid() && Value->TryGetObject(LinkObj))
-				{
-					FKHFamilyLink Link;
-					Link.Id = NameField(*LinkObj, TEXT("id"));
-					Link.Relation = StringField(*LinkObj, TEXT("relation"));
-					(*LinkObj)->TryGetBoolField(TEXT("alliance"), Link.bAlliance);
-					if (!Link.Id.IsNone()) { Out.FamilyLinks.Add(MoveTemp(Link)); }
-				}
-			}
-		}
 		if (Obj->TryGetArrayField(TEXT("roles"), Array))
 		{
 			for (const TSharedPtr<FJsonValue>& Value : *Array)
@@ -82,10 +99,37 @@ namespace
 		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
 		{
 			UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
-			if (UKHCastSubsystem* Cast = GameInstance ? GameInstance->GetSubsystem<UKHCastSubsystem>() : nullptr)
+			if (UKHCastSubsystem* CastSubsystem = GameInstance ? GameInstance->GetSubsystem<UKHCastSubsystem>() : nullptr)
 			{
-				Cast->ReloadCast();
+				CastSubsystem->ReloadCast();
 			}
+		}));
+
+	UKHCastSubsystem* CastFromWorld(UWorld* World)
+	{
+		UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
+		return GameInstance ? GameInstance->GetSubsystem<UKHCastSubsystem>() : nullptr;
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GSelectPlayerCommand(
+		TEXT("KH.Player.Select"),
+		TEXT("KH.Player.Select <id>: play as this character (must be selectable). No argument lists the choices."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UKHCastSubsystem* CastSubsystem = CastFromWorld(World);
+			if (!CastSubsystem) { return; }
+			if (Args.Num() == 1 && CastSubsystem->SelectPlayerCharacter(FName(*Args[0].ToLower()))) { return; }
+			FString Choices;
+			for (const FKHCharacterSeed& C : CastSubsystem->GetSelectableCharacters()) { Choices += C.Id.ToString() + TEXT(" "); }
+			UE_LOG(LogKnightHouse, Display, TEXT("Selectable: %s(current: %s)"), *Choices, *CastSubsystem->GetPlayerCharacterId().ToString());
+		}));
+
+	FAutoConsoleCommandWithWorld GResetPlayerCommand(
+		TEXT("KH.Player.Reset"),
+		TEXT("Forget the chosen player character; the picker shows again on the next start."),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			if (UKHCastSubsystem* CastSubsystem = CastFromWorld(World)) { CastSubsystem->ClearPlayerCharacter(); }
 		}));
 }
 
@@ -152,7 +196,30 @@ bool UKHCastSubsystem::ReloadCast()
 
 	Characters = MoveTemp(Loaded);
 	IndexById = MoveTemp(Index);
-	PlayerCharacterId = NameField(Root, TEXT("playerCharacterId"));
+	PinnedPlayerCharacterId = NameField(Root, TEXT("playerCharacterId"));
+
+	// playerSelection.eligible: "residents" (default) | "all_humans" | [ids]
+	SelectableMode = KHSelectResidents;
+	SelectableIds.Reset();
+	const TSharedPtr<FJsonObject>* Selection = nullptr;
+	if (Root->TryGetObjectField(TEXT("playerSelection"), Selection))
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Ids = nullptr;
+		FString Mode;
+		if ((*Selection)->TryGetArrayField(TEXT("eligible"), Ids))
+		{
+			SelectableMode = KHSelectList;
+			for (const TSharedPtr<FJsonValue>& Value : *Ids)
+			{
+				FString Id;
+				if (Value.IsValid() && Value->TryGetString(Id)) { SelectableIds.Add(FName(*Id)); }
+			}
+		}
+		else if ((*Selection)->TryGetStringField(TEXT("eligible"), Mode) && Mode == KHSelectAllHumans.ToString())
+		{
+			SelectableMode = KHSelectAllHumans;
+		}
+	}
 
 	HouseOwnerId = NAME_None;
 	HousePetId = NAME_None;
@@ -163,10 +230,7 @@ bool UKHCastSubsystem::ReloadCast()
 		HousePetId = NameField(*House, TEXT("petId"));
 	}
 
-	if (PlayerCharacterId.IsNone())
-	{
-		UE_LOG(LogKnightHouse, Warning, TEXT("Cast: playerCharacterId is not set in cast_seed.json yet"));
-	}
+	ResolvePlayerCharacter();
 	UE_LOG(LogKnightHouse, Log, TEXT("Cast: loaded %d characters (owner %s, pet %s)"), Characters.Num(), *HouseOwnerId.ToString(), *HousePetId.ToString());
 	return true;
 }
@@ -198,10 +262,94 @@ TArray<FName> UKHCastSubsystem::GetAllies(FName Id) const
 	TArray<FName> Result;
 	if (const int32* Index = IndexById.Find(Id))
 	{
-		for (const FKHFamilyLink& Link : Characters[*Index].FamilyLinks)
+		for (const FKHCharacterLink& Link : Characters[*Index].FamilyLinks)
 		{
 			if (Link.bAlliance) { Result.Add(Link.Id); }
 		}
 	}
 	return Result;
+}
+
+FName UKHCastSubsystem::GetPartner(FName Id) const
+{
+	if (const int32* Index = IndexById.Find(Id))
+	{
+		for (const FKHCharacterLink& Link : Characters[*Index].RelationshipLinks)
+		{
+			if (Link.Relation == TEXT("partner")) { return Link.Id; }
+		}
+	}
+	return NAME_None;
+}
+
+bool UKHCastSubsystem::IsSelectable(FName Id) const
+{
+	const int32* Index = IndexById.Find(Id);
+	if (!Index || Characters[*Index].Rig == KHDogRig)
+	{
+		return false; // unknown id, or Grizzly
+	}
+	if (SelectableMode == KHSelectAllHumans) { return true; }
+	if (SelectableMode == KHSelectList) { return SelectableIds.Contains(Id); }
+	return Characters[*Index].bIsResident;
+}
+
+TArray<FKHCharacterSeed> UKHCastSubsystem::GetSelectableCharacters() const
+{
+	return Characters.FilterByPredicate([this](const FKHCharacterSeed& C) { return IsSelectable(C.Id); });
+}
+
+void UKHCastSubsystem::ResolvePlayerCharacter()
+{
+	// Order: an id pinned in cast_seed.json, else the saved choice, else nobody (show the picker).
+	FName Resolved = NAME_None;
+	if (IsSelectable(PinnedPlayerCharacterId))
+	{
+		Resolved = PinnedPlayerCharacterId;
+	}
+	else
+	{
+		if (!PinnedPlayerCharacterId.IsNone())
+		{
+			UE_LOG(LogKnightHouse, Warning, TEXT("Cast: playerCharacterId '%s' is not selectable; ignoring it"), *PinnedPlayerCharacterId.ToString());
+		}
+		if (const UKHProfileSave* Save = Cast<UKHProfileSave>(UGameplayStatics::LoadGameFromSlot(KHProfileSlot, 0)))
+		{
+			if (IsSelectable(Save->PlayerCharacterId)) { Resolved = Save->PlayerCharacterId; }
+		}
+	}
+	if (Resolved != PlayerCharacterId)
+	{
+		PlayerCharacterId = Resolved;
+		OnPlayerCharacterChanged.Broadcast(PlayerCharacterId);
+	}
+}
+
+bool UKHCastSubsystem::SelectPlayerCharacter(FName Id)
+{
+	if (!IsSelectable(Id))
+	{
+		UE_LOG(LogKnightHouse, Warning, TEXT("Cast: '%s' cannot be selected as the player character"), *Id.ToString());
+		return false;
+	}
+	UKHProfileSave* Save = Cast<UKHProfileSave>(UGameplayStatics::CreateSaveGameObject(UKHProfileSave::StaticClass()));
+	Save->PlayerCharacterId = Id;
+	if (!UGameplayStatics::SaveGameToSlot(Save, KHProfileSlot, 0))
+	{
+		UE_LOG(LogKnightHouse, Warning, TEXT("Cast: could not write the profile save; the choice lasts for this session only"));
+	}
+	PlayerCharacterId = Id;
+	UE_LOG(LogKnightHouse, Log, TEXT("Cast: playing as %s"), *Id.ToString());
+	OnPlayerCharacterChanged.Broadcast(PlayerCharacterId);
+	return true;
+}
+
+void UKHCastSubsystem::ClearPlayerCharacter()
+{
+	UGameplayStatics::DeleteGameInSlot(KHProfileSlot, 0);
+	if (!PlayerCharacterId.IsNone())
+	{
+		PlayerCharacterId = NAME_None;
+		OnPlayerCharacterChanged.Broadcast(PlayerCharacterId);
+	}
 }

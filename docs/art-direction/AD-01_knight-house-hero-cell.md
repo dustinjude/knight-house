@@ -12,10 +12,10 @@ proposal and can be changed in review.
 
 ## 1. The one-line read
 
-A 2004-build Florida tract house that six people in their early twenties actually live in: a
+A 2004-build Florida tract house that seven people in their early twenties actually live in: a
 beige stucco two-storey at the end of a cul-de-sac, slightly too many cars, a pool that is the
-reason everyone ends up here, and an owner who lives in the downstairs bedroom and hears
-everything.
+reason everyone ends up here, and an owner who lives in the downstairs bedroom with her boyfriend and
+hears everything.
 
 Nothing in the house is aspirational. It is builder-grade, sun-faded and humid, and the
 personality comes from what the residents have put on top of it.
@@ -57,17 +57,23 @@ Ground floor, 2.74 m ceilings:
 - Open living room with the aux/DJ corner against the lanai wall (sectional, 65" TV, console shelf, speaker stack)
 - Kitchen with island (bar stools), builder oak cabinets, speckled dark granite, white appliances except one newer stainless fridge
 - Dining nook used permanently as the beer-pong room (folding table, no dining furniture)
-- **Bedroom 1 — Kelsey** (owner's suite, own bath, door that locks, visibly the tidiest room)
+- **Bedroom 1 — Kelsey and Taran** (owner's suite, own bath, door that locks, visibly the tidiest room; reads as a couple's room, two people's things)
 - Half bath, laundry closet, door to garage
 - Garage: one bay of storage and a second fridge, one bay kept clear
 
 Upper floor, 2.44 m ceilings:
 - Landing/loft with a futon (the overflow sleeping spot)
-- **Bedrooms 2–6** off a single hallway, two shared baths
+- **Bedroom 2 — Jason**, **3 — Chance**, **4 — Julia**, **5 — Somaya**, **6 — Sara**, off a single hallway, two shared baths
 
-Bedrooms 2–6 are assigned in `cast_seed.json` (currently provisional). Each resident bedroom
-gets a five-line dressing sheet once residents are confirmed, so the rooms are built from who
-lives there rather than from a generic "college bedroom" kit.
+Room numbers come from `cast_seed.json`; which upstairs room belongs to whom can be swapped
+there at any time. Each bedroom gets a five-line dressing sheet (from you, see decision F) so
+the rooms are built from who lives there rather than from a generic "college bedroom" kit.
+
+**Every bedroom is a hero room.** The player chooses who they play at the start of a new game,
+and any of the seven residents can be picked, so any of the six bedrooms can be the player's
+own: where they wake up, in first person, at close range. None of them can be a
+lower-detail background room, and each needs a clear wake-up spot on the bed and a readable
+"this is mine" corner (desk, wall, shelf) that the dressing sheet drives.
 
 Floors: 45 cm beige ceramic tile downstairs with darkened grout on the traffic lines, beige cut
 pile carpet upstairs with a few stains. Walls: flat builder off-white with scuffs at hip and
@@ -126,7 +132,7 @@ Game cameras decide the lenses, so stills are framed the way the player will see
 Sensor 36 mm. Mild barrel distortion and light vignette on the first-person lens only; no
 chromatic aberration, no lens dirt, restrained bloom (humidity fog does that job physically).
 
-### Review shot list (12 cameras, named in the .blend)
+### Review shot list (13 cameras, named in the .blend)
 
 | Camera | Framing |
 |---|---|
@@ -137,6 +143,7 @@ chromatic aberration, no lens dirt, restrained bloom (humidity fog does that job
 | `CAM_05_BeerPong` | Table-end, low, the classic shot |
 | `CAM_06_Stairs_Landing` | From the loft looking down the stairwell |
 | `CAM_07_Hallway_Up` | Upstairs hallway, five doors |
+| `CAM_07b_Bedroom_Wake` | First-person from the bed in one upstairs bedroom (the player's wake-up view; repeated per bedroom at the dressed-finals round) |
 | `CAM_08_Kelsey_Door` | Kelsey's bedroom doorway looking back at the party (her point of view on the noise) |
 | `CAM_09_Lanai_Out` | From under the lanai to pool, strings and firepit |
 | `CAM_10_Pool_Back` | From the far deck corner back at the house (string lights in foreground) |
@@ -145,13 +152,14 @@ chromatic aberration, no lens dirt, restrained bloom (humidity fog does that job
 
 ## 6. Review gates (what you will be sent, in order)
 
-1. **Blockout, clay** — 12 cameras × 1 neutral sky. Checks plan, scale, sightlines, door and
+1. **Blockout, clay** — 13 cameras × 1 neutral sky. Checks plan, scale, sightlines, door and
    stair metrics. No materials. *You approve layout here; changing it later is expensive.*
 2. **Lighting on clay** — 6 key cameras (01, 03, 04, 09, 10, 11) × 4 presets. Checks that each
    preset reads with light alone.
 3. **Surfaces** — same 6 cameras × 2 presets (`Golden_Hour_PreGame`, `11PM_Rager_Night`) with
    the big five materials: stucco, tile, carpet, pavers, pool water.
-4. **Dressed finals** — 12 cameras × 4 presets = 48 stills. These are the approved references
+4. **Dressed finals** — 13 cameras × 4 presets, plus the wake-up view in each of the other five
+   bedrooms under two presets = 62 stills. These are the approved references
    the UE5 Lumen match is judged against.
 
 Each round is rendered through Lanes (`--lane lane-house-lookdev --profile cycles-render`) so a
@@ -204,8 +212,9 @@ replacing or licensing before the game was ever distributed.
 |---|---|---|
 | A | Pool screen enclosure? | No cage, open deck |
 | B | Which way does the backyard face? | West (golden hour on the pool) |
-| C | Kelsey's room | Ground-floor owner's suite, bedroom 1 |
+| C | Kelsey and Taran's room | Ground-floor owner's suite, bedroom 1 |
 | D | Storeys | Two (5 bedrooms up, 1 down) |
+| D2 | Which upstairs room is whose | 2 Jason, 3 Chance, 4 Julia, 5 Somaya, 6 Sara (the order you listed them) |
 | E | Season | Late September |
-| F | Who is in bedrooms 2–6, and who is the player | Needed for the bedroom dressing sheets |
+| F | Five lines per bedroom: what is on the walls, the desk, the floor; tidy or wrecked; one object only that person would own | Needed before the surfaces round; the layout round can start without it |
 | G | Any reference photos of the real house / street you want matched | Optional; strongest single input for authenticity |

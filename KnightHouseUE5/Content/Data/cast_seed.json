@@ -1,14 +1,19 @@
 {
   "$schema": "./cast_seed.schema.json",
-  "version": 1,
+  "version": 2,
   "_notes": [
-    "Single source of truth for the 36-character cast. Read at runtime by UE5 (UKHCastSubsystem) and by the Node sidecars; edit and restart, no C++ rebuild.",
+    "Single source of truth for the 36-character cast. Read at runtime by UE5 (UKHCastSubsystem) and by the Node sidecars; edit and restart (or KH.Cast.Reload), no C++ rebuild.",
+    "The player picks who they play at the start of a new game. playerSelection.eligible is \"residents\", \"all_humans\" or a list of ids. Set playerCharacterId to an id to skip the picker.",
+    "Seven people live in the house: Kelsey and Taran share bedroom 1. Only partners may share a bedroom.",
     "recklessLevel and loyaltyBaseline are 0-100. They are neutral 50s (and archetype is \"unassigned\") until you tune them from real-life lore.",
-    "Bedroom assignments 2-6 are the provisional example from the build brief; set residentsConfirmed to true once confirmed.",
     "The two Rachels have distinct ids (rachel_main, rachel_dustin). Always reference characters by id, never by name."
   ],
+  "playerSelection": {
+    "mode": "choose_at_new_game",
+    "eligible": "residents"
+  },
   "playerCharacterId": null,
-  "residentsConfirmed": false,
+  "residentsConfirmed": true,
   "house": {
     "ownerId": "kelsey",
     "petId": "grizzly",
@@ -33,6 +38,12 @@
       "isResident": true,
       "bedroomNumber": 1,
       "familyLinks": [],
+      "relationshipLinks": [
+        {
+          "id": "taran",
+          "relation": "partner"
+        }
+      ],
       "archetype": "homeowner_anchor",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
@@ -71,8 +82,14 @@
       "name": "Taran",
       "group": "main_crew",
       "isResident": true,
-      "bedroomNumber": 2,
+      "bedroomNumber": 1,
       "familyLinks": [],
+      "relationshipLinks": [
+        {
+          "id": "kelsey",
+          "relation": "partner"
+        }
+      ],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
@@ -84,15 +101,16 @@
       "id": "dustin",
       "name": "Dustin",
       "group": "main_crew",
-      "isResident": true,
-      "bedroomNumber": 3,
+      "isResident": false,
+      "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "social_bridge",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Dustin",
+      "rigTier": "variant",
+      "metaHumanPreset": "MH_Variant_01_Dustin",
       "roles": [
         "group_bridge"
       ],
@@ -105,37 +123,40 @@
       "id": "roddy",
       "name": "Roddy",
       "group": "main_crew",
-      "isResident": true,
-      "bedroomNumber": 4,
+      "isResident": false,
+      "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Roddy"
+      "rigTier": "variant",
+      "metaHumanPreset": "MH_Variant_02_Roddy"
     },
     {
       "id": "trevor",
       "name": "Trevor",
       "group": "main_crew",
-      "isResident": true,
-      "bedroomNumber": 5,
+      "isResident": false,
+      "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Trevor"
+      "rigTier": "variant",
+      "metaHumanPreset": "MH_Variant_03_Trevor"
     },
     {
       "id": "jason",
       "name": "Jason",
       "group": "main_crew",
       "isResident": true,
-      "bedroomNumber": 6,
+      "bedroomNumber": 2,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
@@ -147,15 +168,16 @@
       "id": "somaya",
       "name": "Somaya",
       "group": "main_crew",
-      "isResident": false,
-      "bedroomNumber": null,
+      "isResident": true,
+      "bedroomNumber": 5,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_01_Somaya"
+      "rigTier": "hero",
+      "metaHumanPreset": "MH_Hero_Somaya"
     },
     {
       "id": "rachel_main",
@@ -164,12 +186,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_02_Rachel_Main",
+      "metaHumanPreset": "MH_Variant_04_Rachel_Main",
       "disambiguation": "Rachel (house crew)"
     },
     {
@@ -179,12 +202,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_03_Lisa"
+      "metaHumanPreset": "MH_Variant_05_Lisa"
     },
     {
       "id": "johannes",
@@ -193,26 +217,28 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_04_Johannes"
+      "metaHumanPreset": "MH_Variant_06_Johannes"
     },
     {
       "id": "chance",
       "name": "Chance",
       "group": "main_crew",
-      "isResident": false,
-      "bedroomNumber": null,
+      "isResident": true,
+      "bedroomNumber": 3,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_05_Chance"
+      "rigTier": "hero",
+      "metaHumanPreset": "MH_Hero_Chance"
     },
     {
       "id": "mikey",
@@ -221,12 +247,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_06_Mikey"
+      "metaHumanPreset": "MH_Variant_07_Mikey"
     },
     {
       "id": "joey",
@@ -235,12 +262,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_07_Joey"
+      "metaHumanPreset": "MH_Variant_08_Joey"
     },
     {
       "id": "amanda",
@@ -249,12 +277,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_08_Amanda"
+      "metaHumanPreset": "MH_Variant_09_Amanda"
     },
     {
       "id": "alysia",
@@ -263,12 +292,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_09_Alysia"
+      "metaHumanPreset": "MH_Variant_10_Alysia"
     },
     {
       "id": "brittany",
@@ -277,26 +307,28 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_10_Brittany"
+      "metaHumanPreset": "MH_Variant_11_Brittany"
     },
     {
       "id": "julia",
       "name": "Julia",
       "group": "main_crew",
-      "isResident": false,
-      "bedroomNumber": null,
+      "isResident": true,
+      "bedroomNumber": 4,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_11_Julia"
+      "rigTier": "hero",
+      "metaHumanPreset": "MH_Hero_Julia"
     },
     {
       "id": "jacqueline",
@@ -305,6 +337,7 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
@@ -319,6 +352,7 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
@@ -330,15 +364,16 @@
       "id": "sara",
       "name": "Sara",
       "group": "main_crew",
-      "isResident": false,
-      "bedroomNumber": null,
+      "isResident": true,
+      "bedroomNumber": 6,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
-      "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_14_Sara"
+      "rigTier": "hero",
+      "metaHumanPreset": "MH_Hero_Sara"
     },
     {
       "id": "sean",
@@ -347,12 +382,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_15_Sean"
+      "metaHumanPreset": "MH_Variant_14_Sean"
     },
     {
       "id": "camille",
@@ -361,12 +397,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_16_Camille"
+      "metaHumanPreset": "MH_Variant_15_Camille"
     },
     {
       "id": "caroline",
@@ -375,12 +412,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_17_Caroline"
+      "metaHumanPreset": "MH_Variant_16_Caroline"
     },
     {
       "id": "michelle",
@@ -389,12 +427,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_18_Michelle"
+      "metaHumanPreset": "MH_Variant_17_Michelle"
     },
     {
       "id": "jose",
@@ -403,12 +442,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_19_Jose"
+      "metaHumanPreset": "MH_Variant_18_Jose"
     },
     {
       "id": "kathleen",
@@ -417,12 +457,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_20_Kathleen"
+      "metaHumanPreset": "MH_Variant_19_Kathleen"
     },
     {
       "id": "kevin",
@@ -431,12 +472,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_21_Kevin"
+      "metaHumanPreset": "MH_Variant_20_Kevin"
     },
     {
       "id": "sharon",
@@ -445,12 +487,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_22_Sharon"
+      "metaHumanPreset": "MH_Variant_21_Sharon"
     },
     {
       "id": "celeste",
@@ -459,12 +502,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_23_Celeste"
+      "metaHumanPreset": "MH_Variant_22_Celeste"
     },
     {
       "id": "melanie",
@@ -479,12 +523,13 @@
           "alliance": true
         }
       ],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_24_Melanie"
+      "metaHumanPreset": "MH_Variant_23_Melanie"
     },
     {
       "id": "lianna",
@@ -499,12 +544,13 @@
           "alliance": true
         }
       ],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_25_Lianna"
+      "metaHumanPreset": "MH_Variant_24_Lianna"
     },
     {
       "id": "izzy",
@@ -513,12 +559,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_26_Izzy"
+      "metaHumanPreset": "MH_Variant_25_Izzy"
     },
     {
       "id": "rachel_dustin",
@@ -527,12 +574,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_27_Rachel_DustinCrew",
+      "metaHumanPreset": "MH_Variant_26_Rachel_DustinCrew",
       "disambiguation": "Rachel (Dustin's crew)"
     },
     {
@@ -542,12 +590,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_28_Timmy"
+      "metaHumanPreset": "MH_Variant_27_Timmy"
     },
     {
       "id": "gabe",
@@ -556,12 +605,13 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
+      "relationshipLinks": [],
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_29_Gabe"
+      "metaHumanPreset": "MH_Variant_28_Gabe"
     }
   ]
 }

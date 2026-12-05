@@ -10,7 +10,7 @@ This repository is at **Milestone 0 (tooling harness)**. There is no playable ga
 | Path | What it is | State |
 |---|---|---|
 | `KnightHouseUE5/` | UE 5.5 C++ project: cast loader, gameplay tags, in-engine half of the pin debugger | Written, **not yet compiled** (needs a machine with UE 5.5) |
-| `KnightHouseUE5/Content/Data/cast_seed.json` | All 36 characters, editable without a C++ rebuild | Validated by `tools/cast/validate-cast.mjs` |
+| `KnightHouseUE5/Content/Data/cast_seed.json` | All 36 characters, the seven residents, and who can be picked as the player; editable without a C++ rebuild | Validated by `tools/cast/validate-cast.mjs` |
 | `tools/lanes/` | Memory-budget job queue over four isolated git worktrees | Tested on Linux |
 | `tools/pin-debugger/` | 30-second spatial replay + world-space pin debugger harness | Tested against the bundled mock game |
 | `docs/art-direction/AD-01_knight-house-hero-cell.md` | Art-direction brief for Kelsey's house (Milestone 1, step 1) | Draft for review |
@@ -36,6 +36,16 @@ node src/cli.mjs mock                        # second terminal: fake game to cli
 
 Optional: `npm link` inside `tools/lanes` and `tools/pin-debugger` to get `lanes` and `khpin`
 on your PATH.
+
+## Who you play
+
+The player picks their character at the start of a new game. By default the choices are the
+seven people who live in the house: Kelsey (owner) and Taran in bedroom 1, then Jason, Chance,
+Julia, Somaya and Sara. To offer the whole cast instead, set `playerSelection.eligible` to
+`"all_humans"` (or a list of ids) in `cast_seed.json`.
+
+In Unreal, `AKHGameMode` shows the picker when no character has been chosen, and the choice is
+kept in a save slot. Console: `KH.Player.Select <id>`, `KH.Player.Reset`.
 
 ## Opening the Unreal project
 

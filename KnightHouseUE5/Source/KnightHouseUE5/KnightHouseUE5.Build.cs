@@ -6,6 +6,9 @@ public class KnightHouseUE5 : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// Lets files include each other by folder, e.g. "Cast/KHCastSubsystem.h".
+		PublicIncludePaths.Add(ModuleDirectory);
+
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core",
@@ -23,7 +26,7 @@ public class KnightHouseUE5 : ModuleRules
 			"WebSockets",    // pin debugger harness link
 			"ImageWrapper",  // JPEG frames for the 30 s replay
 			"Slate",
-			"SlateCore"      // raw input tap for the replay log
+			"SlateCore"      // raw input tap for the replay log; character-select screen
 		});
 	}
 }
