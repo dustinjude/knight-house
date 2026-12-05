@@ -1,11 +1,11 @@
 # AD-01 · Kelsey's 6-Bedroom House — Hero Cell Art-Direction Brief
 
 **District:** 1 of 6 (`Knight House & Cul-de-Sac`, always-loaded hero cell of `WP_EastOrlando_UCF`)
-**Lane:** `lane-house-lookdev` · **Status:** draft for review, no geometry built yet
-**Pipeline step:** 1 of 6 (brief) → next is Blender blockout + Cycles stills
+**Lane:** `lane-house-lookdev` · **Status:** clay blockout built, layout awaiting approval (gate 1)
+**Pipeline step:** 2 of 6 (Blender blockout + Cycles stills), gate 1 of 4
 
 This brief fixes what the house *is* before any modelling, so the Cycles stills can be judged
-against something written down. Items marked **DECIDE** need your call; everything else is my
+against something written down. Section 10 lists what is decided and what still needs your call; everything else is my
 proposal and can be changed in review.
 
 ---
@@ -42,13 +42,12 @@ East Orlando / Alafaya-corridor subdivision vernacular, early 2000s:
 | Back | Covered lanai under the roofline (ceiling fan, sliding glass doors), paver pool deck, 4.3 × 8.5 m kidney-ish pool with cobalt 15 cm waterline tile and aged white plaster, firepit on a paver circle off the deck, 1.8 m white vinyl privacy fence, AC condenser and pool pump pad on the side yard |
 | String lights | 2700 K Edison bulbs on black cord, lanai fascia → two 3 m timber posts at the far deck corners, visible sag, two dead bulbs |
 
-**DECIDE A — pool screen enclosure.** Most houses like this have a screened "pool cage".
-I propose **no cage** (open deck): cleaner sky lighting, string lights and firepit read better,
-and it avoids an expensive alpha-tested mesh across every backyard shot. A cage would be more
-typical of the real area. Your call.
+**Decided: open pool deck, no screen enclosure.** Sky lighting stays clean, the string lights
+and firepit read from everywhere, and there is no alpha-tested cage mesh across backyard shots.
 
-**DECIDE B — orientation.** I propose the **backyard faces west**, so golden hour lands on the
-pool deck for the pre-game preset and the front of the house goes into shade.
+**Decided: the backyard faces west.** Golden hour lands on the pool deck for the pre-game
+preset and the street side of the house goes into shade. In scene coordinates that makes +X
+(into the house from the front door) west and +Y south.
 
 ### Floor plan (proposal)
 
@@ -74,6 +73,27 @@ and any of the seven residents can be picked, so any of the six bedrooms can be 
 own: where they wake up, in first person, at close range. None of them can be a
 lower-detail background room, and each needs a clear wake-up spot on the bed and a readable
 "this is mine" corner (desk, wall, shelf) that the dressing sheet drives.
+
+### Blockout as built (gate 1)
+
+`art/house/blockout/build_blockout.py` builds this plan from code; `PLAN_Ground`, `PLAN_Upper`
+and `PLAN_Site` are the labelled drawings. Body footprint 12.0 × 14.5 m, about 290 m² of
+conditioned space over the two floors, plus the garage. The front door faces east onto the cul-de-sac.
+
+| Where | What |
+|---|---|
+| Ground, north-east | Bedroom 1 suite (Kelsey and Taran) with its own bath and closet; its door opens to the living room, not the foyer |
+| Ground, centre-front | Double-height foyer; a straight 16-riser stair runs up along the garage wall |
+| Ground, south-east | Two-car garage, front-load, second fridge inside |
+| Ground, centre-south | Mud hall from the garage, half bath, laundry |
+| Ground, south-west | Kitchen with the island; sink under the back window |
+| Ground, centre-west | Beer-pong nook, open to kitchen and living, slider to the lanai |
+| Ground, north-west | Living room: sectional with its back to the party, TV on the north wall, aux corner by the lanai slider |
+| Upper, north-east | Bedroom 2 (Jason), over bedroom 1 |
+| Upper, west side | Bedrooms 3 (Chance), 4 (Julia), 5 (Somaya) in a row over living, nook and kitchen; all three look at the pool |
+| Upper, south-east | Bedroom 6 (Sara) over the garage, the largest upstairs room, with a closet strip |
+| Upper, centre | Loft with a half wall over the foyer, bath A north, bath B and the hall south |
+| Back | Lanai under a shed roof off the living room and nook; open pool deck west of it; firepit circle in the south-west corner of the yard |
 
 Floors: 45 cm beige ceramic tile downstairs with darkened grout on the traffic lines, beige cut
 pile carpet upstairs with a few stains. Walls: flat builder off-white with scuffs at hip and
@@ -210,8 +230,8 @@ replacing or licensing before the game was ever distributed.
 
 | # | Decision | My proposal |
 |---|---|---|
-| A | Pool screen enclosure? | No cage, open deck |
-| B | Which way does the backyard face? | West (golden hour on the pool) |
+| A | Pool screen enclosure? | **Decided:** open deck, no cage |
+| B | Which way does the backyard face? | **Decided:** west |
 | C | Kelsey and Taran's room | Ground-floor owner's suite, bedroom 1 |
 | D | Storeys | Two (5 bedrooms up, 1 down) |
 | D2 | Which upstairs room is whose | 2 Jason, 3 Chance, 4 Julia, 5 Somaya, 6 Sara (the order you listed them) |
