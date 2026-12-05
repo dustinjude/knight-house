@@ -45,7 +45,9 @@ python art/house/lighting/lighting_presets.py --preset 11PM_Rager_Night --render
 ```
 
 `--render key` is the six gate-2 cameras (01, 03, 04, 09, 10, 11); `all` is all thirteen.
-`--no-fog` leaves out the humidity volume and roughly halves render time. Stills land in
+`--no-fog` leaves out the humidity volume and roughly halves render time. `--sun 16 258` tries
+a different sun elevation and azimuth on a day preset without editing it (stills go to
+`<preset>_sun16/`). Stills land in
 `lighting/renders/<preset>/`.
 
 `--export-json KnightHouseUE5/Content/Data/lighting_presets.json` writes the rig and the four

@@ -340,14 +340,18 @@ def exposure_for(preset, camera):
     return EV_ZERO - PRESETS[preset]['ev'][where]
 
 
-def render(scene, C, cams, rig, presets, names, out_dir, res, samples_day, samples_night, fog):
+def render(scene, C, cams, rig, presets, names, out_dir, res, samples_day, samples_night, fog, sun=None):
     for preset in presets:
-        apply_preset(scene, rig, preset, fog)
         night = 'sun' not in PRESETS[preset]
+        folder = preset
+        if sun and not night:
+            PRESETS[preset]['sun'] = tuple(sun)
+            folder = f'{preset}_sun{sun[0]:g}'
+        apply_preset(scene, rig, preset, fog)
         bb.configure_cycles(scene, samples_night if night else samples_day)
         scene.cycles.volume_bounces = 1
         scene.cycles.sample_clamp_indirect = 10.0
-        os.makedirs(os.path.join(out_dir, preset), exist_ok=True)
+        os.makedirs(os.path.join(out_dir, folder), exist_ok=True)
         for name in names:
             cam = cams[name]
             for key, coll in C.items():
@@ -355,9 +359,9 @@ def render(scene, C, cams, rig, presets, names, out_dir, res, samples_day, sampl
             scene.camera = cam['obj']
             scene.view_settings.exposure = exposure_for(preset, name)
             scene.render.resolution_x, scene.render.resolution_y = res
-            scene.render.filepath = os.path.join(out_dir, preset, f'{name}.png')
+            scene.render.filepath = os.path.join(out_dir, folder, f'{name}.png')
             bpy.ops.render.render(write_still=True)
-            print(f'[lighting] rendered {preset} / {name}', flush=True)
+            print(f'[lighting] rendered {folder} / {name}', flush=True)
 
 
 def main():
@@ -371,6 +375,8 @@ def main():
     ap.add_argument('--samples-night', type=int, default=384)
     ap.add_argument('--no-fog', action='store_true', help='leave out the humidity volume (much faster, flatter)')
     ap.add_argument('--save-blend', metavar='PATH', help='write the scene with the first preset applied')
+    ap.add_argument('--sun', nargs=2, type=float, metavar=('ELEVATION', 'AZIMUTH'),
+                    help='try a different sun on the day presets; stills go to <preset>_sun<el>')
     ap.add_argument('--export-json', metavar='PATH', help='write the rig and presets as data for the Unreal side')
     args = ap.parse_args(argv)
 
@@ -399,7 +405,7 @@ def main():
         if bad:
             sys.exit(f'unknown camera(s): {", ".join(bad)}. Known: {", ".join(perspective)}')
         w, h = (int(v) for v in args.res.lower().split('x'))
-        render(scene, C, cams, rig, presets, names, args.out, (w, h), args.samples_day, args.samples_night, not args.no_fog)
+        render(scene, C, cams, rig, presets, names, args.out, (w, h), args.samples_day, args.samples_night, not args.no_fog, args.sun)
 
 
 if __name__ == '__main__':
