@@ -1,0 +1,41 @@
+{
+  "port": 4400,
+  "worktreeRoot": "../knight-house-lanes",
+  "memory": {
+    "budgetMb": null,
+    "reserveMb": null,
+    "minFreeMb": 2048,
+    "criticalFreeMb": 1024,
+    "overBudgetFactor": 1.25,
+    "killOverBudget": false,
+    "starvationSec": 600,
+    "maxEvictionRetries": 1
+  },
+  "lanes": {
+    "lane-house-lookdev": {
+      "branch": "lane/house-lookdev",
+      "description": "Blender + Substance look-dev on Kelsey's 6-bedroom Hero Cell"
+    },
+    "lane-ucf-districts": {
+      "branch": "lane/ucf-districts",
+      "description": "University Blvd, Knight's Pub, Memory Mall & Downtown modular blocks"
+    },
+    "lane-consequence-ai": {
+      "branch": "lane/consequence-ai",
+      "description": "Node.js/SQLite Consequence Director, 36-character relationship graph & Gemini dialogue bridge"
+    },
+    "lane-shaders-signage": {
+      "branch": "lane/shaders-signage",
+      "description": "Florida water/rain shaders, post-processing & 2D signage pass"
+    }
+  },
+  "profiles": {
+    "agent-session": { "memMb": 2048, "exclusive": false },
+    "node": { "memMb": 1024, "exclusive": false },
+    "substance-export": { "memMb": 6144, "exclusive": true },
+    "cycles-render": { "memMb": 12288, "exclusive": true },
+    "ue-compile": { "memMb": 16384, "exclusive": true },
+    "ue-editor": { "memMb": 20480, "exclusive": true },
+    "ue-cook": { "memMb": 24576, "exclusive": true }
+  }
+}

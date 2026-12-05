@@ -1,0 +1,21 @@
+# tooling state
+node_modules/
+.lanes/
+pins/
+
+# Unreal
+KnightHouseUE5/Binaries/
+KnightHouseUE5/Intermediate/
+KnightHouseUE5/Saved/
+KnightHouseUE5/DerivedDataCache/
+KnightHouseUE5/.vs/
+KnightHouseUE5/*.sln
+KnightHouseUE5/*.xcworkspace
+KnightHouseUE5/Plugins/*/Binaries/
+KnightHouseUE5/Plugins/*/Intermediate/
+
+# Blender / Substance scratch
+*.blend1
+*.blend2
+art/**/renders/tmp/
+*.spp.bak

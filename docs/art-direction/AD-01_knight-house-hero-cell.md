@@ -1,0 +1,211 @@
+# AD-01 · Kelsey's 6-Bedroom House — Hero Cell Art-Direction Brief
+
+**District:** 1 of 6 (`Knight House & Cul-de-Sac`, always-loaded hero cell of `WP_EastOrlando_UCF`)
+**Lane:** `lane-house-lookdev` · **Status:** draft for review, no geometry built yet
+**Pipeline step:** 1 of 6 (brief) → next is Blender blockout + Cycles stills
+
+This brief fixes what the house *is* before any modelling, so the Cycles stills can be judged
+against something written down. Items marked **DECIDE** need your call; everything else is my
+proposal and can be changed in review.
+
+---
+
+## 1. The one-line read
+
+A 2004-build Florida tract house that six people in their early twenties actually live in: a
+beige stucco two-storey at the end of a cul-de-sac, slightly too many cars, a pool that is the
+reason everyone ends up here, and an owner who lives in the downstairs bedroom and hears
+everything.
+
+Nothing in the house is aspirational. It is builder-grade, sun-faded and humid, and the
+personality comes from what the residents have put on top of it.
+
+**Photoreal target:** grounded, slightly overexposed-sky Central Florida, wet air, sodium and
+LED practicals at night. Realism comes from wear, asymmetry and correct light levels, not from
+density of props.
+
+**Avoid:** Miami pastel / Art Deco, luxury-villa pool decks, palm-tree postcard framing, clean
+showroom interiors, teal-and-orange grading, uniform clutter scatter.
+
+## 2. The house (what gets built)
+
+East Orlando / Alafaya-corridor subdivision vernacular, early 2000s:
+
+| Element | Spec |
+|---|---|
+| Massing | Two-storey, ~3,000 sq ft (280 m²), 2-car front-load garage, hip roof 5:12 with one front gable over the entry |
+| Walls | Stucco over CMU (ground) and frame (upper). Skip-trowel texture, warm beige body `#C9B79C`, off-white banding and window trim `#E8E2D4`. Hairline cracks at window corners, irrigation rust staining 30–60 cm up from grade on the lawn side |
+| Roof | Architectural asphalt shingle, weathered charcoal-brown, algae streaking on the north face, one replaced patch that does not quite match |
+| Windows | White aluminium single-hung with snap-in grids, bug screens (visible moiré at grazing angles), two with bent blinds |
+| Front | Concrete driveway with expansion joints and oil stains, St. Augustine lawn with sandy bald spots and tyre ruts near the kerb, one queen palm, a crape myrtle, overgrown viburnum hedge, mulch bed gone grey |
+| Cul-de-sac | Asphalt bulb with patched cracks, rolled kerb, communal mailbox cluster, HOA sign, one storm drain, cobra-head streetlight (LED retrofit, 4000 K) |
+| Back | Covered lanai under the roofline (ceiling fan, sliding glass doors), paver pool deck, 4.3 × 8.5 m kidney-ish pool with cobalt 15 cm waterline tile and aged white plaster, firepit on a paver circle off the deck, 1.8 m white vinyl privacy fence, AC condenser and pool pump pad on the side yard |
+| String lights | 2700 K Edison bulbs on black cord, lanai fascia → two 3 m timber posts at the far deck corners, visible sag, two dead bulbs |
+
+**DECIDE A — pool screen enclosure.** Most houses like this have a screened "pool cage".
+I propose **no cage** (open deck): cleaner sky lighting, string lights and firepit read better,
+and it avoids an expensive alpha-tested mesh across every backyard shot. A cage would be more
+typical of the real area. Your call.
+
+**DECIDE B — orientation.** I propose the **backyard faces west**, so golden hour lands on the
+pool deck for the pre-game preset and the front of the house goes into shade.
+
+### Floor plan (proposal)
+
+Ground floor, 2.74 m ceilings:
+- Entry foyer with stairs, shoe pile, key hooks
+- Open living room with the aux/DJ corner against the lanai wall (sectional, 65" TV, console shelf, speaker stack)
+- Kitchen with island (bar stools), builder oak cabinets, speckled dark granite, white appliances except one newer stainless fridge
+- Dining nook used permanently as the beer-pong room (folding table, no dining furniture)
+- **Bedroom 1 — Kelsey** (owner's suite, own bath, door that locks, visibly the tidiest room)
+- Half bath, laundry closet, door to garage
+- Garage: one bay of storage and a second fridge, one bay kept clear
+
+Upper floor, 2.44 m ceilings:
+- Landing/loft with a futon (the overflow sleeping spot)
+- **Bedrooms 2–6** off a single hallway, two shared baths
+
+Bedrooms 2–6 are assigned in `cast_seed.json` (currently provisional). Each resident bedroom
+gets a five-line dressing sheet once residents are confirmed, so the rooms are built from who
+lives there rather than from a generic "college bedroom" kit.
+
+Floors: 45 cm beige ceramic tile downstairs with darkened grout on the traffic lines, beige cut
+pile carpet upstairs with a few stains. Walls: flat builder off-white with scuffs at hip and
+shoulder height. Ceilings: knockdown texture. These three surfaces cover most of every interior
+frame, so they get the most Substance time.
+
+## 3. Mood and atmosphere
+
+Late-September fall semester, Orlando (28.6° N). Dew point in the low 70s °F: the air is never
+fully clear. Distant objects lift toward the sky colour, night lights bloom, glass sweats.
+
+Colour script, by where the light comes from:
+
+- **Day:** white-hot sky, warm bounce off stucco and concrete, deep green-black shade under
+  the oaks. The pool is the only saturated thing in frame.
+- **Night:** three sources that never mix evenly: warm 2700 K string lights and lamps, cool
+  4000 K street LED out front, and the pool's own underwater light throwing moving turquoise
+  onto the fence and the lanai ceiling. TV and phone screens add small cold accents indoors.
+
+## 4. The four lighting presets
+
+All four are built on one scene; only sun, sky, practical states, fog and dressing state change.
+Exposure is locked per preset (no auto-exposure in review stills) so Cycles and Lumen can be
+compared like for like.
+
+| | `Golden_Hour_PreGame` | `11PM_Rager_Night` | `230AM_Aftermath` | `Sunday_Noon_Recovery` |
+|---|---|---|---|---|
+| Clock (EDT) | 6:45 pm | 11:00 pm | 2:30 am | 12:30 pm |
+| Sun | Elevation 7°, azimuth 265° (W) | Below horizon. Moon 35° el, 40% | Below horizon, moon set | Elevation 59°, azimuth 165° |
+| Key | Low sun raking across the pool deck | String lights + pool light + interior spill | Kitchen under-cabinet light, TV standby glow, streetlight through blinds | Hard overhead sun |
+| Sky | Warm haze, thin cirrus, peach to pale blue | Orlando light-pollution glow, low orange-grey cloud base | Same glow, lower, ground mist | Blown-out pale blue, building cumulus |
+| Fog / humidity | Medium: visible shafts through lanai and palm fronds | Heavy near practicals: halos on every bulb and the streetlamp | Heaviest: low mist on the lawn and street | Light haze only, strong aerial perspective past 150 m |
+| Exposure (EV100) | 12.5 | 3.5 exterior / 5 interior | 1.5 exterior / 3 interior | 14.5 |
+| White balance | 5200 K (let it go warm) | 3800 K (strings stay warm, street stays cool) | 4300 K | 5800 K |
+| Practicals on | Strings just switched on, barely reading | Everything: strings, pool light, firepit, every interior lamp, TV, LED strip in the aux corner | Most off. One lamp left on, fridge light if open, firepit embers | None |
+| Wet surfaces | Dry | Splash-wet deck around the pool | Dew on cars and grass, wet footprints dried to outlines | Dry, harsh |
+| Dressing state | Tidy-ish, cooler being filled, table set up | Peak: cups, crowd residue, doors open, towels | Wreckage: every surface used, furniture moved, lawn tracks | Same wreckage in merciless daylight, half cleaned |
+| Feeling | Anticipation | Loud, hot, slightly out of control | Quiet, sticky, who is still here | Consequences |
+
+The dressing states are the same persistent-clutter system gameplay will use (Milestone 3), so
+the look-dev layouts double as its first test data.
+
+Cycles setup for review stills: Nishita sky for the two daylight presets (air 1.0, dust 2.5–4,
+ozone 1.0), HDRI + emissive cloud base for night, homogeneous volume domain over the lot with
+density per preset, AgX view transform (base contrast, no look), 512 samples + OpenImageDenoise
+for review, 2048 for approved stills, 2560 × 1440.
+
+## 5. Camera and lens
+
+Game cameras decide the lenses, so stills are framed the way the player will see the space:
+
+- **Third-person follow:** 30 mm equivalent (≈ 62° horizontal), camera 3.2 m behind, 1.7 m high.
+- **First-person:** 21 mm equivalent (≈ 81°), eye height 1.68 m.
+- **Photo-mode / highlight-reel shots:** 35 mm and 50 mm, f/2.0–2.8, shallow depth of field only here.
+
+Sensor 36 mm. Mild barrel distortion and light vignette on the first-person lens only; no
+chromatic aberration, no lens dirt, restrained bloom (humidity fog does that job physically).
+
+### Review shot list (12 cameras, named in the .blend)
+
+| Camera | Framing |
+|---|---|
+| `CAM_01_Street_Hero` | From the cul-de-sac, three-quarter front, driveway and lawn overflow (the "arriving at the party" view) |
+| `CAM_02_Front_Door` | First-person at the entry looking in through the foyer to the lanai doors |
+| `CAM_03_Living_Aux` | Living room toward the aux/DJ corner and sliding doors |
+| `CAM_04_Kitchen_Island` | Across the island toward the beer-pong nook |
+| `CAM_05_BeerPong` | Table-end, low, the classic shot |
+| `CAM_06_Stairs_Landing` | From the loft looking down the stairwell |
+| `CAM_07_Hallway_Up` | Upstairs hallway, five doors |
+| `CAM_08_Kelsey_Door` | Kelsey's bedroom doorway looking back at the party (her point of view on the noise) |
+| `CAM_09_Lanai_Out` | From under the lanai to pool, strings and firepit |
+| `CAM_10_Pool_Back` | From the far deck corner back at the house (string lights in foreground) |
+| `CAM_11_Firepit` | Seated at the firepit, pool and house beyond |
+| `CAM_12_Garage_Drive` | Garage interior out to the driveway and street |
+
+## 6. Review gates (what you will be sent, in order)
+
+1. **Blockout, clay** — 12 cameras × 1 neutral sky. Checks plan, scale, sightlines, door and
+   stair metrics. No materials. *You approve layout here; changing it later is expensive.*
+2. **Lighting on clay** — 6 key cameras (01, 03, 04, 09, 10, 11) × 4 presets. Checks that each
+   preset reads with light alone.
+3. **Surfaces** — same 6 cameras × 2 presets (`Golden_Hour_PreGame`, `11PM_Rager_Night`) with
+   the big five materials: stucco, tile, carpet, pavers, pool water.
+4. **Dressed finals** — 12 cameras × 4 presets = 48 stills. These are the approved references
+   the UE5 Lumen match is judged against.
+
+Each round is rendered through Lanes (`--lane lane-house-lookdev --profile cycles-render`) so a
+render never competes with an Unreal compile for memory.
+
+## 7. Build conventions (so the Blender scene imports cleanly)
+
+- Blender units metric, scale 1.0, 1 unit = 1 m. Exported so that 1 uu = 1 cm in Unreal. House
+  origin at the front door threshold, ground floor finished level = Z 0, +X into the house.
+- Metrics: interior doors 81 × 203 cm, entry and sliders 203 cm high, stair rise 19 cm / run
+  25.5 cm, counters 91 cm, wall thickness 12 cm interior / 20 cm exterior. Player capsule
+  34 cm radius must pass every doorway and both sides of the island.
+- Modular where it repeats (doors, windows, cabinets, fence panels, pavers), bespoke shell.
+- Naming: `SM_KH_<Area>_<Thing>_<nn>`, materials `MI_KH_<Surface>`, textures
+  `T_KH_<Surface>_<BC|N|ORM>`. Collision as `UCX_` hulls authored in Blender.
+- Texel density 10.24 px/cm (1024 px per metre) on hero surfaces, 5.12 elsewhere. Substance
+  export preset: Unreal packed (BaseColor, Normal DX, ORM), 4K masters, 2K shipped by default.
+- Nanite for all static architecture and props; no hand LODs. Glass, water, foliage cards and
+  the bug screens stay non-Nanite.
+- Export USD per area (`house_shell`, `interior_ground`, `interior_upper`, `backyard`,
+  `front_culdesac`) so areas re-import independently.
+
+## 8. Real-time match criteria (step 3, written now so step 2 serves it)
+
+Every approved still is re-shot in UE5 from the identical camera with the identical preset.
+Both scenes contain the same hidden calibration set (18% grey sphere, chrome sphere, colour
+chart) that is rendered in a separate pass for comparison.
+
+- Grey sphere luminance within ±0.3 EV of the Cycles still at the locked exposure.
+- Key-to-fill ratio on the grey sphere within 15%.
+- String-light bulbs authored in physical units in both (40 W-equivalent filament bulb,
+  ≈ 450 lm each) rather than tuned by eye; same for the pool light and the streetlamp.
+- Pool caustics, wet-surface response, ember particles and lamp halos are step-4 shader work
+  and are judged against the Cycles reference for *placement and intensity*, not pixel match.
+
+## 9. Not AI-generated in this cell
+
+Per the asset split in the master brief: the house, lot and environmental props are built here
+in Blender + Substance. Characters (MetaHumans), Grizzly, vehicles and close-up hero props come
+from dedicated rigs/packs and appear in stills only as scale stand-ins. Flat 2D signage and
+decals (HOA sign, bedroom flags, licence plates, the mailbox numbers) come in the step-5 pass.
+
+One flag for step 5: UCF marks, real business names and Florida plate designs are other
+people's trademarks. That is fine for a private build that only you play; it would need
+replacing or licensing before the game was ever distributed.
+
+## 10. Decisions needed from you
+
+| # | Decision | My proposal |
+|---|---|---|
+| A | Pool screen enclosure? | No cage, open deck |
+| B | Which way does the backyard face? | West (golden hour on the pool) |
+| C | Kelsey's room | Ground-floor owner's suite, bedroom 1 |
+| D | Storeys | Two (5 bedrooms up, 1 down) |
+| E | Season | Late September |
+| F | Who is in bedrooms 2–6, and who is the player | Needed for the bedroom dressing sheets |
+| G | Any reference photos of the real house / street you want matched | Optional; strongest single input for authenticity |

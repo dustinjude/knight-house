@@ -1,0 +1,10 @@
+{
+  "name": "@knight-house/lanes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Memory-budget job queue over isolated git worktrees",
+  "bin": { "lanes": "src/cli.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+}

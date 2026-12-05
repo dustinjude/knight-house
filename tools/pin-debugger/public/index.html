@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight House · Pin Debugger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Knight House <span>Pin Debugger</span></div>
+  <div id="conn" class="pill off">Waiting for game</div>
+  <div class="meta"><label>Lighting</label><span id="preset">n/a</span></div>
+  <div class="meta"><label>Replay buffer</label>
+    <div class="meter"><div id="meterFill"></div></div><span id="bufferText">0.0 / 30 s</span>
+  </div>
+  <div class="meta grow"><label>Session</label><span id="session" class="mono">n/a</span></div>
+</header>
+
+<main>
+  <section class="stage">
+    <div id="viewport" class="viewport">
+      <img id="frame" alt="Game viewport" draggable="false">
+      <div id="marker" class="marker" hidden></div>
+      <div id="banner" class="banner" hidden></div>
+      <div id="empty" class="empty">No frames yet. Start the game with the pin debugger enabled, or run <code>khpin mock</code>.</div>
+    </div>
+
+    <div id="liveBar" class="bar">
+      <button id="pauseBtn" class="primary" disabled>Pause <kbd>Space</kbd></button>
+      <div class="telemetry mono" id="telemetry"></div>
+    </div>
+
+    <div id="reviewBar" class="bar" hidden>
+      <button id="backBtn">Back to live</button>
+      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Replay position">
+      <span id="scrubText" class="mono">0.0 s</span>
+    </div>
+  </section>
+
+  <aside>
+    <section id="draft" class="card" hidden>
+      <h2>New pin</h2>
+      <dl id="draftFacts"></dl>
+      <textarea id="comment" rows="3" placeholder="What is wrong here?"></textarea>
+      <div class="row">
+        <button id="dropBtn" class="primary">Drop pin</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <section id="detail" class="card" hidden>
+      <div class="row spread">
+        <h2 id="detailId" class="mono"></h2>
+        <button id="copyBtn">Copy ID</button>
+      </div>
+      <p id="detailComment" class="comment"></p>
+      <dl id="detailFacts"></dl>
+      <svg id="minimap" viewBox="0 0 240 150" role="img" aria-label="Top-down path of the player over the replay"></svg>
+      <dl id="replayFacts"></dl>
+      <div class="row">
+        <button id="gotoBtn">Send game here</button>
+        <button id="fixedBtn">Mark fixed</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pins</h2>
+      <ul id="pins" class="pins"></ul>
+      <p id="noPins" class="hint">No pins yet. Pause, click a surface in the frame, then drop a pin.</p>
+    </section>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

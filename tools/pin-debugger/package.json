@@ -1,0 +1,21 @@
+{
+  "name": "@knight-house/pin-debugger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "30-second spatial replay + world-space pin debugger harness for KnightHouseUE5",
+  "bin": {
+    "khpin": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs serve",
+    "mock": "node src/cli.mjs mock",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
