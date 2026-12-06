@@ -64,7 +64,18 @@
       "metaHumanPreset": "MH_Hero_Kelsey",
       "roles": [
         "house_owner"
-      ]
+      ],
+      "lore": "Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran.",
+      "tags": [
+        "traveler",
+        "easygoing"
+      ],
+      "traits": {
+        "social": 80,
+        "chill": 75,
+        "loyalty": 85,
+        "petty": 25
+      }
     },
     {
       "id": "grizzly",
@@ -111,7 +122,18 @@
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Taran"
+      "metaHumanPreset": "MH_Hero_Taran",
+      "lore": "Goofy, carefree, good friend, loves traveling with Kelsey.",
+      "tags": [
+        "traveler",
+        "easygoing"
+      ],
+      "traits": {
+        "social": 78,
+        "chill": 82,
+        "loyalty": 84,
+        "petty": 20
+      }
     },
     {
       "id": "dustin",
@@ -230,21 +252,6 @@
       "name": "Jason",
       "group": "main_crew",
       "isResident": true,
-      "bedroomNumber": 2,
-      "familyLinks": [],
-      "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
-      "loyaltyBaseline": 50,
-      "rig": "metahuman",
-      "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Jason"
-    },
-    {
-      "id": "somaya",
-      "name": "Somaya",
-      "group": "main_crew",
-      "isResident": true,
       "bedroomNumber": 5,
       "familyLinks": [],
       "relationshipLinks": [],
@@ -253,7 +260,39 @@
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Somaya"
+      "metaHumanPreset": "MH_Hero_Jason",
+      "lore": "Manager at T-Mobile, smart with his money, chill and laid back.",
+      "tags": [
+        "easygoing"
+      ],
+      "traits": {
+        "chill": 85,
+        "petty": 20
+      }
+    },
+    {
+      "id": "somaya",
+      "name": "Somaya",
+      "group": "main_crew",
+      "isResident": true,
+      "bedroomNumber": 2,
+      "familyLinks": [],
+      "relationshipLinks": [],
+      "archetype": "unassigned",
+      "recklessLevel": 50,
+      "loyaltyBaseline": 50,
+      "rig": "metahuman",
+      "rigTier": "hero",
+      "metaHumanPreset": "MH_Hero_Somaya",
+      "lore": "Does not drink, which does not mean she is conservative — down for everything and always in the mix.",
+      "tags": [
+        "down_for_anything"
+      ],
+      "traits": {
+        "social": 75,
+        "chill": 74,
+        "petty": 25
+      }
     },
     {
       "id": "rachel_main",
@@ -432,7 +471,21 @@
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "hero",
-      "metaHumanPreset": "MH_Hero_Julia"
+      "metaHumanPreset": "MH_Hero_Julia",
+      "lore": "Goofy, best friends with Leah.",
+      "tags": [
+        "easygoing"
+      ],
+      "traits": {
+        "social": 76,
+        "chill": 72
+      },
+      "friendLinks": [
+        {
+          "id": "leah",
+          "over": "best friends"
+        }
+      ]
     },
     {
       "id": "jacqueline",
@@ -462,7 +515,13 @@
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_13_Leah"
+      "metaHumanPreset": "MH_Variant_13_Leah",
+      "friendLinks": [
+        {
+          "id": "julia",
+          "over": "best friends"
+        }
+      ]
     },
     {
       "id": "sara",

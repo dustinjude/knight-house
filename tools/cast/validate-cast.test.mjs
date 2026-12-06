@@ -38,7 +38,7 @@ test('a fixed playerCharacterId must be selectable', () => {
 
 test('only partners may share a bedroom, and no bedroom may be empty', () => {
   const seed = load();
-  find(seed, 'jason').bedroomNumber = 3; // in with Chance, leaving room 2 empty
+  find(seed, 'somaya').bedroomNumber = 3; // in with Chance, leaving room 2 empty
   const errors = validateCast(seed).errors;
   assert.ok(errors.some((e) => e.includes('bedroom 2 has no resident')));
   assert.ok(errors.some((e) => e.includes('bedroom 3 is shared')));
@@ -360,6 +360,41 @@ const DESCRIBED = {
     archetype: 'house_dog', recklessLevel: 50,
     lore: 'A high energy Lab.',
     tags: ['high_energy']
+  },
+  kelsey: {
+    archetype: 'homeowner_anchor', recklessLevel: 50,
+    lore: 'Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran.',
+    tags: ['traveler', 'easygoing'],
+    traits: { social: 80, chill: 75, loyalty: 85, petty: 25 }
+  },
+  taran: {
+    archetype: 'unassigned', recklessLevel: 50,
+    lore: 'Goofy, carefree, good friend, loves traveling with Kelsey.',
+    tags: ['traveler', 'easygoing'],
+    traits: { social: 78, chill: 82, loyalty: 84, petty: 20 }
+  },
+  jason: {
+    archetype: 'unassigned', recklessLevel: 50,
+    lore: 'Manager at T-Mobile, smart with his money, chill and laid back.',
+    tags: ['easygoing'],
+    traits: { chill: 85, petty: 20 }
+  },
+  julia: {
+    archetype: 'unassigned', recklessLevel: 50,
+    lore: 'Goofy, best friends with Leah.',
+    tags: ['easygoing'],
+    traits: { social: 76, chill: 72 },
+    friendLinks: [{ id: 'leah', over: 'best friends' }]
+  },
+  leah: {
+    archetype: 'unassigned', recklessLevel: 50,
+    friendLinks: [{ id: 'julia', over: 'best friends' }]
+  },
+  somaya: {
+    archetype: 'unassigned', recklessLevel: 50,
+    lore: 'Does not drink, which does not mean she is conservative — down for everything and always in the mix.',
+    tags: ['down_for_anything'],
+    traits: { social: 75, chill: 74, petty: 25 }
   }
 };
 const DIRECTOR_FIELDS = ['lore', 'tags', 'traits', 'textStyle', 'friendLinks'];
@@ -376,7 +411,7 @@ test('shipped seed describes exactly the people the owner has described, in the 
     }
   }
   const others = seed.characters.filter((c) => !(c.id in DESCRIBED));
-  assert.equal(others.length, 29);
+  assert.equal(others.length, 23);
   for (const c of others) {
     for (const field of DIRECTOR_FIELDS) {
       assert.ok(!(field in c), `${c.id} has "${field}". If the owner has now described them, add their words to DESCRIBED above; otherwise take it out`);

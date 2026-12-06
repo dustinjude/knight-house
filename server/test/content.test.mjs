@@ -699,7 +699,7 @@ test('the quiet ones are not the group\'s texters: generic chatter goes to the t
 
 test('between nights the phone does not go quiet: three weeks of slots, hardly any with nothing in them, never a silent day', () => {
   const { director } = makeDirector();
-  for (const [playerId, seed, from] of [['chance', 77, '2025-10-06'], ['kelsey', 5, '2026-02-02'], ['somaya', 8, null], ['sara', 300, '2025-11-10']]) {
+  for (const [playerId, seed, from] of [['chance', 77, '2012-10-08'], ['kelsey', 5, '2013-02-04'], ['somaya', 8, null], ['sara', 300, '2012-11-12']]) {
     const state = director.newGame({ playerId, seed });
     if (from) director.jumpTo(state, from);
     let empty = 0;

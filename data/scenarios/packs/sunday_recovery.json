@@ -16,7 +16,7 @@
   "hosted": false,
   "chatName": "sunday 🛋️",
   "offer": {
-    "tags": ["recovery_day"],
+    "tags": ["recovery_day", "new_years_day"],
     "weight": 1.5,
     "blurbs": [
       "Nobody at {venue} is going anywhere today. The couch is open.",

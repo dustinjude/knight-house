@@ -4,8 +4,20 @@
     "name": "the house",
     "kind": "house",
     "area": "east_orlando",
-    "spots": ["garage", "kitchen island", "living room", "lanai", "pool deck", "firepit", "movie room", "roof"],
-    "palette": ["#ff3d9a", "#2de2e6"],
+    "spots": [
+      "garage",
+      "kitchen island",
+      "living room",
+      "lanai",
+      "pool deck",
+      "firepit",
+      "movie room",
+      "roof"
+    ],
+    "palette": [
+      "#ff3d9a",
+      "#2de2e6"
+    ],
     "emoji": "🏠",
     "ueLevel": "L_KnightHouse"
   },
@@ -14,8 +26,18 @@
     "name": "Knight's Pub",
     "kind": "bar",
     "area": "ucf_area",
-    "spots": ["bar", "patio", "back booth", "dance floor", "pool table", "line outside"],
-    "palette": ["#ffc904", "#1b1b1b"],
+    "spots": [
+      "bar",
+      "patio",
+      "back booth",
+      "dance floor",
+      "pool table",
+      "line outside"
+    ],
+    "palette": [
+      "#ffc904",
+      "#1b1b1b"
+    ],
     "emoji": "🍺",
     "ueLevel": "L_KnightsPub"
   },
@@ -24,8 +46,17 @@
     "name": "Lazy Moon",
     "kind": "bar",
     "area": "ucf_area",
-    "spots": ["counter", "corner booth", "patio", "bar", "long table in the back"],
-    "palette": ["#f4a261", "#264653"],
+    "spots": [
+      "counter",
+      "corner booth",
+      "patio",
+      "bar",
+      "long table in the back"
+    ],
+    "palette": [
+      "#f4a261",
+      "#264653"
+    ],
     "emoji": "🍕",
     "ueLevel": "L_LazyMoon"
   },
@@ -34,8 +65,18 @@
     "name": "the dive bar by campus",
     "kind": "bar",
     "area": "ucf_area",
-    "spots": ["karaoke stage", "bar", "back booth", "pool table", "jukebox", "side patio"],
-    "palette": ["#9b5de5", "#f15bb5"],
+    "spots": [
+      "karaoke stage",
+      "bar",
+      "back booth",
+      "pool table",
+      "jukebox",
+      "side patio"
+    ],
+    "palette": [
+      "#9b5de5",
+      "#f15bb5"
+    ],
     "emoji": "🎤",
     "ueLevel": "L_CampusDive"
   },
@@ -44,8 +85,18 @@
     "name": "the sports bar",
     "kind": "bar",
     "area": "ucf_area",
-    "spots": ["wall of TVs", "bar", "high-tops", "patio", "dartboard", "corner booth"],
-    "palette": ["#2a9d8f", "#e9c46a"],
+    "spots": [
+      "wall of TVs",
+      "bar",
+      "high-tops",
+      "patio",
+      "dartboard",
+      "corner booth"
+    ],
+    "palette": [
+      "#2a9d8f",
+      "#e9c46a"
+    ],
     "emoji": "📺",
     "ueLevel": "L_SportsBar"
   },
@@ -54,8 +105,19 @@
     "name": "Memory Mall",
     "kind": "campus",
     "area": "ucf_campus",
-    "spots": ["tent", "cooler", "grill", "cornhole boards", "truck bed", "speaker", "folding table"],
-    "palette": ["#ffc904", "#2a9d8f"],
+    "spots": [
+      "tent",
+      "cooler",
+      "grill",
+      "cornhole boards",
+      "truck bed",
+      "speaker",
+      "folding table"
+    ],
+    "palette": [
+      "#ffc904",
+      "#2a9d8f"
+    ],
     "emoji": "⛺",
     "ueLevel": "L_MemoryMall"
   },
@@ -64,8 +126,18 @@
     "name": "the Bounce House",
     "kind": "stadium",
     "area": "ucf_campus",
-    "spots": ["student section", "front row", "concourse", "concession line", "gate", "ramp"],
-    "palette": ["#0b0b0b", "#ffc904"],
+    "spots": [
+      "student section",
+      "front row",
+      "concourse",
+      "concession line",
+      "gate",
+      "ramp"
+    ],
+    "palette": [
+      "#0b0b0b",
+      "#ffc904"
+    ],
     "emoji": "🏟️",
     "ueLevel": "L_BounceHouse"
   },
@@ -74,8 +146,18 @@
     "name": "UCF",
     "kind": "campus",
     "area": "ucf_campus",
-    "spots": ["Reflecting Pond", "Student Union", "Greek Row sidewalk", "library steps", "breezeway", "parking garage"],
-    "palette": ["#ffc904", "#3a86ff"],
+    "spots": [
+      "Reflecting Pond",
+      "Student Union",
+      "Greek Row sidewalk",
+      "library steps",
+      "breezeway",
+      "parking garage"
+    ],
+    "palette": [
+      "#ffc904",
+      "#3a86ff"
+    ],
     "emoji": "🎓",
     "ueLevel": "L_UCFCampus"
   },
@@ -84,8 +166,18 @@
     "name": "Wall St. Plaza",
     "kind": "bar",
     "area": "downtown_orlando",
-    "spots": ["street stage", "patio bar", "upstairs balcony", "picnic tables", "side bar", "line outside"],
-    "palette": ["#ff6b35", "#7b2cbf"],
+    "spots": [
+      "street stage",
+      "patio bar",
+      "upstairs balcony",
+      "picnic tables",
+      "side bar",
+      "line outside"
+    ],
+    "palette": [
+      "#ff6b35",
+      "#7b2cbf"
+    ],
     "emoji": "🎉",
     "ueLevel": "L_WallStPlaza"
   },
@@ -94,8 +186,18 @@
     "name": "Orange Ave",
     "kind": "street",
     "area": "downtown_orlando",
-    "spots": ["crosswalk", "club line", "pizza window", "rideshare pickup", "corner", "velvet rope"],
-    "palette": ["#fb5607", "#3a0ca3"],
+    "spots": [
+      "crosswalk",
+      "club line",
+      "pizza window",
+      "rideshare pickup",
+      "corner",
+      "velvet rope"
+    ],
+    "palette": [
+      "#fb5607",
+      "#3a0ca3"
+    ],
     "emoji": "🌃",
     "ueLevel": "L_OrangeAve"
   },
@@ -104,8 +206,18 @@
     "name": "the club downtown",
     "kind": "club",
     "area": "downtown_orlando",
-    "spots": ["dance floor", "DJ booth", "back bar", "VIP rope", "rooftop", "line outside"],
-    "palette": ["#8338ec", "#00f5d4"],
+    "spots": [
+      "dance floor",
+      "DJ booth",
+      "back bar",
+      "VIP rope",
+      "rooftop",
+      "line outside"
+    ],
+    "palette": [
+      "#8338ec",
+      "#00f5d4"
+    ],
     "emoji": "🪩",
     "ueLevel": "L_DowntownClub"
   },
@@ -114,8 +226,18 @@
     "name": "the music hall",
     "kind": "club",
     "area": "downtown_orlando",
-    "spots": ["pit", "barricade", "balcony", "merch table", "side bar", "line around the block"],
-    "palette": ["#e63946", "#1d3557"],
+    "spots": [
+      "pit",
+      "barricade",
+      "balcony",
+      "merch table",
+      "side bar",
+      "line around the block"
+    ],
+    "palette": [
+      "#e63946",
+      "#1d3557"
+    ],
     "emoji": "🎸",
     "ueLevel": "L_MusicHall"
   },
@@ -124,8 +246,18 @@
     "name": "the warehouse",
     "kind": "club",
     "area": "orlando",
-    "spots": ["main room", "speaker stack", "side room", "loading dock", "water table", "back fence"],
-    "palette": ["#39ff14", "#7209b7"],
+    "spots": [
+      "main room",
+      "speaker stack",
+      "side room",
+      "loading dock",
+      "water table",
+      "back fence"
+    ],
+    "palette": [
+      "#39ff14",
+      "#7209b7"
+    ],
     "emoji": "🔊",
     "ueLevel": "L_Warehouse"
   },
@@ -134,8 +266,18 @@
     "name": "Lake Eola",
     "kind": "street",
     "area": "downtown_orlando",
-    "spots": ["swan boats", "fountain", "amphitheater", "farmers market", "walking path", "lawn"],
-    "palette": ["#48cae4", "#52b788"],
+    "spots": [
+      "swan boats",
+      "fountain",
+      "amphitheater",
+      "farmers market",
+      "walking path",
+      "lawn"
+    ],
+    "palette": [
+      "#48cae4",
+      "#52b788"
+    ],
     "emoji": "🦢",
     "ueLevel": "L_LakeEola"
   },
@@ -144,8 +286,18 @@
     "name": "the pool bar",
     "kind": "bar",
     "area": "orlando",
-    "spots": ["swim-up bar", "cabanas", "shallow end", "DJ tent", "towel stand", "daybeds"],
-    "palette": ["#00b4d8", "#ffd166"],
+    "spots": [
+      "swim-up bar",
+      "cabanas",
+      "shallow end",
+      "DJ tent",
+      "towel stand",
+      "daybeds"
+    ],
+    "palette": [
+      "#00b4d8",
+      "#ffd166"
+    ],
     "emoji": "🍹",
     "ueLevel": "L_PoolBar"
   },
@@ -154,8 +306,18 @@
     "name": "the brunch spot",
     "kind": "bar",
     "area": "downtown_orlando",
-    "spots": ["patio", "host stand", "big table", "mimosa cart", "misters", "bar"],
-    "palette": ["#ffb703", "#fb8500"],
+    "spots": [
+      "patio",
+      "host stand",
+      "big table",
+      "mimosa cart",
+      "misters",
+      "bar"
+    ],
+    "palette": [
+      "#ffb703",
+      "#fb8500"
+    ],
     "emoji": "🥂",
     "ueLevel": "L_BrunchSpot"
   },
@@ -164,8 +326,18 @@
     "name": "the taco truck",
     "kind": "street",
     "area": "ucf_area",
-    "spots": ["order window", "pickup window", "picnic tables", "salsa bar", "curb", "parking lot"],
-    "palette": ["#e63946", "#f1c453"],
+    "spots": [
+      "order window",
+      "pickup window",
+      "picnic tables",
+      "salsa bar",
+      "curb",
+      "parking lot"
+    ],
+    "palette": [
+      "#e63946",
+      "#f1c453"
+    ],
     "emoji": "🌮",
     "ueLevel": "L_TacoTruck"
   },
@@ -174,8 +346,19 @@
     "name": "EDC",
     "kind": "festival",
     "area": "downtown_orlando",
-    "spots": ["main stage", "rail", "bass stage", "ferris wheel", "water station", "totem everyone agreed to meet at", "front gate"],
-    "palette": ["#ff00e6", "#00e5ff"],
+    "spots": [
+      "main stage",
+      "rail",
+      "bass stage",
+      "ferris wheel",
+      "water station",
+      "totem everyone agreed to meet at",
+      "front gate"
+    ],
+    "palette": [
+      "#ff00e6",
+      "#00e5ff"
+    ],
     "emoji": "🎡",
     "ueLevel": "L_TinkerField"
   },
@@ -184,8 +367,19 @@
     "name": "the festival grounds",
     "kind": "festival",
     "area": "orlando",
-    "spots": ["main stage", "side stage", "water station", "food trucks", "merch tent", "shade tent", "exit gate"],
-    "palette": ["#f72585", "#4cc9f0"],
+    "spots": [
+      "main stage",
+      "side stage",
+      "water station",
+      "food trucks",
+      "merch tent",
+      "shade tent",
+      "exit gate"
+    ],
+    "palette": [
+      "#f72585",
+      "#4cc9f0"
+    ],
     "emoji": "🎪",
     "ueLevel": "L_FestivalGrounds"
   },
@@ -194,8 +388,18 @@
     "name": "Wekiwa Springs",
     "kind": "springs",
     "area": "wekiwa",
-    "spots": ["swimming area", "grassy hill", "canoe launch", "boardwalk", "picnic tables", "spring head"],
-    "palette": ["#2ec4b6", "#386641"],
+    "spots": [
+      "swimming area",
+      "grassy hill",
+      "canoe launch",
+      "boardwalk",
+      "picnic tables",
+      "spring head"
+    ],
+    "palette": [
+      "#2ec4b6",
+      "#386641"
+    ],
     "emoji": "🛶",
     "ueLevel": "L_WekiwaSprings"
   },
@@ -204,8 +408,18 @@
     "name": "Cocoa Beach Pier",
     "kind": "beach",
     "area": "cocoa_beach",
-    "spots": ["tiki bar", "end of the pier", "volleyball net", "waterline", "boardwalk", "umbrella"],
-    "palette": ["#ffbe0b", "#3a86ff"],
+    "spots": [
+      "tiki bar",
+      "end of the pier",
+      "volleyball net",
+      "waterline",
+      "boardwalk",
+      "umbrella"
+    ],
+    "palette": [
+      "#ffbe0b",
+      "#3a86ff"
+    ],
     "emoji": "🏖️",
     "ueLevel": "L_CocoaBeachPier"
   },
@@ -214,8 +428,19 @@
     "name": "the beach house",
     "kind": "rental",
     "area": "cocoa_beach",
-    "spots": ["balcony", "kitchen", "bunk room", "outdoor shower", "hot tub", "driveway", "dune crossover"],
-    "palette": ["#ff9f1c", "#2ec4b6"],
+    "spots": [
+      "balcony",
+      "kitchen",
+      "bunk room",
+      "outdoor shower",
+      "hot tub",
+      "driveway",
+      "dune crossover"
+    ],
+    "palette": [
+      "#ff9f1c",
+      "#2ec4b6"
+    ],
     "emoji": "🏝️",
     "ueLevel": "L_CocoaBeachHouse"
   },
@@ -224,8 +449,18 @@
     "name": "SR-528",
     "kind": "road",
     "area": "highway_east",
-    "spots": ["toll plaza", "gas station", "rest stop", "exit ramp", "causeway bridge", "drive-thru"],
-    "palette": ["#f77f00", "#003049"],
+    "spots": [
+      "toll plaza",
+      "gas station",
+      "rest stop",
+      "exit ramp",
+      "causeway bridge",
+      "drive-thru"
+    ],
+    "palette": [
+      "#f77f00",
+      "#003049"
+    ],
     "emoji": "🛣️",
     "ueLevel": "L_SR528"
   },
@@ -234,8 +469,18 @@
     "name": "I-4",
     "kind": "road",
     "area": "highway_west",
-    "spots": ["rest stop", "gas station", "drive-thru", "on-ramp", "overpass", "billboard"],
-    "palette": ["#6c757d", "#ffd60a"],
+    "spots": [
+      "rest stop",
+      "gas station",
+      "drive-thru",
+      "on-ramp",
+      "overpass",
+      "billboard"
+    ],
+    "palette": [
+      "#6c757d",
+      "#ffd60a"
+    ],
     "emoji": "🚗",
     "ueLevel": "L_I4West"
   },
@@ -244,8 +489,18 @@
     "name": "the stadium in Tampa",
     "kind": "stadium",
     "area": "tampa",
-    "spots": ["visitor section", "upper deck", "concourse", "gate", "parking lot", "concession line"],
-    "palette": ["#d62828", "#1d3557"],
+    "spots": [
+      "visitor section",
+      "upper deck",
+      "concourse",
+      "gate",
+      "parking lot",
+      "concession line"
+    ],
+    "palette": [
+      "#d62828",
+      "#1d3557"
+    ],
     "emoji": "🏈",
     "ueLevel": "L_TampaStadium"
   },
@@ -254,8 +509,18 @@
     "name": "the parade route",
     "kind": "street",
     "area": "tampa",
-    "spots": ["barricades", "bleachers", "seawall", "drink tent", "corner", "streetcar stop"],
-    "palette": ["#9d0208", "#ffba08"],
+    "spots": [
+      "barricades",
+      "bleachers",
+      "seawall",
+      "drink tent",
+      "corner",
+      "streetcar stop"
+    ],
+    "palette": [
+      "#9d0208",
+      "#ffba08"
+    ],
     "emoji": "🏴‍☠️",
     "ueLevel": "L_ParadeRoute"
   },
@@ -264,8 +529,18 @@
     "name": "the car",
     "kind": "road",
     "area": "orlando",
-    "spots": ["back seat", "middle seat", "passenger seat", "trunk", "cupholder", "aux cord"],
-    "palette": ["#ffbe0b", "#3a0ca3"],
+    "spots": [
+      "back seat",
+      "middle seat",
+      "passenger seat",
+      "trunk",
+      "cupholder",
+      "aux cord"
+    ],
+    "palette": [
+      "#ffbe0b",
+      "#3a0ca3"
+    ],
     "emoji": "🚕",
     "ueLevel": "L_CarRide"
   },
@@ -274,8 +549,18 @@
     "name": "the cantina",
     "kind": "bar",
     "area": "ucf_area",
-    "spots": ["patio", "bar", "salsa bar", "long table", "margarita machine", "parking lot"],
-    "palette": ["#2a9d8f", "#e9c46a"],
+    "spots": [
+      "patio",
+      "bar",
+      "salsa bar",
+      "long table",
+      "margarita machine",
+      "parking lot"
+    ],
+    "palette": [
+      "#2a9d8f",
+      "#e9c46a"
+    ],
     "emoji": "🥑",
     "ueLevel": "L_Cantina"
   },
@@ -284,9 +569,95 @@
     "name": "the bars on A1A",
     "kind": "bar",
     "area": "cocoa_beach",
-    "spots": ["patio bar", "dance floor", "sand volleyball court", "bathroom line", "taco window", "sidewalk out front"],
-    "palette": ["#ff5d8f", "#00b4d8"],
+    "spots": [
+      "patio bar",
+      "dance floor",
+      "sand volleyball court",
+      "bathroom line",
+      "taco window",
+      "sidewalk out front"
+    ],
+    "palette": [
+      "#ff5d8f",
+      "#00b4d8"
+    ],
     "emoji": "🍹",
     "ueLevel": "L_CocoaBeachStrip"
+  },
+  {
+    "id": "chillers_rooftop",
+    "name": "Chillers",
+    "kind": "bar",
+    "area": "downtown_orlando",
+    "spots": [
+      "rooftop",
+      "bar",
+      "railing",
+      "stairs",
+      "patio"
+    ],
+    "palette": [
+      "#2de2e6",
+      "#ff3d9a"
+    ],
+    "emoji": "🍹",
+    "ueLevel": "L_Chillers"
+  },
+  {
+    "id": "aero_rooftop",
+    "name": "Aero",
+    "kind": "club",
+    "area": "downtown_orlando",
+    "spots": [
+      "rooftop",
+      "DJ booth",
+      "bar",
+      "dance floor",
+      "railing"
+    ],
+    "palette": [
+      "#8338ec",
+      "#2de2e6"
+    ],
+    "emoji": "🪩",
+    "ueLevel": "L_Aero"
+  },
+  {
+    "id": "world_of_beer",
+    "name": "World of Beer",
+    "kind": "bar",
+    "area": "ucf_area",
+    "spots": [
+      "bar",
+      "high-tops",
+      "wall of TVs",
+      "patio",
+      "tap list"
+    ],
+    "palette": [
+      "#e9c46a",
+      "#264653"
+    ],
+    "emoji": "🍺",
+    "ueLevel": "L_WorldOfBeer"
+  },
+  {
+    "id": "hooters_ucf",
+    "name": "Hooters",
+    "kind": "bar",
+    "area": "ucf_area",
+    "spots": [
+      "high-tops",
+      "wall of TVs",
+      "bar",
+      "patio",
+      "wing table"
+    ],
+    "palette": [
+      "#ff6b35",
+      "#1b1b1b"
+    ],
+    "emoji": "🍗",
+    "ueLevel": "L_Hooters"
   }
 ]

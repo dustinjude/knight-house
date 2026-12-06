@@ -3,12 +3,13 @@
 Private, single-player open-world college life sim set around UCF in East Orlando.
 Unreal Engine 5.5+, with Blender + Substance for world art and local Node.js sidecars.
 
-This repository is at **Milestone 0 (tooling harness)**. There is no playable game yet.
+This repository includes the **playable Knight House web prototype** (`web/` + `server/`, 42 scenario packs, 36-character cast, beer pong, and DJ booth) alongside the UE 5.5 Milestone 0 tooling harness.
 
 ## What is here
 
 | Path | What it is | State |
 |---|---|---|
+| `web/` + `server/` | Playable web prototype + Consequence Director engine, HTTP/SSE server, SQLite/JSON save store, 42 scenario packs, beer pong & DJ booth | Playable locally on Node 22+ |
 | `KnightHouseUE5/` | UE 5.5 C++ project: cast loader, gameplay tags, in-engine half of the pin debugger | Written, **not yet compiled** (needs a machine with UE 5.5) |
 | `data/cast_seed.json` | All 36 characters, the seven residents, and who can be picked as the player; editable without a C++ rebuild | Validated by `tools/cast/validate-cast.mjs` |
 | `tools/lanes/` | Memory-budget job queue over four isolated git worktrees | Tested on Linux |
@@ -17,7 +18,7 @@ This repository is at **Milestone 0 (tooling harness)**. There is no playable ga
 
 ## Quick start
 
-Requires Node 20+ and git. Nothing here needs Unreal or Blender to try.
+Requires **Node 22+** (Node 22.5+ for the built-in SQLite save store; older Node 22 releases fall back to JSON files) and git. Nothing here needs Unreal or Blender to try.
 
 ```bash
 # 1. Cast: check the seed file
