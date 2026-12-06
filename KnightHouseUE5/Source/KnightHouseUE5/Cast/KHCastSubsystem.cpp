@@ -95,7 +95,7 @@ namespace
 
 	FAutoConsoleCommandWithWorld GReloadCastCommand(
 		TEXT("KH.Cast.Reload"),
-		TEXT("Re-read Content/Data/cast_seed.json without restarting."),
+		TEXT("Re-read data/cast_seed.json without restarting."),
 		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
 		{
 			UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
@@ -135,6 +135,14 @@ namespace
 
 FString UKHCastSubsystem::GetCastSeedPath()
 {
+	// One copy of the cast for the game, the Consequence Director and the tools: <repo>/data/cast_seed.json,
+	// beside the Unreal project. A packaged build has no repo around it and reads a copy in Content/Data.
+	const FString Shared = FPaths::ConvertRelativePathToFull(
+		FPaths::Combine(FPaths::ProjectDir(), TEXT(".."), TEXT("data"), TEXT("cast_seed.json")));
+	if (FPaths::FileExists(Shared))
+	{
+		return Shared;
+	}
 	return FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data"), TEXT("cast_seed.json"));
 }
 

@@ -1,0 +1,2940 @@
+{
+  "_notes": [
+    "The exemplar pack: copy this file to start a new night out. server/DIRECTOR.md is the schema; data/scenarios/README.md is the workflow and the voice.",
+    "Keys that start with an underscore are notes for writers. The engine ignores them, so do not put slots in them.",
+    "Nobody is named in this file. People act like themselves through the tags, traits and links in data/cast_seed.json, and every beat that leans on a tag is a bonus on top of a night that is full without it."
+  ],
+  "id": "house_party",
+  "title": "House party",
+  "kind": "party",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "tonight 🏠",
+  "offer": {
+    "tags": ["house_party_night", "halloween", "halloweekend", "new_years_eve"],
+    "weight": 3,
+    "blurbs": [
+      "The garage table is already unfolded. That is a decision somebody made.",
+      "People keep asking what tonight is. The answer is {venue}.",
+      "Somebody bought ice at four in the afternoon. It is happening.",
+      "{pet} has been pacing by the front door since the first cooler came in."
+    ]
+  },
+  "cast": { "base": "residents", "size": [14, 24], "crossGroup": 0.5, "pet": true },
+  "start": 1260,
+  "energyStart": 50,
+  "phases": [
+    {
+      "id": "pregame",
+      "label": "Pregame",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The garage door is up, the folding table is out, and it is still eighty-four degrees at nine o'clock.",
+        "Pregame. The cooler is sweating through the garage floor and every lovebug in East Orlando has found the porch light."
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "Peak",
+      "beats": [5, 7],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The house is full. The music has found the volume it intends to keep until somebody complains.",
+        "Every room has its own party now, and the kitchen island is holding all of them together."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "Past midnight the party thins and spreads out: the pool deck, the firepit, the stairs up to the movie room.",
+        "It is late enough that the air has finally cooled down to merely wet."
+      ]
+    },
+    {
+      "id": "last_call",
+      "label": "Last call",
+      "beats": [2, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Rides are getting ordered. The kitchen looks like evidence.",
+        "The front door keeps opening and closing. The people still here have decided they are staying."
+      ]
+    },
+    {
+      "id": "garage_circle",
+      "label": "Garage circle",
+      "beats": [5, 6],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The night ends where it always does: camp chairs in a circle in the garage, the door half up, somebody's playlist turned low.",
+        "Garage. A half-open door, a box fan, and the part of the night people actually stay for."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "hp_intro",
+    "_note": "The intro queues the two beats that start the party. A queued beat that cannot be cast is dropped, so exactly one of them plays.",
+    "narration": [
+      "Cars are stacking up along the curb and the garage door is already up. Tonight is at {venue}.",
+      "The first knock comes before anyone is ready. {pet} gets to the door before any person does."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "hp_shots_lineup", "in": 1 },
+      { "op": "queue", "beat": "hp_shots_improvised", "in": 1 },
+      { "op": "world", "mess": 8, "houseHeat": 10 }
+    ]
+  },
+  "outro": {
+    "id": "hp_outro",
+    "_note": "Not played when the player left on a road trip (the flag left_on_trip, set by the trip answers in ripples_core): narration only says what happens around the player.",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The garage door comes down the rest of the way. Inside, the island is buried in cups, the pool light is still on, and {pet} is asleep in the middle of the living room floor like the last one standing.",
+      "By the time the last ride pulls off, the sky behind the house is going grey. Somebody left the pool light on. Nobody is going back out to get it."
+    ],
+    "effects": [{ "op": "world", "mess": 6 }]
+  },
+  "beats": [
+    {
+      "id": "hp_shots_lineup",
+      "phase": ["pregame", "peak"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro, so it is the first beat of the night when someone tagged shot_maker is in the house. A tag beat always has a fallback: here it is hp_shots_improvised.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker" } }, "p": { "who": "player" } },
+      "narration": [
+        "{s} lines up shots down the length of the kitchen island without a word, slides the first one to the far end, and waits. That is the starting gun.",
+        "The party has not started, and then {s} is at the kitchen island with a row of shot glasses, pouring them level by eye. Now it has."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "shots. kitchen" }],
+      "effects": [{ "op": "flag", "set": "shots_up" }, { "op": "world", "partyEnergy": 12 }, { "op": "char", "who": "s", "mood": "proud" }],
+      "choice": {
+        "prompt": "One of the shots stops in front of you.",
+        "options": [
+          {
+            "id": "take_it",
+            "label": "Take the shot",
+            "tone": "hype",
+            "narration": "You take it. It tastes like lime and a bad idea. {s} nods once, which from {s} is a standing ovation.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 12, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "s", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "round_two",
+            "label": "Take it and call for round two",
+            "tone": "chaotic",
+            "narration": "You put the glass down upside down and ask who is scared of a second one. Nobody is allowed to be.",
+            "chat": [{ "thread": "event", "from": "s", "text": "{p} asked for round two. whatever happens next is on {p}" }],
+            "effects": [{ "op": "char", "who": "p", "drunk": 22, "mood": "hyped" }, { "op": "world", "partyEnergy": 8, "mess": 4 }]
+          },
+          {
+            "id": "ask",
+            "label": "Ask what is in it",
+            "tone": "deflect",
+            "narration": "You ask what is in it. {s} thinks about it and says, 'Trust.' That is the whole answer.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 1 }]
+          },
+          {
+            "id": "pass",
+            "label": "Slide it along: you are pacing yourself",
+            "tone": "responsible",
+            "narration": "You slide it one place down the island. Somebody else was hoping you would.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_shots_improvised",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "_note": "The fallback for hp_shots_lineup. Also queued by the intro, and dropped when the flag shots_up is already set. It plays when the shot maker is absent and also when the shot maker is the player, so its text never says nobody here can make a shot.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "Nobody has poured a thing yet, so {a} improvises with whatever is in the door of the fridge. The result is the color of pool water. {b} drinks it anyway.",
+        "{a} decides the party cannot start without shots and builds them out of the bottom inch of four different bottles. {b} asks what it is called. {a} says, 'Regret.'"
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} just made shots out of fridge door liquids. it tastes like shit and i can see sounds. get here"
+        }
+      ],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "world", "partyEnergy": 6, "mess": 5 },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        {
+          "op": "memory",
+          "text": "{a} made shots out of whatever was in the fridge door",
+          "who": ["a", "b"],
+          "tags": ["funny", "legend"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hp_garage_setup",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["warm", "garage"],
+      "roles": { "a": { "who": "resident" }, "b": { "where": { "resident": false } } },
+      "narration": [
+        "{a} and {b} carry the folding table out to the garage and spend ten minutes arguing over whether a rack is six cups or ten. They settle on ten. It is always ten.",
+        "{a} wipes last weekend off the pong table with a beach towel while {b} fills cups from the hose. The garage already smells like sunscreen and warm beer."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "flag", "set": "table_up" }]
+    },
+    {
+      "id": "hp_playlist_arc",
+      "phase": ["pregame"],
+      "weight": 2,
+      "tags": ["funny", "living_room"],
+      "roles": { "a": { "pick": { "by": "trait.chatty", "order": "max" } } },
+      "narration": [
+        "{a} has made a playlist for tonight. It is four hours long, it has an arc, and {a} would like nobody to touch the aux until at least midnight.",
+        "{a} plugs in a playlist titled with tonight's date and stands guard over it. There are apparently rules about the first hour."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "the playlist has a narrative. skip a song and you're skipping a chapter, you fucking animals" }
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "4 hours. no skips. you're welcome", "tags": ["aux"] }],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }, { "op": "world", "partyEnergy": 3, "houseHeat": 2 }]
+    },
+    {
+      "id": "hp_ice_run",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The ice bought at four o'clock is already water. {a} is holding two empty coolers and looking at you.",
+        "The cooler is a lukewarm pond with cans in it. {a} is walking to the gas station on the corner and would like company."
+      ],
+      "choice": {
+        "prompt": "{a} jerks a thumb toward the street. It is a ten minute walk in the wet heat.",
+        "options": [
+          {
+            "id": "walk",
+            "label": "Walk with {a}",
+            "tone": "kind",
+            "narration": "You walk it together, through the sprinklers and the frogs, and come back carrying forty pounds of ice and the first real conversation of the night.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "p", "energy": -6 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "pay",
+            "label": "Send {a} ten dollars instead",
+            "tone": "deflect",
+            "narration": "You send ten dollars and a thumbs up. {a} looks at the phone, then at you, standing four feet away.",
+            "chat": [{ "thread": "event", "from": "a", "text": "{p} just paid me ten dollars to not walk 600 feet. lazy ass. noted" }],
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": -2 }]
+          },
+          {
+            "id": "volunteer",
+            "label": "Volunteer the next person through the door",
+            "tone": "chaotic",
+            "narration": "You announce that whoever arrives next is on ice duty. The door opens almost at once. It is a good rule and it holds all night.",
+            "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_dog_greeter",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["pet", "warm"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{pet} meets every single person at the front door with a soaked tennis ball and total faith that this one will throw it. {a} throws it. {a} now has a job for the rest of the night.",
+        "{a} gets one step into the house before {pet} arrives at full speed, sideways, tail going like a ceiling fan. The {pet.kind} has never met a stranger."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "the only reason i come to this house", "tags": ["dog"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "pet", "trust": 4 },
+        { "op": "char", "who": "a", "mood": "happy" },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "hp_bridge_intro",
+      "phase": ["pregame", "peak"],
+      "weight": 3,
+      "tags": ["warm", "cross_group"],
+      "_note": "The bridge has to be in the room to introduce anyone, so it is cast as a role with present: true and not written as a bare bridge slot.",
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "a": { "rel": [{ "with": "br", "sameGroup": false }] },
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55] }] }
+      },
+      "narration": [
+        "{br} walks {a} across the kitchen, parks them in front of {b}, says, 'Same brain. Talk,' and leaves. It takes about ninety seconds for {br} to be proven right.",
+        "{br} introduces {a} to {b} in exactly one sentence and goes to get ice. By the time {br} is back, the two of them are planning something."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "why the hell has nobody introduced me to {a} before tonight" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 9 },
+        { "op": "pair", "a": "a", "b": "br", "trust": 2 },
+        {
+          "op": "memory",
+          "text": "{br} introduced {a} to {b} and they did not shut up for an hour",
+          "who": ["a", "b", "br"],
+          "tags": ["warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hp_running_late",
+      "phase": ["pregame", "peak"],
+      "weight": 3,
+      "tags": ["funny"],
+      "_note": "A role cast with who: absent can still text. The beat it queues has a role with the same name, so the same person is the one who walks in.",
+      "when": { "notFlags": ["invite_only"] },
+      "roles": { "x": { "who": "absent", "where": { "notTag": "quiet", "trait": { "social": [45, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "x",
+          "text": "leaving this other thing now. it's dead as shit, there's one bag of chips and somebody's cousin has the aux. save me a drink"
+        }
+      ],
+      "effects": [{ "op": "queue", "beat": "hp_late_arrival", "in": 3 }]
+    },
+    {
+      "id": "hp_pregame_roast",
+      "phase": ["pregame", "peak"],
+      "weight": 3,
+      "tags": ["funny"],
+      "_note": "recall binds a memory about role a from an earlier day to the memory slot. No such memory, no beat. A memory reads after the word that, and calls the player you, so it belongs in narration and not in chat.",
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "trust": [45, 100] }] } },
+      "recall": { "role": "a", "tags": ["embarrassing", "legend"], "minAgeDays": 1 },
+      "narration": [
+        "{b} opens the night by reminding the whole garage that {memory}. {a} has heard this at every pregame since, and takes a bow.",
+        "It takes {b} under ten minutes to bring up that {memory}. {a} says it gets less funny every time. It does not."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "if you're new tonight, ask {a} about last time. {a} loves telling it" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "mood": "amused" }]
+    },
+    {
+      "id": "hp_sober_driver_called",
+      "phase": ["pregame"],
+      "weight": 9,
+      "tags": ["warm", "ride"],
+      "_note": "A prop marks tonight's sober driver, so last call can find the same person again with hasProp. Ground rule 5: the driver is cast from people who have not started drinking (drunk 0-7 is sober), the engine keeps whoever holds ride out of the room's drinking, and takes the prop away from anyone who drinks anyway. The one who makes the shots is not the one who stays off them.",
+      "roles": {
+        "d": { "where": { "resident": false, "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "resident": false } }
+      },
+      "narration": [
+        "{d} is driving tonight and says so early: keys on the hook by the door, a case of seltzer under one arm. {b} calls shotgun for a ride that is five hours away."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm the sober driver tonight. three seats. hand me a shot and it goes in a plant. puke in my car and you're walking"
+        }
+      ],
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" }, { "op": "pair", "a": "d", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "hp_jeans_in_august",
+      "phase": ["pregame", "peak"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "It is ninety percent humidity at ten at night and {a} has chosen to wear jeans. {b} gives it an hour before {a} is standing in front of the open freezer.",
+        "The afternoon thunderstorm left the whole backyard steaming. {a} has sweated through a shirt just walking in from the car, and {b} hands over a cold can to hold against the neck."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "hp_porch_light",
+      "phase": ["pregame", "peak"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "The lovebugs have found the porch light. {a} walks through the cloud to get to the front door and arrives wearing about a dozen.",
+        "{a} parks on the grass, because the driveway is full and the street is fuller, and walks up through the sprinklers pretending that was the plan."
+      ],
+      "effects": [{ "op": "world", "houseHeat": 3 }, { "op": "char", "who": "a", "mood": "amused" }]
+    },
+    {
+      "id": "hp_the_handshake",
+      "phase": ["pregame", "peak"],
+      "weight": 2,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "trust": [62, 100] }], "pick": { "by": "trust:a", "order": "max" } } },
+      "narration": [
+        "{a} and {b} do the handshake. It has eleven steps and a spin. Neither of them has missed one since freshman year and neither is going to start tonight.",
+        "{a} walks in, sees {b} across the kitchen, and the two of them yell each other's names like it has been years. It has been four days."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": 4, "houseHeat": 2 }]
+    },
+    {
+      "id": "hp_your_party",
+      "phase": ["pregame", "peak"],
+      "weight": 12,
+      "tags": ["host"],
+      "_note": "playerIs host is true for the house owner, and for a night the player launched from the party planner. This one says 'your house', so it also asks for a player who lives here; hp_your_party_guest is the same moment for a host who does not.",
+      "when": { "playerIs": ["host", "resident"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false } } },
+      "narration": [
+        "Tonight is on you: your house, your name on the invite. {a} wants to know where the bottle opener is. So do three other people, and the answer is the same drawer it has always been."
+      ],
+      "choice": {
+        "prompt": "{a} is holding a bottle and waiting.",
+        "options": [
+          {
+            "id": "appoint",
+            "label": "Make {a} the bartender",
+            "tone": "hype",
+            "narration": "You hand over the opener and the title of bartender. {a} takes both more seriously than you expected.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "char", "who": "a", "mood": "proud" },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          },
+          {
+            "id": "lap",
+            "label": "Do one lap and fix everything",
+            "tone": "responsible",
+            "narration": "You do one full lap: ice, trash bag, the opener on a string tied to the fridge. The house runs itself for the next hour.",
+            "effects": [{ "op": "world", "mess": -4, "partyEnergy": 3 }, { "op": "char", "who": "p", "energy": -6 }]
+          },
+          {
+            "id": "self_serve",
+            "label": "Declare the kitchen self-serve",
+            "tone": "chill",
+            "narration": "You announce that the kitchen is self-serve and the host is off duty. Somebody cheers. Somebody else opens a drawer that is not the drawer.",
+            "effects": [{ "op": "world", "mess": 3, "partyEnergy": 2 }, { "op": "char", "who": "p", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_your_party_guest",
+      "phase": ["pregame", "peak"],
+      "weight": 12,
+      "tags": ["host"],
+      "_note": "The host who does not live here: the party is theirs, the house is not.",
+      "when": { "playerIs": "host", "playerNot": "resident" },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false } } },
+      "narration": [
+        "Tonight is on you: your name on the invite, somebody else's kitchen. {a} wants to know where the bottle opener is, and you have exactly as much idea as {a} does."
+      ],
+      "choice": {
+        "prompt": "{a} is holding a bottle and waiting.",
+        "options": [
+          {
+            "id": "hunt",
+            "label": "Go through every drawer until it turns up",
+            "tone": "responsible",
+            "narration": "You find it in the fourth drawer, under the takeout menus, and tie it to the fridge with a shoelace so nobody has to ask again.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "mess": -2, "partyEnergy": 2 }]
+          },
+          {
+            "id": "appoint",
+            "label": "Make {a} the bartender and let {a} find it",
+            "tone": "hype",
+            "narration": "You give {a} the title of bartender and the problem that comes with it. {a} opens the first bottle on the edge of the counter and never looks back.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "mood": "proud" }, { "op": "world", "partyEnergy": 4, "mess": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_group_photo",
+      "phase": ["pregame", "peak"],
+      "weight": 3,
+      "tags": ["warm", "pet", "pool_deck"],
+      "roles": { "a": { "pick": { "by": "trait.social", "order": "max" } }, "b": {}, "c": {} },
+      "narration": [
+        "{a} makes everyone get into one photo on the pool deck before anybody is too sweaty to post. It takes six tries. {b} blinks in five of them and {pet} is in all six."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "everybody still looks good. timestamp this", "with": ["b", "c"], "tags": ["group"] }],
+      "effects": [
+        { "op": "moment", "caption": "the whole house on the pool deck before it got messy", "about": ["a", "b", "c"], "risk": "wholesome" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 },
+        { "op": "world", "campusRep": 1 }
+      ]
+    },
+    {
+      "id": "hp_costumes",
+      "phase": ["pregame"],
+      "weight": 40,
+      "tags": ["funny", "halloween"],
+      "_note": "A beat's own prop effects apply before its text renders, so a costume can be handed out and named in the same beat. oneOf is picked once and sticks for the night.",
+      "when": { "dayTags": ["halloween", "halloweekend"] },
+      "roles": { "a": { "where": { "noProp": "costume" } }, "b": { "where": { "noProp": "costume" } }, "c": { "where": { "noProp": "costume" } } },
+      "narration": [
+        "The costumes are in. {a} is {a.costume}. {b} is {b.costume}, which is going to be a problem in doorways. {c} swears the outfit is {c.costume} and gets less convincing every time someone asks."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "post",
+          "caption": "halloween at the house. yes i'm {a.costume}. no i will not be explaining",
+          "with": ["b", "c"],
+          "tags": ["halloween"]
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "costume",
+          "oneOf": ["a shark", "a referee", "a lifeguard", "a pirate", "a cowboy", "an astronaut", "a vampire"]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "costume",
+          "oneOf": ["an inflatable dinosaur", "a traffic cone", "a hot dog", "a banana", "a cardboard vending machine", "a full-size palm tree"]
+        },
+        {
+          "op": "prop",
+          "who": "c",
+          "key": "costume",
+          "oneOf": ["a ghost made out of a fitted sheet", "a tourist", "a retired pirate", "a detective", "a lovebug", "a substitute teacher"]
+        },
+        { "op": "world", "partyEnergy": 8, "houseHeat": 3 }
+      ]
+    },
+    {
+      "id": "hp_costume_player",
+      "phase": ["pregame", "peak"],
+      "weight": 30,
+      "tags": ["halloween"],
+      "_note": "The player's props are only ever set by something the player picks.",
+      "when": { "dayTags": ["halloween", "halloweekend"] },
+      "roles": { "p": { "who": "player", "where": { "noProp": "costume" } }, "a": { "where": { "hasProp": "costume" } } },
+      "narration": ["{a}, fully committed to being {a.costume}, looks at what you have on and asks the only question that matters tonight."],
+      "choice": {
+        "prompt": "'And what are you supposed to be?'",
+        "options": [
+          {
+            "id": "effort",
+            "label": "The one you spent a month on",
+            "tone": "hype",
+            "narration": "You spent a month on it and it shows: {p.costume}, head to toe. {a} walks a full circle around you in silence.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "a knight in cardboard armor" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 4, "campusRep": 1 }
+            ]
+          },
+          {
+            "id": "pun",
+            "label": "A pun nobody will get before midnight",
+            "tone": "chaotic",
+            "narration": "You are {p.costume}. {a} stares at it for a while, gets it, and has to go sit down.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "a ceiling fan (the shirt says GO CEILINGS)" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          },
+          {
+            "id": "lazy",
+            "label": "You are 'a person at a party'",
+            "tone": "chill",
+            "narration": "You tell {a} you are {p.costume}. {a} says that is not a costume. You say it is working so far.",
+            "effects": [{ "op": "prop", "who": "p", "key": "costume", "value": "a person at a party" }, { "op": "char", "who": "p", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_costume_contest",
+      "phase": ["peak"],
+      "weight": 30,
+      "tags": ["hype", "halloween"],
+      "when": { "dayTags": ["halloween", "halloweekend"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume" } }, "b": { "where": { "hasProp": "costume" } } },
+      "narration": [
+        "The costume contest comes down to {a} as {a.costume} against {b} as {b.costume}, judged by noise. The kitchen is split down the middle."
+      ],
+      "choice": {
+        "prompt": "Both of them are looking at you. You are the deciding scream.",
+        "options": [
+          {
+            "id": "for_a",
+            "label": "Scream for {a}",
+            "tone": "loyal",
+            "narration": "You go with {a}, and {a.costume} takes the title and a crown made of solo cups. {b} demands a recount.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 2 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 5 },
+              { "op": "memory", "text": "{a} won the costume contest as {a.costume}", "who": ["a"], "tags": ["legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "for_b",
+            "label": "Scream for {b}",
+            "tone": "honest",
+            "narration": "You go with {b}, and {b.costume} takes the title and a crown made of solo cups. {a} wears the loss badly and the costume worse.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 5 },
+              { "op": "memory", "text": "{b} won the costume contest as {b.costume}", "who": ["b"], "tags": ["legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Nominate {pet}",
+            "tone": "chaotic",
+            "narration": "You point at {pet}, who is wearing a bandana and nothing else. It is unanimous. {a} and {b} agree they were robbed, together, which is its own kind of peace.",
+            "effects": [
+              { "op": "world", "partyEnergy": 10, "houseHeat": 5 },
+              { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "pet", "trust": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_nye_countdown",
+      "weight": 80,
+      "tags": ["hype", "new_years"],
+      "_note": "when.clock is tonight's clock in minutes and may pass 1440. This window is midnight, and the weight makes sure the beat takes it.",
+      "when": { "dayTags": ["new_years_eve"], "clock": [1430, 1475] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "Somebody finds the countdown on the living room TV with ninety seconds to spare. The whole house crams in front of it holding whatever was in reach: champagne, seltzer, a pot and a wooden spoon."
+      ],
+      "choice": {
+        "prompt": "Ten. Nine. {a} is right next to you, yelling the numbers.",
+        "options": [
+          {
+            "id": "yell",
+            "label": "Yell it with everyone",
+            "tone": "hype",
+            "narration": "You scream the last five with the whole house. At zero the pots start, the fireworks go up over the back fence, and {a} nearly lifts you off the floor.",
+            "effects": [
+              { "op": "world", "partyEnergy": 14, "houseHeat": 8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              {
+                "op": "memory",
+                "text": "you rang in the new year screaming in the living room with {a}",
+                "who": ["p", "a"],
+                "tags": ["warm", "legend"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "pool_deck",
+            "label": "Slip out to the pool deck for it",
+            "tone": "chill",
+            "narration": "You watch it from the pool deck: the whole neighborhood going off at once, upside down in the water. {a} finds you a minute later with two cups.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 8 }, { "op": "char", "who": "p", "energy": 5 }]
+          },
+          {
+            "id": "pots",
+            "label": "Take the pot and spoon to the front yard",
+            "tone": "chaotic",
+            "narration": "You take the pot to the front yard and announce the new year to the entire street. Three other houses answer. One of them does not sound happy.",
+            "effects": [{ "op": "world", "houseHeat": 14, "partyEnergy": 10, "campusRep": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_gameday_voice",
+      "phase": ["pregame", "peak"],
+      "weight": 8,
+      "tags": ["funny", "gameday"],
+      "when": { "dayTags": ["home_game", "rivalry_game", "spring_game"] },
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "{a} came straight from the Bounce House, still in black and gold, still hoarse, and has not lowered the volume since the fourth quarter.",
+        "Half the house was tailgating on Memory Mall by ten this morning and it shows. {a} has a sunburn in the exact shape of a pair of sunglasses."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "i've been drinking since 10am and i'm not taking any fucking questions. go knights" }],
+      "effects": [{ "op": "char", "who": "a", "drunk": 8 }, { "op": "world", "partyEnergy": 7, "houseHeat": 6 }]
+    },
+    {
+      "id": "hp_late_arrival",
+      "phase": ["peak", "late"],
+      "weight": 2,
+      "tags": ["hype"],
+      "_note": "arrive only works on a role cast with who: absent. The chat comes from someone already in the room, because the newcomer is not in tonight's thread until the effect has run.",
+      "when": { "notFlags": ["invite_only"] },
+      "roles": { "x": { "who": "absent", "where": { "trait": { "social": [45, 100] } } }, "b": {} },
+      "narration": [
+        "{x} finally walks in from the other party with a full report: no ice, no parking, and a playlist that was one person's entire personality. {b} hands over a drink before the story is finished.",
+        "{x} arrives two hours late, sweating, carrying a gas station bag and no apology. The other party was dead. This one, {x} announces from the doorway, is not."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "oh shit, {x} is here. hide the good tequila" }],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "world", "partyEnergy": 9, "houseHeat": 5 },
+        { "op": "char", "who": "x", "mood": "hyped" },
+        { "op": "pair", "a": "x", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "hp_cross_friends",
+      "phase": ["peak", "late"],
+      "weight": 2,
+      "tags": ["warm", "cross_group"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55] }] } },
+      "narration": [
+        "{a} and {b} have never really talked before tonight. Then it turns out they survived the same nightmare group project, two semesters apart, and now nobody else can get a word in.",
+        "{a} and {b} end up as accidental pong partners and win three in a row. They have known each other for forty minutes and already have a handshake."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 8 }]
+    },
+    {
+      "id": "hp_beer_pong",
+      "phase": ["pregame", "peak", "late"],
+      "weight": 5,
+      "tags": ["hype", "garage"],
+      "_note": "A mini effect hands the table to the beer pong mini-game. The with list is the partner first, then the two opponents.",
+      "roles": {
+        "p": { "who": "player" },
+        "mate": { "pick": { "by": "trust:p", "order": "max" } },
+        "o1": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "o2": { "rel": [{ "with": "o1", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "The table in the garage is open. {o1} and {o2} have held it for three games and are talking like people who have held it for thirty.",
+        "Garage. The door is up, the box fan is on, and {o1} and {o2} are re-racking with the calm of people who plan to be here all night."
+      ],
+      "chat": [{ "thread": "event", "from": "o1", "text": "table's open in the garage. bring a partner and something to cry into" }],
+      "choice": {
+        "prompt": "{mate} is already holding two balls and looking at you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Call next with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the far end. {o2} bounces a ball off the concrete, just to make a point.",
+            "effects": [
+              { "op": "mini", "game": "beer_pong", "with": ["mate", "o1", "o2"] },
+              { "op": "flag", "set": "pong_played" },
+              { "op": "pair", "a": "p", "b": "mate", "trust": 4 },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "world", "partyEnergy": 7, "houseHeat": 4 }
+            ]
+          },
+          {
+            "id": "heckle",
+            "label": "Heckle from the cooler",
+            "tone": "petty",
+            "narration": "You take a seat on the cooler and call every miss like a golf announcer. {o1} misses twice in a row and blames you by name.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o1", "tension": 4 }, { "op": "world", "partyEnergy": 4, "houseHeat": 2 }]
+          },
+          {
+            "id": "sub",
+            "label": "Send {mate} in without you",
+            "tone": "chill",
+            "narration": "You push {mate} at the table and go find a drink. The noise from the garage tells you how it went.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_aux_console",
+      "phase": ["peak"],
+      "weight": 5,
+      "tags": ["hype", "living_room"],
+      "_note": "The dj_booth mini-game is the aux console in the main living room. The with list names whoever has a request in.",
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.social", "order": "max" } }, "r": {} },
+      "narration": [
+        "The aux console in the living room, a used two-deck controller wired into the big speakers, has been on one playlist for an hour. {a} is guarding it with a drink in each hand, and {r} has a request.",
+        "{a} has had the aux console in the living room since ten and the room is starting to notice. {r} has asked for the same song four times."
+      ],
+      "choice": {
+        "prompt": "{a} steps back from the decks and raises an eyebrow at you. It is an offer.",
+        "options": [
+          {
+            "id": "take_over",
+            "label": "Step up to the console",
+            "tone": "hype",
+            "narration": "You take the headphones. The living room turns around to see who is driving now.",
+            "effects": [
+              { "op": "mini", "game": "dj_booth", "with": ["r"] },
+              { "op": "flag", "set": "dj_on" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 9, "houseHeat": 6 }
+            ]
+          },
+          {
+            "id": "request",
+            "label": "Back {r}: just play the song",
+            "tone": "kind",
+            "narration": "You tell {a} to just play the song. {a} sighs like a professional and plays it, and {r} loses it in the middle of the living room.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "r", "trust": 5 },
+              { "op": "char", "who": "r", "mood": "hyped" },
+              { "op": "world", "partyEnergy": 5, "houseHeat": 3 }
+            ]
+          },
+          {
+            "id": "perfect",
+            "label": "Tell {a} the playlist is perfect",
+            "tone": "loyal",
+            "narration": "You tell {a} not to change a thing. {a} points at you, then at {r}, like evidence in a trial.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "pair", "a": "a", "b": "r", "tension": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_song_request",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["funny", "living_room"],
+      "_note": "A chat entry with replies is a question to the player. The answer can come at any time, or never, so nothing the night needs hangs on it.",
+      "roles": { "a": { "pick": { "by": "trust:player", "order": "max" } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "you're closer to the aux than me. please. i'm begging. anything but this shit",
+          "replies": [
+            {
+              "id": "on_it",
+              "label": "say less",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "this is why you're my favorite person in this house" }]
+            },
+            {
+              "id": "defend",
+              "label": "this song is good actually",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i'm telling everyone you said that" }]
+            },
+            {
+              "id": "no",
+              "label": "i'm not touching the aux, it's a war zone",
+              "tone": "deflect",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "coward. fair. but coward" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hp_pong_rules",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "garage"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "House rules dispute at the pong table. {a} says elbows. {b} says there has never been an elbow rule in this garage and there is not going to be one tonight. It has been ten minutes.",
+        "{a} calls a bounce shot worth two cups. {b} calls that a thing {a} invented thirty seconds ago. The whole garage has an opinion and the game has stopped."
+      ],
+      "choice": {
+        "prompt": "Both of them turn to you, because you were standing closest.",
+        "options": [
+          {
+            "id": "back_a",
+            "label": "Back {a}",
+            "tone": "loyal",
+            "narration": "You say {a} has it right. {b} stares at you like you just sold the house.",
+            "chat": [{ "thread": "event", "from": "b", "text": "{p} is a corrupt official and that call was bullshit. i'm filing an appeal" }],
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 6 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 4 }
+            ]
+          },
+          {
+            "id": "back_b",
+            "label": "Back {b}",
+            "tone": "honest",
+            "narration": "You say {b} is right and there has never been any such rule. {a} mouths the word 'wow' and takes the cup anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 5 }, { "op": "pair", "a": "p", "b": "a", "tension": 5 }]
+          },
+          {
+            "id": "redo",
+            "label": "Make them replay the point",
+            "tone": "deflect",
+            "narration": "You rule a do-over. Nobody is happy, which is how you know it was fair.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "chug_off",
+            "label": "Invent a third, worse rule",
+            "tone": "chaotic",
+            "narration": "You declare that disputed cups are settled by a chug-off. The argument ends on the spot, because now it is a spectator sport.",
+            "effects": [
+              { "op": "char", "who": "a", "drunk": 8 },
+              { "op": "char", "who": "b", "drunk": 8 },
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 },
+              { "op": "world", "partyEnergy": 8, "mess": 5, "houseHeat": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_aux_war",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "living_room"],
+      "cooldownDays": 2,
+      "roles": {
+        "a": { "where": { "trait": { "reckless": [50, 100] } } },
+        "b": { "rel": [{ "with": "a", "trust": [0, 70] }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "{a} skips {b's} song forty seconds in, right before the good part. {b} was not done with that song. {b} may never be done with that song.",
+        "{a} unplugs the aux halfway through a track to play 'just one thing.' It is a nine minute song. {b} times it."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "who the fuck touched the aux" },
+        { "thread": "event", "from": "a", "text": "it needed to happen" }
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "taking requests (no)", "tags": ["aux"] }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 7 }, { "op": "world", "partyEnergy": -4, "drama": 2, "houseHeat": 3 }]
+    },
+    {
+      "id": "hp_cross_friction",
+      "phase": ["peak", "late"],
+      "weight": 7.5,
+      "tags": ["drama", "cross_group"],
+      "_note": "A tension rise of 8 or more between present people from different groups raises Event.CrossGroupClash, once a night. The scene that answers it is in ripples_core.",
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 50] }], "pick": { "by": "tension:a", "order": "max" } } },
+      "narration": [
+        "{b} tells a story in the kitchen about 'the kind of people who come to these things.' {a} is one of the kind of people. {a} heard all of it.",
+        "{a} and {b} reach for the last cold seltzer at the same time, and what should be nothing turns into a referendum on who was invited by whom."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "love when people i've met twice have opinions about my friends" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 10 }, { "op": "world", "drama": 3, "partyEnergy": -3, "houseHeat": 2 }]
+    },
+    {
+      "id": "hp_sisters_back_up",
+      "phase": ["peak", "late"],
+      "weight": 10.5,
+      "tags": ["drama", "family"],
+      "_note": "family: true finds relatives without content naming anyone. If nobody related is here, the beat does not happen.",
+      "roles": {
+        "s": {},
+        "t": { "rel": [{ "with": "s", "family": true }] },
+        "x": { "rel": [{ "with": "s", "trust": [0, 60] }], "pick": { "by": "trait.petty", "order": "max" } }
+      },
+      "narration": [
+        "{x} makes one joke about how {s} parked. {t} is across the room in under three seconds, because nobody talks about {s} like that except {t}.",
+        "{x} and {s} are bickering over the last slice when {t} appears at {s's} shoulder without a word. It is two against one now, and {x} can count."
+      ],
+      "chat": [{ "thread": "event", "from": "t", "text": "say it again. say it to both of us" }],
+      "effects": [
+        { "op": "pair", "a": "s", "b": "t", "trust": 3 },
+        { "op": "pair", "a": "x", "b": "t", "tension": 6 },
+        { "op": "pair", "a": "x", "b": "s", "tension": 4 },
+        { "op": "world", "drama": 2, "houseHeat": 2 }
+      ]
+    },
+    {
+      "id": "hp_wrong_namesake",
+      "phase": ["pregame", "peak", "late"],
+      "weight": 4,
+      "tags": ["funny", "namesake"],
+      "_note": "who: namesake and namesakeOf find the two people who share a first name. The rumour uses the bare first name on purpose: when it crosses groups it can land on the wrong one.",
+      "roles": {
+        "a": { "who": "namesake" },
+        "b": { "who": "namesake", "rel": [{ "with": "a", "namesakeOf": true }] },
+        "c": { "pick": { "by": "trait.chatty", "order": "max" } }
+      },
+      "narration": [
+        "{c} yells '{a}!' across the kitchen and two people turn around. {a.full} and {b.full} have a system by now: whoever is closer.",
+        "{c} tells a five minute story about {a} before anyone works out that half the room is picturing the wrong one. {a.full} and {b.full} have both stopped correcting people."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "ok new rule, everyone has to say which {a} they mean" }],
+      "effects": [
+        {
+          "op": "rumor",
+          "text": "{a} was the one who backed into the mailbox and let everyone blame the delivery truck",
+          "about": ["a"],
+          "valence": -0.4,
+          "juicy": 2,
+          "witnesses": ["c"]
+        },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "hp_wrong_namesake_text",
+      "phase": ["pregame", "peak"],
+      "weight": 2,
+      "tags": ["funny", "namesake"],
+      "_note": "The other one with that name is talked about, not cast, so this beat is not played when that person is the player: narration never says what the player did or got.",
+      "roles": { "a": { "who": "namesake", "rel": [{ "with": "player", "namesakeOf": false }] }, "c": { "rel": [{ "with": "a", "trust": [40, 100] }] } },
+      "narration": [
+        "{c} has spent all week texting party details to the wrong {a}. {a.full} got the address by luck. The other one got four paragraphs about parking on the grass."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "wait. which {a} have i been texting" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "amused" }, { "op": "pair", "a": "a", "b": "c", "trust": 1 }]
+    },
+    {
+      "id": "hp_host_lights",
+      "phase": ["pregame", "peak"],
+      "weight": 3,
+      "tags": ["warm", "host", "living_room"],
+      "_note": "who: host is whoever speaks for the house tonight: the owner, or the owner's partner when the player is the owner. present: true keeps the beat honest if they have gone to bed.",
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} walks through the house switching off every overhead light, one at a time, until the only things on are the string lights and the pool. Now it looks like a party.",
+        "{h} dims the living room, turns on the lamp with the scarf over it, and steps back to judge the result like a painter."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "char", "who": "h", "mood": "proud" }]
+    },
+    {
+      "id": "hp_couch_rule",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "host", "living_room"],
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": { "where": { "resident": false, "trait": { "reckless": [50, 100] } } } },
+      "narration": [
+        "{a} sits down on the good couch with a full cup of something red. {h} does not say a word. {h} points at the cup, then at the couch, then at the door to the lanai.",
+        "There is one rule about the couch and {a} is breaking it with a plate of wings. {h} appears beside the armrest holding a roll of paper towels like a subpoena."
+      ],
+      "chat": [{ "thread": "event", "from": "h", "text": "the couch rule is one rule. nothing red on the goddamn couch. it's not hard" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "h", "tension": 4 }, { "op": "world", "houseHeat": 2, "drama": 1 }]
+    },
+    {
+      "id": "hp_couch_rule_yours",
+      "phase": ["peak", "late"],
+      "weight": 16,
+      "tags": ["drama", "host", "living_room"],
+      "_note": "The same scene for a player who owns the house: the rule becomes a choice.",
+      "when": { "playerIs": "owner" },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false, "trait": { "reckless": [50, 100] } } } },
+      "narration": ["It is your couch. You paid for it in twelve installments. {a} has just sat down on it holding a full cup of something red."],
+      "choice": {
+        "prompt": "{a} has not noticed you noticing.",
+        "options": [
+          {
+            "id": "enforce",
+            "label": "Enforce the couch rule",
+            "tone": "responsible",
+            "narration": "You point at the cup, then at the lanai. {a} goes, with a salute. The couch lives another night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 3 }]
+          },
+          {
+            "id": "trade",
+            "label": "Swap it for a clear drink",
+            "tone": "kind",
+            "narration": "You swap the red cup for a seltzer without breaking stride. {a} does not notice until the second sip.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "slide",
+            "label": "Let it slide, tonight",
+            "tone": "chill",
+            "narration": "You decide to be a person who has fun at their own party. Twenty minutes later there is a red ring on the armrest, and you do not look at it.",
+            "effects": [{ "op": "world", "mess": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "char", "who": "p", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_lanai_door",
+      "phase": ["peak", "late"],
+      "weight": 3,
+      "max": 2,
+      "tags": ["funny", "host", "lanai"],
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": {} },
+      "narration": [
+        "{h} slides the lanai door shut for the fourth time tonight. {a} opens it again inside a minute. The air conditioning is now cooling most of East Orlando.",
+        "{a} leaves the lanai door open again and every mosquito in the county takes the invitation. {h} closes it with the patience of someone counting to ten."
+      ],
+      "chat": [
+        { "thread": "event", "from": "h", "text": "lanai door. i'm not paying to air condition the whole damn neighborhood. close it behind you" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "h", "tension": 2 }, { "op": "world", "houseHeat": -2 }]
+    },
+    {
+      "id": "hp_plus_fours",
+      "phase": ["peak"],
+      "weight": 6,
+      "tags": ["drama", "host", "kitchen"],
+      "when": { "notFlags": ["invite_only"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": { "where": { "resident": false, "trait": { "social": [55, 100] } } } },
+      "narration": [
+        "{a} has brought four people nobody knows. They are nice. They are also now most of the people in the kitchen, and one of them has found the good glasses."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "who the fuck are these people and why do they know where we keep the cups" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "h", "tension": 4 }, { "op": "world", "houseHeat": 12, "partyEnergy": 9, "mess": 7, "drama": 2 }]
+    },
+    {
+      "id": "hp_dog_plate",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["pet", "funny"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} balances a full plate on the arm of the couch to answer a text. {pet} has been waiting an hour for exactly this.",
+        "{a} sets a paper plate down on the edge of the kitchen island and turns around. From across the room you watch {pet} do the math."
+      ],
+      "choice": {
+        "prompt": "{pet} is three feet from the plate and closing. Nobody else has seen.",
+        "options": [
+          {
+            "id": "save",
+            "label": "Save the plate",
+            "tone": "responsible",
+            "narration": "You get there first and lift it out of range. {pet} looks at you like you have personally ended summer.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "pet", "trust": -1 }]
+          },
+          {
+            "id": "film",
+            "label": "Say nothing and film it",
+            "tone": "chaotic",
+            "narration": "You get the whole thing: the approach, the lean, the plate leaving like a frisbee. {a} turns around to an empty spot and a very innocent {pet.kind}.",
+            "effects": [
+              { "op": "moment", "caption": "{pet} vs {a's} unattended plate", "about": ["a", "pet"], "risk": "embarrassing" },
+              {
+                "op": "memory",
+                "text": "{pet} ate {a's} entire plate while {a} answered a text",
+                "who": ["a", "pet"],
+                "tags": ["dog", "funny", "embarrassing"],
+                "weight": 2
+              },
+              { "op": "world", "mess": 6, "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "ball",
+            "label": "Bounce the tennis ball",
+            "tone": "kind",
+            "narration": "You bounce the tennis ball off the tile and {pet} forgets the plate exists. {a} never knows how close it was.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_dog_zoomies",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["pet", "chaos", "living_room"],
+      "when": { "world": { "partyEnergy": [50, 100] } },
+      "roles": { "a": {} },
+      "narration": [
+        "Something sets {pet} off and the {pet.kind} does three full-speed laps of a packed living room, through every pair of legs in it. {a} loses a drink and gains a story.",
+        "{pet} gets the zoomies in a full living room and treats everyone in it like a traffic cone. {a} goes down like a bowling pin, laughing."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "just got taken out by seventy pounds of {pet.kind}. no regrets", "tags": ["dog"] }],
+      "effects": [
+        { "op": "world", "partyEnergy": 8, "mess": 8, "houseHeat": 4 },
+        { "op": "moment", "caption": "{pet} doing laps through the living room", "about": ["pet"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "hp_dog_ball_cup",
+      "phase": ["pregame", "peak", "late"],
+      "weight": 3,
+      "tags": ["pet", "funny", "garage"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{pet} trots up to the pong table, drops a soaked tennis ball straight into {a's} cup, and sits, waiting. {b} rules that it counts.",
+        "{a} looks down to find a tennis ball floating in the drink and {pet} looking up, tail going. {a} throws the ball. {a} also finishes the drink."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{pet} just sank a cup from the floor. best shot of the night and it's not close. the rest of you suck"
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "pet", "trust": 3 },
+        { "op": "char", "who": "a", "mood": "amused" },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "hp_pool_jump",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["chaos", "pool_deck"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} is standing at the edge of the pool, fully dressed, phone still in a pocket, taking a vote.",
+        "The pool deck has no screen over it, just string lights, mosquitoes and open sky. {a} is on the edge with both arms out, asking the crowd whether to do it."
+      ],
+      "choice": {
+        "prompt": "{a} points straight at you. 'Only if you come with me.'",
+        "options": [
+          {
+            "id": "jump",
+            "label": "Go in with {a}",
+            "tone": "chaotic",
+            "narration": "You hand your phone to the nearest person and go. The water is bathtub warm. Half the party follows you in and the other half films it.",
+            "feed": [{ "from": "a", "kind": "story", "caption": "{p} said yes", "tags": ["pool"] }],
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "world", "houseHeat": 14, "partyEnergy": 13, "mess": 8 },
+              { "op": "moment", "caption": "half the party in the pool with their clothes on", "about": ["a"], "risk": "hype" },
+              { "op": "memory", "text": "you went into the pool fully dressed with {a}", "who": ["p", "a"], "tags": ["legend", "pool"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Hold out a hand for {a's} phone",
+            "tone": "responsible",
+            "narration": "You take the phone, the wallet and one shoe. {a} goes in alone, in a perfect cannonball, and comes up to applause.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "houseHeat": 7, "partyEnergy": 6, "mess": 4 },
+              {
+                "op": "memory",
+                "text": "{a} cannonballed into the pool fully dressed",
+                "who": ["a"],
+                "tags": ["legend", "pool", "embarrassing"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "talk_down",
+            "label": "Talk {a} back from the edge",
+            "tone": "kind",
+            "narration": "You point out that those are the only dry jeans {a} has within ten miles. {a} thinks about it, nods, and sits down with both feet in the water.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": -2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_pool_frog",
+      "phase": ["peak", "late"],
+      "weight": 2,
+      "tags": ["funny", "pool_deck"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "There is no screen over the pool, so there is a frog in it. There is always a frog in it. {a} has caught tonight's and is introducing it to {b}.",
+        "{a} finds a tree frog on the pool ladder and names it after {b}. {b} says the resemblance is unfair to the frog."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "hp_kitchen_choir",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["chaos", "kitchen"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "The song everybody knows every word to comes on and the kitchen becomes a choir. {a} takes the bridge solo, standing on a chair. {a} should not have taken the bridge.",
+        "Somebody plays the one from everyone's middle school dances and the kitchen island turns into a stage. {a} knows the whole rap verse. All of it."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 13, "houseHeat": 12 },
+        { "op": "moment", "caption": "{a} taking the bridge from on top of a kitchen chair", "about": ["a"], "risk": "embarrassing" },
+        { "op": "char", "who": "a", "mood": "hyped" }
+      ]
+    },
+    {
+      "id": "hp_gamer_bracket",
+      "phase": ["peak", "late"],
+      "weight": 3,
+      "tags": ["funny", "living_room"],
+      "roles": { "g": { "where": { "tag": "gamer" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{g} has a tournament going on the living room TV with the bracket drawn on the lid of a pizza box. Winner stays. {g} has not left the couch in an hour and {b} is on a fourth rematch."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "g",
+          "text": "bracket's on the pizza box. loser takes a shot. i'm still sober because none of you can beat me. come get your ass kicked"
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "g", "b": "b", "trust": 3 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "world", "partyEnergy": 4, "houseHeat": 2 }
+      ]
+    },
+    {
+      "id": "hp_remote_in_the_hood",
+      "phase": ["peak", "late"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "tag": "immature" } }, "b": {} },
+      "narration": [
+        "{a} has spent the night hiding the TV remote in a different person's hood every twenty minutes. {b} has been carrying it for half an hour and still does not know."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "nobody tell {b}" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "amused" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "hp_same_end_of_the_island",
+      "phase": ["peak", "late"],
+      "weight": 12,
+      "tags": ["drama", "kitchen"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": { "rel": [{ "with": "a", "tension": [12, 100] }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "{a} and {b} end up at the same end of the kitchen island, reaching for the same bottle. Everyone nearby suddenly finds the ceiling fan very interesting."
+      ],
+      "choice": {
+        "prompt": "You are standing between them, holding the bottle opener.",
+        "options": [
+          {
+            "id": "cheers",
+            "label": "Make them cheers",
+            "tone": "kind",
+            "narration": "You put a drink in each of their hands and refuse to move until the cups touch. It is the worst toast you have ever seen. It works a little.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -10 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "subject",
+            "label": "Change the subject, loudly",
+            "tone": "deflect",
+            "narration": "You ask the whole kitchen whether a hot dog is a sandwich. The room takes the bait, and {a} and {b} get to be angry at something else.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "stir",
+            "label": "Ask what this is actually about",
+            "tone": "petty",
+            "narration": "You ask, innocently, what happened between them. Both of them start answering at once. You should not have asked.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 7 }, { "op": "world", "drama": 3, "partyEnergy": -3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_white_shirt",
+      "phase": ["peak"],
+      "weight": 4.5,
+      "tags": ["drama"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} turns around too fast and empties a full cup down {b's} back. It was an accident. It was also the white shirt.",
+        "{a} gestures with a full drink and {b} wears most of it. {a} apologizes eleven times. {b} accepts about four of them."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "does anyone have a shirt. any shirt. i'm sticky as hell and i smell like a margarita" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 5 }, { "op": "world", "mess": 7, "drama": 2 }]
+    },
+    {
+      "id": "hp_three_drinks_past_discretion",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "rumor"],
+      "_note": "witnesses is who knows the rumour first hand. Leave it out and every role in the beat is a witness, including the person it is about.",
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": { "rel": [{ "with": "a", "trust": [50, 100] }] },
+        "w": { "rel": [{ "with": "b", "trust": [0, 65] }] }
+      },
+      "narration": [
+        "{a}, three drinks past discretion, tells {w} something about {b} that was supposed to stay between the two of them. {w} says 'no way' at a volume that carries."
+      ],
+      "effects": [
+        {
+          "op": "rumor",
+          "text": "{b} cried at a car insurance commercial and made {a} swear not to tell anyone",
+          "about": ["b"],
+          "valence": -0.3,
+          "juicy": 2,
+          "witnesses": ["a", "w"]
+        },
+        { "op": "world", "drama": 3 }
+      ]
+    },
+    {
+      "id": "hp_firepit",
+      "phase": ["peak", "late"],
+      "weight": 3,
+      "tags": ["wholesome", "firepit"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} gets the firepit going on the third try with a pizza box and a lot of confidence. {b} has opinions about airflow and shares every one of them.",
+        "Out at the firepit the smoke follows {a} to every chair, no matter which one. {b} has started calling it a gift."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "world", "houseHeat": 3 }]
+    },
+    {
+      "id": "hp_early_exit",
+      "phase": ["peak", "late"],
+      "weight": 2,
+      "tags": ["warm", "ride"],
+      "_note": "leave takes someone out of the night. The chat still lands in tonight's thread because chat is posted before effects run.",
+      "roles": {
+        "a": { "where": { "resident": false }, "pick": { "by": "trait.social", "order": "min" } },
+        "b": { "rel": [{ "with": "a", "trust": [50, 100] }] }
+      },
+      "narration": [
+        "{a} does the full lap of goodbyes early, citing an eight a.m. shift. The rideshare is already at the curb. {b} walks {a} out and waits until it pulls off.",
+        "{a} taps out with an opening shift tomorrow. {b} gets a cup of water into {a's} hand and stands on the driveway until the ride arrives."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "heading out, work at 8. love you all. somebody give the dog a kiss for me" }],
+      "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "hp_fridge_shelf",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "kitchen"],
+      "roles": { "r": { "who": "resident" }, "g": { "where": { "resident": false, "trait": { "reckless": [45, 100] } } } },
+      "narration": [
+        "{r} opens the fridge to find the leftovers with {r's} name on them, in marker, twice, now living inside {g}. {g} thought the name was the brand.",
+        "{g} has made a drink out of the one bottle in the house that was not for sharing: top shelf, behind the oat milk, labeled. {r} recognizes it from across the kitchen."
+      ],
+      "chat": [{ "thread": "house", "from": "r", "text": "new house rule. if it has a name on it, it's not a fucking suggestion" }],
+      "effects": [{ "op": "pair", "a": "r", "b": "g", "tension": 6 }, { "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "hp_broken_glass",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "pool_deck"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "There is a sound from the pool deck that everyone who has ever hosted a party knows: one glass, on concrete. {a} is standing over it, barefoot, very still. {h} has not come outside yet."
+      ],
+      "effects": [{ "op": "world", "mess": 7, "houseHeat": 2 }],
+      "choice": {
+        "prompt": "{a} looks at you and whispers, 'It was already like that.'",
+        "options": [
+          {
+            "id": "sweep",
+            "label": "Get the broom before anyone steps on it",
+            "tone": "responsible",
+            "narration": "You make {a} stand on a chair and sweep the whole deck twice with a flashlight. By the time {h} comes out there is nothing to see but one very clean patch of concrete.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "world", "mess": -4 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "cover",
+            "label": "Tell {h} it was you",
+            "tone": "loyal",
+            "narration": "You tell {h} it was you. {h} looks at your shoes, which are on, then at {a's} feet, which are bare, and lets you have the lie.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 8 }, { "op": "pair", "a": "p", "b": "h", "tension": 3 }]
+          },
+          {
+            "id": "point",
+            "label": "Point at {a}",
+            "tone": "honest",
+            "narration": "You point. {a} gasps like you fired a shot. {h} hands {a} the dustpan and the speech about glass by the pool, which everyone has heard and now gets to hear again.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 5 },
+              { "op": "pair", "a": "a", "b": "h", "tension": 5 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 2 },
+              { "op": "world", "drama": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_posted_address",
+      "phase": ["pregame", "peak"],
+      "weight": 4.5,
+      "tags": ["drama", "host"],
+      "when": { "notFlags": ["posted"] },
+      "roles": {
+        "h": { "who": "host", "where": { "present": true } },
+        "a": { "where": { "resident": false }, "pick": { "by": "trait.social", "order": "max" } }
+      },
+      "narration": [
+        "{a} posts a story from the front yard with the house number on the mailbox in full view and a caption that reads like an open invitation. {h} sees it at the same time as a few hundred other people."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "pull up. you know where", "tags": ["party"] }],
+      "chat": [
+        { "thread": "house", "from": "h", "text": "who posted the address. take it down right now. i'm not hosting the entire fucking campus" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "h", "tension": 6 },
+        { "op": "world", "houseHeat": 12, "partyEnergy": 5, "drama": 2, "campusRep": 1 }
+      ]
+    },
+    {
+      "id": "hp_posted_crowd",
+      "phase": ["peak"],
+      "weight": 6,
+      "tags": ["drama", "host"],
+      "_note": "The party planner sets a flag for every term of the plan (posted, invite_only, plus_ones, neighbors_warned, owner_wary, extra_pool, extra_firepit, extra_movie_room, extra_beer_pong, extra_dj). The beats from here to hp_extra_dj are what each one looks like in the room, so a plan the player made shows up in the night. Unplanned nights never set these flags.",
+      "when": { "flags": ["posted"] },
+      "roles": { "a": { "where": { "resident": false, "trait": { "social": [50, 100] } } } },
+      "narration": [
+        "The invite went up where anybody could see it, and anybody has shown up: there are a dozen people in the kitchen that nobody here can put a name to. {a} is running a census and coming up short."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "who are these people. i've asked four of them and every single one said 'a friend of a friend'" }],
+      "effects": [{ "op": "world", "houseHeat": 4, "partyEnergy": 5, "mess": 3 }]
+    },
+    {
+      "id": "hp_owner_wary_watch",
+      "phase": ["pregame", "peak"],
+      "weight": 8,
+      "tags": ["host"],
+      "_note": "A wary yes is on one condition, and the engine keeps it: with the flag owner_wary, the first Event.KelseyHouseWarning of the night shuts the party down once its scene has played.",
+      "when": { "flags": ["owner_wary"] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} said yes to tonight on one condition and has not forgotten it. Every time the music climbs, {h} looks at the front window, then at you."
+      ],
+      "chat": [{ "thread": "event", "from": "h", "text": "reminder for everybody. one knock from next door and this is over. i'm not kidding and i'm not negotiating" }],
+      "effects": [{ "op": "world", "houseHeat": -3 }]
+    },
+    {
+      "id": "hp_extra_pool",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["hype", "pool"],
+      "when": { "flags": ["extra_pool"] },
+      "roles": { "a": { "where": { "trait": { "reckless": [50, 100] } } }, "b": {} },
+      "narration": [
+        "The pool was on the plan, so for once there are towels stacked on the lanai and floats already blown up. {a} is in the water before the second song, holding a drink above the surface like a waiter.",
+        "Pool night, on purpose this time. {a} cannonballs off the deep end and soaks {b}, who was standing ten feet back and had said 'don't' out loud, twice."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} owes me a phone. it was in my pocket. i said don't. i said it twice" }],
+      "effects": [{ "op": "world", "partyEnergy": 4, "mess": 3 }, { "op": "pair", "a": "a", "b": "b", "tension": 2 }]
+    },
+    {
+      "id": "hp_extra_firepit",
+      "phase": ["late", "last_call"],
+      "weight": 6,
+      "tags": ["wholesome", "firepit"],
+      "when": { "flags": ["extra_firepit"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The firepit is lit, which was on the plan and is the best decision anybody made today. {a} has taken over the poker and will not hand it to a living soul. {b} keeps feeding the fire paper plates anyway.",
+        "Half the party has ended up around the firepit with the backyard dark behind them. {a} is telling a story that needs both hands, and {b} is holding {a's} drink for it without being asked."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} is gatekeeping a fire. a FIRE. come out back and witness this" }],
+      "effects": [{ "op": "world", "drama": -2, "partyEnergy": 2, "mess": 1 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "hp_extra_movie_room",
+      "phase": ["peak", "late"],
+      "weight": 5,
+      "tags": ["wholesome", "movie_room"],
+      "when": { "flags": ["extra_movie_room"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The projector upstairs is running, like the invite promised. {a} put something on with subtitles, and now four people who came up for a minute are an hour deep and shushing anybody who opens the door.",
+        "The movie room has turned into the quiet car of the party. {a} has the good beanbag, {b} has the blanket, and neither of them is coming back downstairs."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "movie room is full. if you come up here talking i will end you" }],
+      "effects": [{ "op": "world", "drama": -2, "partyEnergy": -2 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "hp_extra_beer_pong",
+      "phase": ["pregame", "peak"],
+      "weight": 5,
+      "tags": ["hype", "garage"],
+      "when": { "flags": ["extra_beer_pong"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The garage table was on the invite, so there is a list taped to the wall and a line to get on it. {a} and {b} have held the table for three games and have started giving their throws names."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "table's ours. three and oh. come get your ass handed to you" }],
+      "effects": [{ "op": "world", "partyEnergy": 4, "mess": 2 }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "hp_extra_dj",
+      "phase": ["peak"],
+      "weight": 5,
+      "tags": ["hype", "music"],
+      "when": { "flags": ["extra_dj"] },
+      "roles": { "a": { "where": { "trait": { "social": [50, 100] } } } },
+      "narration": [
+        "There is an actual DJ setup in the living room tonight, laptop stand and all, and {a} has decided that standing next to it counts as helping. Every third song {a} leans in with a request. It is the same request."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "play it. you know the one. i'm going to keep asking until it happens" }],
+      "effects": [{ "op": "world", "partyEnergy": 5, "houseHeat": 2 }]
+    },
+    {
+      "id": "hp_bathroom_line",
+      "phase": ["peak"],
+      "weight": 4.5,
+      "tags": ["drama"],
+      "roles": { "a": {}, "b": { "pick": { "by": "tension:a", "order": "max" } } },
+      "narration": [
+        "The line for the downstairs bathroom is six deep and has developed its own politics. {a} cuts it, claiming an emergency. {b} has been waiting for two songs and does not believe in the emergency.",
+        "{b} has been in the downstairs bathroom for twenty minutes. {a}, at the front of the line, has started knocking in a rhythm. It is not a friendly rhythm."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 6 }, { "op": "world", "drama": 1, "houseHeat": 2 }]
+    },
+    {
+      "id": "hp_bedroom_door",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama"],
+      "roles": { "r": { "who": "resident" }, "g": { "where": { "noProp": "ride", "resident": false }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{r} goes upstairs for a phone charger and finds {g} asleep on {r's} bed, shoes on, holding a slice. A closed bedroom door is the one border this house has.",
+        "{g} went 'looking for the bathroom' and found {r's} room instead, and then {r's} guitar. {r} hears it from the bottom of the stairs."
+      ],
+      "chat": [{ "thread": "house", "from": "r", "text": "a closed bedroom door is closed. i'm putting up a sign. i shouldn't need a damn sign" }],
+      "effects": [{ "op": "pair", "a": "r", "b": "g", "tension": 6 }, { "op": "world", "drama": 1, "mess": 4 }]
+    },
+    {
+      "id": "hp_smoke_inside",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["drama", "host", "living_room"],
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": { "where": { "resident": false, "trait": { "reckless": [50, 100] } } } },
+      "narration": [
+        "{a} lights up in the living room, right under the smoke detector, like someone who has never met {h}. There is exactly one rule about smoking in this house, and the rule is the garage.",
+        "{h} smells it from the kitchen and follows it to the couch, where {a} is exhaling toward a window that is not open. {h} points at the garage door without a word."
+      ],
+      "chat": [
+        { "thread": "event", "from": "h", "text": "weed is garage or outside. not the couch. not 'near' a window. the garage. where the weed lives" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "h", "tension": 5 }, { "op": "world", "houseHeat": 4, "drama": 1 }]
+    },
+    {
+      "id": "hp_old_argument",
+      "phase": ["late", "last_call"],
+      "weight": 6,
+      "tags": ["drama", "late"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [0, 64] }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "It is late enough that {a} and {b} have found their way back to the oldest argument they have: who still owes whom for the cabin weekend. Neither of them has the receipts. Both of them have the numbers memorized."
+      ],
+      "choice": {
+        "prompt": "{a} turns to you. 'You were there. Tell {b} I paid for the gas.'",
+        "options": [
+          {
+            "id": "side",
+            "label": "Say you remember {a} paying",
+            "tone": "loyal",
+            "narration": "You say you remember {a} at the pump. {b} asks whose side you are on. You have, apparently, just answered that.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 5 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 4 }
+            ]
+          },
+          {
+            "id": "math",
+            "label": "Do the math on a pizza box",
+            "tone": "responsible",
+            "narration": "You do the math on the lid of a pizza box. It turns out they owe each other the same eleven dollars. Neither of them is happy to be even.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "amnesia",
+            "label": "Say you remember nothing about that weekend, on purpose",
+            "tone": "deflect",
+            "narration": "You say you remember nothing about that weekend, by design. It gets a laugh out of both of them, which was the point.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }]
+          },
+          {
+            "id": "table",
+            "label": "Tell them to settle it at the pong table",
+            "tone": "chaotic",
+            "narration": "You tell them to settle it at the table: loser pays. It goes to overtime, twice, and the whole garage picks a side.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }, { "op": "world", "partyEnergy": 6, "houseHeat": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_left_out",
+      "phase": ["late"],
+      "weight": 6,
+      "tags": ["drama", "late"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "energy": [0, 70] }, "pick": { "by": "trust:p", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} is scrolling through stories on the couch and stops on one: {b}, at the springs last weekend, with half the people in this room. {a} was not asked. {a} holds the phone up so you can see it, and says nothing."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "sad" }, { "op": "world", "drama": 1 }],
+      "choice": {
+        "prompt": "{a} is waiting to see what your face does.",
+        "options": [
+          {
+            "id": "truth",
+            "label": "Say it was last minute, and it was a miss",
+            "tone": "honest",
+            "narration": "You say it was thrown together in an hour and that somebody should have texted, you included. {a} nods slowly. It is not fixed, but it is not a secret anymore, which was most of what was wrong with it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+          },
+          {
+            "id": "next",
+            "label": "Plan the next one right now, with {a} in it",
+            "tone": "kind",
+            "narration": "You open your calendar and do not let {a} off the couch until there is a date with {a's} name on it. {b} gets volunteered to bring the cooler.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "pair", "a": "a", "b": "b", "tension": -2 },
+              { "op": "char", "who": "a", "mood": "happy" }
+            ]
+          },
+          {
+            "id": "downplay",
+            "label": "Say it was not even that fun",
+            "tone": "deflect",
+            "narration": "You say it was not even that fun. {a} has seen the photos. It was that fun.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": -3 }, { "op": "pair", "a": "a", "b": "b", "tension": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_dog_boxes",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3,
+      "tags": ["pet", "chaos"],
+      "cooldownDays": 14,
+      "_note": "A beat with ripple is never drawn: it only answers that event. A night's own answer is tried before the ripple packs, and the cooldown here gives the scenes in ripples_core their turn.",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "The stack of empty pizza boxes by the garage door was a problem for tomorrow. {pet} has made it a problem for right now, and is carrying the biggest one through the living room like a trophy, shedding crusts. {a} is laughing too hard to help.",
+        "Somebody stacked the pizza boxes by the garage door, and {pet} took that as an invitation. The biggest one is now doing laps of the living room, raining crusts on everybody's shoes. {a} is no fucking help at all, wheezing against the wall.",
+        "{pet} has found the pizza boxes. Not a box. The boxes. One is already in three pieces, and the biggest is being paraded through the living room like a kill. {a} has a phone out and is crying laughing instead of doing one useful thing."
+      ],
+      "effects": [
+        { "op": "world", "mess": 7 },
+        { "op": "moment", "caption": "{pet} parading a pizza box through the living room", "about": ["pet"], "risk": "hype" }
+      ],
+      "choice": {
+        "prompt": "{pet} trots past you with the box. Three people are filming.",
+        "options": [
+          {
+            "id": "clean",
+            "label": "Get a trash bag and get ahead of it",
+            "tone": "responsible",
+            "narration": "You follow {pet} with a trash bag like the crew behind a parade. By the time the box is in pieces, the pieces are in the bag.",
+            "effects": [{ "op": "world", "mess": -10 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "yard",
+            "label": "Open the back door and make it a yard problem",
+            "tone": "chaotic",
+            "narration": "You open the back door, and {pet} takes the box, the crusts and about a third of the party out into the yard. It is a better party out there now. It is also a louder one.",
+            "effects": [{ "op": "world", "partyEnergy": 6, "houseHeat": 5, "mess": 3 }]
+          },
+          {
+            "id": "trade",
+            "label": "Trade {pet} the tennis ball for it",
+            "tone": "kind",
+            "narration": "You hold up the tennis ball. {pet} drops the box mid-stride, like it never mattered, and sits. {a} applauds.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "mess": -4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_noise_text",
+      "phase": ["peak", "late"],
+      "weight": 9,
+      "tags": ["drama", "host", "noise"],
+      "_note": "Step one of the noise complaint. It sets a flag and queues the knock three beats on. The knock checks the flags, so a party that turned it down never gets one.",
+      "when": { "notFlags": ["noise_warned"], "clock": [1350, 2400] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} holds up a phone across the living room. Next door has texted: three words, no punctuation, and then a period on its own line.",
+        "{h} reads something on a phone, breathes out slowly through the nose, and looks around for whoever is closest to the volume. Next door is awake."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "next door just texted me. that's strike one. somebody turn that shit down before there's a strike two"
+        }
+      ],
+      "effects": [
+        { "op": "flag", "set": "noise_warned" },
+        { "op": "world", "houseHeat": 12, "drama": 1 },
+        { "op": "queue", "beat": "hp_noise_knock", "in": 3 }
+      ],
+      "choice": {
+        "prompt": "The person closest to the volume is you.",
+        "options": [
+          {
+            "id": "down",
+            "label": "Turn it down",
+            "tone": "responsible",
+            "narration": "You bring it down to where people can hear each other. There is a groan from the kitchen, and a nod from {h} that you will be able to spend later.",
+            "effects": [
+              { "op": "flag", "set": "quieted" },
+              { "op": "world", "houseHeat": -8, "partyEnergy": -6 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 5 }
+            ]
+          },
+          {
+            "id": "door",
+            "label": "Shut the lanai door and move it inside",
+            "tone": "chill",
+            "narration": "You close the lanai door, drag the speaker in off the patio and call it a compromise. {h} decides to accept that.",
+            "effects": [{ "op": "world", "houseHeat": -4, "partyEnergy": -2 }, { "op": "pair", "a": "p", "b": "h", "trust": 2 }]
+          },
+          {
+            "id": "one_more",
+            "label": "One more song at this volume",
+            "tone": "chaotic",
+            "narration": "You hold up one finger: one more. It is a long song. {h} watches you for the entire length of it.",
+            "effects": [{ "op": "world", "houseHeat": 12, "partyEnergy": 6 }, { "op": "pair", "a": "p", "b": "h", "tension": 6 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_noise_knock",
+      "weight": 1,
+      "tags": ["drama", "host", "noise"],
+      "after": "hp_noise_text",
+      "_note": "Step two. A queued beat ignores phase, weight and max, but its when must still hold: the flag quieted drops it, and the flag knocked stops it from ever playing twice.",
+      "when": { "flags": ["noise_warned"], "notFlags": ["quieted", "knocked"] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "There is a knock at the front door that is not a party knock. Three, evenly spaced. Through the glass: next door, in slippers, arms crossed. {h} goes very still."
+      ],
+      "effects": [{ "op": "flag", "set": "knocked" }, { "op": "world", "houseHeat": 10, "partyEnergy": -5, "drama": 2 }],
+      "choice": {
+        "prompt": "{h} looks at you. 'Come with me. You look the most sober.'",
+        "options": [
+          {
+            "id": "apologize",
+            "label": "Go to the door with {h} and apologize",
+            "tone": "responsible",
+            "narration": "The two of you stand on the porch and take it. You promise the music is off the patio by one. The slippers go home, and {h} lets out a breath held since the first text.",
+            "effects": [
+              { "op": "flag", "set": "quieted" },
+              { "op": "world", "houseHeat": -12, "partyEnergy": -4 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 7 }
+            ]
+          },
+          {
+            "id": "plate",
+            "label": "Bring a plate of wings as a peace offering",
+            "tone": "kind",
+            "narration": "You show up at the door behind {h} with a paper plate of wings and a cold seltzer. Next door does not smile. Next door does take the plate.",
+            "effects": [
+              { "op": "flag", "set": "quieted" },
+              { "op": "world", "houseHeat": -8, "campusRep": 1 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 4 }
+            ]
+          },
+          {
+            "id": "hide",
+            "label": "Kill the lights and pretend nobody is home",
+            "tone": "chaotic",
+            "narration": "You hit the lights and the whole party drops to the floor, giggling, with the bass still shaking the windows. It fools nobody. The knocking stops, which is worse.",
+            "effects": [
+              { "op": "world", "houseHeat": 15, "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "h", "tension": 6 },
+              { "op": "queue", "beat": "hp_noise_cruiser", "in": 2 },
+              {
+                "op": "memory",
+                "text": "the whole party hid on the floor from the neighbor with the music still going",
+                "who": ["p", "h"],
+                "tags": ["legend", "funny"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_noise_cruiser",
+      "weight": 1,
+      "tags": ["drama", "noise"],
+      "after": "hp_noise_knock",
+      "_note": "Step three, queued only when the knock was ignored. The heat it adds is what tips the night into Event.KelseyHouseWarning, and past 85 into a shutdown.",
+      "when": { "flags": ["knocked"], "notFlags": ["quieted", "cruiser"] },
+      "roles": { "a": {} },
+      "narration": [
+        "A patrol car comes down the street at walking speed with the window down. Everyone in the driveway remembers something they need inside. {a} carries the speaker in like a sleeping child."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "cop car just did a slow lap of the street. everybody inside, garage door down, and whoever's holding the joint, put it out. now"
+        }
+      ],
+      "effects": [{ "op": "flag", "set": "cruiser" }, { "op": "world", "houseHeat": 20, "partyEnergy": -10, "drama": 3 }]
+    },
+    {
+      "id": "hp_movie_room_door",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["romance", "rumor", "movie_room", "late"],
+      "_note": "canRomance: true is the guard on every pairing: not family, not a protected couple, neither dating someone else. What happens behind the door stays there; the chat only speculates.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"] }],
+          "pick": { "by": "attraction:a", "order": "max" }
+        },
+        "w": {}
+      },
+      "narration": [
+        "{w} goes upstairs looking for a bathroom without a line and comes back down with news: the movie room door is shut, the projector is off, and {a} and {b} are both unaccounted for."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "don't say anything but the movie room door is closed and i know exactly who's missing",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "i saw nothing, you saw nothing",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "w", "trust": 2 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "correct. nothing. (it's been an hour)" }]
+            },
+            {
+              "id": "who",
+              "label": "who. tell me right now",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "{a} and {b}. you did not hear it from me" }]
+            },
+            {
+              "id": "live",
+              "label": "good for them. somebody in this house should be getting some",
+              "tone": "kind",
+              "then": [{ "thread": "dm:w", "from": "w", "text": "you're no fun. you're right. but you're no fun" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} were shut in the movie room for an hour with the projector off",
+          "about": ["a", "b"],
+          "valence": 0.1,
+          "juicy": 3,
+          "witnesses": ["w"]
+        },
+        { "op": "memory", "text": "{a} and {b} disappeared into the movie room for an hour with the projector off", "who": ["a", "b"], "tags": ["romance", "hookup"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "hp_movie_room_defectors",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["wholesome", "movie_room", "late"],
+      "roles": { "a": { "where": { "energy": [0, 55] } }, "b": { "where": { "energy": [0, 55] } } },
+      "narration": [
+        "{a} and {b} have defected to the movie room upstairs, where the projector is playing a nature documentary on mute. Neither of them is watching it. Neither of them is leaving.",
+        "Upstairs, {a} and {b} are flat on the movie room couch under the one good blanket, watching the projector's screensaver like it has a plot."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "char", "who": "a", "energy": 8 },
+        { "op": "char", "who": "b", "energy": 8 }
+      ]
+    },
+    {
+      "id": "hp_movie_room_screening",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["funny", "movie_room", "late"],
+      "roles": { "f": { "where": { "tag": "film_buff" } }, "b": { "where": { "energy": [0, 60] } } },
+      "narration": [
+        "{f} has put on something with subtitles in the movie room and keeps pausing it to explain the lighting. {b} only came up here to lie down."
+      ],
+      "chat": [{ "thread": "event", "from": "f", "text": "movie room. i'm showing the director's cut. attendance is not optional" }],
+      "effects": [{ "op": "pair", "a": "f", "b": "b", "trust": 2 }, { "op": "char", "who": "b", "energy": 6 }]
+    },
+    {
+      "id": "hp_island_confessional",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["wholesome", "kitchen", "late"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "trust": [45, 100] }] } },
+      "narration": [
+        "{a} and {b} have been leaning on the kitchen island for forty minutes, having the kind of conversation that only happens next to a sink at one in the morning.",
+        "{a} and {b} are sitting on the kitchen floor with their backs against the dishwasher, sharing a sleeve of crackers and solving each other's lives."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 7 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} talked on the kitchen floor until the crackers ran out",
+          "who": ["a", "b"],
+          "tags": ["warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hp_firepit_coals",
+      "phase": ["late", "last_call"],
+      "weight": 4,
+      "tags": ["wholesome", "firepit", "late"],
+      "after": "hp_firepit",
+      "_note": "after: this beat can only be drawn once hp_firepit has happened tonight.",
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The firepit has burned down to coals and the loud half of the party has gone inside. {a} is still out here, feet up on the bricks, and nods at the chair next to you."
+      ],
+      "choice": {
+        "prompt": "It is quiet enough to hear the frogs in the retention pond.",
+        "options": [
+          {
+            "id": "sit",
+            "label": "Sit down and stay a while",
+            "tone": "kind",
+            "narration": "You sit. Neither of you says much. It is the best ten minutes of the night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 8 }, { "op": "char", "who": "p", "energy": 8 }]
+          },
+          {
+            "id": "marshmallows",
+            "label": "Come back with marshmallows and a wire hanger",
+            "tone": "chaotic",
+            "narration": "You come back with a bag of marshmallows and two wire hangers. The coals are perfect. {a} sets one on fire immediately and eats it anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "world", "mess": 2, "partyEnergy": 3 }]
+          },
+          {
+            "id": "recruit",
+            "label": "Recruit {a} for a game in the garage",
+            "tone": "hype",
+            "narration": "You tell {a} there is a game starting in the garage and they are on your team. {a} groans, gets up, and is glad about it within five minutes.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_feet_in_the_pool",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["wholesome", "pool_deck", "late"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "energy": [0, 55] }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} is sitting alone on the edge of the pool deck with both feet in the water, phone face down on the concrete. That is not like {a}."
+      ],
+      "choice": {
+        "prompt": "Nobody else has noticed.",
+        "options": [
+          {
+            "id": "sit",
+            "label": "Sit down next to {a}",
+            "tone": "kind",
+            "narration": "You sit down and put your feet in too. It takes a minute, and then {a} tells you what is going on. It is not a party conversation. You are glad you sat down.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 10 },
+              { "op": "char", "who": "a", "mood": "chill" },
+              {
+                "op": "memory",
+                "text": "you sat with {a} on the pool deck when {a} needed somebody",
+                "who": ["p", "a"],
+                "tags": ["warm"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Leave a cold water and keep walking",
+            "tone": "chill",
+            "narration": "You set a cold water down beside {a}, squeeze a shoulder, and keep walking. {a} drinks it. Sometimes that is the whole job.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "drag",
+            "label": "Haul {a} back into the party",
+            "tone": "hype",
+            "narration": "You haul {a} up by both hands and into the living room. It takes two songs, but it works.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "a", "mood": "happy" },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_water_round",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["wholesome", "late"],
+      "roles": { "a": { "pick": { "by": "trait.loyalty", "order": "max" } }, "b": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} comes around with a stack of cups and the kitchen tap, making everybody finish a full water before their next anything. {b} gets two.",
+        "{a} has taken the job of hydration officer and is not accepting excuses. {b} tries 'beer is mostly water.' {a} hands over the cup anyway."
+      ],
+      "effects": [{ "op": "char", "who": "b", "drunk": -12 }, { "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "hp_cup_tower",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["funny", "living_room", "late"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "where": { "trait": { "petty": [40, 100] } } } },
+      "narration": [
+        "{a} has fallen asleep sitting up on the couch with a slice still in one hand. {b} is building a tower of solo cups on {a's} head and is already four stories up."
+      ],
+      "choice": {
+        "prompt": "{b} holds a cup out to you without a word.",
+        "options": [
+          {
+            "id": "add",
+            "label": "Add the fifth story",
+            "tone": "chaotic",
+            "narration": "You place the fifth story. It holds. {b} gets the photo half a second before the whole thing comes down and {a} wakes up swinging at nothing.",
+            "effects": [
+              { "op": "moment", "caption": "{a} asleep under a five story cup tower", "about": ["a"], "risk": "embarrassing" },
+              {
+                "op": "memory",
+                "text": "{a} fell asleep on the couch and woke up under a tower of cups",
+                "who": ["a"],
+                "tags": ["embarrassing", "funny"],
+                "weight": 2
+              },
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          },
+          {
+            "id": "blanket",
+            "label": "Take the cups down and find a blanket",
+            "tone": "kind",
+            "narration": "You take the cups down, slide the slice out of {a's} hand and put a blanket over them. {b} calls you a narc. {a} will never know.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "tension": 2 }, { "op": "char", "who": "a", "energy": 10 }]
+          },
+          {
+            "id": "wake",
+            "label": "Wake {a} up, gently",
+            "tone": "responsible",
+            "narration": "You wake {a} with a hand on the shoulder and point at a glass of water. {a} thanks you, drinks it, and takes the slice along to the next room.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "drunk": -8 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_next_stop",
+      "phase": ["late", "last_call"],
+      "weight": 3,
+      "tags": ["funny", "ride", "late"],
+      "_note": "tagsAny matches anyone with at least one of the tags.",
+      "roles": { "r": { "where": { "tagsAny": ["raver", "always_out"], "resident": false } }, "b": {} },
+      "narration": [
+        "{r} checks the time, announces that the warehouse thing is only now getting good, and orders a ride. {r} spends the four minute wait trying to recruit {b}, who is wavering."
+      ],
+      "chat": [{ "thread": "event", "from": "r", "text": "ride's here in 4. warehouse goes till sunrise. sleep when you're dead, cowards" }],
+      "effects": [{ "op": "leave", "who": "r" }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "hp_resident_bed",
+      "phase": ["late", "last_call"],
+      "weight": 2,
+      "tags": ["funny", "late"],
+      "_note": "not keeps the host and the owner out of a role, so the people who speak for the house are still up when a later beat needs them.",
+      "roles": { "a": { "who": "resident", "where": { "not": ["host", "owner"], "energy": [0, 50] } } },
+      "narration": [
+        "{a} announces that they are going to bed and are not to be woken unless the house is on fire. The bedroom in question is about twenty feet from the speaker."
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "going to bed. if the bass comes through my wall one more fucking time i'm unplugging the router" }
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "hp_irish_goodbye",
+      "phase": ["late", "last_call"],
+      "weight": 2,
+      "tags": ["funny", "ride", "late"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": ["{a} is edging toward the front door with shoes in hand, saying goodbye to nobody. You are the only one who has seen."],
+      "choice": {
+        "prompt": "{a} puts a finger to their lips. A rideshare is idling at the curb.",
+        "options": [
+          {
+            "id": "cover",
+            "label": "Look the other way",
+            "tone": "loyal",
+            "narration": "You nod and look the other way. An hour later, when somebody asks where {a} went, you say 'bathroom' with a straight face.",
+            "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "announce",
+            "label": "Announce it to the whole house",
+            "tone": "chaotic",
+            "narration": "You announce it to the entire living room. {a} has to hug every single person in the house and misses the ride. The second one costs double.",
+            "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "p", "b": "a", "tension": 3 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "walk",
+            "label": "Walk {a} out to the car",
+            "tone": "kind",
+            "narration": "You walk {a} out, check the plate against the phone, and get a promise of a text once the front door is locked behind them.",
+            "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_dog_slice",
+      "phase": ["late", "last_call"],
+      "weight": 2,
+      "tags": ["pet", "funny", "late"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} walks through the kitchen carrying an entire slice of pizza, crust out like a cigar, and not one person has the heart to do anything about it.",
+        "The pizza arrives. {a} opens the first box on the low coffee table, which is a decision {pet} has been hoping someone would make for years."
+      ],
+      "effects": [
+        { "op": "world", "mess": 6 },
+        {
+          "op": "memory",
+          "text": "{pet} walked off with a whole slice of pizza and nobody did a thing",
+          "who": ["pet"],
+          "tags": ["dog", "funny"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hp_pizza_math",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["funny", "late"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "where": { "trait": { "petty": [45, 100] } } } },
+      "narration": [
+        "{a} orders pizza for a number of people that stopped being accurate an hour ago, then goes around collecting. {b} claims to have had 'like one slice.' {b} had four.",
+        "{a} orders six pizzas with total authority and no memory of doing it. When they arrive, {b} asks who is paying, and the kitchen goes quiet."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "pizza's here. everybody owes me six dollars. {b} owes me twelve and knows why" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }, { "op": "world", "mess": 7, "partyEnergy": 4, "houseHeat": 2, "drama": 1 }]
+    },
+    {
+      "id": "hp_roof",
+      "phase": ["last_call", "garage_circle"],
+      "weight": 0.3,
+      "tags": ["late", "roof"],
+      "cooldownDays": 6,
+      "_note": "Rare on purpose: a low weight, a late clock and a cooldown. The two beats it queues only happen when the player goes along with it.",
+      "when": { "clock": [1530, 2400], "notFlags": ["shutdown"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "trait": { "reckless": [55, 100] } }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} finds you and says only, 'Come look.' Upstairs the hallway window is open, and past it the low roof over the garage runs flat and warm into the dark. Somebody is already out there, lying down."
+      ],
+      "choice": {
+        "prompt": "{a} is holding the window up for you.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb out",
+            "tone": "chaotic",
+            "narration": "You climb out. The shingles are still warm from the day. East Orlando is flat and orange in every direction, and straight up there are more stars than there should be this close to the airport.",
+            "effects": [
+              { "op": "flag", "set": "on_roof" },
+              { "op": "flag", "set": "roof_open" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 9 },
+              { "op": "world", "houseHeat": 3 },
+              { "op": "queue", "beat": "hp_roof_stars", "in": 1 },
+              { "op": "queue", "beat": "hp_roof_host", "in": 2 },
+              {
+                "op": "memory",
+                "text": "you climbed out onto the roof with {a} to look at the stars",
+                "who": ["p", "a"],
+                "tags": ["roof", "legend", "warm"],
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "id": "lookout",
+            "label": "Stay at the window and keep lookout",
+            "tone": "loyal",
+            "narration": "You stay at the window and watch the stairs. Every few minutes {a} passes your drink back in through the gap, like a toll.",
+            "effects": [
+              { "op": "flag", "set": "roof_open" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "queue", "beat": "hp_roof_host", "in": 2 }
+            ]
+          },
+          {
+            "id": "no",
+            "label": "Say the roof is a bad way to end a good night",
+            "tone": "responsible",
+            "narration": "You say that falling off a roof is a bad way to end a good night. {a} thinks about it and shuts the window. You both pretend not to hear somebody else open it later.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_roof_stars",
+      "weight": 1,
+      "tags": ["wholesome", "roof", "late"],
+      "after": "hp_roof",
+      "when": { "flags": ["on_roof"], "notFlags": ["roof_done"] },
+      "roles": { "p": { "who": "player" }, "a": {}, "b": {} },
+      "narration": [
+        "Up on the roof nobody talks for a while. Next to you, {a} points out a constellation and gets it wrong. {b} points out a satellite that turns out to be a plane on approach, which is still pretty good.",
+        "The roof holds five people lying flat with their heads together, and you are one of them. {b} asks if anyone else can feel the house humming through the shingles. {a} says that is the bass from the garage, and everybody decides it counts."
+      ],
+      "effects": [
+        { "op": "flag", "set": "roof_done" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 5 },
+        { "op": "pair", "a": "p", "b": "b", "trust": 4 },
+        { "op": "moment", "caption": "the roof at three in the morning, everybody looking up", "about": ["a", "b"], "risk": "wholesome" },
+        { "op": "world", "drama": -1 }
+      ]
+    },
+    {
+      "id": "hp_roof_host",
+      "weight": 1,
+      "tags": ["funny", "host", "roof"],
+      "after": "hp_roof",
+      "when": { "flags": ["roof_open"], "notFlags": ["roof_host"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "In the kitchen, {h} hears footsteps on the ceiling, looks up, looks at the drink in hand, and makes the choice to be a person who heard nothing."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "if anybody is on my roof i don't want to know. don't fall off my fucking roof. i want to keep not knowing until morning"
+        }
+      ],
+      "effects": [{ "op": "flag", "set": "roof_host" }, { "op": "world", "houseHeat": 3 }]
+    },
+    {
+      "id": "hp_sober_driver_roundup",
+      "phase": ["last_call"],
+      "weight": 8,
+      "tags": ["warm", "ride"],
+      "_note": "Text that names a prop is only cast on someone who has it: no sober driver was called tonight, no beat, and hp_rideshare_minivan covers the ride home.",
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "b": { "where": { "resident": false } }, "c": { "where": { "resident": false } } },
+      "narration": [
+        "{d}, {d.ride}, has been on seltzer since nine for exactly this moment, and is herding {b} and {c} toward the car like a field trip: shoes on, phones out, nobody rides in the trunk."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "car leaves in five. {b} and {c}, get your drunk asses in it or you live here now" }],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "d", "trust": 4 },
+        { "op": "pair", "a": "c", "b": "d", "trust": 4 },
+        { "op": "leave", "who": "b" },
+        { "op": "leave", "who": "c" },
+        { "op": "leave", "who": "d" }
+      ]
+    },
+    {
+      "id": "hp_rideshare_minivan",
+      "phase": ["last_call"],
+      "weight": 4,
+      "tags": ["funny", "ride"],
+      "roles": { "a": { "where": { "resident": false } }, "b": { "where": { "resident": false } } },
+      "narration": [
+        "{a} orders the rideshare with one eye closed. It is a minivan, it is four minutes away, and nobody here is driving, which everybody knew at nine o'clock.",
+        "{a} and {b} split a ride home and argue on the driveway about whose stop is first. The driver has heard this argument before and waits with the hazards on."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "ride is 4 min out. {b} get your shoes. no, not those, those are mine" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "leave", "who": "a" }, { "op": "leave", "who": "b" }]
+    },
+    {
+      "id": "hp_keys",
+      "phase": ["last_call"],
+      "weight": 7.5,
+      "tags": ["drama", "ride"],
+      "_note": "Ground rule 5: nobody drives after drinking or smoking. Every option here ends with the keys out of reach, and there is no option that lets it happen.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false, "drunk": [40, 100] }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": ["{a} is patting every pocket for car keys with a confidence that does not match the last four hours."],
+      "choice": {
+        "prompt": "The keys are on the kitchen island, about a foot from your hand.",
+        "options": [
+          {
+            "id": "ride",
+            "label": "Pocket the keys and order {a} a ride",
+            "tone": "responsible",
+            "narration": "You pocket the keys and have a ride ordered before the argument can start. {a} is annoyed for exactly as long as it takes the car to arrive.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "drama": 1 }, { "op": "leave", "who": "a" }]
+          },
+          {
+            "id": "couch",
+            "label": "Tell {a} the couch is already made up",
+            "tone": "kind",
+            "narration": "You tell {a} the couch is already made up, which is a lie you fix in ninety seconds with a blanket and a pillow. {a} is asleep before you find a phone charger.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "energy": 10 }]
+          },
+          {
+            "id": "split",
+            "label": "Split a ride and see {a} to the door",
+            "tone": "loyal",
+            "narration": "You split a ride, see {a} all the way to the door, and come back alone with the windows down. The keys stay in your pocket until tomorrow.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 7 }, { "op": "char", "who": "p", "energy": -8 }, { "op": "leave", "who": "a" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_cleanup_sweep",
+      "phase": ["last_call"],
+      "weight": 4,
+      "tags": ["warm", "cleanup"],
+      "roles": { "a": { "who": "resident", "pick": { "by": "trait.loyalty", "order": "max" } } },
+      "narration": [
+        "{a} walks the house with a trash bag, collecting cups like evidence. There are four on the pool deck that nobody will admit to, and one in the freezer.",
+        "{a} cannot go to bed with the kitchen island looking like that, and starts stacking. The sticky half of the counter gets one pass with a paper towel and a promise."
+      ],
+      "chat": [{ "thread": "house", "from": "a", "text": "i got the cups. i'm not touching whatever the fuck happened in the downstairs bathroom" }],
+      "effects": [{ "op": "world", "mess": -12 }, { "op": "char", "who": "a", "energy": -5 }]
+    },
+    {
+      "id": "hp_cleanup_island",
+      "phase": ["last_call"],
+      "weight": 4,
+      "tags": ["warm", "cleanup", "kitchen"],
+      "roles": { "p": { "who": "player" }, "a": { "who": "resident" } },
+      "narration": [
+        "The kitchen island is a crime scene: cups, lime wedges, a pizza box somebody drew on. {a} is standing in front of it with a roll of paper towels, looking at you."
+      ],
+      "choice": {
+        "prompt": "{a} tears off one sheet and holds it out.",
+        "options": [
+          {
+            "id": "now",
+            "label": "Take the paper towel",
+            "tone": "responsible",
+            "narration": "You take the sheet. Twenty minutes later the island is clean enough to regret things on tomorrow, and {a} owes you one.",
+            "effects": [{ "op": "world", "mess": -15 }, { "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "p", "energy": -8 }]
+          },
+          {
+            "id": "race",
+            "label": "Turn it into a race",
+            "tone": "hype",
+            "narration": "You put on one last song and make it a race: the island against the pool deck. Six people join in, because now it has a winner.",
+            "effects": [{ "op": "world", "mess": -12, "partyEnergy": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "tomorrow",
+            "label": "Say 'tomorrow' and mean it",
+            "tone": "deflect",
+            "narration": "You say 'tomorrow' with total sincerity. {a} writes it on the whiteboard on the fridge, with your name and a time.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_circle_opens",
+      "phase": ["garage_circle"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "This beat and hp_circle_after_shutdown set the flag circle. Every other circle beat asks for that flag, so the chairs always come out first.",
+      "when": { "notFlags": ["shutdown"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The camp chairs come out and the garage door comes down to half. {a} produces a lighter that has outlasted three owners, and {b} turns the playlist down until the box fan can be heard over it.",
+        "Somebody drags the cooler into the middle of the garage for a table. {a} and {b} set the chairs in a circle without discussing it, the way it has been done a hundred times."
+      ],
+      "effects": [
+        { "op": "flag", "set": "circle" },
+        { "op": "world", "partyEnergy": -4, "houseHeat": -3 },
+        { "op": "char", "who": "a", "mood": "chill" },
+        { "op": "char", "who": "b", "mood": "chill" },
+        { "op": "queue", "beat": "hp_circle_fifty_minutes", "in": 1 }
+      ]
+    },
+    {
+      "id": "hp_circle_after_shutdown",
+      "phase": ["garage_circle"],
+      "weight": 40,
+      "tags": ["host", "garage", "circle"],
+      "_note": "At houseHeat 85 the engine sets the flag shutdown and jumps to the last phase. This is what that looks like in this house.",
+      "when": { "flags": ["shutdown"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "The music is off and the overhead lights are on, and that is the party. {h} lets the survivors keep the garage on two conditions: door down, voices down."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "h",
+          "text": "party's over. garage only, door stays down, and if i hear one more thing from next door every single one of you is going the fuck home"
+        }
+      ],
+      "effects": [{ "op": "flag", "set": "circle" }, { "op": "world", "houseHeat": -10, "partyEnergy": -10 }]
+    },
+    {
+      "id": "hp_circle_pass",
+      "phase": ["garage_circle"],
+      "weight": 10,
+      "tags": ["garage", "circle"],
+      "_note": "end in an option is how the player goes home: the night stops after this beat and the outro plays.",
+      "when": { "flags": ["circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The joint comes around the circle. {a} holds it out to you without looking, still in the middle of a sentence.",
+        "The circle is on its second lap. {a}, on your left, takes a hit, holds it, and passes it your way with one eyebrow up."
+      ],
+      "choice": {
+        "prompt": "It is yours if you want it. Nobody here is keeping score.",
+        "options": [
+          {
+            "id": "hit",
+            "label": "Hit it",
+            "tone": "chill",
+            "narration": "You take the hit and pass it on. The box fan gets louder, the playlist gets better, and the camp chair turns out to be the most comfortable chair ever made.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8, "mood": "chill" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it along",
+            "tone": "responsible",
+            "narration": "You pass it along untouched. Nobody blinks. {a} goes straight back to the sentence.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "char", "who": "p", "energy": 3 }]
+          },
+          {
+            "id": "prove",
+            "label": "Hit it like you have something to prove",
+            "tone": "chaotic",
+            "narration": "You take a hit like someone with something to prove and cough for a solid minute. {a} pats your back and tells the circle you are fine. The circle is not convinced.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 14 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 3 },
+              {
+                "op": "memory",
+                "text": "you coughed for a full minute in the garage circle while {a} told everyone you were fine",
+                "who": ["p", "a"],
+                "tags": ["embarrassing", "funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "night",
+            "label": "Call it a night",
+            "tone": "responsible",
+            "narration": "You say goodnight to the circle, get a chorus of boos, and go to bed with the bass still coming faintly through the floor.",
+            "effects": [{ "op": "end" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_circle_honest",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "rel": [{ "with": "p", "trust": [50, 100] }], "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} waits until the circle is loud again, leans toward you, and says quietly that this year has been harder than anyone has been allowed to see.",
+        "Somewhere in the second hour of the circle, {a} stops joking and asks whether you ever feel like everybody else got handed a map."
+      ],
+      "choice": {
+        "prompt": "{a} is not looking at you. {a} is looking at the lighter.",
+        "options": [
+          {
+            "id": "listen",
+            "label": "Ask one question and listen",
+            "tone": "kind",
+            "narration": "You do not try to fix it. You ask one question and listen for a long time. When {a} finally looks up, something in the shoulders has come down.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 12 },
+              { "op": "char", "who": "a", "mood": "chill" },
+              {
+                "op": "memory",
+                "text": "you and {a} had a real talk in the garage at four in the morning",
+                "who": ["p", "a"],
+                "tags": ["warm"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "trade",
+            "label": "Tell {a} one of yours",
+            "tone": "honest",
+            "narration": "You tell {a} one of yours, the real one. For a minute it is two people in a garage being honest, and then somebody across the circle says something stupid and you both laugh too hard.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 14 }, { "op": "world", "drama": -1 }]
+          },
+          {
+            "id": "joke",
+            "label": "Make the joke",
+            "tone": "deflect",
+            "narration": "You make the joke. {a} laughs, and means it, and the moment passes. You will both remember that it was there.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "char", "who": "a", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_circle_theory",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} has a theory that the lovebugs are released every year by the car wash industry. {b} has a counter-theory involving the university. Neither theory will survive the morning.",
+        "{a} proposes, with total seriousness, that the afternoon thunderstorm runs on a timer and somebody has the remote. {b} asks follow-up questions for twenty minutes.",
+        "{a} wants to know why nobody has put a lazy river around the Reflecting Pond. By the time the circle is done with it, {b} has drawn up a budget."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "somebody write down what {a} just said. {a} is high as a kite and it's the smartest thing i've heard all year"
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "hp_circle_plans",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "a": {}, "b": {}, "c": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.chill", "order": "max" } } },
+      "narration": [
+        "By the third lap of the circle, {a} and {b} have planned a group trip to the Keys, a podcast and a taco truck. {c} is taking minutes on a phone at two percent battery.",
+        "{a} and {b} are going to start running every morning. Starting tomorrow. Six a.m. {c} has heard this plan in this garage before and says nothing, kindly."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "minutes from the garage: big plans, zero follow through. see everyone next week" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "hp_circle_fifty_minutes",
+      "phase": ["garage_circle"],
+      "weight": 0.1,
+      "tags": ["chaos", "garage", "circle"],
+      "cooldownDays": 5,
+      "_note": "A ripple effect raises an event by hand, and Event.SpontaneousRoadTrip is only ever raised that way. Its answer is the next beat. hp_circle_opens queues this beat right behind itself and the chance decides whether tonight is the night, so the idea comes up while the circle is still going; raised by the very last beat, the night would run one beat longer for the answer. The scene, with the choice, is in ripples_core.",
+      "when": { "flags": ["circle"], "chance": 0.16 },
+      "roles": { "r": { "where": { "trait": { "reckless": [55, 100] } } } },
+      "narration": [
+        "{r} looks up from a phone and says the most dangerous sentence in this garage: Cocoa Beach is fifty minutes down the 528 and the sun comes up in three hours."
+      ],
+      "effects": [{ "op": "ripple", "tag": "Event.SpontaneousRoadTrip" }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "hp_circle_story",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "recall": { "tags": ["legend", "embarrassing", "funny"], "minAgeDays": 1 },
+      "narration": [
+        "The circle gets around, the way it always does, to the time that {memory}. {a} says the new people have to hear it, and every chair turns toward you."
+      ],
+      "choice": {
+        "prompt": "You have the floor.",
+        "options": [
+          {
+            "id": "proper",
+            "label": "Tell it properly, with the voices",
+            "tone": "hype",
+            "narration": "You tell it properly, with the voices. The circle has heard it before and laughs in all the right places anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "helicopter",
+            "label": "Tell it wrong on purpose",
+            "tone": "chaotic",
+            "narration": "You tell it wrong on purpose and add a helicopter. {a} corrects you so loudly that the real story comes out better than it ever has.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 6 }]
+          },
+          {
+            "id": "hand_off",
+            "label": "Say {a} tells it better",
+            "tone": "deflect",
+            "narration": "You say {a} tells it better. {a} does not, but {a} tells it longer, and the circle settles in.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_circle_run_it_back",
+      "phase": ["garage_circle"],
+      "weight": 3,
+      "tags": ["hype", "garage", "circle"],
+      "_note": "An offer effect puts a scenario on the menu for the coming days whatever the calendar says, marked special. Here it is this same party again tomorrow. Whether the house does it again is asked of somebody who lives in it: playerIs resident.",
+      "when": { "flags": ["circle"], "playerIs": "resident" },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": ["{a} stretches, looks around the circle, and says what somebody always says at this hour: same time tomorrow."],
+      "choice": {
+        "prompt": "The circle looks at you, because you live here.",
+        "options": [
+          {
+            "id": "yes",
+            "label": "Run it back",
+            "tone": "hype",
+            "narration": "You say yes before the sensible part of you is awake enough to vote. {a} is already texting people.",
+            "chat": [{ "thread": "event", "from": "a", "text": "running it back tomorrow. same house. {p} said yes and i have witnesses" }],
+            "effects": [
+              { "op": "offer", "scenario": "house_party", "days": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "houseHeat": 3 }
+            ]
+          },
+          {
+            "id": "no",
+            "label": "The house needs a night off",
+            "tone": "responsible",
+            "narration": "You say the house needs one night off and so do you. There is a round of booing, and then relief from at least three chairs.",
+            "effects": [{ "op": "world", "houseHeat": -3 }]
+          },
+          {
+            "id": "later",
+            "label": "Ask me after noon",
+            "tone": "deflect",
+            "narration": "You tell {a} to ask again after noon and a breakfast sandwich. {a} sets an alarm with your name on it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp_circle_dog",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["pet", "wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} has finally given up on the tennis ball and is asleep across {a's} feet, which means {a} is not allowed to move until morning.",
+        "{pet} makes one slow lap of the circle, collects a scratch from every chair, then lies down on the cool concrete in the exact middle with a sigh like a person."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 4 }, { "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "hp_circle_headlights",
+      "phase": ["garage_circle"],
+      "weight": 3,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Headlights turn onto the street and the whole circle goes silent. {a} lowers the garage door another foot, as if that would help. The car keeps going, and everybody breathes."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "anxious" }]
+    },
+    {
+      "id": "hp_circle_birds",
+      "phase": ["garage_circle"],
+      "weight": 6,
+      "tags": ["wholesome", "garage", "circle", "late"],
+      "when": { "flags": ["circle"], "clock": [1700, 2400] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The birds start. Under the half-open garage door the driveway has gone from black to grey. {a} says 'oh no' very quietly, and {b} starts laughing and cannot stop."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "char", "who": "a", "energy": -10 }]
+    },
+    {
+      "id": "hp_circle_holding_court",
+      "phase": ["garage_circle"],
+      "weight": 5,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "s": { "where": { "tag": "stoner" } }, "b": {} },
+      "narration": [
+        "{s} is holding court from the good camp chair, the one with the cup holder, on why beer from the garage fridge tastes better than beer from the kitchen fridge. The argument has four parts and {b} is convinced by the second.",
+        "{s} has the lighter, the good chair and the floor, and is ranking every gas station snack within a mile of the house. The list is long, and {s} has reasons."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "s",
+          "text": "garage fridge beer hits different and i can prove it with science. i'm so fucking high. but also science"
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "s", "b": "b", "trust": 3 },
+        { "op": "char", "who": "s", "mood": "happy" },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "hp_circle_film_take",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "f": { "where": { "tag": "film_buff" } }, "b": { "pick": { "by": "trait.petty", "order": "max" } } },
+      "narration": [
+        "{f} picks this moment to explain why the sequel is the better film. Nobody asked. {b} argues anyway and loses twenty minutes that are never coming back.",
+        "{f} is describing a single tracking shot with both hands and a lot of sound effects. {b} has not seen the film and now never needs to."
+      ],
+      "chat": [{ "thread": "event", "from": "f", "text": "the sequel is better and every one of you cowards knows it" }],
+      "effects": [{ "op": "pair", "a": "f", "b": "b", "trust": 2, "tension": 2 }]
+    },
+    {
+      "id": "hp_circle_sky_reset",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "sage": { "where": { "tag": "hippie" } }, "b": {} },
+      "narration": [
+        "{sage} thinks the afternoon thunderstorm is the sky doing a hard reset, and that everybody would feel better if they stood out in one on purpose, barefoot. By the end of it half the circle is nodding.",
+        "{sage} gets the whole garage to be quiet for one full minute and just listen: the box fan, the frogs, the pool filter. {b} says it is the calmest minute of the semester, and means it."
+      ],
+      "effects": [{ "op": "world", "drama": -2 }, { "op": "pair", "a": "sage", "b": "b", "trust": 4 }, { "op": "char", "who": "b", "mood": "chill" }]
+    },
+    {
+      "id": "hp_circle_far_away",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "t": { "where": { "tag": "traveler" } }, "b": {} },
+      "narration": [
+        "{t} tells the one about the night bus that broke down in the mountains, twelve time zones from this garage, and the family who fed every passenger on it. The circle goes quiet in the good way.",
+        "{t} tells the story of sleeping on a ferry deck under more stars than there are here, with a stranger's dog on the sleeping bag. {b} asks how much the flight was. {t} says that is the wrong question."
+      ],
+      "effects": [{ "op": "pair", "a": "t", "b": "b", "trust": 4 }, { "op": "char", "who": "b", "mood": "chill" }, { "op": "world", "drama": -1 }]
+    },
+    {
+      "id": "hp_circle_one_sentence",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["funny", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "q": { "where": { "tag": "quiet" } }, "a": {}, "b": { "pick": { "by": "tension:a", "order": "max" } } },
+      "narration": [
+        "{a} and {b} have spent twenty minutes on whether a hot dog is a sandwich. {q}, who has not spoken since the chairs came out, says one sentence, and the argument is over.",
+        "{a} and {b} are deep into which of them would last longer in the Everglades. {q} looks up, says six words, and both of them concede."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{q} talks once an hour and it's a kill shot every time" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -4 },
+        { "op": "pair", "a": "q", "b": "a", "trust": 3 },
+        { "op": "pair", "a": "q", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "hp_circle_one_each",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "bond: true is a friendship written in the cast seed (friendLinks). The pair is found through the link and a tag, never by id.",
+      "when": { "flags": ["circle"] },
+      "roles": { "m": { "where": { "tag": "music_head" } }, "n": { "where": { "tag": "music_head" }, "rel": [{ "with": "m", "bond": true }] } },
+      "narration": [
+        "{m} and {n} have the aux between them like a chessboard: one song each, no skips, no repeats. Nobody else has touched it in an hour and nobody has complained.",
+        "{m} plays a track. {n} listens to all of it with eyes closed, says 'okay,' and answers with the one it sampled. This has been going on since the chairs came out."
+      ],
+      "chat": [{ "thread": "event", "from": "m", "text": "that transition was filthy" }, { "thread": "event", "from": "n", "text": "you're welcome" }],
+      "effects": [{ "op": "pair", "a": "m", "b": "n", "trust": 4 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "hp_circle_ten_words",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["romance", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "f": { "where": { "tag": "flirt", "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "f", "canRomance": true, "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{f} has said maybe ten words in the circle, and somehow all ten of them were to {b}, whose chair is now a lot closer than where it was set up.",
+        "{f} does not flirt so much as pay attention. {f} noticed an hour ago that {b} had no chair, and the two of them have been sharing one ever since."
+      ],
+      "effects": [{ "op": "pair", "a": "b", "b": "f", "attraction": 9 }, { "op": "pair", "a": "f", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "hp_beef_same_room",
+      "weight": 5,
+      "tags": ["drama", "grudge"],
+      "cooldownDays": 6,
+      "_note": "Two people with beef (tension 70, built up between nights by amb_still_salty) who both came anyway. status in rel finds them; no beef in the house, no beat.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": { "rel": [{ "with": "a", "status": ["beef"] }] }
+      },
+      "narration": [
+        "{a} walks into the kitchen, sees {b} at the island, and walks straight back out like the room is on fire. Everybody clocks it. {b} keeps talking, a little louder than before.",
+        "{a} and {b} are both here, which nobody thought through. The party has quietly split into two rooms, and people are doing math every time they need a drink.",
+        "{b} is telling a story in the living room. {a} is standing in the doorway with a face that says the story is wrong. It has been two songs and neither of them has blinked."
+      ],
+      "choice": {
+        "prompt": "{a} drifts over to you with a fresh drink and one question: you have heard both versions, so whose side are you on.",
+        "options": [
+          {
+            "id": "squash",
+            "label": "Tell {a} it is stupid and to squash it",
+            "tone": "honest",
+            "narration": "You say what everyone has been thinking: this is stupid, it has been stupid for a while, and it is making the group chat unreadable. {a} does not thank you. {a} does go and find {b}, though, and nobody throws a drink.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -12 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "side",
+            "label": "Say you are with {a}, obviously",
+            "tone": "loyal",
+            "narration": "You say you are with {a}, obviously. It gets back to {b} before the song is over.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 6 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 3 }
+            ]
+          },
+          {
+            "id": "chips",
+            "label": "Say you are on the side of whoever brought the good chips",
+            "tone": "deflect",
+            "narration": "You say you are on the side of whoever brought the good chips. {a} laughs for the first time tonight, and takes a handful.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

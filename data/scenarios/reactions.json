@@ -1,0 +1,2174 @@
+{
+  "_notes": [
+    "Rules for director.react(event). See server/DIRECTOR.md, react(event). Keys starting with \"_\" are notes for writers, not data.",
+    "Rating: adults, uncensored (ground rule 5). People swear when a drink lands on them. Still out: slurs, explicit sexual description, anything coercive, anything harder than weed, and anyone driving after drinking or smoking.",
+    "Text slots are {actor}, {target}, {bystander}, {venue} and {pet}, nothing else. No possessive slot forms: write {actor}'s.",
+    "dialogue is spoken by the target to the actor, so it says you. thought is the target's own, first person, short. bystander lines are said out loud by someone else in the room.",
+    "When the target is the pet, dialogue is a short description of what the dog does, wrapped in asterisks, and thought is the dog's.",
+    "Nobody is described by anything but a name, they, or you, and no line names a cast member: the host, the owner and the pet come in through {target} and {pet}.",
+    "Numbers on a disposition are small adjustments in the direction that disposition already leans. They are chosen so the order warm >= neutral >= cold holds whether an engine adds them to the base deltas or uses them in place of the base value.",
+    "Deltas stay small because the engine scales them by intensity and then clamps: base plus any disposition number stays within 4 for trust and loyalty, within 5 for drama, houseHeat, partyEnergy and mess, and within 1 for campusRep.",
+    "A rule's drunk is what doing it costs whoever did it (a hit in the circle, a shot from the round they poured): that is how drove_home knows who is not driving.",
+    "shared_secret means the actor let a secret of the target's get out. covered_for, defended and ditched name the person it was done to as the target. drove_home is the sober driver getting people home. made_shots is a round poured for everyone. joined_smoke_circle is the end-of-night circle in the garage. climbed_on_roof is stargazing, and the host has opinions about the roof.",
+    "freeTextKeywords feeds the crude read of free chat text. Entries are lowercase; single words are meant as whole words, longer entries as phrases. A question mark makes a message a question before any list is checked. Keep out anything that hides inside an everyday word or flips meaning in a plain sentence (ty, ily, ugh, rally, rage, tonight, send it, im in): the read is crude and may be done by substring."
+  ],
+  "freeTextKeywords": {
+    "positive": [
+      "love", "love you", "thanks", "thank you", "great", "awesome", "amazing", "perfect", "proud",
+      "happy", "glad", "appreciate", "congrats", "legend", "iconic", "obsessed", "goated", "clutch",
+      "the best", "so good", "good shit", "miss you", "you rock", "nice", "sweet", "🫶", "❤️", "🥹"
+    ],
+    "negative": [
+      "hate", "annoyed", "annoying", "worst", "terrible", "awful", "sucks", "boring", "gross",
+      "angry", "pissed", "upset", "stressed", "exhausted", "hungover", "rude", "lame", "nope",
+      "shitty", "bullshit", "wtf", "fml", "over it", "so done", "never again", "not cool",
+      "fuck this", "fuck that", "fuck off", "🙄", "😡", "👎"
+    ],
+    "hype": [
+      "lets go", "let's go", "lfg", "full send", "turn up", "shots", "pregame", "going out",
+      "downtown", "rager", "who's in", "whos in", "count me in", "i'm down", "im down", "so ready",
+      "party", "hype", "fuck yeah", "fuck yes", "hell yeah", "charge on", "🔥", "🎉", "🍻", "🪩"
+    ]
+  },
+  "events": {
+    "spilled_drink": {
+      "target": "explicit",
+      "deltas": { "trust": -2, "drama": 1, "partyEnergy": -1, "mess": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Oh, you absolute asshole. You're lucky I love you, and that this shirt was free.",
+            "Fuck, that's cold. No, it's fine. I was too dry anyway.",
+            "Shit happens. Mostly around you, but it happens. Go get me a new one."
+          ],
+          "thought": [
+            "I've done so much worse to {actor}. We're even.",
+            "Free shirt, free drink. Net fucking neutral."
+          ],
+          "mood": "amused",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Are you shitting me? That was a full drink.",
+            "Cool. Cool cool cool. Paper towels are in the kitchen, dumbass.",
+            "It's fine. It's sticky as shit, but it's fine."
+          ],
+          "thought": [
+            "Great. Now I smell like a bar floor all night.",
+            "Deep breath. It's a drink, not a crime."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Of fucking course it was you.",
+            "No, don't help. You've done enough. Seriously, back up.",
+            "Wow. Not even a sorry. Cool."
+          ],
+          "thought": [
+            "Didn't even look sorry.",
+            "That was a little too accurate to be an accident."
+          ],
+          "mood": "salty",
+          "trust": -2,
+          "drama": 2
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Party foul! It's fine, we forgive you, you clumsy fuck.",
+          "That was almost graceful. Almost.",
+          "Somebody get {target} a towel and get {actor} a sippy cup."
+        ],
+        "neutral": [
+          "And that's why we use the plastic cups.",
+          "Paper towels. Kitchen. Go.",
+          "I saw the whole thing and I'm staying the hell out of it."
+        ],
+        "cold": [
+          "Yeah, that tracks.",
+          "Every time. Every single goddamn time.",
+          "Somebody cut {actor} off and put them on water."
+        ]
+      },
+      "ripple": { "tag": "Event.KelseyHouseWarning", "when": { "world": { "houseHeat": [65, 100] } } },
+      "memory": "{actor} spilled a drink all over {target}"
+    },
+    "broke_item": {
+      "target": "host",
+      "deltas": { "trust": -3, "drama": 2, "houseHeat": 4, "partyEnergy": -2, "mess": 4 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "It's okay. It was a thing, not a person. Just fucking tell me before I step on the pieces next time.",
+            "Honestly? I hated that thing. You still owe me one.",
+            "Accidents happen. Mostly within ten feet of you, but they happen."
+          ],
+          "thought": [
+            "I really did hate that thing.",
+            "Not mad. Just adding it to the list."
+          ],
+          "mood": "tired",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "So that's broken now. Great. Fucking great. We'll talk tomorrow.",
+            "I had that for three years. Three.",
+            "Just find the broom. Please. Before I say something."
+          ],
+          "thought": [
+            "This is why the nice shit lives in my room.",
+            "There's a list. This is going on the list."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "You're replacing that. This week. Not kidding.",
+            "I'm not doing this right now. Go stand somewhere else.",
+            "Every time you're in this room, something ends up in the trash."
+          ],
+          "thought": [
+            "And people wonder why I get twitchy at parties.",
+            "One more thing and tonight is fucking over."
+          ],
+          "mood": "salty",
+          "drama": 3
+        }
+      },
+      "bystander": {
+        "warm": [
+          "It was like that when we got here. Right? Everybody? Right.",
+          "I'll get the broom. You get your story straight.",
+          "In your defense, that was a stupid place to keep something breakable."
+        ],
+        "neutral": [
+          "Nobody walk over there barefoot.",
+          "Well. I know that sound.",
+          "Not saying shit. Just getting the dustpan."
+        ],
+        "cold": [
+          "And that's {actor} done for the night, everybody.",
+          "Did you see {target}'s face just now? I'd start apologizing.",
+          "Somebody hide the rest of the glasses."
+        ]
+      },
+      "ripple": { "tag": "Event.KelseyHouseWarning", "when": { "world": { "houseHeat": [50, 100] } } },
+      "memory": "{actor} broke something at {venue}"
+    },
+    "cleaned_up": {
+      "target": "host",
+      "deltas": { "trust": 3, "loyalty": 1, "drama": -1, "houseHeat": -4, "mess": -5 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You did the counters too? I could cry. I won't, but holy shit, I could.",
+            "This is why you're my favorite. Don't tell the others.",
+            "You're invited to everything, forever. That's binding."
+          ],
+          "thought": [
+            "Somebody else noticed the mess. I'm not alone in this house.",
+            "Okay, that just fixed my whole night."
+          ],
+          "mood": "happy"
+        },
+        "neutral": {
+          "dialogue": [
+            "Oh shit, you cleaned. Thank you. Seriously.",
+            "I was dreading that kitchen. Thanks for getting it.",
+            "Wait, you took the trash out too? Okay. Respect."
+          ],
+          "thought": [
+            "Huh. Did not expect that from {actor}.",
+            "One less thing for hungover me to deal with."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Huh. Okay. Thanks.",
+            "You didn't have to do that. But thanks.",
+            "What do you want? ... Fine. Thank you."
+          ],
+          "thought": [
+            "Still annoyed. Slightly less annoyed.",
+            "Not making it a thing. But I noticed."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Look at {actor} go. Somebody got raised right.",
+          "Hand me a trash bag. I'm inspired, and a little drunk.",
+          "The house says thank you. The house also says wipe the island."
+        ],
+        "neutral": [
+          "Oh, we're cleaning? Now? I'm way too fucked up for this.",
+          "I'll hold the bag. That's my whole contribution.",
+          "Did not have this on my bingo card."
+        ],
+        "cold": [
+          "Who are we trying to impress?",
+          "Suspicious. Very suspicious.",
+          "Okay, what did {actor} break?"
+        ]
+      },
+      "memory": "{actor} cleaned up without being asked"
+    },
+    "aux_hijack": {
+      "target": "nearest",
+      "deltas": { "trust": -1, "drama": 2, "partyEnergy": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Bold. I'll allow it. You get one song, so don't fuck it up.",
+            "Okay, DJ. This better slap.",
+            "You know what, the last one was getting stale anyway."
+          ],
+          "thought": [
+            "If it's that one song again, I'm taking the aux back.",
+            "Honestly, I respect the confidence."
+          ],
+          "mood": "amused",
+          "trust": 1,
+          "partyEnergy": 3
+        },
+        "neutral": {
+          "dialogue": [
+            "I was in the middle of a song. A whole-ass song.",
+            "There's a queue. You know there's a fucking queue.",
+            "Who gave you aux privileges?"
+          ],
+          "thought": [
+            "It was about to hit the good part.",
+            "We have a system. Nobody respects the system."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Put it back. Now.",
+            "Of course you did. Skip it.",
+            "Nobody asked for this shit. Literally nobody."
+          ],
+          "thought": [
+            "Everything has to be about {actor} tonight, apparently.",
+            "I'm unplugging it the second nobody's looking."
+          ],
+          "mood": "salty",
+          "trust": -1,
+          "drama": 2,
+          "partyEnergy": -2
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Wait, no, leave it. This one goes hard.",
+          "An aux coup. I'm into it.",
+          "Finally, something I know the words to."
+        ],
+        "neutral": [
+          "Are we changing it? Mid-song? Unhinged.",
+          "The aux has changed hands, people.",
+          "For the record, I didn't hate the last one."
+        ],
+        "cold": [
+          "And the vibe is dead. Thanks, {actor}.",
+          "Who the hell let {actor} near the speaker?",
+          "Voting to revoke aux access. All in favor."
+        ]
+      },
+      "memory": "{actor} hijacked the aux at {venue}"
+    },
+    "noise_complaint": {
+      "target": "host",
+      "deltas": { "trust": -2, "drama": 2, "houseHeat": 5, "partyEnergy": -3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Hey. I just got a text from next door. Can we bring it down like twenty percent? For me.",
+            "I love you, but the neighbors fucking don't. Inside voices.",
+            "That's strike one from next door. Help me out here."
+          ],
+          "thought": [
+            "I don't want to be the villain tonight.",
+            "If {actor} keeps it down, we're fine. Probably."
+          ],
+          "mood": "anxious",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "The neighbors just texted. Again. Take it inside.",
+            "I can hear you from the driveway. So can the whole damn street.",
+            "One more complaint and I'm pulling the plug. I mean it."
+          ],
+          "thought": [
+            "I am one knock on the door away from ending this.",
+            "Why is it always after midnight."
+          ],
+          "mood": "anxious"
+        },
+        "cold": {
+          "dialogue": [
+            "That's a complaint. With my name on it. Thanks for that.",
+            "Either you get quieter or you get the fuck out.",
+            "I'm not eating a fine because you can't shut up."
+          ],
+          "thought": [
+            "I knew it would be {actor}.",
+            "This is the last time I say yes to a party."
+          ],
+          "mood": "annoyed",
+          "trust": -2,
+          "drama": 2
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Okay, okay. Everybody whisper-party.",
+          "Outside is closed, people. Inside.",
+          "We're fine. We're fine! Just, like, quieter."
+        ],
+        "neutral": [
+          "Was that the neighbors? Shit.",
+          "Somebody turn the bass down before we all get kicked out.",
+          "That's our cue to move it inside."
+        ],
+        "cold": [
+          "Nice going, {actor}.",
+          "And there it is.",
+          "If this gets shut down, I'm blaming exactly one person."
+        ]
+      },
+      "ripple": { "tag": "Event.KelseyHouseWarning", "when": { "world": { "houseHeat": [40, 100] } } },
+      "memory": "{actor} got a noise complaint called in on {venue}"
+    },
+    "covered_for": {
+      "target": "explicit",
+      "deltas": { "trust": 3, "loyalty": 2, "drama": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You didn't have to do that. I owe you one. A big one.",
+            "I heard what you said back there. Thank you. For real.",
+            "That's why you're the one I tell shit to."
+          ],
+          "thought": [
+            "{actor} just took one for me.",
+            "Not forgetting that."
+          ],
+          "mood": "happy"
+        },
+        "neutral": {
+          "dialogue": [
+            "Wait, you covered for me? Okay. I see you.",
+            "Didn't expect that. Thanks.",
+            "You're a way better liar than I thought. Thank you."
+          ],
+          "thought": [
+            "Didn't know {actor} had my back like that.",
+            "Noted. Filed under good people."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Why'd you do that? ... Thanks. I guess.",
+            "I didn't ask you to. But okay. Thank you.",
+            "Huh. Maybe I had you wrong."
+          ],
+          "thought": [
+            "What's the angle? Is there an angle?",
+            "That was decent. Annoyingly decent."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Smooth as hell. I almost believed it myself.",
+          "That's a real one right there.",
+          "{actor} with the save."
+        ],
+        "neutral": [
+          "I didn't see shit. Nobody saw shit.",
+          "Interesting story. Very detailed.",
+          "So we're all going with that version? Okay."
+        ],
+        "cold": [
+          "That was a lie and everybody knows it.",
+          "Convenient.",
+          "Must be nice, having {actor} on cleanup duty."
+        ]
+      },
+      "memory": "{actor} covered for {target}"
+    },
+    "snitched": {
+      "target": "explicit",
+      "deltas": { "trust": -3, "loyalty": -3, "drama": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You told them? I thought we were good.",
+            "I'm not even mad. I'm just... okay, I'm a little fucking mad.",
+            "Next time, come to me first. Please."
+          ],
+          "thought": [
+            "Didn't think it'd be {actor}.",
+            "That stung more than it should."
+          ],
+          "mood": "sad"
+        },
+        "neutral": {
+          "dialogue": [
+            "So you just said it. Out loud. To everyone.",
+            "Good to know where I stand.",
+            "I would've told them myself. Eventually."
+          ],
+          "thought": [
+            "Not telling {actor} shit for a while.",
+            "Lesson learned."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Yeah, that's about what I expected from you.",
+            "Wow. Fucking noted.",
+            "Don't worry. I'll remember this."
+          ],
+          "thought": [
+            "And now I know for sure.",
+            "We're done being polite."
+          ],
+          "mood": "salty"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Oof. I mean, it was going to come out eventually.",
+          "Maybe not in front of everyone next time?",
+          "I'm sure {actor} meant well. Mostly."
+        ],
+        "neutral": [
+          "Did that just happen?",
+          "I'm going to go refill my drink. Slowly.",
+          "Well, that's out there now."
+        ],
+        "cold": [
+          "Snitches get zero invites.",
+          "Remind me never to tell {actor} anything.",
+          "That's shady as fuck, {actor}."
+        ]
+      },
+      "memory": "{actor} told on {target}"
+    },
+    "flirted": {
+      "target": "explicit",
+      "_note": "Romantic, so it says so: needs.romance. Only the person named answers, and only someone ground rule 4 lets the actor flirt with (not family, not the pet, not half of a protected couple, nobody who is seeing someone else, either way round). Anyone else gives the otherwise answer: no flirty mood, no memory. With nobody to name, nothing happens at all.",
+      "needs": { "romance": true },
+      "otherwise": {
+        "dialogue": [
+          "Absolutely not. Nice try though.",
+          "Ha. No. Go drink some water.",
+          "We're not doing this. You know we're not doing this.",
+          "That's a no, and you knew it was a no before you opened your mouth."
+        ],
+        "thought": ["Not in this lifetime.", "{actor} has lost the plot tonight."],
+        "mood": "amused",
+        "drama": 1,
+        "bystander": [
+          "Oh, we are NOT doing that tonight.",
+          "{actor}. No. Come get a drink with me instead.",
+          "I'm going to pretend that didn't happen, for everybody's sake."
+        ]
+      },
+      "deltas": { "trust": 1, "drama": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "That line has never worked on anyone. Shit. It's kind of working.",
+            "You practiced that one in the mirror. I can tell. Keep going.",
+            "Say that again when I'm sober and see what happens."
+          ],
+          "thought": [
+            "Smooth. I'll give {actor} that.",
+            "Well, that's going in the group chat."
+          ],
+          "mood": "flirty",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Was that a line? Was that supposed to be a line?",
+            "Bold strategy. Let's see how it plays out.",
+            "I'm going to need you to try that again, but better."
+          ],
+          "thought": [
+            "Points for confidence.",
+            "Is {actor} like this with everyone?"
+          ],
+          "mood": "amused"
+        },
+        "cold": {
+          "dialogue": [
+            "Not tonight. Not ever, but especially not tonight.",
+            "Yeah, no. But thanks for playing.",
+            "Read the fucking room."
+          ],
+          "thought": [
+            "Absolutely not.",
+            "The audacity is almost impressive."
+          ],
+          "mood": "annoyed",
+          "trust": -1,
+          "drama": 1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "I'm pretending I didn't hear that. I heard every word.",
+          "Ten out of ten delivery. No notes.",
+          "Somebody's had exactly enough tequila to be brave."
+        ],
+        "neutral": [
+          "Are we watching this? I feel like we're watching this.",
+          "I've heard worse. Not much worse.",
+          "And I'm going to go stand over there."
+        ],
+        "cold": [
+          "Yikes.",
+          "That was hard to watch.",
+          "{actor}, respectfully, what the fuck was that."
+        ]
+      },
+      "memory": "{actor} tried a line on {target} at {venue}"
+    },
+    "compliment": {
+      "target": "explicit",
+      "deltas": { "trust": 2, "partyEnergy": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Stop it. Say it again, but stop it.",
+            "See, this is why you're my favorite.",
+            "I needed that today. Thank you. Now shut up before I get weird."
+          ],
+          "thought": [
+            "That made my whole night.",
+            "{actor} always knows what to say."
+          ],
+          "mood": "happy",
+          "trust": 2
+        },
+        "neutral": {
+          "dialogue": [
+            "Oh. Thank you. I'm going to be weird about that for an hour.",
+            "You think? Thanks. I tried something new.",
+            "I'll take it. Hell yeah."
+          ],
+          "thought": [
+            "Huh. That was nice.",
+            "People should say shit like that more."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Thanks. What do you want?",
+            "Okay. Noted.",
+            "Sure. Thanks."
+          ],
+          "thought": [
+            "What is {actor} after?",
+            "Nice try. Still nice, though."
+          ],
+          "mood": "chill",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Where's mine?",
+          "Okay, now do me.",
+          "It's true, though. Annoyingly true."
+        ],
+        "neutral": [
+          "That was sincere. Weird. I liked it.",
+          "We're being nice tonight? Okay.",
+          "Noted. Compliments are back."
+        ],
+        "cold": [
+          "Laying it on a little thick.",
+          "What is {actor} buttering {target} up for?",
+          "Somebody wants something."
+        ]
+      },
+      "memory": "{actor} said something really nice to {target}"
+    },
+    "insult": {
+      "target": "explicit",
+      "deltas": { "trust": -3, "drama": 3, "partyEnergy": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Okay, ow. Where the hell did that come from?",
+            "I'm going to assume you didn't mean that the way it sounded.",
+            "You get one of those. That was the one."
+          ],
+          "thought": [
+            "That wasn't like {actor}.",
+            "Did I do something?"
+          ],
+          "mood": "sad"
+        },
+        "neutral": {
+          "dialogue": [
+            "Wow. Okay. Fuck you too, I guess.",
+            "Was that supposed to be funny?",
+            "I'm walking away before I say something worse."
+          ],
+          "thought": [
+            "Rude as hell.",
+            "I'm keeping that one."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "There it is.",
+            "Say it again. Louder. Let everybody hear what an asshole you are.",
+            "And you wonder why we're not close."
+          ],
+          "thought": [
+            "Knew it.",
+            "Done being nice to {actor}."
+          ],
+          "mood": "salty"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Hey. Hey. Not like that.",
+          "That came out wrong. Right? Tell me it came out wrong.",
+          "Let's all take a lap."
+        ],
+        "neutral": [
+          "Oh. We're doing this.",
+          "I felt that from here.",
+          "Too far."
+        ],
+        "cold": [
+          "Out of line, {actor}.",
+          "Apologize or go home. Those are the options.",
+          "Not cool. At all."
+        ]
+      },
+      "memory": "{actor} said something harsh to {target}"
+    },
+    "apology": {
+      "target": "explicit",
+      "deltas": { "trust": 3, "loyalty": 1, "drama": -3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "We're good. We were always going to be good.",
+            "Thank you for saying it. Come here, idiot.",
+            "Already forgotten. Mostly. I'll bring it up once a year."
+          ],
+          "thought": [
+            "That's all I needed.",
+            "Took guts. Respect."
+          ],
+          "mood": "happy"
+        },
+        "neutral": {
+          "dialogue": [
+            "Okay. I appreciate that. Really.",
+            "Thanks for saying something. I wasn't sure you would.",
+            "We're fine. Just don't make it a habit."
+          ],
+          "thought": [
+            "Better late than never.",
+            "That helped more than I thought it would."
+          ],
+          "mood": "chill"
+        },
+        "cold": {
+          "dialogue": [
+            "Okay. I heard you.",
+            "It's a start.",
+            "I'm not there yet. But thanks for saying it."
+          ],
+          "thought": [
+            "Words are easy. We'll see.",
+            "Fine. That took something. I'll give {actor} that."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Look at us. Growth.",
+          "Aw. Okay, now hug it out, you two.",
+          "That was really mature. Who the hell are we?"
+        ],
+        "neutral": [
+          "Finally.",
+          "Good. Can we go back to getting drunk now?",
+          "That was overdue."
+        ],
+        "cold": [
+          "Took long enough.",
+          "Let's see if it sticks.",
+          "Sure. For now."
+        ]
+      },
+      "memory": "{actor} apologized to {target}"
+    },
+    "defended": {
+      "target": "explicit",
+      "deltas": { "trust": 3, "loyalty": 3, "drama": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You didn't have to jump in. I'm really glad you did.",
+            "I heard you had my back. Not forgetting that.",
+            "That's my person right there."
+          ],
+          "thought": [
+            "{actor} went to bat for me.",
+            "This is why {actor} is in my top three."
+          ],
+          "mood": "proud"
+        },
+        "neutral": {
+          "dialogue": [
+            "Wait, you stood up for me? Okay. Thank you.",
+            "Didn't expect that from you. In a good way.",
+            "I owe you a drink. A good one, not the well shit."
+          ],
+          "thought": [
+            "Huh. {actor} is a real one.",
+            "Didn't see that coming."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "I could have handled it. But thanks.",
+            "Why'd you step in? ... Never mind. Thanks.",
+            "Okay. That was decent of you."
+          ],
+          "thought": [
+            "Maybe I've been wrong about {actor}.",
+            "Don't know what to do with that."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "That's how it's fucking done.",
+          "Loyalty. We love to see it.",
+          "Remind me to stay on {actor}'s good side."
+        ],
+        "neutral": [
+          "Okay, tension. I felt that.",
+          "Somebody had to say it.",
+          "Well, that escalated."
+        ],
+        "cold": [
+          "Nobody asked {actor} to get involved.",
+          "Here we fucking go.",
+          "Great, now it's a whole thing."
+        ]
+      },
+      "memory": "{actor} stood up for {target}"
+    },
+    "ditched": {
+      "target": "explicit",
+      "deltas": { "trust": -3, "loyalty": -2, "drama": 2 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You left without saying shit. I looked for you.",
+            "Next time just text me. That's all I ask.",
+            "I'm not mad. I saved you a seat, though. For an hour. Like an idiot."
+          ],
+          "thought": [
+            "Hope {actor} is okay. Also: rude.",
+            "A text. One text."
+          ],
+          "mood": "sad"
+        },
+        "neutral": {
+          "dialogue": [
+            "So you just left.",
+            "Cool, cool. I got a ride back with someone else. Don't worry about it.",
+            "I waited. Just so you know."
+          ],
+          "thought": [
+            "Not making plans around {actor} again.",
+            "Good to know."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Classic.",
+            "Don't bother explaining.",
+            "I stopped waiting on you a while ago."
+          ],
+          "thought": [
+            "And that's why I don't count on {actor}.",
+            "Predictable."
+          ],
+          "mood": "salty"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Wait, where'd {actor} go? Everything okay?",
+          "I'm sure there was a reason.",
+          "Somebody check on {target}."
+        ],
+        "neutral": [
+          "Did {actor} seriously just leave?",
+          "That's one way to exit.",
+          "No goodbye? Ghost exit. Bold."
+        ],
+        "cold": [
+          "Typical {actor}.",
+          "And then there was one less.",
+          "{target} deserved better than that."
+        ]
+      },
+      "memory": "{actor} ditched {target} at {venue}"
+    },
+    "bought_round": {
+      "target": "nearest",
+      "drunk": 8,
+      "deltas": { "trust": 2, "partyEnergy": 3, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You're buying? I knew I fucking liked you.",
+            "Best decision you've made all semester.",
+            "To {actor}! Somebody say something nice about {actor}!"
+          ],
+          "thought": [
+            "I'll get the next one. Probably.",
+            "{actor} is in a good mood. Love that for all of us."
+          ],
+          "mood": "hyped",
+          "trust": 2
+        },
+        "neutral": {
+          "dialogue": [
+            "For everyone? Okay, big spender.",
+            "I'm not saying no to that.",
+            "Who are you and what happened to your bank account?"
+          ],
+          "thought": [
+            "A free drink is a free drink.",
+            "Okay, {actor}. Points."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Thanks. I guess.",
+            "You don't have to buy people, you know.",
+            "Sure. I'll take one."
+          ],
+          "thought": [
+            "Doesn't change anything. Still taking the drink.",
+            "What's the occasion?"
+          ],
+          "mood": "chill",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Round's on {actor}! Line up, degenerates!",
+          "This is why we keep {actor} around.",
+          "Cheers to rent money."
+        ],
+        "neutral": [
+          "Wait, is this for everyone?",
+          "I'll get the next one. Somebody remind me.",
+          "Don't mind if I do."
+        ],
+        "cold": [
+          "Trying a little hard.",
+          "Somebody's making up for something.",
+          "I'll drink it, but I'm not impressed."
+        ]
+      },
+      "memory": "{actor} bought a round at {venue}"
+    },
+    "drove_home": {
+      "target": "nearest",
+      "_note": "Ground rule 5: nobody drives after drinking or smoking. needs.actor is a where filter on whoever did it, and drunk 0-7 is sober. Anyone past that does not drive: the otherwise answer takes the keys and calls a car, and nothing is remembered about staying sober.",
+      "needs": { "actor": { "drunk": [0, 7] } },
+      "otherwise": {
+        "dialogue": [
+          "Keys. Now. You're not driving anybody anywhere, I'm calling a car.",
+          "Nope. You've been drinking, so hand them over. The rideshare's on me.",
+          "Absolutely the fuck not. Give me the keys, the car's four minutes out."
+        ],
+        "thought": ["Nobody here is driving tonight. Least of all {actor}.", "{actor} can be mad at me in the morning."],
+        "mood": "annoyed",
+        "drama": 1,
+        "bystander": [
+          "Car's ordered. Nobody's driving.",
+          "{actor}, get your car tomorrow. It's not going anywhere.",
+          "I've got the keys, and they're staying in my pocket."
+        ]
+      },
+      "deltas": { "trust": 3, "loyalty": 2, "drama": -1, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You stayed sober for us all night. You're a hero. An actual fucking hero.",
+            "Text me when you're home. And thank you. Seriously.",
+            "Breakfast is on me tomorrow. No arguments."
+          ],
+          "thought": [
+            "{actor} got everybody home. Again.",
+            "We don't deserve {actor}."
+          ],
+          "mood": "happy"
+        },
+        "neutral": {
+          "dialogue": [
+            "Thanks for driving. I know it's the shit job.",
+            "You're a good one. I've got gas next time.",
+            "Your car, your music. I'm just happy to be here."
+          ],
+          "thought": [
+            "Glad somebody was the adult tonight.",
+            "I should take a turn staying sober."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Thanks for the ride.",
+            "I could've gotten a rideshare. But thanks.",
+            "Appreciate it."
+          ],
+          "thought": [
+            "That was solid. Fine.",
+            "Hard to stay mad at someone who got you home."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Designated legend.",
+          "Everybody thank your driver, you drunk animals.",
+          "Five stars. Would ride again."
+        ],
+        "neutral": [
+          "Shotgun. Called it.",
+          "Who's got gas money? Somebody has gas money.",
+          "Thanks for staying sober. Genuinely."
+        ],
+        "cold": [
+          "Okay, credit where it's due.",
+          "Fine. That was a solid move.",
+          "Don't let it go to your head, {actor}."
+        ]
+      },
+      "memory": "{actor} stayed sober and drove everyone home"
+    },
+    "late_rent": {
+      "target": "owner",
+      "deltas": { "trust": -2, "drama": 1, "houseHeat": 2 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Hey. Rent. I'm not mad, I just need a date.",
+            "I know money's tight. Just tell me when, okay?",
+            "I hate being the one who asks. Don't make me ask twice."
+          ],
+          "thought": [
+            "I hate this part of owning the place.",
+            "{actor} is good for it. I think."
+          ],
+          "mood": "tired"
+        },
+        "neutral": {
+          "dialogue": [
+            "Rent was due on the first. It is not the first.",
+            "I need it by Friday. Not Friday-ish. Friday.",
+            "The mortgage doesn't take IOUs."
+          ],
+          "thought": [
+            "I shouldn't have to chase people.",
+            "Every month. Somebody, every damn month."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "You had money for the bar last weekend.",
+            "This is the last time I'm reminding you.",
+            "Pay me. Then we can talk about literally anything else."
+          ],
+          "thought": [
+            "Not doing this again next month.",
+            "Friends and rent. Shit combination."
+          ],
+          "mood": "salty",
+          "trust": -2,
+          "drama": 1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "It's the fifth already? No. Is it? Shit.",
+          "I can spot you this once. Don't tell anyone.",
+          "We've all been there. Just send it."
+        ],
+        "neutral": [
+          "I'm going to pretend I'm not in the room for this.",
+          "Awkward. Paying mine right now, actually.",
+          "This is between you two."
+        ],
+        "cold": [
+          "Some of us paid on time.",
+          "Must be nice.",
+          "Just pay {target}. Come on."
+        ]
+      },
+      "memory": "{actor} was late on rent"
+    },
+    "ate_leftovers": {
+      "target": "explicit",
+      "deltas": { "trust": -2, "drama": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "That was my lunch. It had my name on it. In marker.",
+            "You owe me tacos. Specifically tacos.",
+            "I'd be pissed, but I would've done the exact same thing."
+          ],
+          "thought": [
+            "I thought about those leftovers through an entire lecture.",
+            "It's fine. It's fine. It was just really fucking good."
+          ],
+          "mood": "amused",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "There was a label. The label said no.",
+            "I had plans for that. Drunk me had plans for that.",
+            "You're buying dinner. That's how this works."
+          ],
+          "thought": [
+            "Is nothing sacred in this fridge?",
+            "Getting a lock for my shelf."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Of course it was you.",
+            "Stay the fuck off my shelf.",
+            "You knew it was mine."
+          ],
+          "thought": [
+            "It's not about the food. It's a little about the food.",
+            "Every time. And never a sorry."
+          ],
+          "mood": "salty",
+          "trust": -2,
+          "drama": 1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "In {actor}'s defense, it smelled incredible.",
+          "The fridge is lawless. We all know this.",
+          "Rest in peace to that takeout."
+        ],
+        "neutral": [
+          "This is why I label everything.",
+          "Not getting involved in fridge crimes.",
+          "I heard the microwave at two a.m. Just saying."
+        ],
+        "cold": [
+          "It's always {actor}.",
+          "Label it, hide it, doesn't matter.",
+          "Somebody owes {target} dinner."
+        ]
+      },
+      "memory": "{actor} ate the leftovers {target} was saving"
+    },
+    "left_door_open": {
+      "target": "pet",
+      "deltas": { "drama": 1, "houseHeat": 3, "partyEnergy": 1, "mess": 2 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "*{pet} is through the door before it finishes swinging open*",
+            "*{pet} does one victory lap of the front yard and looks back to make sure you saw*",
+            "*{pet} trots out with somebody's flip-flop and zero remorse*"
+          ],
+          "thought": [
+            "Outside. Outside! OUTSIDE.",
+            "Left it open for me. On purpose. Best friend."
+          ],
+          "mood": "hyped"
+        },
+        "neutral": {
+          "dialogue": [
+            "*{pet} noses the door wider and slips out without a sound*",
+            "*{pet} is already nose-deep in the neighbor's hedge*",
+            "*{pet} freezes, checks who's watching, and bolts*"
+          ],
+          "thought": [
+            "Door. Open. Go.",
+            "I will be back when there is food."
+          ],
+          "mood": "hyped"
+        },
+        "cold": {
+          "dialogue": [
+            "*{pet} gives you a long look, then walks out anyway*",
+            "*{pet} wanders down the driveway and will not come when you call*",
+            "*{pet} sits on the lawn, exactly one step out of reach*"
+          ],
+          "thought": [
+            "Not coming back for that one.",
+            "I only answer to the treat bag."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "It's fine, I've got the treats. {pet}! Treats!",
+          "Not your fault. That door never fucking latches.",
+          "Everybody stay calm and shake a food bag."
+        ],
+        "neutral": [
+          "Door! DOOR! Who had the door?",
+          "{pet} is out. Repeat, {pet} is out.",
+          "Somebody grab the leash. Somebody else grab snacks."
+        ],
+        "cold": [
+          "Who left it open? Was it {actor}? It was {actor}.",
+          "One rule. This house has one fucking rule.",
+          "If {pet} gets into the neighbor's trash again, that's on you."
+        ]
+      },
+      "ripple": { "tag": "Event.GrizzlyChaos" },
+      "memory": "{actor} left the door open and {pet} got out"
+    },
+    "pet_fed": {
+      "target": "pet",
+      "deltas": { "trust": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "*{pet} sits before being asked, which has never happened before*",
+            "*{pet} leans a full body weight against your legs*",
+            "*{pet} does the whole-body wag and nearly takes out a chair*"
+          ],
+          "thought": [
+            "Favorite person. Confirmed.",
+            "Food hands. Good hands."
+          ],
+          "mood": "happy"
+        },
+        "neutral": {
+          "dialogue": [
+            "*{pet} inhales the bowl in nine seconds and looks up for more*",
+            "*{pet} shoves the empty bowl all the way across the kitchen floor*",
+            "*{pet} thumps a tail against the cabinet like a drum*"
+          ],
+          "thought": [
+            "More? Is there more?",
+            "This one feeds. Remember this one."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "*{pet} sniffs the bowl, sniffs you, and decides to allow it*",
+            "*{pet} eats with one eye on you the entire time*",
+            "*{pet} takes the food and goes back to the couch without comment*"
+          ],
+          "thought": [
+            "Acceptable.",
+            "Food is food. We are still not friends."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Oh, you're the favorite now. It's over for the rest of us.",
+          "Look at that tail. You did that.",
+          "{pet} has chosen you. There's no undoing it."
+        ],
+        "neutral": [
+          "Wait, did {pet} eat already? Did anyone check the whiteboard?",
+          "That's dinner number two. I'm not saying shit.",
+          "Somebody finally remembered."
+        ],
+        "cold": [
+          "Buying the dog's love. Classic.",
+          "{pet} has no standards. No offense, {pet}.",
+          "Did you check if someone already fed {pet}? No? Great."
+        ]
+      },
+      "memory": "{actor} fed {pet}"
+    },
+    "invited_crashers": {
+      "target": "host",
+      "deltas": { "trust": -2, "drama": 2, "houseHeat": 5, "partyEnergy": 4, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Who the hell are these people? ... You invited them? Okay. Okay. They're your problem.",
+            "I love that you have friends. I'd love it more with a heads-up.",
+            "If one of them touches the good glasses, that's on you."
+          ],
+          "thought": [
+            "It's fine. More people, more fun. It's fine.",
+            "Counting heads. Losing count."
+          ],
+          "mood": "anxious",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "I don't know half the people in my kitchen right now.",
+            "The list existed for a fucking reason.",
+            "They can stay. Nobody else. I mean it."
+          ],
+          "thought": [
+            "This is how it gets out of hand.",
+            "I'm going to be up until four cleaning."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "You don't get to hand out this address.",
+            "Get them out, or I will.",
+            "This is exactly why I didn't want to do this."
+          ],
+          "thought": [
+            "Not {actor}'s call. Never was.",
+            "Next party gets a list at the door."
+          ],
+          "mood": "salty",
+          "trust": -2,
+          "drama": 2
+        }
+      },
+      "bystander": {
+        "warm": [
+          "New people! I love new people. Who are they?",
+          "It's a party now. Officially.",
+          "Someone find these people some cups."
+        ],
+        "neutral": [
+          "Do we know them? Does anybody know them?",
+          "It just got crowded as shit in here.",
+          "Who's the one in the bucket hat?"
+        ],
+        "cold": [
+          "{actor} posted the address. Had to be.",
+          "This is how we lose the house.",
+          "Not our people."
+        ]
+      },
+      "ripple": { "tag": "Event.CrowdSurge", "when": { "world": { "partyEnergy": [60, 100] } } },
+      "memory": "{actor} invited a crowd nobody knew to {venue}"
+    },
+    "posted_embarrassing": {
+      "target": "explicit",
+      "deltas": { "trust": -3, "drama": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Take it down. Okay, leave it up for ten minutes. Then take it down.",
+            "I look like a haunted doll in that. It's kind of iconic.",
+            "You asshole. Send it to me first, then delete it."
+          ],
+          "thought": [
+            "It's a little funny. A little.",
+            "Revenge will be patient."
+          ],
+          "mood": "amused",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Delete it. I have an interview next week.",
+            "You could have asked. You know you could have asked.",
+            "Why that one? There were other ones. Ones where my eyes were open."
+          ],
+          "thought": [
+            "Everyone's seen it by now.",
+            "I have so many worse photos of {actor}."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Take it down. I'm not asking twice.",
+            "That's not funny. That's just shitty.",
+            "You did that on purpose."
+          ],
+          "thought": [
+            "Screenshotted forever. Great.",
+            "I won't forget this one."
+          ],
+          "mood": "salty"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Okay, it's a good photo, though. Sorry. It is.",
+          "Already saved it. For the birthday post.",
+          "Send that to me before you delete it."
+        ],
+        "neutral": [
+          "Is that... oh. Oh no.",
+          "It already has forty likes. It's too late.",
+          "I'd be so pissed. Are you pissed?"
+        ],
+        "cold": [
+          "Not cool, {actor}.",
+          "You'd lose your shit if someone did that to you.",
+          "Delete it. Come on."
+        ]
+      },
+      "memory": "{actor} posted an embarrassing photo of {target}"
+    },
+    "shared_secret": {
+      "target": "explicit",
+      "deltas": { "trust": -3, "loyalty": -2, "drama": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "I told you that because I trusted you.",
+            "That wasn't yours to tell. You know that.",
+            "I'm not yelling. I'm just really disappointed. Which is worse."
+          ],
+          "thought": [
+            "Of all people.",
+            "Should have kept it to myself."
+          ],
+          "mood": "sad"
+        },
+        "neutral": {
+          "dialogue": [
+            "So everyone knows now. Great. Fucking great.",
+            "I told one person. One.",
+            "Next time I'll just post it myself and save you the trouble."
+          ],
+          "thought": [
+            "Never telling {actor} anything again.",
+            "That's the last secret that leaves my mouth."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "I knew I shouldn't have told you.",
+            "You couldn't hold it for one goddamn day.",
+            "Thanks for proving me right."
+          ],
+          "thought": [
+            "Lesson learned. Again.",
+            "Okay. So that's how it is."
+          ],
+          "mood": "salty"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "I'm sure it slipped out. It slipped out, right?",
+          "Okay, nobody repeat it. It stops here.",
+          "We're all going to forget we heard that."
+        ],
+        "neutral": [
+          "Wait, that was a secret?",
+          "I did not need to know that.",
+          "Well, the whole chat knows now."
+        ],
+        "cold": [
+          "Can't tell {actor} shit.",
+          "Vault status: revoked.",
+          "And that's why I keep my business to myself."
+        ]
+      },
+      "memory": "{actor} let a secret about {target} slip"
+    },
+    "beer_pong_win": {
+      "target": "nearest",
+      "deltas": { "trust": 1, "partyEnergy": 3, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "That last cup was disgusting. In the best way.",
+            "Undefeated! Okay, one win. But undefeated tonight!",
+            "I'm telling people I taught you that."
+          ],
+          "thought": [
+            "{actor} is going to be unbearable about this. Deserved.",
+            "Calling next game."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Okay, that was a real shot. I'll give you that.",
+            "Table's yours. For now.",
+            "Don't get used to it."
+          ],
+          "thought": [
+            "Lucky bounce. Mostly.",
+            "I want next."
+          ],
+          "mood": "amused"
+        },
+        "cold": {
+          "dialogue": [
+            "Cool. It's beer pong, not a degree.",
+            "Luck. All luck.",
+            "Run it back, then. If you're so fucking good."
+          ],
+          "thought": [
+            "Of course {actor} won.",
+            "I'm going to hear about this for a week."
+          ],
+          "mood": "salty",
+          "trust": -1,
+          "drama": 1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "LET'S GO. Did everyone see that shit?",
+          "Somebody write it on the table. {actor} was here.",
+          "New house record. I'm not checking, I'm just saying it."
+        ],
+        "neutral": [
+          "Okay, who's got next?",
+          "Clean game. Sloppy cups, clean game.",
+          "Rerack and go again."
+        ],
+        "cold": [
+          "Elbows. Fucking elbows. I saw it.",
+          "It's the table. The table leans.",
+          "Nobody likes a loud winner, {actor}."
+        ]
+      },
+      "memory": "{actor} won at beer pong at {venue}"
+    },
+    "beer_pong_loss": {
+      "target": "nearest",
+      "deltas": { "partyEnergy": 1, "campusRep": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "We don't talk about that last cup. Ever.",
+            "You'll get them next time. Maybe aim, next time.",
+            "Losing builds character. You have so much fucking character now."
+          ],
+          "thought": [
+            "Painful to watch. Still my favorite.",
+            "{actor} needs a hug and a rematch."
+          ],
+          "mood": "amused",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Tough table. Tougher aim.",
+            "It happens. To you, specifically, a lot. But it happens.",
+            "Losers rerack. House rules."
+          ],
+          "thought": [
+            "That was over by the third cup.",
+            "Not saying anything. Thinking plenty."
+          ],
+          "mood": "amused"
+        },
+        "cold": {
+          "dialogue": [
+            "That was fun to watch.",
+            "Maybe stick to flip cup.",
+            "Rough. Truly embarrassing shit."
+          ],
+          "thought": [
+            "Didn't even have to say anything.",
+            "Best part of my night so far."
+          ],
+          "mood": "amused"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Heartbreaker. You had them until you didn't.",
+          "Shake it off. Water round, then rematch.",
+          "It was closer than it looked. No it wasn't. But still."
+        ],
+        "neutral": [
+          "And that's game.",
+          "Who's next? Winners stay.",
+          "Someone get {actor} a consolation drink."
+        ],
+        "cold": [
+          "Got your ass handed to you.",
+          "Told you. Called it.",
+          "{actor} talked a lot of shit for that result."
+        ]
+      },
+      "memory": "{actor} lost at beer pong at {venue}"
+    },
+    "dj_drop_hit": {
+      "target": "nearest",
+      "deltas": { "trust": 1, "partyEnergy": 5, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "THAT. That right there. Do that again.",
+            "Okay, who taught you that? Because it sure as shit wasn't me.",
+            "I lost my voice on that drop. Worth it."
+          ],
+          "thought": [
+            "{actor} has it tonight.",
+            "Not leaving this room for the next hour."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Okay! Okay, DJ!",
+            "That one worked. Whatever you did, remember it.",
+            "Holy shit, the whole room felt that."
+          ],
+          "thought": [
+            "Did not expect that to be good.",
+            "Alright. I'm dancing now."
+          ],
+          "mood": "hyped"
+        },
+        "cold": {
+          "dialogue": [
+            "Fine. That one was good.",
+            "Even a stopped clock.",
+            "Don't look at me. Yes, I was dancing. Shut up."
+          ],
+          "thought": [
+            "Annoyingly good.",
+            "Not telling {actor} it was good."
+          ],
+          "mood": "chill",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "WHO IS ON THE DECKS RIGHT NOW.",
+          "Run that back! Run it the fuck back!",
+          "{actor} is locked in. Nobody talk to {actor}."
+        ],
+        "neutral": [
+          "Oh, that was clean.",
+          "Okay, the floor just doubled.",
+          "Somebody record the next one."
+        ],
+        "cold": [
+          "One good drop. Relax.",
+          "Let's see {actor} do it twice.",
+          "Fine. Fine! It was good."
+        ]
+      },
+      "ripple": { "tag": "Event.CrowdSurge", "when": { "world": { "partyEnergy": [75, 100] } } },
+      "memory": "{actor} hit a perfect drop on the decks at {venue}"
+    },
+    "dj_trainwreck": {
+      "target": "nearest",
+      "deltas": { "drama": 1, "partyEnergy": -4, "campusRep": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "We felt that one in our teeth. Shake it off.",
+            "That was two songs having an argument. You'll get the next one.",
+            "Nobody noticed. Everybody noticed. Keep going."
+          ],
+          "thought": [
+            "Bless {actor}. Truly.",
+            "Come on. Bring it back."
+          ],
+          "mood": "amused"
+        },
+        "neutral": {
+          "dialogue": [
+            "What the fuck was that? What happened there?",
+            "The beat left. It just left.",
+            "Maybe just let the song play."
+          ],
+          "thought": [
+            "The floor is thinning out.",
+            "My ears need a minute."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "Give the decks to someone else.",
+            "That was painful.",
+            "Please stop touching shit."
+          ],
+          "thought": [
+            "Who signed off on this.",
+            "I'm going outside until it's over."
+          ],
+          "mood": "salty",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "It's a remix! It's experimental! It's art.",
+          "Shake it off, {actor}! Next one!",
+          "Honestly? Kind of a vibe."
+        ],
+        "neutral": [
+          "Did the speaker break, or was that on purpose?",
+          "Oof. That hurt my soul.",
+          "I'm getting a drink until this sorts itself out."
+        ],
+        "cold": [
+          "Unplug it. Unplug it now.",
+          "Someone take {actor} off the decks.",
+          "{pet} could mix better."
+        ]
+      },
+      "memory": "{actor} trainwrecked a mix at {venue}"
+    },
+    "dj_request_played": {
+      "target": "explicit",
+      "deltas": { "trust": 2, "partyEnergy": 2 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You played it! You actually fucking played it!",
+            "This is my song. You know this is my song.",
+            "I owe you my life. Or at least a drink."
+          ],
+          "thought": [
+            "{actor} remembered.",
+            "Best DJ I know. Only DJ I know. Still."
+          ],
+          "mood": "hyped",
+          "trust": 2
+        },
+        "neutral": {
+          "dialogue": [
+            "Oh, you actually take requests. Thank you!",
+            "Didn't think you'd play it. Okay!",
+            "Finally, a DJ who listens."
+          ],
+          "thought": [
+            "Okay, I'm staying another hour.",
+            "Small thing. Made my night."
+          ],
+          "mood": "happy"
+        },
+        "cold": {
+          "dialogue": [
+            "Huh. You played it.",
+            "Okay. Thanks.",
+            "Took a while. But thanks."
+          ],
+          "thought": [
+            "Fine. That was nice.",
+            "Didn't think {actor} would."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Who requested this? You have taste.",
+          "Oh, this one! Turn it up!",
+          "The DJ takes requests! Form a line!"
+        ],
+        "neutral": [
+          "Who asked for this?",
+          "Okay, I can work with this.",
+          "Is there a list? Where's the list?"
+        ],
+        "cold": [
+          "Of course {target} gets a request in.",
+          "This song? Really? This shit again?",
+          "Playing favorites, {actor}."
+        ]
+      },
+      "memory": "{actor} played the song {target} asked for"
+    },
+    "dj_request_ignored": {
+      "target": "explicit",
+      "deltas": { "trust": -2, "drama": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "I asked for one song. One.",
+            "It's fine. I'll just hum it to myself. Loudly.",
+            "You're lucky the set is good, asshole."
+          ],
+          "thought": [
+            "Maybe {actor} didn't hear me.",
+            "I'll ask again in ten minutes."
+          ],
+          "mood": "amused"
+        },
+        "neutral": {
+          "dialogue": [
+            "Hello? Request? I've been standing here.",
+            "So we're not doing requests. Got it.",
+            "I asked twenty minutes ago."
+          ],
+          "thought": [
+            "DJs. Every one of them.",
+            "It's a three-minute song. Come on."
+          ],
+          "mood": "annoyed"
+        },
+        "cold": {
+          "dialogue": [
+            "You heard me. I know you heard me.",
+            "Play whatever the fuck you want. You always do.",
+            "Forget it."
+          ],
+          "thought": [
+            "Ignored on purpose. Obviously.",
+            "Not asking {actor} for anything again."
+          ],
+          "mood": "salty",
+          "trust": -2,
+          "drama": 1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "The DJ's in the zone. Don't take it personally.",
+          "I'll put in a word for you.",
+          "It's coming, I bet. Big finish."
+        ],
+        "neutral": [
+          "I think {target} wanted a song?",
+          "Requests are closed, apparently.",
+          "Somebody's being ignored and it's not me for once."
+        ],
+        "cold": [
+          "{actor} only plays what {actor} likes.",
+          "The booth has gone to somebody's head.",
+          "Worst booth service I've ever seen."
+        ]
+      },
+      "memory": "{actor} ignored a song request from {target}"
+    },
+    "started_chant": {
+      "target": "nearest",
+      "deltas": { "houseHeat": 2, "partyEnergy": 4, "campusRep": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "You started that? I've never been prouder.",
+            "My throat is fucked. Start another one.",
+            "The whole room followed you. That's power."
+          ],
+          "thought": [
+            "{actor} has the room tonight.",
+            "Loud. Dumb. Perfect."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Okay, that was fun.",
+            "I didn't know the words and I screamed them anyway.",
+            "Where the hell did that come from?"
+          ],
+          "thought": [
+            "Got swept up in it. No regrets.",
+            "It is so loud in here now."
+          ],
+          "mood": "hyped"
+        },
+        "cold": {
+          "dialogue": [
+            "Was that necessary?",
+            "We get it. You're loud.",
+            "My fucking ears."
+          ],
+          "thought": [
+            "Always the center of attention.",
+            "It's a party, not a pep rally."
+          ],
+          "mood": "annoyed",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "U-C-F! U-C-F!",
+          "Charge on! Louder!",
+          "Again! One more! Again!"
+        ],
+        "neutral": [
+          "What are we chanting? I'm in, I just need the words.",
+          "Okay, it's that kind of night.",
+          "The whole damn block heard that."
+        ],
+        "cold": [
+          "Indoor voices, {actor}.",
+          "And now everyone's yelling. Great.",
+          "Who started that? Of course."
+        ]
+      },
+      "ripple": { "tag": "Event.CrowdSurge", "when": { "world": { "partyEnergy": [70, 100] } } },
+      "memory": "{actor} got the whole place chanting at {venue}"
+    },
+    "jumped_in_pool": {
+      "target": "nearest",
+      "deltas": { "houseHeat": 2, "partyEnergy": 4, "campusRep": 1, "mess": 2 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Fully dressed? Fully dressed. I respect the hell out of it.",
+            "Was your phone in your pocket? Please say no.",
+            "Okay, now I have to. Hold my drink."
+          ],
+          "thought": [
+            "{actor} just started something.",
+            "Tonight officially has a highlight."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "You know there's no towel plan, right?",
+            "Bold. Wet. Bold.",
+            "How's the water? Don't answer. I can see your face."
+          ],
+          "thought": [
+            "Somebody's tracking water through the house later.",
+            "Should I? No. Maybe."
+          ],
+          "mood": "amused"
+        },
+        "cold": {
+          "dialogue": [
+            "You're not coming inside like that.",
+            "Great. Now everyone's going to do it.",
+            "Dry off before you touch a single fucking thing."
+          ],
+          "thought": [
+            "Pool water on the floors. Again.",
+            "Attention achieved, I guess."
+          ],
+          "mood": "annoyed",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "CANNONBALL! Ten out of ten!",
+          "Everybody in! Everybody in!",
+          "That splash cleared the deck. Incredible."
+        ],
+        "neutral": [
+          "Did somebody fall in, or was that on purpose?",
+          "Phones out of pockets, people.",
+          "Towels. Does anybody know where the towels are?"
+        ],
+        "cold": [
+          "And {actor} needed attention again.",
+          "I'm not getting splashed. Stay the fuck back.",
+          "Somebody's dripping on the floor later and I know who."
+        ]
+      },
+      "ripple": { "tag": "Event.CrowdSurge", "when": { "world": { "partyEnergy": [75, 100] } } },
+      "memory": "{actor} jumped in the pool fully dressed at {venue}"
+    },
+    "suggested_road_trip": {
+      "target": "nearest",
+      "deltas": { "trust": 1, "partyEnergy": 3 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Right now? I'm in. I was in before you finished the sentence.",
+            "Beach by sunrise. Say less. Who hasn't had a drop? They're driving.",
+            "I'll get snacks. You find a sober driver. Go."
+          ],
+          "thought": [
+            "This is a terrible idea. I love it.",
+            "{actor} always has the best worst ideas."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Like, tonight? Who's driving? Someone stone-cold sober has to drive.",
+            "I have class at ten. Keep talking, though.",
+            "Where would we even go? Okay. I'm listening."
+          ],
+          "thought": [
+            "Could be fun. Could be a story.",
+            "I'm not saying no."
+          ],
+          "mood": "amused"
+        },
+        "cold": {
+          "dialogue": [
+            "It's one in the fucking morning.",
+            "Pass. Have fun.",
+            "With you? In a car? For an hour? No."
+          ],
+          "thought": [
+            "Hard pass.",
+            "Somebody talk {actor} out of it."
+          ],
+          "mood": "tired",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "ROAD TRIP. I'm getting my charger.",
+          "Shotgun! Calling it now!",
+          "I know a sober driver. It's me. I've had water all night. Let's go."
+        ],
+        "neutral": [
+          "Wait, are we actually going?",
+          "Who's got a full tank and zero drinks in them?",
+          "I need ten minutes and a hoodie."
+        ],
+        "cold": [
+          "Nobody's going anywhere.",
+          "Bad idea. Count me out.",
+          "{actor} says that every weekend."
+        ]
+      },
+      "ripple": { "tag": "Event.SpontaneousRoadTrip", "when": { "world": { "partyEnergy": [60, 100] } } },
+      "memory": "{actor} pitched a road trip in the middle of the night at {venue}"
+    },
+    "made_shots": {
+      "target": "nearest",
+      "drunk": 8,
+      "deltas": { "trust": 1, "houseHeat": 1, "partyEnergy": 5, "mess": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "Oh, fuck yes. This is how the night actually starts.",
+            "You made these? What's in it? Don't tell me. Cheers.",
+            "One for me, one for you, and one for whoever's about to regret it."
+          ],
+          "thought": [
+            "{actor} is on shot duty. We're in good hands.",
+            "That went down way too easy."
+          ],
+          "mood": "hyped",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "Is this a real shot, or one of those fruity ones that ruin your life?",
+            "Alright, fuck it. Line them up.",
+            "What are we toasting? Nothing? Perfect."
+          ],
+          "thought": [
+            "I said one drink tonight. I lied.",
+            "That's going to hit in twenty minutes."
+          ],
+          "mood": "hyped"
+        },
+        "cold": {
+          "dialogue": [
+            "I'll take the shot. Doesn't mean I like you.",
+            "What'd you put in this? It smells like a bad decision.",
+            "Fine. One. Stop looking at me."
+          ],
+          "thought": [
+            "Free liquor is free liquor.",
+            "Not thanking {actor}. Drinking it, though."
+          ],
+          "mood": "chill",
+          "trust": -1
+        }
+      },
+      "bystander": {
+        "warm": [
+          "SHOTS! Everybody get your ass to the kitchen!",
+          "Nobody drinks until everybody has one. House rule.",
+          "{actor} is pouring. Tonight just leveled up."
+        ],
+        "neutral": [
+          "Are those for everybody? Asking for me.",
+          "What's in them? Actually, don't tell me.",
+          "One round. One. I have shit to do tomorrow."
+        ],
+        "cold": [
+          "Oh good, {actor}'s playing bartender.",
+          "Half of that is on the counter.",
+          "Somebody check what {actor} put in those."
+        ]
+      },
+      "ripple": { "tag": "Event.CrowdSurge", "when": { "world": { "partyEnergy": [75, 100] } } },
+      "memory": "{actor} poured a round of shots for everybody at {venue}"
+    },
+    "joined_smoke_circle": {
+      "target": "nearest",
+      "drunk": 12,
+      "deltas": { "trust": 2, "loyalty": 1, "drama": -2, "partyEnergy": -1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "There you are. Scoot in, we saved you a spot.",
+            "Rotation goes left. Don't fuck up the rotation.",
+            "Pull up a cooler. Best part of the night starts now."
+          ],
+          "thought": [
+            "Circle's complete.",
+            "This is the part of the night I actually remember."
+          ],
+          "mood": "chill"
+        },
+        "neutral": {
+          "dialogue": [
+            "Oh, you're joining? Cool. Garage rules: puff, puff, pass.",
+            "Careful, this one's stronger than it looks.",
+            "Sit. You look like you need this."
+          ],
+          "thought": [
+            "Didn't know {actor} smoked. Okay.",
+            "The more the merrier. Less for me, though."
+          ],
+          "mood": "chill"
+        },
+        "cold": {
+          "dialogue": [
+            "It's a circle. I guess anyone can sit in it.",
+            "Don't hog it.",
+            "Sure. Whatever. Sit."
+          ],
+          "thought": [
+            "Hard to stay pissed at someone mid-pass.",
+            "Fine. Truce until the garage door opens."
+          ],
+          "mood": "chill"
+        }
+      },
+      "bystander": {
+        "warm": [
+          "Ayyy, {actor}'s in. Somebody restart the story from the top.",
+          "Garage session is officially in session.",
+          "Who's got the lighter? It was just here. Who the fuck has the lighter?"
+        ],
+        "neutral": [
+          "Wait, whose turn is it? I lost track like an hour ago.",
+          "Crack the garage door a little. It's a hotbox in here.",
+          "Somebody text the chat that the circle's started."
+        ],
+        "cold": [
+          "Circle's getting crowded.",
+          "Did {actor} throw in on this, or are we a charity now?",
+          "Great. Now it's a whole thing."
+        ]
+      },
+      "memory": "{actor} sat in on the smoke circle in the garage"
+    },
+    "climbed_on_roof": {
+      "target": "host",
+      "deltas": { "trust": -1, "drama": 1, "houseHeat": 3, "partyEnergy": 1 },
+      "byDisposition": {
+        "warm": {
+          "dialogue": [
+            "If you fall off my roof, I'm telling everyone you were sober. Scoot over.",
+            "Stay off the edge and stay off the gutters. ... Okay, fine, the stars are stupid good tonight.",
+            "I hate this. I hate it so much. Is there room up there?"
+          ],
+          "thought": [
+            "Do not look at the gutters. Do not think about the gutters.",
+            "Okay, it's actually really nice up here."
+          ],
+          "mood": "anxious",
+          "trust": 1
+        },
+        "neutral": {
+          "dialogue": [
+            "The roof? Really? Shingles cost money, you know.",
+            "Sit down, stay in the middle, and for the love of god don't go near the edge.",
+            "Ten minutes. Then everybody comes down the same way they went up. Slowly."
+          ],
+          "thought": [
+            "Insurance does not cover dumbass.",
+            "Why is it always the roof."
+          ],
+          "mood": "anxious"
+        },
+        "cold": {
+          "dialogue": [
+            "Get the fuck off my roof.",
+            "Down. Now. I'm not asking twice.",
+            "If you put a foot through a shingle, you're paying for the whole thing."
+          ],
+          "thought": [
+            "One slip and this is my problem forever.",
+            "Never should have told anyone where the ladder was."
+          ],
+          "mood": "annoyed",
+          "trust": -2,
+          "drama": 2
+        }
+      },
+      "bystander": {
+        "warm": [
+          "You can see the whole damn sky from up here. Worth it.",
+          "Somebody pass a blanket up. And the speaker. Quietly.",
+          "Best seat in the house. Literally on the house."
+        ],
+        "neutral": [
+          "Is that {actor} on the roof? Of course it is.",
+          "Nobody tell {target}. ... {target} already knows, don't they.",
+          "I'll hold the ladder. That's as high as I go."
+        ],
+        "cold": [
+          "And when {actor} falls, guess who has to deal with it.",
+          "That's a broken ankle waiting to happen.",
+          "{target} is going to lose their shit."
+        ]
+      },
+      "ripple": { "tag": "Event.KelseyHouseWarning", "when": { "world": { "houseHeat": [60, 100] } } },
+      "memory": "{actor} climbed up on the roof to look at the stars"
+    }
+  }
+}

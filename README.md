@@ -10,7 +10,7 @@ This repository is at **Milestone 0 (tooling harness)**. There is no playable ga
 | Path | What it is | State |
 |---|---|---|
 | `KnightHouseUE5/` | UE 5.5 C++ project: cast loader, gameplay tags, in-engine half of the pin debugger | Written, **not yet compiled** (needs a machine with UE 5.5) |
-| `KnightHouseUE5/Content/Data/cast_seed.json` | All 36 characters, the seven residents, and who can be picked as the player; editable without a C++ rebuild | Validated by `tools/cast/validate-cast.mjs` |
+| `data/cast_seed.json` | All 36 characters, the seven residents, and who can be picked as the player; editable without a C++ rebuild | Validated by `tools/cast/validate-cast.mjs` |
 | `tools/lanes/` | Memory-budget job queue over four isolated git worktrees | Tested on Linux |
 | `tools/pin-debugger/` | 30-second spatial replay + world-space pin debugger harness | Tested against the bundled mock game |
 | `docs/art-direction/AD-01_knight-house-hero-cell.md` | Art-direction brief for Kelsey's house (Milestone 1, step 1) | Draft for review |

@@ -8,7 +8,7 @@
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FKHOnPlayerCharacterChanged, FName, CharacterId);
 
 /**
- * Loads Content/Data/cast_seed.json at startup. The file is plain JSON on purpose: personalities,
+ * Loads <repo>/data/cast_seed.json at startup (Content/Data/cast_seed.json in a packaged build). The file is plain JSON on purpose: personalities,
  * bedroom assignments and lore can be edited and reloaded (console: KH.Cast.Reload) with no C++
  * rebuild. The Node sidecars read the same file.
  *

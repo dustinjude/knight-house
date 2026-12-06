@@ -6,7 +6,8 @@
     "The player picks who they play at the start of a new game. playerSelection.eligible is \"residents\", \"all_humans\" or a list of ids. Set playerCharacterId to an id to skip the picker.",
     "Seven people live in the house: Kelsey and Taran share bedroom 1. Only partners may share a bedroom.",
     "recklessLevel and loyaltyBaseline are 0-100. They are neutral 50s (and archetype is \"unassigned\") until you tune them from real-life lore.",
-    "The two Rachels have distinct ids (rachel_main, rachel_dustin). Always reference characters by id, never by name."
+    "The two Rachels have distinct ids (rachel_main, rachel_dustin). Always reference characters by id, never by name.",
+    "Consequence Director (server/DIRECTOR.md, \"Cast seed additions\"), all optional per character: \"lore\" is what the owner said about the person, in the owner's words (writers read it, the game never shows it); \"tags\" are labels from the documented vocabulary that scenario content filters on, so people act like themselves without content naming them; \"traits\" (reckless, loyalty, social, petty, romantic, chill, chatty: integers 0-100) and \"textStyle\" (lower, proper, caps, emoji, dry, stretch) pin that part of a personality, and anything left out is rolled per save; \"friendLinks\" ([{ id, over }]) are real friendships, undirected, so one side is enough. Top-level \"social\" lists protected couples (never broken up) and the ids or pairs kept out of romance entirely; \"house.petKind\" is what the pet is (\"Lab\"). Only people the owner has described carry lore, tags or traits: do not invent them for anyone else."
   ],
   "playerSelection": {
     "mode": "choose_at_new_game",
@@ -17,7 +18,8 @@
   "house": {
     "ownerId": "kelsey",
     "petId": "grizzly",
-    "bedroomCount": 6
+    "bedroomCount": 6,
+    "petKind": "Lab"
   },
   "groups": [
     {
@@ -30,6 +32,16 @@
       "bridgeCharacterId": "dustin"
     }
   ],
+  "social": {
+    "protectedCouples": [
+      [
+        "kelsey",
+        "taran"
+      ]
+    ],
+    "noRomanceIds": [],
+    "noRomancePairs": []
+  },
   "characters": [
     {
       "id": "kelsey",
@@ -64,6 +76,10 @@
       "archetype": "house_dog",
       "recklessLevel": 50,
       "loyaltyBaseline": 100,
+      "lore": "A high energy Lab.",
+      "tags": [
+        "high_energy"
+      ],
       "rig": "quadruped_dog",
       "rigTier": "hero",
       "metaHumanPreset": null,
@@ -106,8 +122,32 @@
       "familyLinks": [],
       "relationshipLinks": [],
       "archetype": "social_bridge",
-      "recklessLevel": 50,
+      "recklessLevel": 72,
       "loyaltyBaseline": 50,
+      "lore": "A free spirit, gets along with anyone, makes the shots to start the party. Doesn't say much but makes it count when he does. Down to try anything.",
+      "tags": [
+        "free_spirit",
+        "easygoing",
+        "shot_maker",
+        "quiet",
+        "down_for_anything",
+        "hip_hop",
+        "music_head"
+      ],
+      "traits": {
+        "social": 85,
+        "reckless": 72,
+        "chatty": 15,
+        "petty": 10,
+        "chill": 82
+      },
+      "textStyle": "dry",
+      "friendLinks": [
+        {
+          "id": "roddy",
+          "over": "hip hop and music"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_01_Dustin",
@@ -127,9 +167,29 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "nightlife_regular",
+      "recklessLevel": 72,
       "loyaltyBaseline": 50,
+      "lore": "Always down to go out and is either at a concert or sports bar most nights. Usually out at a rave till 4 in the morning. Connects with Dustin over hip hop and music.",
+      "tags": [
+        "always_out",
+        "concert_goer",
+        "sports_fan",
+        "raver",
+        "hip_hop",
+        "music_head"
+      ],
+      "traits": {
+        "social": 88,
+        "reckless": 72,
+        "chatty": 65
+      },
+      "friendLinks": [
+        {
+          "id": "dustin",
+          "over": "hip hop and music"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_02_Roddy"
@@ -142,9 +202,25 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "gamer_film_buff",
+      "recklessLevel": 68,
       "loyaltyBaseline": 50,
+      "lore": "A gamer, film buff, pot head, with good spirits and high energy but immature.",
+      "tags": [
+        "gamer",
+        "film_buff",
+        "stoner",
+        "high_energy",
+        "immature"
+      ],
+      "traits": {
+        "reckless": 68,
+        "social": 72,
+        "chatty": 85,
+        "petty": 25,
+        "chill": 55
+      },
+      "textStyle": "caps",
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_03_Trevor"
@@ -218,9 +294,22 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "quiet_flirt",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "A laid back shy acting play boy flirt.",
+      "tags": [
+        "laid_back",
+        "shy",
+        "flirt"
+      ],
+      "traits": {
+        "romantic": 90,
+        "chill": 80,
+        "chatty": 35,
+        "social": 58
+      },
+      "textStyle": "lower",
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_06_Johannes"
@@ -233,9 +322,24 @@
       "bedroomNumber": 3,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "adventurer",
+      "recklessLevel": 78,
       "loyaltyBaseline": 50,
+      "lore": "An adventurer, world wide traveling backpacker, mountain climber, long distance bike rider. High spirits and free spirit.",
+      "tags": [
+        "adventurer",
+        "traveler",
+        "outdoorsy",
+        "climber",
+        "cyclist",
+        "free_spirit"
+      ],
+      "traits": {
+        "reckless": 78,
+        "chill": 70,
+        "social": 68,
+        "petty": 15
+      },
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Chance"
@@ -368,9 +472,17 @@
       "bedroomNumber": 6,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "modern_hippie",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "A modern hippy at spirit.",
+      "tags": [
+        "hippie"
+      ],
+      "traits": {
+        "chill": 82,
+        "petty": 18
+      },
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Sara"

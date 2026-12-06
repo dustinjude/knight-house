@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight House: DJ booth (dev)</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #05060a; color: #e9ecf5; font: 13px system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #closed { position: fixed; inset: 0; display: none; place-items: center; text-align: center; }
+  #closed button { font: inherit; padding: 8px 14px; margin-top: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!--
+  Standalone dev page for web/systems/dj-booth.mjs. Serve the repo over http (ES modules do not
+  load from file://), for example:  python3 -m http.server 8080  then open /web/dev/dj-booth.html
+
+  Query string (all optional):
+    seed=123      fixed seed            clock=300    minutes since 6 pm (300 = 11 pm)
+    energy=50     starting party energy cast=0       mount with no cast at all
+    bare=1        mount with only ctx.player (no callbacks, no cast)
+    w=720&h=460   fixed stage size instead of the whole window
+
+  Debug handles (this page only):
+    window.__djBooth   the handle returned by mount()  { destroy(), getState(), model }
+    window.__djModel   the pure model (load, play, setTempo, setCrossfader, step, state ...)
+    window.__djEvents  every event passed to ctx.onEvent
+-->
+<div id="stage"></div>
+<div id="closed"><div>onClose() was called and the booth was destroyed.<br><button id="reopen" type="button">Open the booth again</button></div></div>
+<script type="module">
+  import { mount } from '../systems/dj-booth.mjs';
+
+  const q = new URLSearchParams(location.search);
+  const numParam = (k) => (q.has(k) && q.get(k) !== '' && Number.isFinite(Number(q.get(k))) ? Number(q.get(k)) : undefined);
+  const stage = document.getElementById('stage');
+  const closed = document.getElementById('closed');
+  if (numParam('w') && numParam('h')) {
+    Object.assign(stage.style, { inset: 'auto', left: '0', top: '0', width: `${numParam('w')}px`, height: `${numParam('h')}px` });
+  }
+
+  // Stub of what the house-party scene would pass in.
+  const player = { id: 'jason', name: 'Jason' };
+  const cast = [
+    { id: 'kelsey', name: 'Kelsey', group: 'main_crew' },
+    { id: 'taran', name: 'Taran', group: 'main_crew' },
+    { id: 'jason', name: 'Jason', group: 'main_crew' },
+    { id: 'chance', name: 'Chance', group: 'main_crew' },
+    { id: 'julia', name: 'Julia', group: 'main_crew' },
+    { id: 'somaya', name: 'Somaya', group: 'main_crew' },
+    { id: 'sara', name: 'Sara', group: 'main_crew' },
+    { id: 'dustin', name: 'Dustin', group: 'dustin_crew' },
+  ];
+
+  window.__djEvents = [];
+
+  function open() {
+    closed.style.display = 'none';
+    stage.style.display = '';
+    const ctx = q.get('bare') === '1'
+      ? { player }
+      : {
+          player,
+          cast: q.get('cast') === '0' ? undefined : cast,
+          partyEnergy: numParam('energy'),
+          clockMinutes: numParam('clock'),
+          seed: numParam('seed'),
+          onEvent(evt) {
+            window.__djEvents.push(evt);
+            if (window.__djEvents.length > 500) window.__djEvents.shift();
+          },
+          onClose() {
+            window.__djClosed = (window.__djClosed || 0) + 1;
+            window.__djBooth.destroy();
+            stage.style.display = 'none';
+            closed.style.display = 'grid';
+          },
+        };
+    const handle = mount(stage, ctx);
+    window.__djBooth = handle;
+    window.__djModel = handle.model;
+  }
+
+  document.getElementById('reopen').addEventListener('click', open);
+  open();
+</script>
+</body>
+</html>

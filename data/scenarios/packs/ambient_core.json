@@ -1,0 +1,1831 @@
+{
+  "_notes": [
+    "The time between nights out: these beats fire from passTime, one to three a slot, with the whole cast as the pool.",
+    "Chat text has one wording, so a chat beat rests a long time (cooldownDays) before it comes round again. Narration has variants and can come back sooner.",
+    "Senders in the house thread are cast with who: resident or host, and senders in the crew thread come from the player's group. A sender who is not in a thread is rerouted to a DM.",
+    "No beat here holds a choice. A question to the player is a chat message with replies."
+  ],
+  "id": "ambient_core",
+  "title": "Around the house",
+  "kind": "ambient",
+  "beats": [
+    {
+      "id": "amb_after_survivors",
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["morning_after", "funny"],
+      "_note": "when.after asks about last night, so these are the beats that play when the player wakes up. An ambient beat cannot hold a choice: a question to the player is a chat message with replies.",
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": "morning" },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "wasThere": true }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "roll call. who's alive. i feel like absolute dogshit and i'm at maybe 60 percent",
+          "replies": [
+            {
+              "id": "alive",
+              "label": "alive. barely",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "barely counts. putting you down as present" }]
+            },
+            {
+              "id": "great",
+              "label": "never better. what's for breakfast",
+              "tone": "hype",
+              "effects": [{ "op": "char", "who": "player", "mood": "happy" }],
+              "then": [{ "thread": "house", "from": "a", "text": "you're a fucking liar and i respect it" }]
+            },
+            {
+              "id": "noon",
+              "label": "do not text me before noon",
+              "tone": "deflect",
+              "then": [{ "thread": "house", "from": "a", "text": "it's 10. noted. see you at noon" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_after_whose",
+      "weight": 3,
+      "cooldownDays": 9,
+      "tags": ["morning_after", "lost_and_found"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "narration": [
+        "There is a single shoe on the kitchen island, a phone charger nobody will claim, and a hoodie on the lanai that has now lived here longer than some of the furniture.",
+        "The morning turns up one earring in the ice bucket, a jacket over the mailbox and a casserole dish that nobody in the house has ever seen before."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "starting a lost and found pile by the front door. the shoe is a left. if it's yours i have questions"
+        }
+      ],
+      "effects": [{ "op": "world", "mess": -1 }]
+    },
+    {
+      "id": "amb_after_recap",
+      "weight": 3,
+      "cooldownDays": 9,
+      "tags": ["morning_after", "recall"],
+      "_note": "A memory reads after the word that, and calls the player you, so it goes in narration and never in a chat line. The story is last night's (recall maxAgeDays 1), and the one who says they were not there was not (wasThere false).",
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew", "wasThere": false } } },
+      "recall": { "tags": ["funny", "legend", "embarrassing", "house", "party"], "maxAgeDays": 1 },
+      "narration": ["By lunch the story has been told four times and has improved each time. The official version, as of now, is that {memory}."],
+      "chat": [{ "thread": "crew", "from": "a", "text": "i wasn't even there for it and i've heard it from three people. it gets better every fucking time" }]
+    },
+    {
+      "id": "amb_after_cleanup",
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["morning_after", "chores", "host"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": ["morning", "afternoon"], "playerNot": "host" },
+      "roles": { "h": { "who": "host" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "the kitchen floor is sticky in a way i can hear. cleanup at noon. everybody who lives here, no exceptions",
+          "replies": [
+            {
+              "id": "kitchen",
+              "label": "on it. i'll take the kitchen",
+              "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -7 }, { "op": "pair", "a": "player", "b": "h", "trust": 4 }],
+              "then": [{ "thread": "house", "from": "h", "text": "this is why you're my favorite. don't tell the others" }]
+            },
+            {
+              "id": "garage",
+              "label": "i'll do the garage if someone else takes the bathroom",
+              "tone": "chill",
+              "effects": [{ "op": "world", "mess": -4 }, { "op": "pair", "a": "player", "b": "h", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "h", "text": "deal. the bathroom is a crime scene and i'm not assigning it to anyone i like" }]
+            },
+            {
+              "id": "never",
+              "label": "i was never here",
+              "tone": "deflect",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "tension": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "you live here, dumbass. i can see your car" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "mess": -2 }]
+    },
+    {
+      "id": "amb_after_your_house",
+      "weight": 4,
+      "cooldownDays": 9,
+      "tags": ["morning_after", "chores"],
+      "_note": "The same morning when the player speaks for the house: somebody else starts the cleanup.",
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": ["morning", "afternoon"], "playerIs": "host" },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "By the time the coffee is done, {a} has filled two trash bags without being asked and {b} is on the pool deck with the skimmer, fishing out cups.",
+        "{a} and {b} have the garage back to a garage before noon. The folding table is wiped down and leaning against the wall where it lives."
+      ],
+      "effects": [{ "op": "world", "mess": -5 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "amb_check_on_player",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["morning_after", "wholesome", "dm"],
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "wasThere": true }, "rel": [{ "with": "player", "trust": [52, 100] }], "pick": { "by": "trust:player", "order": "max" } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "you good? you went kind of quiet on me last night",
+          "replies": [
+            {
+              "id": "tired",
+              "label": "yeah, just ran out of battery. thanks for checking",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ok good. had to ask" }]
+            },
+            {
+              "id": "head",
+              "label": "honestly kind of in my head about something",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 6 }],
+              "then": [
+                { "thread": "dm:a", "from": "a", "text": "come find me. i'll make coffee and we don't have to talk about it unless you want to" }
+              ]
+            },
+            {
+              "id": "drunk",
+              "label": "i was fine. i was just drunk as shit",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "lmao fair. drink a water for me" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_check_on",
+      "weight": 2,
+      "cooldownDays": 7,
+      "tags": ["morning_after", "wholesome"],
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": {}, "b": { "where": { "wasThere": true }, "rel": [{ "with": "a", "trust": [50, 100] }] } },
+      "narration": [
+        "{a} shows up at {b's} door at eleven with a sports drink, a breakfast sandwich and no questions. {b} has never loved anybody more.",
+        "{a} leaves a glass of water and two aspirin outside {b's} room with a sticky note that just says 'legend.' {b} keeps the note."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "amb_after_food",
+      "weight": 3,
+      "cooldownDays": 7,
+      "tags": ["morning_after", "food"],
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "wasThere": true, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "i need a breakfast burrito the size of my forearm or i'm going to die. who's in on a delivery order",
+          "replies": [
+            {
+              "id": "two",
+              "label": "me. two burritos. no questions",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "two. respect. ordering in five" }]
+            },
+            {
+              "id": "cook",
+              "label": "save your money. i'm cooking, stay out of the kitchen",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }, { "op": "world", "mess": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "you're a saint. i'll do every dish" }]
+            },
+            {
+              "id": "no",
+              "label": "can't even look at food right now",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "then why the hell are you awake. go back to bed" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_after_quiet_house",
+      "weight": 2,
+      "cooldownDays": 8,
+      "tags": ["morning_after"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": "afternoon" },
+      "narration": [
+        "The house is quiet in the specific way of a house where everybody is awake and nobody is moving. Every blind is shut. Somewhere a box fan is doing its best.",
+        "Nobody has spoken above a whisper since noon. The only sound in the house is the ice maker, and it is too loud."
+      ]
+    },
+    {
+      "id": "amb_after_story",
+      "weight": 2,
+      "cooldownDays": 8,
+      "tags": ["morning_after", "feed"],
+      "_note": "A beat can be nothing but a feed item. Whoever posts about last night, and whoever is tagged in it, was there: wasThere.",
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate"] }, "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "wasThere": true } }, "b": { "where": { "wasThere": true } } },
+      "feed": [
+        {
+          "from": "a",
+          "kind": "story",
+          "caption": "last night was a movie. there will not be a sequel until friday",
+          "with": ["b"],
+          "tags": ["recap"]
+        }
+      ]
+    },
+    {
+      "id": "amb_after_hookup_talk",
+      "weight": 5,
+      "cooldownDays": 10,
+      "tags": ["morning_after", "gossip", "recall"],
+      "_note": "The morning after two people left together (rom_leave_together): its memory is tagged hookup and names both. Casting b and then a by the pair they still are (single, can romance, a crush or talking, into each other) finds those two; recall on a makes sure it happened last night. The one who texts is one of the two, so nobody roasts their own hookup by mistake. Speculation only: nothing behind the door is described.",
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate", "spring_break", "hangout"] }, "slot": ["morning", "afternoon"] },
+      "roles": {
+        "b": { "where": { "wasThere": true, "single": true } },
+        "a": {
+          "where": { "wasThere": true, "single": true },
+          "rel": [{ "with": "b", "canRomance": true, "status": ["crush", "talking"], "attraction": [50, 100], "attractionBack": [50, 100] }]
+        }
+      },
+      "recall": { "role": "a", "tags": ["hookup"], "maxAgeDays": 1 },
+      "narration": [
+        "{a} wakes up to forty-one unread messages, every single one of them about the fact that {memory}.",
+        "{a} walks into a room that goes quiet in a very specific way. Everyone has heard that {memory}, and everyone is waiting to see who asks first."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "i know exactly what all of you are saying about last night. i'm not reading any of it. muting everyone till monday",
+          "replies": [
+            {
+              "id": "details",
+              "label": "details. now. leave nothing out",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "absolutely the fuck not" }]
+            },
+            {
+              "id": "proud",
+              "label": "no notes. proud of you",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "thank you. finally one normal person" }]
+            },
+            {
+              "id": "quiet",
+              "label": "your secret's safe with me. it's not a secret though",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "i hate how right you are" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "amb_after_hookup_headline",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["morning_after", "gossip", "recall"],
+      "_note": "Any hookup memory from last night (rom_leave_together, hp_movie_room_door), told as the day's headline. No roles: the memory names the two, and nobody texts, so nobody can end up gossiping about themselves.",
+      "when": { "after": { "kinds": ["party", "bar", "club", "holiday", "festival", "tailgate", "spring_break", "hangout"] }, "slot": ["morning", "afternoon"] },
+      "recall": { "tags": ["hookup"], "maxAgeDays": 1 },
+      "narration": [
+        "By the time anyone is awake enough to type, the group chat has a timeline, two witnesses and a theory, all of it about the fact that {memory}.",
+        "Nobody is talking about anything else today. The headline, repeated with feeling by everyone who was there and three people who were not, is that {memory}."
+      ]
+    },
+    {
+      "id": "amb_after_shoes",
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["morning_after", "gossip", "funny"],
+      "_note": "The house chat roasts whoever stayed over. Both were at the party, both are single, they can romance and are already into each other, so the chat speculates about something that could be true. Nothing past the bedroom door is described. House chat, so only a player who lives here sees it.",
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": "morning" },
+      "roles": {
+        "a": { "who": "resident", "where": { "wasThere": true, "single": true } },
+        "b": {
+          "where": { "wasThere": true, "single": true, "resident": false },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["crush", "talking"], "attraction": [50, 100], "attractionBack": [50, 100] }]
+        },
+        "r": { "who": "resident", "where": { "wasThere": true, "notTag": "quiet" } }
+      },
+      "narration": [
+        "{b} crosses the kitchen at ten in the morning in last night's clothes with a pair of shoes in one hand, says 'morning' to nobody in particular, and is out the front door before anyone finds their voice. The house chat finds it for them.",
+        "There is a pair of shoes by {a's} door that do not belong to {a}. Twenty minutes later {b} comes out, picks them up and carries them straight past the island to the front door, and the people eating cereal there go very quiet."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "r",
+          "text": "so {b} just did the walk of shame through the kitchen holding their shoes. {a} your door was shut till 10. i'm not saying anything. i'm saying everything",
+          "replies": [
+            {
+              "id": "live",
+              "label": "good for them. let people live",
+              "tone": "kind",
+              "then": [{ "thread": "house", "from": "r", "text": "living is fine. living quietly would be nice. the walls in this house are thin as shit" }]
+            },
+            {
+              "id": "statement",
+              "label": "{a}. kitchen. bring coffee and a statement",
+              "tone": "hype",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "no comment. i have a lawyer. the lawyer is asleep" }]
+            },
+            {
+              "id": "tally",
+              "label": "i'm starting a tally on the fridge",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "r", "text": "put it next to the chore chart. it'll get more attention than the chore chart" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 },
+        {
+          "op": "rumor",
+          "text": "{b} was seen leaving the house at ten in the morning holding their shoes",
+          "about": ["a", "b"],
+          "valence": 0.1,
+          "juicy": 2,
+          "witnesses": ["r"]
+        },
+        { "op": "memory", "text": "{b} crossed the kitchen at ten in the morning holding their shoes", "who": ["a", "b"], "tags": ["funny", "romance"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "amb_after_dog",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["morning_after", "pet"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": "morning" },
+      "roles": { "d": { "who": "pet" }, "a": { "where": { "trait": { "chatty": [40, 100] }, "wasThere": true }, "who": "resident" } },
+      "narration": [
+        "{pet} is the only one in the house who got eight hours. {pet} has been at the back door since seven with the ball, looking at each closed bedroom door in turn like a manager."
+      ],
+      "chat": [{ "thread": "house", "from": "a", "text": "can somebody else hungover-walk the dog. i did it last time and i saw god" }]
+    },
+    {
+      "id": "amb_lost_keys",
+      "weight": 2,
+      "cooldownDays": 16,
+      "tags": ["lost_and_found"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "has anyone seen a car key with a bottle opener on it. i've checked the couch, the cooler and my own pockets four times",
+          "replies": [
+            {
+              "id": "freezer",
+              "label": "check the freezer. don't ask how i know",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "they were in the freezer. next to the vodka. how did you know that" }]
+            },
+            {
+              "id": "look",
+              "label": "i'll look around when i get home",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "you're the best. i'm walking everywhere until then" }]
+            },
+            { "id": "not_it", "label": "not it", "tone": "deflect", "then": [{ "thread": "crew", "from": "a", "text": "helpful. thank you" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_lost_box",
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["lost_and_found", "funny"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "narration": [
+        "The lost and found box by the front door now holds three lighters, one earring, a fake mustache and a retainer nobody is brave enough to ask about."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "the retainer has been in the box since august. at this point it lives here and should be paying rent"
+        }
+      ]
+    },
+    {
+      "id": "amb_dog_walk",
+      "weight": 3,
+      "cooldownDays": 5,
+      "tags": ["pet", "wholesome"],
+      "when": { "slot": "morning" },
+      "roles": { "d": { "who": "pet" }, "a": { "who": "resident" } },
+      "narration": [
+        "{a} takes {pet} around the retention pond before the heat gets serious. {pet} greets every duck personally, at volume.",
+        "{a} and {pet} are out before eight. {pet} carries a stick the length of a person the whole way home and takes out two mailboxes with it."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "amb_dog_storm",
+      "weight": 3,
+      "cooldownDays": 9,
+      "tags": ["pet", "weather"],
+      "when": { "slot": "afternoon" },
+      "roles": { "d": { "who": "pet" }, "a": { "who": "resident" } },
+      "narration": [
+        "The afternoon thunderstorm rolls in right on schedule. {pet}, who fears nothing else on earth, spends it wedged under {a's} desk with {a's} feet for a blanket."
+      ]
+    },
+    {
+      "id": "amb_dog_butter",
+      "weight": 2,
+      "cooldownDays": 20,
+      "tags": ["pet", "funny"],
+      "roles": { "d": { "who": "pet" }, "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "{pet} just ate half a stick of butter off the counter and is looking at me like i did it. is that an emergency",
+          "replies": [
+            {
+              "id": "walk",
+              "label": "it's fine. long walk today and keep the back door open",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "ok. long walk. i'm bringing bags, plural" }]
+            },
+            {
+              "id": "worse",
+              "label": "that dog has eaten worse. remember the sock",
+              "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "we don't talk about the sock" }]
+            },
+            {
+              "id": "vet",
+              "label": "call the vet line just to be safe",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "called. vet says it's fine. vet also said 'again?'" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_dog_life",
+      "weight": 3,
+      "cooldownDays": 5,
+      "tags": ["pet", "funny"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": { "d": { "who": "pet" }, "a": { "who": "resident" } },
+      "narration": [
+        "{pet} drops the tennis ball in the pool, stares at it, then at {a}, then at it. {a} holds out for almost a full minute before going to get the skimmer.",
+        "Somebody opens a bag of shredded cheese in the kitchen. {pet} arrives from the far end of the house in under two seconds, already sitting.",
+        "{pet} carries one of {a's} shoes to the lanai and lies down on it. Not chewing it. Just keeping it.",
+        "{pet} does six laps of the yard at full speed for no reason anyone can find, then falls asleep on the cool tile with all four legs in the air. {a} takes a picture. It is the fortieth one of these."
+      ]
+    },
+    {
+      "id": "amb_food_run",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["food"],
+      "when": { "slot": ["evening", "night"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "lazy moon run. slices the size of a steering wheel. who's in",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. leaving in ten",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "that's what i like to hear" }]
+            },
+            {
+              "id": "bring",
+              "label": "bring me back a slice and i'll owe you my life",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "one slice. your life. writing it down" }]
+            },
+            {
+              "id": "broke",
+              "label": "broke until friday",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "i got you. you get the next one. get in the car" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_grocery",
+      "weight": 3,
+      "cooldownDays": 11,
+      "tags": ["food", "chores"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "i'm at the store. we're out of paper towels, eggs, hot sauce and apparently self respect. anything else",
+          "replies": [
+            {
+              "id": "bags",
+              "label": "trash bags. the big ones",
+              "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "finally somebody with priorities" }]
+            },
+            {
+              "id": "ice_cream",
+              "label": "whatever ice cream is on sale",
+              "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "it's the weird flavor. you're getting the weird flavor" }]
+            },
+            {
+              "id": "sub",
+              "label": "a pub sub. you know the one",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "chicken tender, tossed in buffalo. i'm not an animal" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_late_tacos",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["food", "wholesome"],
+      "when": { "slot": "night" },
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "trust": [45, 100] }] } },
+      "narration": [
+        "{a} and {b} make the taco truck's last call by ninety seconds and eat standing up in the parking lot, under a light full of bugs. Neither of them says anything until the foil is empty.",
+        "{a} and {b} split a gas station hot dog at one in the morning, which is a decision, and agree out loud never to speak of it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "amb_cooking",
+      "weight": 2,
+      "cooldownDays": 12,
+      "tags": ["food", "wholesome"],
+      "when": { "slot": "evening" },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "narration": [
+        "{a} is cooking for the whole house tonight, which means every pan is in use and the smoke detector has gone off twice. It smells incredible."
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "dinner at 8. it's the big pasta. bring the bowls back from your rooms, i know you all have them" }
+      ],
+      "effects": [{ "op": "world", "mess": 3 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "amb_class_skip",
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["class"],
+      "when": { "slot": "morning", "dayTags": ["fall_term", "spring_term"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "is anyone actually going to the 9am. asking because i'm in bed and need to know how guilty to feel",
+          "replies": [
+            {
+              "id": "notes",
+              "label": "going. i'll send you the notes",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "you're carrying me to a degree and i won't forget it" }]
+            },
+            {
+              "id": "no",
+              "label": "absolutely not",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "thank god. guilt level zero" }]
+            },
+            {
+              "id": "up",
+              "label": "get up. we're both going",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2, "tension": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "i hate you. give me ten minutes" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_group_project",
+      "weight": 2,
+      "cooldownDays": 24,
+      "tags": ["class", "dm"],
+      "when": { "dayTags": ["fall_term", "spring_term"] },
+      "roles": { "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [45, 100] }] } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "my group project partner has contributed one emoji in three weeks. talk me out of sending the email",
+          "replies": [
+            {
+              "id": "send",
+              "label": "send the email. cc the professor",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "sent. i feel alive" }]
+            },
+            {
+              "id": "do_it",
+              "label": "do their part and never work with them again",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you're right and i fucking hate it" }]
+            },
+            {
+              "id": "read",
+              "label": "read me the email first",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ok it's four paragraphs and the word disappointed is in it twice" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_finals_library",
+      "weight": 4,
+      "cooldownDays": 4,
+      "tags": ["class", "finals"],
+      "_note": "dayTags reads the calendar: this one only exists during finals.",
+      "when": { "dayTags": ["finals"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} has been on the fourth floor of the library since yesterday. There is a nest now: a hoodie, two energy drinks, a family-size bag of pretzels and a look that says do not ask how it is going.",
+        "{a} has rewritten the same page of notes in three colors and is starting on a fourth. Nobody in the house is brave enough to ask whether that helps."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "anxious" }]
+    },
+    {
+      "id": "amb_finals_break",
+      "weight": 4,
+      "cooldownDays": 5,
+      "tags": ["class", "finals"],
+      "when": { "dayTags": ["finals"], "slot": ["evening", "night"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "i've read the same paragraph for 40 minutes and my brain is soup. garage break. one bowl, fifteen minutes. who needs it",
+          "replies": [
+            {
+              "id": "me",
+              "label": "me. bad",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "char", "who": "player", "mood": "chill" }],
+              "then": [{ "thread": "house", "from": "a", "text": "chairs are out. fifteen minutes, and then i'm holding you to it" }]
+            },
+            {
+              "id": "exam",
+              "label": "can't. exam at 8",
+              "tone": "responsible",
+              "then": [{ "thread": "house", "from": "a", "text": "go be great. we'll be loud quietly" }]
+            },
+            {
+              "id": "snacks",
+              "label": "only if there are snacks",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "there are always snacks. who do you think i am" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_finals_flashcards",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["class", "finals", "wholesome"],
+      "when": { "dayTags": ["finals"], "slot": ["evening", "night"] },
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "trust": [45, 100] }] } },
+      "narration": [
+        "{a} quizzes {b} with flashcards across the kitchen island until one in the morning. {b} finally gets the hard one, and they both yell loudly enough to wake the house."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "amb_last_day",
+      "weight": 6,
+      "cooldownDays": 30,
+      "tags": ["class"],
+      "when": { "dayTags": ["last_day_of_classes"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [{ "thread": "crew", "from": "a", "text": "last class of the semester just let out. i walked out into the sun like i'd been paroled" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "amb_dishes",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["chores", "tension"],
+      "when": { "world": { "mess": [25, 100] } },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "there's a pan in the sink that has been soaking since tuesday. it's not soaking. it lives there now. wash your shit",
+          "replies": [
+            {
+              "id": "mine",
+              "label": "that's mine. doing it now",
+              "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -4 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "character growth. proud of you" }]
+            },
+            {
+              "id": "not_mine",
+              "label": "not mine, but i'll do it",
+              "tone": "kind",
+              "effects": [{ "op": "world", "mess": -4 }, { "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "house", "from": "a", "text": "you shouldn't have to. thank you. i owe you a beer" }]
+            },
+            {
+              "id": "flavor",
+              "label": "it's adding flavor",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 3 }, { "op": "world", "drama": 1, "mess": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "i'm putting it in your bed" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_trash_day",
+      "weight": 2,
+      "cooldownDays": 13,
+      "tags": ["chores", "funny"],
+      "when": { "slot": "morning" },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "It is trash day. {a} remembers at the exact moment the truck turns onto the street, and makes the run to the curb in socks with a bin in each hand. The driver waits. The driver has seen this before.",
+        "The recycling bin is so full of cans that it will not close. {a} wheels it to the curb at seven in the morning, and the whole street hears exactly what kind of weekend it was."
+      ],
+      "effects": [{ "op": "world", "mess": -2 }]
+    },
+    {
+      "id": "amb_chore_wheel",
+      "weight": 2,
+      "cooldownDays": 28,
+      "tags": ["chores", "host"],
+      "when": { "playerNot": "host" },
+      "roles": { "h": { "who": "host" }, "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "new chore wheel is on the fridge. it's laminated this time so nobody can accidentally spill on it"
+        },
+        { "thread": "house", "from": "a", "text": "laminated is crazy. who hurt you" },
+        { "thread": "house", "from": "h", "text": "all of you. repeatedly. bathrooms are yours this week" }
+      ],
+      "effects": [{ "op": "world", "mess": -2 }]
+    },
+    {
+      "id": "amb_laundry",
+      "weight": 2,
+      "cooldownDays": 14,
+      "tags": ["chores", "tension"],
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "{a} moves {b's} wet laundry from the washer to the top of the dryer and folds one shirt, badly, as an apology. {b} finds it four hours later and does not consider it one."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }]
+    },
+    {
+      "id": "amb_rent",
+      "weight": 5,
+      "cooldownDays": 28,
+      "tags": ["house", "host"],
+      "when": { "slot": "morning", "playerNot": "host" },
+      "roles": { "h": { "who": "host" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "rent's due friday. this is the nice reminder. the next one won't have a smiley face :)",
+          "replies": [
+            {
+              "id": "sent",
+              "label": "sent just now",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "first one in. i'm framing this" }]
+            },
+            {
+              "id": "friday",
+              "label": "friday morning. promise",
+              "tone": "honest",
+              "then": [{ "thread": "house", "from": "h", "text": "holding you to it" }]
+            },
+            {
+              "id": "discount",
+              "label": "is there a group discount",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "h", "text": "there's a group eviction" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_thermostat",
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["house", "tension"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" }, "b": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        { "thread": "house", "from": "a", "text": "who put the ac on 68. the power bill is going to look like a phone number" },
+        { "thread": "house", "from": "b", "text": "it's 94 outside and i'm sweating my ass off. i'll pay the difference in cash" },
+        { "thread": "house", "from": "a", "text": "it's going to 74 and i'm taping over the buttons" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }, { "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "amb_wifi",
+      "weight": 2,
+      "cooldownDays": 18,
+      "tags": ["house"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        { "thread": "house", "from": "a", "text": "wifi's down again. unplugging the router. if you're in a ranked match i'm sorry and i don't care" }
+      ]
+    },
+    {
+      "id": "amb_parking",
+      "weight": 2,
+      "cooldownDays": 16,
+      "tags": ["house", "tension"],
+      "when": { "slot": "morning" },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" }, "b": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "whoever is parked behind me, i have to be at work in 20 minutes. keys go on the hook. that's the whole point of the fucking hook"
+        },
+        { "thread": "house", "from": "b", "text": "coming. sorry. wearing one shoe" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+    },
+    {
+      "id": "amb_lovebugs",
+      "weight": 2,
+      "cooldownDays": 30,
+      "tags": ["weather", "funny"],
+      "when": { "slot": ["morning", "afternoon"], "dayTags": ["welcome_week", "fall_term", "graduation_weekend", "finals"], "chance": 0.5 },
+      "roles": { "a": {} },
+      "narration": [
+        "It is lovebug season. {a} comes back from campus with a windshield that looks like a crime scene and spends twenty minutes at the hose, swearing quietly and creatively."
+      ]
+    },
+    {
+      "id": "amb_storm",
+      "weight": 2,
+      "cooldownDays": 9,
+      "tags": ["weather"],
+      "when": { "slot": "afternoon" },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The afternoon storm hits at 3:40, right on time. The power blinks once, every clock in the kitchen resets to twelve, and {a} goes out to the lanai to watch it come down sideways.",
+        "It rains for exactly eleven minutes, hard enough to flood the end of the driveway, and then the sun comes back out like nothing happened. {a} moves the pool floats back off the fence."
+      ]
+    },
+    {
+      "id": "amb_pool_day",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["house", "pool"],
+      "when": { "slot": "afternoon" },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "the pool is 88 degrees and nobody's in it. that's a waste of a pool. i'm going in",
+          "replies": [
+            {
+              "id": "five",
+              "label": "be there in five",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "char", "who": "player", "mood": "happy" }],
+              "then": [{ "thread": "house", "from": "a", "text": "bring the speaker. the small one, we have neighbors" }]
+            },
+            {
+              "id": "float",
+              "label": "can't. save me a float",
+              "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "the flamingo's yours. it has a slow leak. so do you" }]
+            },
+            {
+              "id": "frog",
+              "label": "is the frog still in the skimmer",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "the frog is a resident now. the frog pays more rent than you" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_plans_weekend",
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": ["plans"],
+      "when": { "dayTags": ["house_party_night"], "slot": ["morning", "afternoon"], "playerNot": "host" },
+      "roles": { "h": { "who": "host" }, "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "people are coming over tonight. garage fridge is stocked. this is your warning to hide anything you love"
+        },
+        { "thread": "house", "from": "a", "text": "hiding the good blanket and the air fryer. learned that one the hard way" }
+      ]
+    },
+    {
+      "id": "amb_plans_halloween",
+      "weight": 8,
+      "cooldownDays": 2,
+      "tags": ["plans", "halloween"],
+      "when": { "dayTags": ["halloween", "halloweekend"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "costume check for tonight. pregame at the house at 8, then downtown. show up as 'yourself' and you're taking a shot at the door",
+          "replies": [
+            {
+              "id": "ready",
+              "label": "mine's been ready for a month",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "of course it has. psycho. can't wait" }]
+            },
+            {
+              "id": "sheet",
+              "label": "i have a bed sheet and scissors. don't worry about it",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "a ghost. bold. timeless. lazy as hell" }]
+            },
+            {
+              "id": "rides",
+              "label": "how are we getting downtown",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "two rideshares, already scheduled. nobody's driving" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_plans_edc",
+      "weight": 8,
+      "cooldownDays": 2,
+      "tags": ["plans", "festival"],
+      "when": { "dayTags": ["edc", "festival"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "edc rules, same as every year. buddy system, refill your water every set, and if we get split up it's the ferris wheel on the hour",
+          "replies": [
+            {
+              "id": "buddy",
+              "label": "buddy claimed. water bottle's clipped on",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "that's the energy. rides leave at 2" }]
+            },
+            {
+              "id": "lost",
+              "label": "i'm going to lose all of you in ten minutes and it'll be fine",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "ferris wheel. on the hour. i mean it" }]
+            },
+            {
+              "id": "outfit",
+              "label": "more important question. what is everyone wearing",
+              "tone": "hype",
+              "effects": [{ "op": "char", "who": "player", "mood": "hyped" }],
+              "then": [{ "thread": "crew", "from": "a", "text": "as little as possible and a fanny pack. it's 90 degrees" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_plans_nye",
+      "weight": 8,
+      "cooldownDays": 30,
+      "tags": ["plans", "new_years"],
+      "when": { "dayTags": ["new_years_eve"], "slot": ["morning", "afternoon"], "playerNot": "host" },
+      "roles": { "h": { "who": "host" }, "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "new year's at the house tonight. the sparkling grape juice for the countdown is in the fridge next to the real stuff. do not mix them up like last year"
+        },
+        { "thread": "house", "from": "a", "text": "that was one time. and it was a great toast" }
+      ]
+    },
+    {
+      "id": "amb_plans_gameday",
+      "weight": 6,
+      "cooldownDays": 5,
+      "tags": ["plans", "gameday"],
+      "when": { "dayTags": ["home_game", "rivalry_game", "homecoming", "spring_game"], "slot": "morning" },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "tailgate at memory mall by 11. black and gold. i'm bringing the speaker and exactly one chair, which is mine",
+          "replies": [
+            {
+              "id": "cooler",
+              "label": "i've got the cooler",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "mvp. ice goes on top this time" }]
+            },
+            {
+              "id": "voice",
+              "label": "saving my voice for the bounce house",
+              "tone": "hype",
+              "effects": [{ "op": "char", "who": "player", "mood": "hyped" }],
+              "then": [{ "thread": "crew", "from": "a", "text": "you'll have lost it by the second quarter. charge on" }]
+            },
+            {
+              "id": "late",
+              "label": "i'll meet you at the stadium",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "a", "text": "you'll miss the good parking lot food. your loss" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_plans_friendsgiving",
+      "weight": 8,
+      "cooldownDays": 30,
+      "tags": ["plans", "friendsgiving"],
+      "when": { "dayTags": ["friendsgiving"], "slot": ["morning", "afternoon"], "playerNot": "host" },
+      "roles": { "h": { "who": "host" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "friendsgiving headcount is 19. we own 6 chairs. bring a chair and a dish. ice is not a dish",
+          "replies": [
+            {
+              "id": "mac",
+              "label": "mac and cheese. the good kind",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "the one with the crust. you're invited forever" }]
+            },
+            {
+              "id": "pie",
+              "label": "two chairs and a pie i did not make",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "h", "text": "store pie is still pie. accepted" }]
+            },
+            {
+              "id": "ice",
+              "label": "ice and a positive attitude",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "h", "text": "then you're on dishes. all of them" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_spring_break",
+      "weight": 4,
+      "cooldownDays": 4,
+      "tags": ["plans"],
+      "when": { "dayTags": ["spring_break"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } }, "b": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "spring break census. who's in town, who's at the beach, and who's 'visiting family' and lying about it"
+        },
+        { "thread": "crew", "from": "b", "text": "beach. cocoa. i've been sunburned and day drunk since noon and i regret nothing" }
+      ]
+    },
+    {
+      "id": "amb_winter_break",
+      "weight": 4,
+      "cooldownDays": 9,
+      "tags": ["house"],
+      "when": { "dayTags": ["winter_break"] },
+      "narration": [
+        "Half the house has gone home for break. The driveway has room in it for the first time since August, and the fridge holds exactly one person's food, carefully labeled, for nobody.",
+        "It is sixty degrees, which around here means every hoodie in the house is in use at once and somebody has asked, seriously, whether the fireplace works. It is decorative."
+      ]
+    },
+    {
+      "id": "amb_welcome_week",
+      "weight": 5,
+      "cooldownDays": 7,
+      "_note": "Welcome week runs Monday to Sunday, so the text fits any day of it, the weekend included, and the cooldown lets it play once.",
+      "tags": ["class"],
+      "when": { "dayTags": ["welcome_week"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Welcome week. Campus is full of people holding maps, the bookstore line goes out the door, and {a} has already been handed four free koozies and a lanyard.",
+        "{a} circles the campus parking garage for thirty-five minutes during welcome week and ends up parking so far away that it would have been faster to walk from home."
+      ]
+    },
+    {
+      "id": "amb_taco_tuesday",
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["plans", "food"],
+      "when": { "dayTags": ["taco_tuesday"], "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "taco tuesday. two dollar tacos, which means i'm having nine. meet there at 7 or hear about it for a week"
+        }
+      ]
+    },
+    {
+      "id": "amb_karaoke",
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["plans"],
+      "when": { "dayTags": ["karaoke_night"], "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "karaoke tonight. i've picked my song and it's going to be a problem for everyone in the building" }
+      ]
+    },
+    {
+      "id": "amb_away_family",
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["away"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "home for the weekend. i've been asked if i'm eating enough four times and my old room is a home gym now. send memes"
+        }
+      ]
+    },
+    {
+      "id": "amb_away_work",
+      "weight": 2,
+      "cooldownDays": 18,
+      "tags": ["away", "dm"],
+      "when": { "slot": ["evening", "night"] },
+      "roles": { "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [48, 100] }] } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "stuck closing at work till midnight. tell me everything i'm missing. lie if it's boring",
+          "replies": [
+            {
+              "id": "nothing",
+              "label": "nothing. everyone's asleep. go in peace",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "that's a lie but it's the one i needed" }]
+            },
+            {
+              "id": "legend",
+              "label": "it's the best night of our lives. you'd have loved it",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i hate it here" }]
+            },
+            {
+              "id": "wait",
+              "label": "we'll wait up for you",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 5 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "don't say that if you don't mean it. i'm bringing leftover fries" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_traveler_trail",
+      "weight": 3,
+      "cooldownDays": 24,
+      "tags": ["tag_bonus", "away"],
+      "_note": "A tag bonus. Each of these asks for a tag, never a person, and the days work without them.",
+      "roles": { "t": { "where": { "tag": "traveler" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "t",
+          "text": "just came off the trail. no service for two days. i've eaten nothing but trail mix and i smell like a campfire's armpit. what did i miss"
+        }
+      ],
+      "feed": [{ "from": "t", "kind": "post", "caption": "summit by 6am. worth every switchback", "tags": ["trail"] }]
+    },
+    {
+      "id": "amb_traveler_airport",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["tag_bonus", "away"],
+      "when": { "slot": ["night", "morning"] },
+      "roles": { "t": { "where": { "tag": "traveler" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "t",
+          "text": "gate c14. flight's delayed three hours. sleeping on my backpack. see everybody tuesday, if this plane exists"
+        }
+      ]
+    },
+    {
+      "id": "amb_tuesday_out",
+      "weight": 5,
+      "cooldownDays": 13,
+      "tags": ["tag_bonus"],
+      "when": { "dayTags": ["taco_tuesday"], "slot": ["evening", "night"] },
+      "roles": { "r": { "where": { "tag": "always_out" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "r",
+          "text": "it's a tuesday and i'm at a show. the opener's actually good. who's coming out",
+          "replies": [
+            {
+              "id": "tuesday",
+              "label": "it's tuesday",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "r", "text": "tuesday is a mindset" }]
+            },
+            {
+              "id": "address",
+              "label": "send the address",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "r", "trust": 4 }, { "op": "char", "who": "player", "mood": "hyped" }],
+              "then": [{ "thread": "crew", "from": "r", "text": "that's what i like to hear. i'll be by the sound booth" }]
+            },
+            {
+              "id": "class",
+              "label": "i have an 8am. text when you're home",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "r", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "r", "text": "always do. go to sleep, nerd" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_marathon",
+      "weight": 4,
+      "cooldownDays": 16,
+      "tags": ["tag_bonus", "movie_room"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": { "g": { "where": { "tagsAny": ["gamer", "film_buff"] } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "g",
+          "text": "movie room. tonight. the entire trilogy, extended cuts, no phones. snacks are a team effort",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. bringing the good blanket",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "g", "trust": 4 }],
+              "then": [{ "thread": "crew", "from": "g", "text": "yes. you get the good seat. the one without the spring" }]
+            },
+            {
+              "id": "half",
+              "label": "i'll make it through one and a half",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "g", "trust": 1 }],
+              "then": [{ "thread": "crew", "from": "g", "text": "that's what everyone says. nobody leaves" }]
+            },
+            {
+              "id": "which",
+              "label": "which trilogy",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "g", "text": "you'll find out when the door locks" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_movie_night",
+      "weight": 2,
+      "cooldownDays": 16,
+      "tags": ["movie_room"],
+      "_note": "The same evening with nobody tagged for it: the movie room does not depend on one person.",
+      "when": { "slot": "evening" },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "{a} and {b} spend forty minutes scrolling for something to watch in the movie room, pick nothing, and end up rewatching the same comedy as last time. They both say every line."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "amb_rave_sunrise",
+      "weight": 4,
+      "cooldownDays": 12,
+      "tags": ["tag_bonus"],
+      "when": { "slot": "morning" },
+      "roles": { "r": { "where": { "tag": "raver" } }, "b": { "who": "resident" } },
+      "narration": [
+        "{r} gets back from the warehouse at sunrise, glitter to the elbows and ears still ringing, and stops for a coffee at the gas station on Alafaya. {b} is in the same line, backpack on, headed to an eight a.m. They nod at each other like two shifts changing over.",
+        "{b} is leaving for an eight a.m. when a rideshare drops {r} at the end of the driveway, sunglasses on, sunrise behind. {r} says 'good morning.' {b} says 'good night.' Both are right."
+      ],
+      "effects": [{ "op": "pair", "a": "r", "b": "b", "trust": 2 }, { "op": "char", "who": "r", "mood": "tired" }]
+    },
+    {
+      "id": "amb_munchies",
+      "weight": 3,
+      "cooldownDays": 15,
+      "tags": ["tag_bonus", "food"],
+      "when": { "slot": "night" },
+      "roles": { "s": { "where": { "tag": "stoner" } } },
+      "chat": [
+        { "thread": "crew", "from": "s", "text": "who the fuck ate my leftover lo mein" },
+        { "thread": "crew", "from": "s", "text": "wait. it was me. i was high as shit an hour ago and it was me. case closed. good work everyone" }
+      ]
+    },
+    {
+      "id": "amb_sports_booth",
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["tag_bonus"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": { "s": { "where": { "tag": "sports_fan" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "s",
+          "text": "game's on at 8. i've got the corner booth at the sports bar and i'm not holding it for anybody who shows up after tipoff"
+        }
+      ]
+    },
+    {
+      "id": "amb_long_ride",
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["tag_bonus"],
+      "when": { "slot": "morning" },
+      "roles": { "c": { "where": { "tag": "cyclist" } } },
+      "narration": [
+        "{c} is back from a long ride before anyone else has found the coffee, and is eating peanut butter straight from the jar with the calm of someone who has already won the day."
+      ],
+      "feed": [{ "from": "c", "kind": "post", "caption": "40 miles before most of you opened your eyes", "tags": ["ride"] }]
+    },
+    {
+      "id": "amb_basil",
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["tag_bonus", "wholesome"],
+      "roles": { "h": { "where": { "tag": "hippie" } } },
+      "narration": [
+        "{h} has started a basil plant on the lanai and talks to it every morning. It is, annoyingly, thriving. {h} gives the talking all the credit."
+      ]
+    },
+    {
+      "id": "amb_quiet_invite",
+      "weight": 3,
+      "cooldownDays": 18,
+      "tags": ["tag_bonus", "dm", "garage"],
+      "when": { "slot": ["evening", "night"] },
+      "roles": { "q": { "where": { "tag": "quiet" } } },
+      "chat": [
+        {
+          "thread": "dm:q",
+          "from": "q",
+          "text": "garage. bring nothing",
+          "replies": [
+            {
+              "id": "coming",
+              "label": "on my way",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "q", "trust": 5 }, { "op": "char", "who": "player", "mood": "chill" }],
+              "then": [{ "thread": "dm:q", "from": "q", "text": "good" }]
+            },
+            {
+              "id": "why",
+              "label": "what's the occasion",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "q", "trust": 2 }],
+              "then": [{ "thread": "dm:q", "from": "q", "text": "there isn't one. that's the occasion" }]
+            },
+            { "id": "rain_check", "label": "rain check. tomorrow?", "tone": "kind", "then": [{ "thread": "dm:q", "from": "q", "text": "tomorrow" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_song_links",
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["tag_bonus", "music"],
+      "roles": { "a": { "where": { "tag": "music_head" } }, "b": { "where": { "tag": "music_head" } } },
+      "narration": [
+        "{a} and {b} have been sending songs back and forth all afternoon, one link at a time, no comments. It is the longest conversation either of them has had all week."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "amb_meme_critics",
+      "weight": 3,
+      "cooldownDays": 15,
+      "tags": ["memes", "funny"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } }, "b": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "i've sent 14 memes to this chat today and gotten zero reactions. i'm an artist and you're all critics"
+        },
+        { "thread": "crew", "from": "b", "text": "the raccoon one was good. the other 13 were dogshit" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "amb_meme_war",
+      "weight": 2,
+      "cooldownDays": 24,
+      "tags": ["memes", "funny"],
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "{a} and {b} are on day three of a meme war. Nobody remembers what started it. The latest shot is a photo of {a} asleep on the couch with a caption, and it has been printed out and taped to the fridge."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} had a meme war that ended up printed and taped to the fridge",
+          "who": ["a", "b"],
+          "tags": ["funny", "house"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "amb_callback",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["recall"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] }, "group": "main_crew" } } },
+      "recall": { "minAgeDays": 5 },
+      "narration": [
+        "It has been a while and it still comes up. Somebody mentions, out of nowhere, that {memory}, and the whole chat reacts like it happened yesterday."
+      ],
+      "chat": [{ "thread": "crew", "from": "a", "text": "we're never letting that one go. it's going in the group chat hall of fame" }]
+    },
+    {
+      "id": "amb_callback_about",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["recall", "funny"],
+      "roles": { "a": {} },
+      "recall": { "role": "a", "tags": ["embarrassing", "funny", "legend"], "minAgeDays": 3 },
+      "narration": [
+        "{a} would like it known that people are still bringing up the time that {memory}, and that {a} is 'over it.' Nobody believes this."
+      ]
+    },
+    {
+      "id": "amb_tea",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["small_talk", "dm"],
+      "roles": { "a": { "rel": [{ "with": "player", "trust": [45, 100] }], "pick": { "by": "trait.chatty", "order": "max" } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "ok i'm not saying anything. but i'm not not saying anything. are you around later",
+          "replies": [
+            {
+              "id": "say_it",
+              "label": "you can't text me that and then not say it",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "in person. this one needs facial expressions" }]
+            },
+            {
+              "id": "around",
+              "label": "i'm around. bring snacks",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "bringing the good chips. clear your schedule" }]
+            },
+            {
+              "id": "no",
+              "label": "i don't want to know",
+              "tone": "deflect",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you're a stronger person than me. it's so good though" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_who_ate",
+      "weight": 2,
+      "cooldownDays": 20,
+      "tags": ["house", "tension"],
+      "roles": { "a": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" }, "b": { "where": { "trait": { "chatty": [40, 100] } }, "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "to whoever ate the leftovers with my name on them, in marker, twice. fuck you. that was my birthday pasta"
+        },
+        { "thread": "house", "from": "b", "text": "it was incredible. i'm sorry. i'll replace it. i can't replace it, it was perfect" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }]
+    },
+    {
+      "id": "amb_left_on_read",
+      "weight": 2,
+      "cooldownDays": 22,
+      "tags": ["small_talk", "dm"],
+      "roles": { "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "serious question. is it weird to text someone back after leaving them on read for nine days",
+          "replies": [
+            {
+              "id": "do_it",
+              "label": "weird, but do it anyway",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ok. sending. don't let me unsend it" }]
+            },
+            {
+              "id": "pool",
+              "label": "say your phone fell in the pool",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "that's happened to me twice so it's believable" }]
+            },
+            {
+              "id": "who",
+              "label": "who is it",
+              "tone": "petty",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "nobody. forget i asked. nobody" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb_neighbor_wave",
+      "weight": 2,
+      "cooldownDays": 16,
+      "tags": ["house", "neighbors"],
+      "when": { "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The neighbor across the street waves at {a} from the mailbox. It is a normal wave. {a} spends the rest of the day trying to work out whether it was a normal wave.",
+        "{a} carries the neighbors' trash bins up from the curb without being asked, as a small payment against whatever this weekend is going to cost."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -3 }]
+    },
+    {
+      "id": "amb_still_salty",
+      "weight": 4,
+      "cooldownDays": 2,
+      "tags": ["drama", "grudge"],
+      "_note": "How a fight outlives the week. Tension fades three points a day, so two people who clashed on Saturday are fine by Wednesday unless something keeps it going. This only picks up a pair that got two real pushes in one night (nobody starts above 12, and the bar here is 20), and a week or two of it is beef. Once it is beef this beat leaves them alone: amb_squash_it and hp_beef_same_room take it from there. Ambient roles are never the player, so the player's own grudges only move on what the player picks.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "tension": [20, 100], "status": ["none", "crush"] }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "{a} and {b} are still not over it. {a} told the story again today, to somebody new, and {b} came off worse in this version than in the last one.",
+        "What {a} has been saying got back to {b}. Now {b} is saying things too. Nobody has said a word to anybody's face, which is how everyone can tell it is serious.",
+        "{a} left {b} on read, on purpose, and then made sure it was known that it was on purpose.",
+        "{b} unfollowed {a}. {a} noticed inside the hour, which says something about both of them.",
+        "{a} and {b} sat at the same table for ten minutes today and neither one looked up. People have started picking which one to stand next to."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 15 },
+        { "op": "memory", "text": "{a} and {b} are not speaking", "who": ["a", "b"], "tags": ["drama", "grudge"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "amb_squash_it",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["wholesome", "grudge"],
+      "when": { "slot": "evening", "chance": 0.25 },
+      "_note": "A friend of both. The way out of beef between nights is one real talk, and it has to settle it: beef ends at tension 35, but amb_still_salty picks a pair up again from 20, so a talk that only got them to 35 would have them at it again by the weekend. One effect moves tension 15 at most, which is why there are four. How long beef lasts is how long this beat takes to come up: one slot a day and the chance make it about two weeks, long enough for both of them to be invited to the same party. The friend is a role like any other: whoever both of them trust.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "status": ["beef"] }] },
+        "w": { "rel": [{ "with": "a", "trust": [50, 100] }, { "with": "b", "trust": [50, 100] }] }
+      },
+      "narration": [
+        "{w} has had enough, and put {a} and {b} in the garage with one lighter and one joint between them. It took forty minutes. Somebody laughed first, and nobody will say who.",
+        "{a} sent {b} a meme. No apology, no context, just the meme. {b} sent one back. {w}, who has been carrying messages between them for two weeks, would like it on the record that this was the plan all along.",
+        "{w} made {a} and {b} split a pizza and a problem. They are not fine yet. They are closer to fine than they were at lunch.",
+        "{w} got {a} and {b} onto the same couch by lying to both of them about who else was coming over. The first ten minutes were brutal. Then {a} said something shitty about somebody they both cannot stand, and {b} could not help agreeing."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -15, "trust": 2 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -15 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -15 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -15 },
+        { "op": "pair", "a": "w", "b": "a", "trust": 2 },
+        { "op": "pair", "a": "w", "b": "b", "trust": 2 },
+        { "op": "world", "drama": -2 }
+      ]
+    },
+    {
+      "id": "amb_life_storm",
+      "weight": 1,
+      "cooldownDays": 3,
+      "tags": ["house_life"],
+      "_note": "The house_life beats are the house on a day when nothing is happening: one line of narration, nobody asked anything, a short cooldown. They are what a slot shows when the bigger ambient beats are all resting, so a quiet week still has a house in it.",
+      "when": { "slot": "afternoon" },
+      "narration": [
+        "The afternoon storm rolls in at four on the dot, dumps everything it has on the pool deck for twenty minutes, and leaves the backyard steaming.",
+        "The AC kicks on with the sound of something giving up, and the whole house exhales. Outside it is ninety-one and the air has weight."
+      ]
+    },
+    {
+      "id": "amb_life_garage",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": ["evening", "night"] },
+      "narration": [
+        "Somebody left the garage door half up and the folding table out. A single ping pong ball is sitting in a cup of what is now mostly rainwater.",
+        "The garage still smells like last weekend. The camp chairs are in their circle, the box fan is aimed at nobody, and the cooler has one warm seltzer left in it."
+      ]
+    },
+    {
+      "id": "amb_life_dog_patrol",
+      "weight": 1,
+      "cooldownDays": 3,
+      "tags": ["house_life", "pet"],
+      "when": { "slot": "morning" },
+      "narration": [
+        "{pet} does a full patrol of the house at sunrise: every bedroom door sniffed, every couch checked for people. The {pet.kind} files the report by standing on the first chest available.",
+        "{pet} has dragged every toy in the house into one pile in the front living room and is lying on top of it, panting, like a dragon with a very specific hoard."
+      ]
+    },
+    {
+      "id": "amb_life_cereal",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": "night" },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The kitchen light is on at one in the morning. {a} is eating cereal standing up at the island, reading the back of the box like it owes money.",
+        "One in the morning, and {a} is at the fridge with the door open, not hungry, just looking, the way people check a phone."
+      ]
+    },
+    {
+      "id": "amb_life_porch",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": "evening" },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The lovebugs have found the porch light again. {a} sits out front anyway, feet up on the railing, saying hi to every neighbor who walks a dog past.",
+        "The backyard faces west, and for ten minutes the whole sky over the fence goes orange and pink. {a} takes the same photo as yesterday and keeps it anyway."
+      ]
+    },
+    {
+      "id": "amb_life_laundry",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The dryer buzzer has gone off three times. Nobody has claimed the load, and {a} has started folding it out of spite.",
+        "There is a wet towel on the stairs again. {a} steps over it, stops, comes back, and hangs it on the railing with a look at every closed door on the landing."
+      ]
+    },
+    {
+      "id": "amb_life_pool_flat",
+      "weight": 1,
+      "cooldownDays": 3,
+      "tags": ["house_life"],
+      "when": { "slot": "morning" },
+      "narration": [
+        "The pool is dead flat and the deck is already hot enough to regret bare feet. One float has drifted into the corner and stayed there, like it is thinking.",
+        "Ten in the morning and the firepit chairs are still out back in the circle from the last time, each one holding a small puddle."
+      ]
+    },
+    {
+      "id": "amb_life_couch",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": "night" },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "The living room TV is asking whether anybody is still watching. Nobody is. {a} is asleep on the couch with the remote on one knee, and {b} turns it off and leaves the blanket.",
+        "The projector upstairs has been on the menu screen for an hour. {a} and {b} both fell asleep before either of them picked anything."
+      ]
+    },
+    {
+      "id": "amb_life_driveway",
+      "weight": 1,
+      "cooldownDays": 4,
+      "tags": ["house_life"],
+      "when": { "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "Four cars in the driveway, and the one that has to leave first is at the front, as always. {a} stands in the yard holding three sets of keys, directing traffic.",
+        "Campus is fifteen minutes away and nobody in this house has ever left with fifteen minutes to spare. {a} goes out the front door at a jog with a bagel between the teeth."
+      ]
+    },
+    {
+      "id": "amb_life_heat_lightning",
+      "weight": 1,
+      "cooldownDays": 3,
+      "tags": ["house_life"],
+      "when": { "slot": ["evening", "night"] },
+      "narration": [
+        "Heat lightning out toward the coast: no thunder, no rain, just the sky flickering behind the fence like a bad bulb.",
+        "The frogs behind the fence have started up, loud enough to hear over the AC. It is the closest thing this street has to a noise complaint tonight."
+      ]
+    }
+  ]
+}

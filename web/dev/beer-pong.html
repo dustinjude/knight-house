@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beer pong · dev harness</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d14; color: #e9ecf5; font-family: system-ui, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #log {
+    position: fixed; left: 8px; right: 8px; bottom: 52px; max-height: 30%; margin: 0; padding: 8px 10px;
+    overflow: auto; font: 11px/1.4 ui-monospace, monospace; color: #e9ecf5;
+    background: rgba(20, 24, 38, .9); border: 1px solid rgba(233, 236, 245, .12); border-radius: 8px; pointer-events: none;
+  }
+  #log[hidden] { display: none; }
+</style>
+</head>
+<body>
+<!--
+  Standalone harness for web/systems/beer-pong.mjs. Serve the repo over http (ES modules do not load from file://):
+    python3 -m http.server 8080      then open  http://localhost:8080/web/dev/beer-pong.html
+
+  Query string:
+    seed=123     fixed seed (default 20261206)
+    drunk=40     player's starting drunk level, 0..100 (default 12)
+    cast=4       how many stub cast members to pass: 0, 1 or 2 give 1v1, 3+ give 2v2 (default 5)
+    names=A,B,C  rename the stub cast (comma separated), player=Name renames the player
+    bare=1       pass only { player } in ctx, to check that every optional field can be missing
+    log=1        show the event log overlay
+
+  window.__beerPong        the handle from mount(): destroy(), getState(), debug.*
+  window.__beerPongEvents  every event the game has emitted
+-->
+<div id="stage"></div>
+<pre id="log" hidden></pre>
+<script type="module">
+  import { mount } from '../systems/beer-pong.mjs';
+
+  const q = new URLSearchParams(location.search);
+  const num = (key, fallback) => (q.has(key) && Number.isFinite(Number(q.get(key))) ? Number(q.get(key)) : fallback);
+
+  // Placeholder people, not the real cast.
+  const stubCast = [
+    { id: 'stub_riley', name: 'Riley', group: 'main_crew' },
+    { id: 'stub_jordan', name: 'Jordan', group: 'main_crew' },
+    { id: 'stub_casey', name: 'Casey', group: 'other_crew' },
+    { id: 'stub_morgan', name: 'Morgan', group: 'other_crew' },
+    { id: 'stub_devon', name: 'Devon', group: 'main_crew' },
+  ];
+  (q.get('names') || '').split(',').filter(Boolean).forEach((name, i) => {
+    if (stubCast[i]) stubCast[i].name = name;
+  });
+  const player = { id: 'stub_player', name: q.get('player') || 'Player One' };
+  const events = [];
+  const logEl = document.getElementById('log');
+  logEl.hidden = q.get('log') !== '1';
+
+  const ctx = q.get('bare') === '1'
+    ? { player }
+    : {
+        player,
+        cast: [{ ...player, group: 'main_crew' }, ...stubCast.slice(0, Math.max(0, Math.min(stubCast.length, num('cast', 5))))],
+        drunk: num('drunk', 12),
+        seed: num('seed', 20261206),
+        onEvent(evt) {
+          events.push(evt);
+          if (!logEl.hidden) {
+            logEl.textContent = events.slice(-12).map((e) => JSON.stringify(e)).join('\n');
+            logEl.scrollTop = logEl.scrollHeight;
+          }
+        },
+        onClose() {
+          window.__beerPongClosed = (window.__beerPongClosed || 0) + 1;
+          logEl.hidden = false;
+          logEl.textContent = 'onClose() called. Reload to play again.';
+        },
+      };
+
+  window.__beerPongEvents = events;
+  window.__beerPong = mount(document.getElementById('stage'), ctx);
+</script>
+</body>
+</html>

@@ -40,6 +40,11 @@
         "bedroomCount": {
           "type": "integer",
           "minimum": 1
+        },
+        "petKind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. What the pet is, as it reads in a sentence (\"Lab\"). Scenario text renders it as {pet.kind}."
         }
       }
     },
@@ -197,6 +202,160 @@
                   "type": "string"
                 }
               }
+            }
+          },
+          "traits": {
+            "type": "object",
+            "description": "Optional. Pins personality traits for the Consequence Director, each an integer 0-100. A trait given here wins; any trait left out is rolled per save. chatty is how much someone talks and texts.",
+            "additionalProperties": false,
+            "properties": {
+              "reckless": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "loyalty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "social": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "petty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "romantic": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "chill": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "chatty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "textStyle": {
+            "description": "Optional. How this character types in chat. Rolled per save when absent.",
+            "enum": [
+              "lower",
+              "proper",
+              "caps",
+              "emoji",
+              "dry",
+              "stretch"
+            ]
+          },
+          "lore": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional. What the owner said about this person, in the owner's words. Never shown in game; writers read it."
+          },
+          "tags": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "Optional. Labels scenario content can filter on, so people act like themselves without content naming them. Only tags from this vocabulary are allowed.",
+            "items": {
+              "enum": [
+                "stoner",
+                "gamer",
+                "film_buff",
+                "music_head",
+                "hip_hop",
+                "raver",
+                "concert_goer",
+                "sports_fan",
+                "adventurer",
+                "traveler",
+                "outdoorsy",
+                "climber",
+                "cyclist",
+                "hippie",
+                "free_spirit",
+                "flirt",
+                "shy",
+                "laid_back",
+                "high_energy",
+                "immature",
+                "quiet",
+                "shot_maker",
+                "always_out",
+                "down_for_anything",
+                "easygoing"
+              ]
+            }
+          },
+          "friendLinks": {
+            "type": "array",
+            "description": "Optional. Real friendships between two humans. Undirected: listing the link on one of the two is enough.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The id of the friend. Must be a human."
+                },
+                "over": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What the friendship is over, as a short phrase (\"hip hop and music\")."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "social": {
+      "type": "object",
+      "description": "Optional. Romance guards for the Consequence Director.",
+      "additionalProperties": false,
+      "properties": {
+        "protectedCouples": {
+          "type": "array",
+          "description": "Pairs of human ids that are never broken up and that nobody else becomes attracted to. When this key is absent, every relationshipLinks entry with relation \"partner\" is a protected couple.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "noRomanceIds": {
+          "type": "array",
+          "description": "Ids kept out of romance entirely.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "noRomancePairs": {
+          "type": "array",
+          "description": "Pairs of human ids with no romance between the two.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
             }
           }
         }

@@ -218,7 +218,7 @@ def label(text, x, y, z, coll, mat, size=0.36):
 
 def resident_names():
     """Bedroom number -> names, from the single cast file."""
-    path = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'KnightHouseUE5', 'Content', 'Data', 'cast_seed.json'))
+    path = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'data', 'cast_seed.json'))
     rooms = {}
     try:
         with open(path, encoding='utf-8') as f:

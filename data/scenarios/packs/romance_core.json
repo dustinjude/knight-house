@@ -1,0 +1,1081 @@
+{
+  "_notes": [
+    "Romance, as an overlay: these beats join any night of the kinds listed in into, about one beat in five (share).",
+    "No beat has a phase, because an overlay beat with a phase only joins nights that have a phase of that name. Late beats ask the clock.",
+    "Every pairing asks canRomance, or an existing status or attraction, which only exist between two people the rules allow. Nobody is named, and the protected couple only ever appears in rom_house_couple and rom_p_partner. The text never names a place inside a venue, so it reads the same at a house, a bar or a festival."
+  ],
+  "id": "romance_core",
+  "title": "Romance",
+  "kind": "overlay",
+  "into": ["party", "bar", "club", "holiday", "festival", "spring_break", "hangout", "tailgate"],
+  "share": 0.22,
+  "beats": [
+    {
+      "id": "rom_notice",
+      "weight": 7,
+      "tags": ["romance", "warm"],
+      "_note": "The start of every arc. a is one of the most romantic single people in the room, b is whoever already likes a most, and the queue brings the same two back a few beats later. Attraction fades by a point a day until two people are talking, so an arc needs two pushes in one night to get going. canRomance is on every pairing in this pack: it is ground rule 4 in one word.",
+      "roles": {
+        "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none"] }],
+          "pick": { "by": "attraction:a", "order": "max" }
+        }
+      },
+      "narration": [
+        "{a} is in the middle of a sentence when {b} laughs at something across the room, and the sentence does not get finished.",
+        "{b} hands {a} a drink without being asked and gets the order exactly right. {a} thinks about that for longer than a drink deserves.",
+        "{a} has looked over at {b} four times in ten minutes. On the fifth, {b} is already looking back."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 13, "attractionBack": 11, "trust": 2 },
+        { "op": "queue", "beat": "rom_gravitate", "in": 3 }
+      ]
+    },
+    {
+      "id": "rom_gravitate",
+      "weight": 2,
+      "tags": ["romance", "warm"],
+      "roles": {
+        "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"], "attraction": [30, 100] }],
+          "pick": { "by": "attraction:a", "order": "max" }
+        }
+      },
+      "narration": [
+        "{a} and {b} keep ending up in the same corner of {venue}. Neither of them is arranging it. Both of them are arranging it.",
+        "Every time the group reshuffles, {a} and {b} come out of it standing next to each other. It has happened too many times now to be the room's fault.",
+        "{a} and {b} have been in the same conversation for an hour. It started with six people in it.",
+        "{a} went to get a drink twenty minutes ago and has not come back, because {b} was standing where the drinks are. Nobody over there is thirsty. Nobody over there is leaving either.",
+        "{b} laughs at something {a} said, and it was not that funny. Everyone in earshot does the math.",
+        "Wherever {a} is standing, {b} is somehow already within arm's reach. A whole crowd to pick from, and it keeps coming out the same."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 12, "attractionBack": 12, "trust": 3 }]
+    },
+    {
+      "id": "rom_flirt_attention",
+      "weight": 3,
+      "cooldownDays": 4,
+      "tags": ["romance", "funny"],
+      "_note": "A tag bonus: it only exists when someone tagged flirt is here and single. Nothing else in the arc waits for it.",
+      "roles": {
+        "f": { "where": { "tag": "flirt", "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "f", "canRomance": true, "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{f} barely says anything all night and still ends up with {b's} full attention and the last of {b's} fries.",
+        "{f} asks {b} one quiet question and then actually listens to the answer, which around here counts as a move. {b} is still talking twenty minutes later."
+      ],
+      "effects": [{ "op": "pair", "a": "b", "b": "f", "attraction": 8 }, { "op": "pair", "a": "f", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "rom_wingman",
+      "weight": 2,
+      "cooldownDays": 6,
+      "tags": ["romance", "funny"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"], "attractionBack": [30, 100] }] },
+        "w": { "rel": [{ "with": "a", "trust": [58, 100] }] }
+      },
+      "narration": [
+        "{w} has appointed themselves {a's} hype person tonight and is doing it at a volume {b} can hear from across {venue}. {a} would like to die. {b} is, somehow, charmed.",
+        "{w} tells {b} three true and flattering things about {a} and then leaves, immediately, like someone lighting a fuse."
+      ],
+      "effects": [{ "op": "pair", "a": "b", "b": "a", "attraction": 6 }, { "op": "pair", "a": "a", "b": "w", "tension": 2 }]
+    },
+    {
+      "id": "rom_friend_notices",
+      "weight": 5,
+      "cooldownDays": 3,
+      "tags": ["romance", "funny"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"], "attraction": [40, 100] }] },
+        "f": { "rel": [{ "with": "a", "trust": [52, 100] }] }
+      },
+      "narration": ["{f} watches {a} watch {b} and puts it together in about four seconds. {f} is not subtle about having put it together."],
+      "chat": [
+        {
+          "thread": "dm:f",
+          "from": "f",
+          "text": "are we going to talk about {a} and {b} or are we all just pretending we don't see that shit",
+          "replies": [
+            {
+              "id": "pretend",
+              "label": "pretending. let them figure it out",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "f", "trust": 2 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "you have more patience than me. it's driving me fucking insane" }]
+            },
+            {
+              "id": "known",
+              "label": "i've been watching it for a week",
+              "tone": "honest",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "a week?? and you said nothing to me. snake" }]
+            },
+            {
+              "id": "awkward",
+              "label": "i'm going to go make it awkward",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "do it. i'll film" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "f", "trust": 2 }]
+    },
+    {
+      "id": "rom_slow_song",
+      "weight": 3,
+      "tags": ["romance", "warm"],
+      "when": { "clock": [1440, 2400] },
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["crush", "talking"] }] }
+      },
+      "narration": [
+        "The playlist lands on one slow song, by accident. {a} and {b} are the only two people who do not find a reason to go get a drink.",
+        "It is late, the music has come down, and {a} and {b} are sharing one pair of earbuds over something on a phone. Nobody is going to interrupt that."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 7, "attractionBack": 7, "trust": 2 }]
+    },
+    {
+      "id": "rom_walk_out",
+      "weight": 4,
+      "tags": ["romance", "rumor", "late"],
+      "when": { "clock": [1500, 2400] },
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true, "resident": false },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["crush", "talking"], "attraction": [40, 100] }]
+        },
+        "w": {}
+      },
+      "narration": [
+        "{a} walks {b} out to the ride. The car is two minutes away for about twenty minutes, and neither of them checks. {w} watches the whole thing through a window.",
+        "{b} is heading home, and {a} is suddenly very interested in whether {b} gets to the car all right. The walk to the curb takes forty minutes. {w} times it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8, "trust": 4 },
+        {
+          "op": "rumor",
+          "text": "{a} walked {b} out to a ride and it took forty minutes",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": ["w"]
+        },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "rom_leave_together",
+      "weight": 4,
+      "tags": ["romance", "rumor", "late"],
+      "_note": "Two single people who are already into each other leave together. What happens after stays behind the door: the chat only speculates. They go in a rideshare. The memory is tagged hookup, so amb_after_hookup_talk can bring it up the next morning.",
+      "when": { "clock": [1500, 2400] },
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["crush", "talking"], "attraction": [50, 100], "attractionBack": [50, 100] }]
+        },
+        "w": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} announces being tired, loudly, to everyone in earshot. Two minutes later {b} is also, by total coincidence, tired. They get in the same rideshare. {w} gives it a slow clap that nobody else is sober enough to notice.",
+        "{a} and {b} leave at the same time, through the same door, into the same rideshare, after saying goodbye to nobody. {w} watches them go and is already typing."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "did {a} and {b} just leave together or am i too fucked up to count",
+          "replies": [
+            {
+              "id": "counted",
+              "label": "you counted right. good for them",
+              "tone": "kind",
+              "then": [{ "thread": "crew", "from": "w", "text": "good for them. bad for whoever has to hear about it at brunch" }]
+            },
+            {
+              "id": "called",
+              "label": "called it weeks ago. somebody owes me money",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "crew", "from": "w", "text": "nobody bet you shit. but fine. you called it" }]
+            },
+            {
+              "id": "privacy",
+              "label": "leave them alone, you animal",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }, { "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "w", "text": "fine. i'll wait for the morning like a fucking adult" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6, "trust": 3 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} left together and then both stopped answering their phones",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 3,
+          "witnesses": ["w"]
+        },
+        { "op": "memory", "text": "{a} and {b} left together and both stopped answering their phones", "who": ["a", "b"], "tags": ["romance", "hookup"], "weight": 2 },
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "rom_late_text",
+      "weight": 4,
+      "tags": ["romance", "late"],
+      "when": { "clock": [1440, 2400] },
+      "_note": "who: absent is someone who is not here tonight. They can still text, and still be liked.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "who": "absent",
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush", "talking"], "attraction": [38, 100] }]
+        }
+      },
+      "narration": ["{a} keeps checking a phone: face down, face up, face down. {b} is not here tonight and is, apparently, still awake."],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "{b} just texted me 'you up'. what do i say. be honest",
+          "replies": [
+            {
+              "id": "yes",
+              "label": "say yes. obviously",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ok. sent. holy shit. i'm going to throw up" }]
+            },
+            {
+              "id": "morning",
+              "label": "answer in the morning, you'll sound smarter",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you're right. i fucking hate that you're right" }]
+            },
+            {
+              "id": "freezer",
+              "label": "put the phone in the freezer",
+              "tone": "chaotic",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "it's in the freezer. i can still hear it buzzing" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rom_not_a_date",
+      "weight": 5,
+      "tags": ["romance", "funny"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["crush"], "attraction": [40, 100], "attractionBack": [40, 100] }]
+        }
+      },
+      "narration": [
+        "{a} and {b} are getting lunch tomorrow. It is not a date. {a} has said it is not a date three times, to three different people, without being asked.",
+        "{a} and {b} have plans on Thursday. Two people, one table, a reservation. {b} describes it as 'grabbing food.'"
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "it's lunch. people eat lunch. everyone calm the fuck down" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6, "trust": 3 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} went to a lunch that was definitely not a date",
+          "who": ["a", "b"],
+          "tags": ["romance", "funny"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "rom_talking",
+      "weight": 9,
+      "tags": ["romance", "warm"],
+      "_note": "A status effect only takes when the change is allowed: talking starts from none, crush or exes, between two people who can romance. The rel conditions ask for exactly that, so the narration never claims a change the engine refused.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"], "attraction": [45, 100], "attractionBack": [45, 100] }]
+        }
+      },
+      "narration": [
+        "It is official in the only way these things are ever official: {a} and {b} are 'talking.' Nobody announced it. Everybody knows.",
+        "{a} and {b} have stopped pretending to arrive separately. Asked directly, {a} says they are 'just talking,' with a face that says otherwise."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "not saying anything. just posting this", "with": ["a"], "tags": ["soft_launch"] }],
+      "effects": [{ "op": "status", "a": "a", "b": "b", "set": "talking" }, { "op": "pair", "a": "a", "b": "b", "trust": 5 }]
+    },
+    {
+      "id": "rom_grocery_sighting",
+      "weight": 3,
+      "tags": ["romance", "rumor"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "status": ["talking"] }] },
+        "w": { "pick": { "by": "trait.chatty", "order": "max" } }
+      },
+      "narration": [
+        "{w} saw {a} and {b} at the grocery store on Sunday, sharing a cart and buying ingredients, and reports it to the room like a crime."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "a shared cart. they were comparing pasta sauces like a married couple. i had to leave the fucking aisle" }],
+      "effects": [
+        {
+          "op": "rumor",
+          "text": "{a} and {b} were seen grocery shopping together like a married couple",
+          "about": ["a", "b"],
+          "valence": 0.3,
+          "juicy": 2,
+          "witnesses": ["w"]
+        },
+        { "op": "pair", "a": "a", "b": "b", "attraction": 3, "attractionBack": 3 }
+      ]
+    },
+    {
+      "id": "rom_hoodie",
+      "weight": 3,
+      "tags": ["romance", "wholesome"],
+      "roles": {
+        "a": { "where": { "protected": false } },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "It is eighty degrees out and {b} is wearing {a's} hoodie anyway. Nobody says a word. Everybody clocks it.",
+        "{a} gets {b} a water without being asked, twists the cap off, and goes straight back to a conversation. {b} watches {a} do it like it is a magic trick."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3, "attraction": 3, "attractionBack": 3 }]
+    },
+    {
+      "id": "rom_dtr",
+      "weight": 9,
+      "tags": ["romance", "warm"],
+      "_note": "dating starts from none, crush, talking or exes. Here it is the talk that ends the talking stage.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["talking"], "attraction": [50, 100] }] },
+        "w": { "pick": { "by": "trait.chatty", "order": "max" } }
+      },
+      "narration": [
+        "{a} and {b} have the conversation, out by the cars where it is quiet enough to hear the answer. They come back in holding hands and daring anyone to say something. {w} says something.",
+        "{w} asks {a} and {b} what they are, as a joke. {a} looks at {b}. {b} says, 'Together,' like it has been obvious for weeks. It has."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "fucking finally. i had money on this" }],
+      "feed": [{ "from": "a", "kind": "post", "caption": "ok fine. yes. this one", "with": ["b"], "tags": ["couple"] }],
+      "effects": [{ "op": "status", "a": "a", "b": "b", "set": "dating" }, { "op": "pair", "a": "a", "b": "b", "trust": 8, "tension": -4 }]
+    },
+    {
+      "id": "rom_fizzle",
+      "weight": 4,
+      "tags": ["romance", "drama"],
+      "_note": "none ends talking, a crush or being exes. This is the arc that goes nowhere.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "status": ["talking"], "tension": [6, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} were talking. Now they are 'cool.' It ended the way these things do: slower replies, then a meme, then nothing.",
+        "Whatever {a} and {b} were doing has quietly stopped. They are polite about it, in the way of two people who have each rehearsed being polite about it."
+      ],
+      "effects": [
+        { "op": "status", "a": "a", "b": "b", "set": "none" },
+        { "op": "pair", "a": "a", "b": "b", "attraction": -8, "attractionBack": -8, "trust": -2 }
+      ]
+    },
+    {
+      "id": "rom_meet_everyone",
+      "weight": 3,
+      "tags": ["romance", "funny"],
+      "roles": { "a": { "where": { "protected": false } }, "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["dating"] }] } },
+      "narration": [
+        "{a} is taking {b} around the whole group like a new phone, one introduction at a time. {b} has met everyone. {b} has known everyone for two years.",
+        "{a} and {b} have become one unit. People invite them with a single text now, and one of them answers for both."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "rom_house_couple",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["romance", "wholesome"],
+      "_note": "The protected couple is never tested by content (ground rule 3). The only beats about them are warm ones about the two of them, cast with protected: true and the status they already have.",
+      "roles": { "x": { "where": { "protected": true } }, "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] } },
+      "narration": [
+        "{x} and {y} have a whole conversation across {venue} using only eyebrows. It ends with both of them laughing, and nobody else will ever know what it was about.",
+        "{x} falls asleep on {y's} shoulder for ten minutes in the middle of everything. {y} holds completely still and glares at anyone who gets loud.",
+        "{x} and {y} slip off for one song and come back with fries for the whole group. This is why they are everyone's favorite couple and nobody resents it."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }, { "op": "world", "drama": -1 }]
+    },
+    {
+      "id": "rom_jealousy",
+      "weight": 6,
+      "tags": ["romance", "drama", "jealousy"],
+      "_note": "The tag jealousy makes the validator ask for a rival: role c is only ever someone ground rule 4 would let be with b (never family, never half of a protected couple). A sibling telling stories is not a threat to anybody.",
+      "roles": {
+        "a": { "where": { "protected": false } },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["dating", "talking"] }] },
+        "c": { "where": { "protected": false }, "rel": [{ "with": "b", "trust": [48, 100], "rival": true }] }
+      },
+      "narration": [
+        "{b} has been laughing at {c's} stories for half an hour. {a} is across the room being very normal about it, in the way people are when they are not.",
+        "{c} is teaching {b} a card trick, which takes a long time and a lot of leaning in. {a} goes to get a drink that {a} already has."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "am i being crazy or has {b} been over there with {c} for a really fucking long time",
+          "replies": [
+            {
+              "id": "little",
+              "label": "you're being a little crazy",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ok. yeah. i know. i'm being a dick. thank you" }]
+            },
+            {
+              "id": "join",
+              "label": "go over there and join in",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "pair", "a": "a", "b": "c", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "fine. going. wish me luck" }]
+            },
+            {
+              "id": "mad",
+              "label": "i'd be mad too",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }, { "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "see. thank you. someone gets it" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 8 },
+        { "op": "pair", "a": "a", "b": "c", "tension": 5 },
+        { "op": "world", "drama": 2 }
+      ]
+    },
+    {
+      "id": "rom_rough_patch",
+      "weight": 5,
+      "cooldownDays": 3,
+      "tags": ["romance", "drama"],
+      "_note": "Tension fades three points a day, so nothing carries from one weekend to the next: a fight has to resolve the night it happens. The flag rom_fight opens the door to rom_breakup for the rest of the night, and rom_make_up closes it for these two by taking the tension away. The breakup is not queued from here on purpose: a queued beat keeps its people without checking their filters again, so it would still play after they had made up.",
+      "roles": { "a": { "where": { "protected": false } }, "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["dating"] }] } },
+      "narration": [
+        "{a} and {b} are having the kind of argument couples have in public: quiet, smiling, through their teeth. It is about the dishes. It is not about the dishes.",
+        "{a} and {b} arrived together and have not stood within ten feet of each other since. People have started routing around it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 12, "trust": -3 },
+        { "op": "world", "drama": 2 },
+        { "op": "flag", "set": "rom_fight" }
+      ]
+    },
+    {
+      "id": "rom_make_up",
+      "weight": 7,
+      "tags": ["romance", "wholesome"],
+      "roles": {
+        "a": { "where": { "protected": false } },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["dating", "talking"], "tension": [12, 100] }] }
+      },
+      "narration": [
+        "{a} finds {b} outside and says the thing that should have been said two days ago. It takes a while. They come back in looking like people who have slept.",
+        "{a} and {b} leave mid-argument and come back with one milkshake and two straws. Whatever it was, it is over."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -12, "trust": 6, "attraction": 4, "attractionBack": 4 }]
+    },
+    {
+      "id": "rom_breakup",
+      "weight": 14,
+      "tags": ["romance", "drama"],
+      "_note": "exes follows dating or talking. The rel asks for dating and for real tension, so the breakup has a history: it needs the flag rom_fight, which only rom_rough_patch sets, and tension that a make-up would have taken away. The heavy weight is what makes about one fight in three end this way. The flag rom_broke_up keeps the two of them from getting back together the same night.",
+      "when": { "flags": ["rom_fight"] },
+      "roles": {
+        "a": { "where": { "protected": false } },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["dating"], "tension": [12, 100] }] },
+        "w": {}
+      },
+      "narration": [
+        "{a} and {b} break up in the worst possible place: the line for the bathroom, in front of six people who cannot leave without losing their spot. {w} is one of the six.",
+        "{a} and {b} end it in the middle of {venue}, mid-song, during the one track everybody stops talking for. Everyone hears the last sentence. {w} hears all of them."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "holy shit. nobody say anything. nobody make eye contact. give them a minute" }],
+      "effects": [
+        { "op": "status", "a": "a", "b": "b", "set": "exes" },
+        { "op": "pair", "a": "a", "b": "b", "tension": 6, "trust": -6 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} broke up in front of everyone at {venue}",
+          "about": ["a", "b"],
+          "valence": -0.5,
+          "juicy": 3,
+          "witnesses": ["w"]
+        },
+        { "op": "char", "who": "a", "mood": "sad" },
+        { "op": "char", "who": "b", "mood": "sad" },
+        { "op": "flag", "set": "rom_broke_up" },
+        { "op": "queue", "beat": "rom_exes_same_room", "in": 3 }
+      ]
+    },
+    {
+      "id": "rom_exes_same_room",
+      "weight": 5,
+      "tags": ["romance", "drama"],
+      "roles": { "a": { "where": { "protected": false } }, "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["exes"] }] } },
+      "narration": [
+        "{a} and {b} are both here. They have worked out a system, without speaking, where one of them is always in a different room. It is like watching a tide.",
+        "{a} walks in, sees {b}, and remembers something that needs doing in literally any other part of {venue}."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }, { "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "rom_pick_sides",
+      "weight": 6,
+      "cooldownDays": 4,
+      "tags": ["romance", "drama"],
+      "roles": {
+        "a": { "where": { "protected": false } },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "a", "status": ["exes"] }] },
+        "f": { "rel": [{ "with": "a", "trust": [48, 100] }, { "with": "b", "trust": [44, 100] }] }
+      },
+      "narration": ["{f} was friends with both {a} and {b}, and has spent the whole night being interviewed by each of them about the other."],
+      "chat": [
+        {
+          "thread": "dm:f",
+          "from": "f",
+          "text": "{a} wants me to sit with them. {b} wants me to sit with them. i want to go the fuck home",
+          "replies": [
+            {
+              "id": "neutral",
+              "label": "sit with me. i'm neutral ground",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "f", "trust": 4 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "you're a lifesaver. saving you a seat" }]
+            },
+            {
+              "id": "refuse",
+              "label": "tell them both you're not doing this",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "f", "b": "a", "tension": 2 }, { "op": "pair", "a": "f", "b": "b", "tension": 2 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "said it. they both looked at me like i kicked a dog" }]
+            },
+            {
+              "id": "trivia",
+              "label": "pick whoever didn't cheat at trivia",
+              "tone": "chaotic",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:f", "from": "f", "text": "that's neither of them. they both cheat. it's a sickness" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+    },
+    {
+      "id": "rom_back_together",
+      "weight": 8,
+      "tags": ["romance", "drama"],
+      "when": { "notFlags": ["rom_broke_up"] },
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": {
+          "where": { "single": true },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["exes"], "attraction": [34, 100], "attractionBack": [30, 100] }]
+        },
+        "w": {}
+      },
+      "narration": [
+        "{a} and {b} have been broken up for exactly long enough to forget why. They are back on the same couch, and {w}, who was there the first time, is not saying a word.",
+        "{a} and {b} leave together. Nobody is surprised. {w} just holds out a hand, and three people put five dollars in it."
+      ],
+      "effects": [
+        { "op": "status", "a": "a", "b": "b", "set": "dating" },
+        { "op": "pair", "a": "a", "b": "b", "tension": -10, "trust": 5 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} are back together and acting like the breakup never happened",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 3,
+          "witnesses": ["w"]
+        }
+      ]
+    },
+    {
+      "id": "rom_crush_on_taken",
+      "weight": 5,
+      "tags": ["romance", "wholesome"],
+      "_note": "A crush on someone taken goes nowhere, on purpose. The only thing that moves is the crush, down. canRomance would be false here, because one of them is with somebody. The guard is the attraction itself: it only ever rises above zero between two people the rules allow.",
+      "roles": {
+        "b": { "where": { "single": false, "protected": false } },
+        "a": { "where": { "single": true }, "rel": [{ "with": "b", "attraction": [28, 100] }] }
+      },
+      "narration": [
+        "{a} has had a thing for {b} since before {b} was with anybody, and tonight finally lets it go: one long look across {venue}, one deep breath, and then {a} goes to find the people who came to have fun.",
+        "{a} tells exactly one friend about the crush on {b}, hears 'I know,' and decides tonight is the night it gets retired with honors."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": -12, "trust": 3 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "rom_p_noticed",
+      "weight": 5,
+      "cooldownDays": 2,
+      "tags": ["romance"],
+      "_note": "Ground rule 2: the player never falls for anyone on their own. The player's own attraction and status only ever move inside an option or a reply. What the other person feels about the player is theirs, and can move anywhere.",
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {
+          "where": { "single": true },
+          "rel": [{ "with": "p", "canRomance": true, "status": ["none", "crush"], "attraction": [26, 100] }],
+          "pick": { "by": "attraction:p", "order": "max" }
+        }
+      },
+      "narration": [
+        "{a} has found a reason to be wherever you are three times tonight. The third reason was 'checking on the ice.' There is no ice over here.",
+        "Somebody near you tells a story and {a} laughs a full second before everyone else does, checks whether you are laughing too, and then looks surprised about it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "p", "attraction": 7 }],
+      "choice": {
+        "prompt": "{a} is standing next to you, holding a drink, saying nothing in a very specific way.",
+        "options": [
+          {
+            "id": "stay",
+            "label": "Stay and talk",
+            "tone": "flirty",
+            "narration": "You stay. The conversation starts out about nothing and takes a long time getting anywhere else, and neither of you tries to hurry it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "attraction": 12, "attractionBack": 10, "trust": 4 },
+              { "op": "queue", "beat": "rom_p_not_a_date", "in": 4 }
+            ]
+          },
+          {
+            "id": "friendly",
+            "label": "Keep it friendly",
+            "tone": "kind",
+            "narration": "You keep it light and make sure {a} is laughing by the time somebody pulls you both back into the group. Whatever that was, it was nice.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attractionBack": 4, "trust": 4 }]
+          },
+          {
+            "id": "elsewhere",
+            "label": "Remember something in another room",
+            "tone": "deflect",
+            "narration": "You remember something you need in another room. {a} watches you go and takes it about as well as anyone can.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attractionBack": -6, "trust": -1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_not_a_date",
+      "weight": 5,
+      "tags": ["romance"],
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {
+          "where": { "single": true },
+          "rel": [{ "with": "p", "canRomance": true, "status": ["none", "crush"], "attraction": [40, 100] }],
+          "pick": { "by": "attraction:p", "order": "max" }
+        }
+      },
+      "narration": [
+        "{a} mentions, very casually, a taco place you have 'got to try.' Then mentions being free on Thursday. Then studies the label on a bottle like it has a plot."
+      ],
+      "choice": {
+        "prompt": "It is an invitation wearing a disguise.",
+        "options": [
+          {
+            "id": "thursday",
+            "label": "Say Thursday works",
+            "tone": "flirty",
+            "narration": "You say Thursday works. {a} says 'cool' a full octave higher than usual. It is definitely not a date. You both know what it is.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "attraction": 10, "attractionBack": 10, "trust": 4 },
+              {
+                "op": "memory",
+                "text": "you and {a} made plans for tacos that were definitely not a date",
+                "who": ["p", "a"],
+                "tags": ["romance"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "group",
+            "label": "Say the whole group should go",
+            "tone": "deflect",
+            "narration": "You say the whole group should go. {a} says 'yeah, totally,' and recovers well. It will be a fun dinner. It will be eleven people.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attractionBack": -4, "trust": 2 }]
+          },
+          {
+            "id": "next_week",
+            "label": "Say this week is a mess, but next week you are in",
+            "tone": "honest",
+            "narration": "You say this week is a mess, and mean it, and that next week you are in. {a} writes it down where you can see.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attraction": 3, "attractionBack": 3, "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_confession",
+      "weight": 6,
+      "tags": ["romance"],
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {
+          "where": { "single": true },
+          "rel": [{ "with": "p", "canRomance": true, "status": ["none", "crush"], "attraction": [52, 100] }],
+          "pick": { "by": "attraction:p", "order": "max" }
+        }
+      },
+      "narration": [
+        "{a} asks if you have a second, and takes you somewhere the music is not. It takes three tries to get the sentence out. The sentence is that {a} likes you, and has for a while."
+      ],
+      "choice": {
+        "prompt": "{a} has said it now, and is waiting, looking at the floor.",
+        "options": [
+          {
+            "id": "back",
+            "label": "Say it back",
+            "tone": "flirty",
+            "narration": "You say it back, because it is true. {a} looks up, and the grin takes over {a's} whole face.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "talking" },
+              { "op": "pair", "a": "p", "b": "a", "attraction": 12, "attractionBack": 6, "trust": 6 }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Ask for a little time",
+            "tone": "honest",
+            "narration": "You say you need to think, and that it is not a no. {a} nods like someone who can live on that for a while.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attraction": 4, "trust": 3 }]
+          },
+          {
+            "id": "kindly",
+            "label": "Turn {a} down, kindly",
+            "tone": "kind",
+            "narration": "You tell {a} the truth as gently as you know how: you are not there, and {a} deserves someone who is. It hurts, and {a} thanks you for not making it worse. By the end of the night the two of you are almost normal.",
+            "effects": [{ "op": "pair", "a": "a", "b": "p", "attraction": -15, "trust": 2 }, { "op": "char", "who": "a", "mood": "sad" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_late_text",
+      "weight": 4,
+      "tags": ["romance", "late"],
+      "when": { "playerIs": "single", "clock": [1410, 2400] },
+      "_note": "A beat can be nothing but a DM. The arrive effect in the first reply only does anything while the night is still on. A reply's effects apply before its then lines, so the line after come through reads right whether or not the arrival has just been posted.",
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": { "single": true },
+          "rel": [{ "with": "player", "canRomance": true, "status": ["none", "crush", "talking"], "attraction": [36, 100] }],
+          "pick": { "by": "attraction:player", "order": "max" }
+        }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "you still out? no reason. ok there's a reason",
+          "replies": [
+            {
+              "id": "come",
+              "label": "come through",
+              "tone": "flirty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "attraction": 6, "attractionBack": 6 }, { "op": "arrive", "who": "a" }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "say less. i was already half dressed" }]
+            },
+            {
+              "id": "coffee",
+              "label": "tomorrow. coffee?",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "attraction": 3, "attractionBack": 4, "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "coffee. yes. good. goodnight" }]
+            },
+            {
+              "id": "sleep",
+              "label": "about to pass out. talk tomorrow",
+              "tone": "deflect",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "fair. drink some water, lightweight" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rom_p_dtr",
+      "weight": 7,
+      "tags": ["romance"],
+      "when": { "playerIs": "talking" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "protected": false }, "rel": [{ "with": "p", "canRomance": true, "status": ["talking"] }] }
+      },
+      "narration": [
+        "{a} waits until the two of you are alone by the door and asks the question that has been sitting between the two of you for a while now: what are we doing."
+      ],
+      "choice": {
+        "prompt": "{a} is trying to look like either answer would be fine.",
+        "options": [
+          {
+            "id": "official",
+            "label": "Make it official",
+            "tone": "loyal",
+            "narration": "You say you are not seeing anyone else and do not want to. {a} lets out a breath and says, 'Okay. Good. Me neither.' That is the whole ceremony.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "dating" },
+              { "op": "pair", "a": "p", "b": "a", "attraction": 10, "attractionBack": 10, "trust": 8 }
+            ]
+          },
+          {
+            "id": "as_is",
+            "label": "Say you like it how it is",
+            "tone": "chill",
+            "narration": "You say you like it how it is. {a} says 'sure,' and it mostly is.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "attractionBack": -5, "tension": 5 }]
+          },
+          {
+            "id": "end",
+            "label": "End it, honestly",
+            "tone": "honest",
+            "narration": "You tell {a} it has been good and that it is not going where {a} wants it to go. It is a hard five minutes. It would have been a harder five months.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "none" },
+              { "op": "pair", "a": "p", "b": "a", "attraction": -10, "attractionBack": -12, "trust": -3 },
+              { "op": "char", "who": "a", "mood": "sad" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_jealous",
+      "weight": 5,
+      "tags": ["romance", "drama", "jealousy"],
+      "when": { "playerIs": "dating", "playerNot": "protected" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "protected": false }, "rel": [{ "with": "p", "status": ["dating"] }] },
+        "c": { "where": { "protected": false }, "rel": [{ "with": "a", "trust": [48, 100], "rival": true }] }
+      },
+      "narration": ["{a} has been laughing with {c} for most of an hour, close enough that people have started glancing over at you to see whether you have noticed."],
+      "choice": {
+        "prompt": "There are several things you could do about this, and a few of them are good ideas.",
+        "options": [
+          {
+            "id": "join",
+            "label": "Go join them",
+            "tone": "kind",
+            "narration": "You walk over and join in. {a's} arm goes around you without a break in the story. Whatever you were worried about was a story about a raccoon.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4, "tension": -3 }, { "op": "pair", "a": "p", "b": "c", "trust": 2 }]
+          },
+          {
+            "id": "later",
+            "label": "Say something later, calmly",
+            "tone": "honest",
+            "narration": "Later, on the way out, you say it bothered you. {a} listens, says it was nothing, and then says sorry anyway. Both of those are true.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5, "tension": -2 }]
+          },
+          {
+            "id": "loud",
+            "label": "Go be loudly fun where {a} can see",
+            "tone": "petty",
+            "narration": "You go have the loudest good time of your life, ten feet away, facing {a}. It works, in the sense that you both go home annoyed.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 8 }, { "op": "world", "drama": 1, "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_rough_patch",
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["romance", "drama"],
+      "_note": "Only when there is real friction on the books: the pair's tension is 25 or more. The beat itself moves nothing between the two; every number is on an option the player picks, and the narration is what {a} does, not what the player has been doing.",
+      "when": { "playerIs": "dating", "playerNot": "protected" },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "protected": false }, "rel": [{ "with": "p", "status": ["dating"], "tension": [25, 100] }] } },
+      "narration": [
+        "{a} has been short with you all night. By the drinks it finally comes out, in front of people, and loud enough that the people pretend not to hear."
+      ],
+      "choice": {
+        "prompt": "{a} says, quietly, 'Do you even want to be doing this?'",
+        "options": [
+          {
+            "id": "fight",
+            "label": "Say yes, and say why",
+            "tone": "loyal",
+            "narration": "You say yes, and then you say why, and it turns out you had a list. {a} listens to the whole list. Something that has been wound tight lets go.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -6, "trust": 6, "attraction": 4, "attractionBack": 4 }]
+          },
+          {
+            "id": "tomorrow",
+            "label": "Not here. Tomorrow, properly",
+            "tone": "responsible",
+            "narration": "You say not here, and that you will talk tomorrow, properly, with coffee. {a} nods. It is not an answer, but it is a time and a place.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          },
+          {
+            "id": "end",
+            "label": "End it",
+            "tone": "honest",
+            "narration": "You say no. It comes out before you have decided to say it, and once it is out, it is true. {a} nods once, and goes to find a coat that {a} did not bring.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "exes" },
+              { "op": "flag", "set": "rom_broke_up" },
+              { "op": "pair", "a": "p", "b": "a", "attraction": -10, "trust": -6, "tension": 12 },
+              { "op": "char", "who": "a", "mood": "sad" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_ex",
+      "weight": 5,
+      "tags": ["romance", "drama"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "protected": false }, "rel": [{ "with": "p", "status": ["exes"] }] } },
+      "narration": ["{a} is here. Nobody warned you, and at least two people across the room are watching to see what your face does."],
+      "choice": {
+        "prompt": "{a} sees you, and does the small wave.",
+        "options": [
+          {
+            "id": "hi",
+            "label": "Go say hi like an adult",
+            "tone": "honest",
+            "narration": "You go over and say hi like an adult. It is ninety seconds long and nobody dies. Afterwards your hands are shaking a little, and you are proud of both facts.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -6, "trust": 3 }]
+          },
+          {
+            "id": "wave",
+            "label": "Small wave back, different room",
+            "tone": "chill",
+            "narration": "You do the small wave back and then find a room that {a} is not in. There is a system for this. You are both getting good at it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -1 }]
+          },
+          {
+            "id": "mean_it",
+            "label": "Ask how {a} has been, and mean it",
+            "tone": "kind",
+            "narration": "You ask how {a} has been and then actually wait for the answer. It is a real one. For a few minutes you are two people who know each other very well, and that is all.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -8, "trust": 5, "attractionBack": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_back_together",
+      "weight": 5,
+      "tags": ["romance", "late"],
+      "when": { "playerIs": "single", "clock": [1440, 2400], "notFlags": ["rom_broke_up"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "single": true }, "rel": [{ "with": "p", "canRomance": true, "status": ["exes"], "attraction": [36, 100] }] }
+      },
+      "narration": [
+        "It is late, and {a} is next to you on the steps outside, and the conversation has wandered back to why it ended. Neither of you can make the reason sound as good as it did then."
+      ],
+      "choice": {
+        "prompt": "{a} says, 'We were kind of good, though.'",
+        "options": [
+          {
+            "id": "again",
+            "label": "Try again",
+            "tone": "flirty",
+            "narration": "You say you were. You say you could be. {a} leans a shoulder into yours and stays there. Everybody inside is going to have an opinion, and neither of you is going inside yet.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "dating" },
+              { "op": "pair", "a": "p", "b": "a", "attraction": 10, "attractionBack": 8, "tension": -8, "trust": 4 }
+            ]
+          },
+          {
+            "id": "friends",
+            "label": "Say you would rather keep this than risk it",
+            "tone": "kind",
+            "narration": "You say you were, and that you would rather keep this than risk it again. {a} bumps your shoulder and says, 'Yeah. Okay.' It is the right kind of sad.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "a", "set": "none" },
+              { "op": "pair", "a": "p", "b": "a", "attractionBack": -8, "trust": 6, "tension": -6 }
+            ]
+          },
+          {
+            "id": "subject",
+            "label": "Change the subject",
+            "tone": "deflect",
+            "narration": "You ask whether {a} has eaten. {a} laughs, because that is exactly what you always did, and lets you change the subject.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rom_p_partner",
+      "weight": 3,
+      "cooldownDays": 5,
+      "tags": ["romance", "wholesome"],
+      "_note": "When the player is half of the protected couple, the couple still gets its warm beat, and the choice is only ever between good options.",
+      "when": { "playerIs": "protected" },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "protected": true }, "rel": [{ "with": "p", "status": ["dating"] }] } },
+      "narration": [
+        "{a} finds you in the crowd without looking, the way {a} always does, and holds out a drink nobody had to ask for.",
+        "{a} catches your eye across {venue} and does the eyebrow thing, the one that only ever means one thing between the two of you. Nobody else in the room would get it."
+      ],
+      "choice": {
+        "prompt": "{a} tips a head toward the door, asking: stay, or go?",
+        "options": [
+          {
+            "id": "hour",
+            "label": "One more hour, together",
+            "tone": "hype",
+            "narration": "You hold up one finger: one more hour. {a} takes your hand and pulls you back toward the noise, and it is a good hour.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "pizza",
+            "label": "Promise a frozen pizza and the couch after this",
+            "tone": "kind",
+            "narration": "You promise a frozen pizza and the couch as soon as this winds down. {a} says that is the best offer made in this building tonight, and holds you to it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "p", "mood": "happy" }]
+          },
+          {
+            "id": "split",
+            "label": "Split up and compare notes later",
+            "tone": "chill",
+            "narration": "You point at opposite sides of the room: divide and conquer. An hour later you trade everything you each heard, and it is the best part of the night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}

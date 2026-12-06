@@ -1,0 +1,316 @@
+{
+  "gossip": {
+    "share": [
+      "ok do not repeat this but {rumor}",
+      "you did not hear this from me but {rumor}",
+      "so apparently {rumor}",
+      "i'm not one to talk shit but {rumor}",
+      "i have to tell someone or i'll explode, {rumor}",
+      "don't freak out but {rumor}",
+      "word around the garage is {rumor}",
+      "not to start shit but {rumor}",
+      "swear on your life you'll shut up about this, {rumor}",
+      "holy shit ok so {rumor}"
+    ],
+    "replies": {
+      "keep_quiet": "taking this one to the grave",
+      "pass_it_on": "oh the whole chat is hearing about this",
+      "tell_them": "they should hear it from a friend first"
+    },
+    "afterKeepQuiet": [
+      "this is why i tell you shit",
+      "thank you, you're a vault",
+      "good, because if this gets out i know exactly who talked",
+      "knew i could trust you",
+      "ok good, forget i said anything",
+      "bless you, i'd be so fucked if this got around",
+      "appreciate you, seriously",
+      "cool, this conversation never happened"
+    ],
+    "afterPassItOn": [
+      "oh my god you're the worst, i love it",
+      "wait no i said don't repeat it",
+      "well shit, there goes that secret",
+      "you didn't get it from me, i mean it",
+      "ok chaos, at least leave my name out of it",
+      "i should've known better than to tell you lol",
+      "this is going to be a mess and i'm getting popcorn",
+      "fuck it, it was going to get out anyway"
+    ],
+    "afterTellThem": [
+      "ugh you're right, that's the decent thing to do",
+      "ok but keep my name out of it",
+      "fine, but if they ask i know nothing",
+      "wow look at you being a good friend, gross",
+      "that's fair, i'd want to know too",
+      "shit, ok, just be gentle about it",
+      "you're a better person than me, i was just going to talk shit",
+      "alright but that's going to be an awkward conversation, good luck"
+    ]
+  },
+  "rsvp": {
+    "yes": [
+      "i'm in",
+      "fuck yeah, see you {date}",
+      "say less, i'll be there",
+      "obviously, what should i bring",
+      "yep, {date} works",
+      "hell yes, i needed this",
+      "count me in, i'll bring ice",
+      "i'll get to {venue} early and help set up",
+      "i'm there, don't start without me",
+      "yes, and i'll behave this time, mostly"
+    ],
+    "maybe": [
+      "maybe, i'll know closer to {date}",
+      "depends how wrecked i am from work",
+      "put me down as a strong maybe",
+      "i might swing by late",
+      "ask me again day of",
+      "i want to but i have an exam, we'll see",
+      "tentative yes, don't hold me to it",
+      "let me see if i can get out of something first",
+      "depends, is there food or is this a liquid dinner situation"
+    ],
+    "no": [
+      "can't, i'm sorry",
+      "ugh no, i'm out of town",
+      "not this time, have fun though",
+      "i'm so broke and so tired, next one",
+      "gonna pass, pour one out for me",
+      "can't make it {date}, send pics",
+      "i hate that i have to say no",
+      "sitting this one out, don't burn {venue} down",
+      "no can do, my bed and i have plans"
+    ],
+    "yesBecause": {
+      "partner": [
+        "{a} is going so yeah i'm coming",
+        "{a} already said yes for both of us",
+        "wherever {a} goes i go, see you there",
+        "{a} would kill me if i skipped, i'm in",
+        "we're coming, {a} is already planning outfits",
+        "yes, me and {a} will be there",
+        "{a} says we're going so i guess we're going"
+      ],
+      "family": [
+        "{a} is going so i basically have to",
+        "{a} already told me i'm coming",
+        "if {a} is in i'm in, we come as a set",
+        "yeah, {a} would never let me hear the end of it",
+        "{a} and i are a package deal, see you there",
+        "someone has to keep an eye on {a}, i'm in",
+        "{a} said yes before i even saw the invite"
+      ],
+      "friend": [
+        "{a} is going? ok i'm in",
+        "if {a} is there it's going to be a good night, count me in",
+        "{a} talked me into it",
+        "wasn't going to but {a} said they're coming, so yes",
+        "me and {a} will pull up together",
+        "{a} already has me hyped for it, i'm there",
+        "yeah i'll come, {a} owes me a drink anyway"
+      ],
+      "special": [
+        "it's {date}, obviously i'm coming",
+        "i'm not missing {date}",
+        "{date}? i've been waiting all year, yes",
+        "wouldn't miss {date} for anything",
+        "{date} is a tradition at this point, i'm in",
+        "skipping {date} would be a crime, see you there",
+        "already planning for {date}, yes",
+        "it's {date}, i'd have to be dead to miss it"
+      ]
+    },
+    "noBecause": {
+      "beef": [
+        "is {a} going? then no",
+        "not if {a} is there, sorry",
+        "i can't be in a room with {a} right now",
+        "hard pass, me and {a} are not on speaking terms",
+        "{a} is invited? yeah i'm good",
+        "i'd come but i'd end up saying something to {a} and ruining it",
+        "nope, not doing a whole night of {a}",
+        "love you but i'm not dealing with {a}'s shit"
+      ],
+      "exes": [
+        "{a} is going to be there, so no",
+        "not ready to see {a} yet",
+        "i'm not doing the awkward ex thing with {a} all night, pass",
+        "if {a} is going i'm staying home, it's too soon",
+        "me and {a} in the same kitchen? no thanks",
+        "i'd rather not watch {a} have fun without me lol",
+        "can't, apparently {a} got the house in the breakup",
+        "ask me again when {a} isn't on the list"
+      ],
+      "busy": [
+        "i have work, i hate it here",
+        "exam the next morning, i can't",
+        "i'm closing that night, save me a drink",
+        "already have plans, i'm sorry",
+        "i've got a paper due and i haven't started, pray for me",
+        "family thing, can't get out of it",
+        "i'm on shift till close, have fun without me",
+        "double booked, i'm an idiot"
+      ],
+      "otherGroup": [
+        "i barely know anyone there, i'm good",
+        "that's more your crowd than mine",
+        "i'd just be standing in the corner holding a cup, pass",
+        "not really my scene, have fun though",
+        "i don't know half those people",
+        "maybe if more of my people were going",
+        "i'd feel like a random, next time",
+        "eh, i only know like two people there"
+      ]
+    }
+  },
+  "owner": {
+    "fine": [
+      "yeah go for it, just don't trash the place",
+      "fine by me, keep the garage door shut after midnight",
+      "do it, i could use a party",
+      "sure, you're on cleanup though",
+      "go ahead {player}, just keep the neighbors off my back",
+      "yes, but if anyone goes on the roof it's your ass",
+      "approved, don't make me regret it",
+      "fuck it, why not, the house misses a party"
+    ],
+    "wary": [
+      "ok, but the neighbors are already on my ass, so don't push it",
+      "fine, but the second the lanai gets loud i'm coming out there",
+      "i guess, the house is still a mess from last time though",
+      "ugh, ok, but you're cleaning before and after",
+      "yes but i swear if i get another noise complaint",
+      "alright, but if randoms wreck the place again that's on you",
+      "ok, but one warning from next door and it's over",
+      "fine {player}, just know i'm watching the guest list"
+    ],
+    "no": [
+      "no, not this week, the house needs a break",
+      "absolutely not, we just got a complaint",
+      "nope, clean the kitchen first and then we'll talk",
+      "not happening, i'm still pissed about last time",
+      "hard no, the neighbors will actually call it in this time",
+      "no, the place is wrecked, i can't do another one yet",
+      "ask me again when the house isn't a disaster",
+      "no way {player}, give it a couple weeks"
+    ]
+  },
+  "freeText": {
+    "question": [
+      "honestly no idea",
+      "good question, ask me when i'm sober",
+      "depends who's asking",
+      "i was hoping you knew",
+      "let me find out and get back to you",
+      "why are you asking me, i don't know shit",
+      "probably? don't quote me",
+      "yes, no, maybe, in that order",
+      "that's above my pay grade",
+      "great question {player}, anyway"
+    ],
+    "positive": [
+      "aw, love you too",
+      "ok this is why we keep you around",
+      "stop, you're going to make me soft",
+      "hell yeah",
+      "that's the nicest thing anyone's said in this chat all week",
+      "we love to see it",
+      "ok sappy, who got you drunk",
+      "right back at you",
+      "saving this for the next time you piss me off"
+    ],
+    "negative": [
+      "damn, who pissed in your cereal",
+      "ok that's fair",
+      "yeah that sucks, i'm sorry",
+      "big mood honestly",
+      "tell me who and i'll talk shit with you",
+      "oof, want to get food about it",
+      "valid, today is ass",
+      "ok drama, breathe",
+      "who are we mad at, i'm ready"
+    ],
+    "hype": [
+      "let's fucking go",
+      "i'm so down",
+      "say the word and i'm putting shoes on",
+      "ok now i'm hyped",
+      "who's pregaming, i've got a bottle",
+      "tonight is going to be stupid, i can feel it",
+      "yes, finally, somebody with a plan",
+      "already getting ready",
+      "pregame at the house first, rideshare after",
+      "i'm in, somebody wake up the rest of the chat"
+    ],
+    "other": [
+      "lol",
+      "ok",
+      "real",
+      "noted",
+      "anyway",
+      "you good?",
+      "i have no idea what that means but sure",
+      "screenshotting this for later",
+      "bold thing to say in the group chat",
+      "💀"
+    ]
+  },
+  "feed": {
+    "comments": {
+      "hype": {
+        "label": "🔥🔥🔥",
+        "says": [
+          "you already know",
+          "appreciate you 🙏",
+          "next time you're coming with",
+          "we went stupid hard",
+          "tell everyone",
+          "that's what i'm saying",
+          "best night in a while, no lie",
+          "the hype crew stays winning"
+        ]
+      },
+      "tease": {
+        "label": "who let you post this 💀",
+        "says": [
+          "delete your account",
+          "i will post the other photo, don't test me",
+          "keep talking and you're getting cropped out of the next one",
+          "eat shit (affectionately)",
+          "jealousy is ugly on you",
+          "i know, i know, i look incredible",
+          "blocked",
+          "you love me"
+        ]
+      },
+      "support": {
+        "label": "love this 🫶",
+        "says": [
+          "love you 🫶",
+          "thank you, i needed that",
+          "ok don't make me cry on main",
+          "you're the best, seriously",
+          "this is why you're my favorite",
+          "aw stop",
+          "means a lot coming from you",
+          "come over, i miss you"
+        ]
+      }
+    },
+    "npc": [
+      "who approved this behavior",
+      "this is unhinged, i love it",
+      "the lore keeps getting deeper",
+      "ok who took this, credit the photographer",
+      "frame this",
+      "i can smell this photo",
+      "nobody looks sober and i respect it",
+      "this is going in the slideshow",
+      "not one functioning brain cell in this whole picture",
+      "screenshotting this for blackmail purposes"
+    ]
+  },
+  "system": { "joined": "{a} joined", "left": "{a} left" }
+}
