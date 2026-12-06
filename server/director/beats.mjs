@@ -204,11 +204,15 @@ export function drawScenarioBeat(run) {
   return null;
 }
 
+const MAX_OVERLAY_SHARE = 0.35;
+
 function pickOverlay(run, overlays) {
   if (!overlays.length) return null;
+  const total = overlays.reduce((sum, overlay) => sum + (overlay.pack.share ?? 0), 0);
+  const scale = overlays.length > 1 && total > MAX_OVERLAY_SHARE ? MAX_OVERLAY_SHARE / total : 1;
   let roll = rand(run.state);
   for (const overlay of overlays) {
-    roll -= overlay.pack.share ?? 0;
+    roll -= (overlay.pack.share ?? 0) * scale;
     if (roll < 0) return overlay;
   }
   return null;

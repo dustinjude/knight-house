@@ -170,8 +170,9 @@ function settlePhase(run, index) {
 // A phase's `at` moves the night forward (a trip's second day). Each morning crossed is a real morning.
 function moveClock(run, day, minutes) {
   const { clock } = run.state;
-  if (day > clock.day) toMorning(run, day - clock.day);
-  if (minutes !== undefined) clock.minutes = minutes;
+  const crossed = day > clock.day;
+  if (crossed) toMorning(run, day - clock.day);
+  if (minutes !== undefined) clock.minutes = crossed ? minutes : Math.max(clock.minutes, minutes);
 }
 
 function announcePhase(run) {

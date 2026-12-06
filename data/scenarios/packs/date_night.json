@@ -15,7 +15,7 @@
   "offer": {
     "tags": ["any"],
     "weight": 1,
-    "when": { "playerIs": "dating", "chance": 0.3 },
+    "when": { "playerIs": "seeing", "chance": 0.3 },
     "blurbs": [
       "A slice at {venue}, a lap around Lake Eola, the movie room after. Just the two of you, give or take a house full of people.",
       "Pizza the size of a hubcap, then the lake. It counts as a date if somebody says it out loud.",

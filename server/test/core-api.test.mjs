@@ -215,7 +215,7 @@ test('the vocabularies match the contract', () => {
   assert.deepEqual(core.STATUSES, ['none', 'crush', 'talking', 'dating', 'exes', 'beef']);
   assert.deepEqual(core.WORLD_STATS, ['houseHeat', 'partyEnergy', 'campusRep', 'mess', 'drama']);
   assert.deepEqual(core.EFFECT_OPS, ['pair', 'status', 'char', 'world', 'memory', 'rumor', 'flag', 'ripple', 'leave', 'arrive', 'moment', 'mini', 'queue', 'offer', 'prop', 'end']);
-  assert.deepEqual(core.PLAYER_KEYS, ['owner', 'host', 'bridge', 'resident', 'single', 'talking', 'dating', 'protected']);
+  assert.deepEqual(core.PLAYER_KEYS, ['owner', 'host', 'bridge', 'resident', 'single', 'talking', 'dating', 'seeing', 'protected']);
   assert.deepEqual(core.SLOT_MINUTES, { morning: 600, afternoon: 840, evening: 1080, night: 1260 });
   assert.equal(core.TAGS.length, 25);
   assert.deepEqual(core.GENDERED_WORDS, [

@@ -73,5 +73,6 @@ export function playerIs(run, key) {
   if (key === 'single') return partnerOf(run, player) === null;
   if (key === 'talking') return isTalking(run, player);
   if (key === 'dating') return partnerOf(run, player) !== null;
+  if (key === 'seeing') return isTalking(run, player) || partnerOf(run, player) !== null;
   return key === 'protected' && cast.isProtected(player);
 }

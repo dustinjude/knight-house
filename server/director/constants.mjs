@@ -60,7 +60,7 @@ export const REL_RANGES = ['trust', 'tension', 'attraction', 'attractionBack'];
 export const REL_FLAGS = ['sameGroup', 'family', 'bond', 'canRomance', 'rival', 'namesakeOf'];
 export const PICK_PAIR_STATS = ['trust', 'tension', 'attraction'];
 export const WHEN_KEYS = ['world', 'flags', 'notFlags', 'minPresent', 'maxPresent', 'playerIs', 'playerNot', 'clock', 'slot', 'dayTags', 'after', 'chance'];
-export const PLAYER_KEYS = ['owner', 'host', 'bridge', 'resident', 'single', 'talking', 'dating', 'protected'];
+export const PLAYER_KEYS = ['owner', 'host', 'bridge', 'resident', 'single', 'talking', 'dating', 'seeing', 'protected'];
 // An offer is judged before the night exists: nothing about the room or tonight's clock can be asked.
 export const OFFER_WHEN_KEYS = ['world', 'playerIs', 'playerNot', 'slot', 'dayTags', 'after', 'chance'];
 

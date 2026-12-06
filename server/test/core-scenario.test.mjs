@@ -513,3 +513,65 @@ test('phases: "at" moves the clock (a real morning for each day crossed) and "ve
   assert.deepEqual(state.clock, { day: 2, minutes: 600 });
   assert.equal(state.lastNight.day, 2);
 });
+
+test('phases: "at" on the same day never rewinds the clock backwards', () => {
+  const pack = testPack([
+    line('t_a', { phase: ['p1'], max: 5, narration: ['Phase one.'] }),
+    line('t_b', { phase: ['p2'], max: 5, narration: ['Phase two.'] }),
+  ], {
+    start: 1300,
+    phases: [
+      { id: 'p1', label: 'One', beats: [2, 2], minutesPerBeat: 30 },
+      { id: 'p2', label: 'Two', beats: [2, 2], at: { dayOffset: 0, minutes: 1320 } },
+    ],
+  });
+  const d = makeDirector({ packs: [pack], edit: (content) => { content.packs = content.packs.filter((p) => p.kind !== 'overlay'); } });
+  const state = d.newGame({ playerId: 'remy', seed: 1 });
+  d.startScenario(state, 'test_night', { present: RESIDENTS });
+  d.advance(state); // 1330
+  d.advance(state); // 1360
+  const before = state.clock.minutes;
+  d.advance(state); // enters p2 whose at.minutes=1320 < 1360
+  assert.ok(state.clock.minutes >= before, `clock must not rewind (${state.clock.minutes} < ${before})`);
+});
+
+test('playerIs "seeing": matches both talking and dating, not single', () => {
+  const d = makeDirector({
+    edit: (content) => {
+      content.packs.find((p) => p.id === 'pub_night').offer = { tags: ['any'], weight: 1, when: { playerIs: 'seeing' }, blurbs: ['Date.'] };
+    },
+  });
+  const state = d.newGame({ playerId: 'remy', seed: 1 });
+  assert.ok(!d.tonight(state).some((o) => o.scenarioId === 'pub_night'), 'single player is not seeing');
+  state.pairs['olive|remy'] = { trust: 50, attraction: 60, attractionBack: 60, tension: 0, status: 'talking', sinceDay: 0 };
+  assert.ok(d.tonight(state).some((o) => o.scenarioId === 'pub_night'), 'talking player is seeing');
+  state.pairs['olive|remy'].status = 'dating';
+  assert.ok(d.tonight(state).some((o) => o.scenarioId === 'pub_night'), 'dating player is seeing');
+});
+
+test('overlays: stacked overlay shares are capped at 0.35 so scenario beats are not crowded out', () => {
+  const mkOverlay = (id, share) => ({
+    id, title: id, kind: 'overlay', into: 'any', share,
+    beats: [{ id: `${id}_b`, max: 99, weight: 10, narration: [`Overlay ${id}.`] }],
+  });
+  const pack = testPack([{ id: 't_own', max: 99, weight: 10, narration: ['Own beat.'] }], {
+    phases: [{ id: 'main', label: 'Main', beats: [40, 40] }],
+  });
+  const d = makeDirector({
+    packs: [pack, mkOverlay('ov_a', 0.3), mkOverlay('ov_b', 0.3), mkOverlay('ov_c', 0.3)],
+    edit: (content) => { content.packs = content.packs.filter((p) => p.kind !== 'overlay'); },
+  });
+  let own = 0; let ov = 0;
+  for (let seed = 1; seed <= 5; seed++) {
+    const state = d.newGame({ playerId: 'remy', seed });
+    d.startScenario(state, 'test_night', { present: RESIDENTS });
+    const out = playNight(d, state);
+    for (const o of ofType(out, 'narration')) {
+      if (o.beatId === 't_own') own += 1;
+      else if (o.beatId.startsWith('ov_')) ov += 1;
+    }
+  }
+  const share = ov / (own + ov);
+  assert.ok(share <= 0.48, `combined overlay share should stay near <=0.35, got ${share.toFixed(2)} (${ov}/${own + ov})`);
+});
+

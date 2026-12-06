@@ -321,7 +321,7 @@ out; `overlay` for beats that mix into other packs; `ambient` for the time betwe
   may carry `at: { "dayOffset": 1, "minutes": 660 }` to move the clock (multi-day trips), and `venue`
   to change place (a pregame at the house, then downtown).
 - **Overlay packs** carry `"into": ["party", "bar", "club"]` (pack kinds) or `"into": "any"`, and
-  `"share": 0.25`, the chance that a draw comes from overlays instead of the scenario's own beats.
+  `"share": 0.25`, the chance that a draw comes from overlays instead of the scenario's own beats (when multiple overlays apply, their shares scale proportionally if their sum exceeds 0.35).
 - **Ambient packs** have only `beats`. They fire from `passTime`, with everyone as the pool.
 - **Ripple packs** have only `beats`, each with `"ripple": "<tag>"`.
 
@@ -375,7 +375,7 @@ never family, the pet, or someone out of romance (ground rule 4). Other tags are
 | `world` | `{ stat: [lo, hi] }` |
 | `flags`, `notFlags` | scenario flags set by `flag` effects |
 | `minPresent`, `maxPresent` | humans at the scenario, player included |
-| `playerIs`, `playerNot` | `owner`, `host`, `bridge`, `resident`, `single`, `talking`, `dating`, `protected` |
+| `playerIs`, `playerNot` | `owner`, `host`, `bridge`, `resident`, `single`, `talking`, `dating`, `seeing` (`talking` or `dating`), `protected` |
 | `clock` | `[fromMinutes, toMinutes]`, tonight's clock, may pass 1440 |
 | `slot` | ambient only: `morning, afternoon, evening, night` |
 | `dayTags` | any of these calendar tags today |

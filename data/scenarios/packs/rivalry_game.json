@@ -12,8 +12,7 @@
   "hosted": false,
   "chatName": "war on i-4 ⚔️",
   "offer": {
-    "tags": ["rivalry_game", "home_game"],
-    "when": { "dayTags": ["rivalry_game"] },
+    "tags": ["rivalry_game"],
     "weight": 9,
     "blurbs": [
       "The War on I-4. The whiteboard on the fridge has had bets on it since Monday.",

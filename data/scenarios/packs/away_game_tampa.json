@@ -12,8 +12,7 @@
   "hosted": false,
   "chatName": "tampa or bust 🚗",
   "offer": {
-    "tags": ["away_game", "home_game"],
-    "when": { "dayTags": ["away_game"] },
+    "tags": ["away_game"],
     "weight": 6,
     "blurbs": [
       "The away game in Tampa. Two cars, two sober drivers, ninety minutes of I-4 each way.",
