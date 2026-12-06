@@ -27,3 +27,4 @@ art/house/**/*.blend
 # Python
 __pycache__/
 *.pyc
+server/saves/

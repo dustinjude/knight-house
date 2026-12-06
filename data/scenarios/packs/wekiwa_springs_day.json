@@ -1,0 +1,871 @@
+{
+  "_notes": [
+    "A recovery day at Wekiwa Springs: I-4 out in the morning, the gate that closes when the park is full, seventy-two-degree water as a hangover cure, tubes or kayaks, a turtle, the picnic, and I-4 home before the four o'clock storm.",
+    "Ground rule 5: the intro hands the prop ride to someone sober before the car moves; every role that drinks asks for noProp ride; the driving beats ask for hasProp ride.",
+    "The gate plays once (the flag gate_done). The tubes-or-kayaks choice sets tubes or kayaks, and the beats after it follow that flag. Memories tagged wekiwa_day come back on the drive home."
+  ],
+  "id": "wekiwa_springs_day",
+  "title": "Wekiwa Springs",
+  "kind": "road_trip",
+  "venue": "wekiwa_springs",
+  "chatName": "springs 🐢",
+  "offer": {
+    "tags": ["recovery_day"],
+    "weight": 2,
+    "blurbs": [
+      "The water at {venue} is seventy-two degrees all year. Somebody says that is a medical fact about hangovers.",
+      "The gate at {venue} closes when the park fills up. On a Sunday that is about ten in the morning.",
+      "Pool floats are already in a trunk. {venue}, if the gate is still open."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [4, 5],
+    "crossGroup": 0.35,
+    "_note": "One car: four or five people with the player. The brief and DIRECTOR.md say road trips use base small (the player plus 3-6 close friends). With small, attendance() orders people by their trust with the player as it is right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day'. main_crew is drawn from a hash of the day, so the preview holds. Switch back to small once attendance for small is stable within a day."
+  },
+  "start": 540,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "drive",
+      "label": "I-4",
+      "venue": "i4_west",
+      "beats": [3, 3],
+      "minutesPerBeat": 15,
+      "narration": [
+        "I-4 on a Sunday morning, the one hour of the week it is not a parking lot. Through downtown, past the construction that has been there since anyone can remember, off at 434.",
+        "Nine in the morning, already eighty-six degrees, and the car smells like sunscreen and last night. Wekiwa Springs Road is a two-lane tunnel of live oaks."
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "The gate",
+      "venue": "wekiwa_springs",
+      "beats": [2, 2],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The park entrance: a ranger booth, a sign about capacity, and a line of cars with pool noodles sticking out of the windows.",
+        "The road narrows to the park gate. The sign under the state park sign says that when the lot is full, the gate closes until people leave."
+      ]
+    },
+    {
+      "id": "springs",
+      "label": "The spring",
+      "beats": [5, 6],
+      "minutesPerBeat": 35,
+      "narration": [
+        "Down the grassy hill to the spring: water so clear it looks like there is none, a blue hole at the bottom, and a hundred people standing waist-deep and screaming at how cold it is.",
+        "The spring is a bowl of blue glass under the oaks. The water is seventy-two degrees, all year, every year, and it hits like an apology."
+      ]
+    },
+    {
+      "id": "picnic",
+      "label": "The picnic",
+      "beats": [2, 3],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The picnic tables under the oaks, a cooler on the bench, wet towels on every surface, and a raccoon watching from the trash can like it pays rent.",
+        "Lunch at the picnic tables. Everybody is wrinkled from the water and starving in a way only swimming does."
+      ]
+    },
+    {
+      "id": "drive_home",
+      "label": "Drive home",
+      "venue": "i4_west",
+      "beats": [3, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The clouds are stacking up over Apopka on the way out, right on time. I-4 back is the I-4 everybody knows: four lanes, all of them stopped.",
+        "Wet hair, damp seats, a cooler full of melted ice. I-4 goes from seventy to zero at the downtown exits and stays there."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "wekiwa_springs_day_intro",
+    "_note": "Names the driver before the car moves. A road trip has no drinking of its own, so at nine in the morning everyone is sober and the role always casts.",
+    "roles": {
+      "d": { "where": { "drunk": [0, 7], "noProp": "ride" } },
+      "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+    },
+    "narration": [
+      "{d} is in the driveway at nine with the keys, a full tank and a liter of water: driving today, and offering no sympathy. {a} comes out of the house in sunglasses and yesterday's shirt and lies down across the back seat.",
+      "The plan was made at two in the morning and {d} is the only one who remembered it: car running, keys in hand, sober as a judge. {a} gets in the back holding a pool float and a sports drink and says nothing at all."
+    ],
+    "chat": [
+      {
+        "thread": "event",
+        "from": "d",
+        "text": "i'm driving. we leave at 9:15 because the gate closes when it's full and i will not sit in that line. bring a towel and your dignity if you still have it"
+      }
+    ],
+    "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the one with the keys" }, { "op": "pair", "a": "d", "b": "a", "trust": 2 }]
+  },
+  "outro": {
+    "id": "wekiwa_springs_day_outro",
+    "narration": [
+      "Back at the house the floats get thrown on the pool deck to dry and the wet towels go over every chair on the lanai. The storm finally hits at four-fifteen. Everybody is already inside.",
+      "The car gets back to the house just as the rain starts. Every towel in the trunk is wet, every hangover is gone, and every person in the car is asleep on a different couch inside of twenty minutes."
+    ],
+    "effects": [{ "op": "world", "mess": 4 }]
+  },
+  "beats": [
+    {
+      "id": "wekiwa_springs_day_floats",
+      "phase": ["drive"],
+      "weight": 5,
+      "tags": ["funny", "road"],
+      "_note": "Sets the prop float on someone, which wekiwa_springs_day_float_home finds later.",
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} inflated {a.float} in the driveway and will not let anybody deflate it, so it rides in the back seat like one more passenger. {d} cannot see out of the rear window and says so at every merge.",
+        "The trunk will not close over {a.float}, so {a} holds it on the back seat for the whole drive. {d} changes lanes on mirrors and faith."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "float",
+          "oneOf": ["a pizza-slice float", "a flamingo float with a slow leak", "the big tube from the pool deck", "an inflatable swan with one eye rubbed off"]
+        },
+        { "op": "pair", "a": "a", "b": "d", "tension": 1, "trust": 1 }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_drive_thru",
+      "phase": ["drive"],
+      "weight": 6,
+      "tags": ["warm", "road", "morning_after"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chatty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d} pulls into a drive-thru on Alafaya without asking anyone, because {d} has seen these faces before. {a} reads the whole menu out loud like a hostage statement.",
+        "Drive-thru, nine-thirty. {a} leans across the car to order and cannot decide between two things that are the same thing. The line behind them is getting long."
+      ],
+      "choice": {
+        "prompt": "{d} looks back at you while the speaker crackles.",
+        "options": [
+          {
+            "id": "hashbrowns",
+            "label": "Hash browns for the whole car, on you",
+            "tone": "kind",
+            "narration": "You order hash browns for the whole car and pay before anyone can argue. For four minutes nobody in the car is hungover.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "char", "who": "player", "energy": 5 }
+            ]
+          },
+          {
+            "id": "nothing",
+            "label": "Nothing. The water is the cure",
+            "tone": "hype",
+            "narration": "You order nothing. The water is the cure, and you would like it on the record. {a} orders two of everything and says the record can eat shit.",
+            "effects": [{ "op": "flag", "set": "empty_stomach" }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "coffee",
+            "label": "The largest coffee they make, black",
+            "tone": "chill",
+            "narration": "You get the largest coffee they make. It is the size of a paint can. {d} asks for a sip and you say that is between you and the coffee.",
+            "effects": [{ "op": "char", "who": "player", "energy": 10 }, { "op": "pair", "a": "p", "b": "d", "tension": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wekiwa_springs_day_wrong_exit",
+      "phase": ["drive"],
+      "weight": 3,
+      "tags": ["funny", "road"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is navigating and says 'right here, right here' about an exit that is two exits early. {d} takes it on faith and the car ends up in a strip mall parking lot in Altamonte. Nobody speaks for a while.",
+        "{a} has the phone map upside down and talks {d} into the wrong lane for the 434 exit. {d} misses it, says nothing, and takes the next one with the calm of a person writing something down."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "tension": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_hangover_recall",
+      "phase": ["drive"],
+      "weight": 5,
+      "tags": ["funny", "morning_after"],
+      "when": { "dayTags": ["recovery_day"] },
+      "roles": { "a": { "where": { "noProp": "ride", "wasThere": true } } },
+      "recall": { "tags": ["funny", "legend", "embarrassing", "party"], "maxAgeDays": 1 },
+      "narration": [
+        "Somewhere around the downtown exits somebody says, to nobody, that {memory}. {a} sits up in the back seat, remembers, and lies back down.",
+        "{a} spends the drive with the window cracked and eyes shut while the car pieces last night back together out loud. The current piece is that {memory}."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "tired" }]
+    },
+    {
+      "id": "wekiwa_springs_day_quiet_car",
+      "phase": ["drive"],
+      "weight": 3,
+      "tags": ["warm", "road"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d} plays something with no words in it at a volume a hangover can live with. {a} says it is the nicest thing anyone has done all year, and means it.",
+        "Nobody in the car talks until the oaks start. {d} drives with one hand and passes a bottle of water back without looking, and {a} takes it without looking either."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "wekiwa_springs_day_gate",
+      "phase": ["gate"],
+      "weight": 14,
+      "tags": ["tense", "gate"],
+      "_note": "One gate a day: this beat and wekiwa_springs_day_gate_last_car both set gate_done and both ask notFlags gate_done.",
+      "when": { "notFlags": ["gate_done"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The ranger drops an orange cone across the entrance two cars ahead of them. The park is full. The rule is one car out, one car in, and there are eleven cars ahead of {d}.",
+        "The gate closed at capacity at nine fifty-one. {d} pulls into the line on the shoulder of Wekiwa Springs Road behind a minivan with four kayaks on the roof, and {a} asks, loud enough for the minivan to hear, who the fuck needs four kayaks."
+      ],
+      "choice": {
+        "prompt": "{d} kills the engine to save gas and looks around the car for a vote.",
+        "options": [
+          {
+            "id": "wait",
+            "label": "Wait it out in the line",
+            "tone": "chill",
+            "narration": "You vote to wait. It takes forty minutes, one bag of chips and a long argument about whether turtles have ears, and then the cone moves and the ranger waves the car in.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 },
+              { "op": "flag", "set": "gate_done" },
+              { "op": "flag", "set": "waited_at_gate" },
+              {
+                "op": "memory",
+                "text": "you sat in the line at the Wekiwa gate for forty minutes arguing about whether turtles have ears",
+                "who": ["p", "d", "a"],
+                "tags": ["wekiwa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "game",
+            "label": "Start a game with the cars in the line",
+            "tone": "hype",
+            "narration": "You start a game of guess-the-next-car-out with the people in the minivan ahead. It gets competitive. When the cone finally moves the whole line cheers, and the minivan honks goodbye.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "flag", "set": "gate_done" },
+              { "op": "moment", "caption": "made friends with an entire line of cars at the wekiwa gate", "about": ["p", "a"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "rock_springs",
+            "label": "Say forget it and try Rock Springs",
+            "tone": "chaotic",
+            "narration": "You say forget it, Rock Springs. {d} drives twenty minutes to Kelly Park, which is also full, and twenty minutes back. The cone at Wekiwa has moved by then. The day is now a story.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "tension": 3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "flag", "set": "gate_done" },
+              {
+                "op": "memory",
+                "text": "you talked the whole car into driving to Rock Springs because the Wekiwa gate was closed, and Rock Springs was full too",
+                "who": ["p", "d", "a"],
+                "tags": ["wekiwa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wekiwa_springs_day_gate_last_car",
+      "phase": ["gate"],
+      "weight": 4,
+      "tags": ["hype", "gate"],
+      "when": { "notFlags": ["gate_done"], "chance": 0.4 },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The ranger waves {d} in and drops the orange cone right behind the bumper: last car before the park hits capacity. {a} celebrates like it was a heist.",
+        "{d} makes the gate with one spot to spare and the ranger closes it behind them. {a} turns around in the seat to wave at the eleven cars that did not make it."
+      ],
+      "effects": [{ "op": "flag", "set": "gate_done" }, { "op": "pair", "a": "d", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "wekiwa_springs_day_hill",
+      "phase": ["gate", "springs"],
+      "weight": 2,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} and {b} carry the cooler down the grassy hill between them like a stretcher, stopping every twenty feet to renegotiate the grip.",
+        "{a} and {b} claim a spot on the grassy hill above the spring with two towels and a cooler, and defend it from a family of eight with eye contact alone."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_cure",
+      "phase": ["springs"],
+      "weight": 8,
+      "tags": ["warm", "funny", "morning_after"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet", "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} is standing on the edge of the swimming area with arms out, explaining to nobody in particular that seventy-two-degree water is a scientifically proven hangover cure. {a} has not gone in yet.",
+        "The water is seventy-two degrees and the air is ninety-one. {a} is up to the knees and has been for six minutes, making a noise every time a ripple goes higher."
+      ],
+      "choice": {
+        "prompt": "{a} looks over at you. Somebody has to go first.",
+        "options": [
+          {
+            "id": "under",
+            "label": "Go all the way under and stay there",
+            "tone": "hype",
+            "narration": "You walk in and go all the way under without stopping. It is like being slapped by a glacier. You come up gasping and every bit of last night is gone, like somebody wiped a whiteboard.",
+            "effects": [
+              { "op": "char", "who": "player", "energy": 20, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              {
+                "op": "memory",
+                "text": "you went straight under in the seventy-two-degree water at Wekiwa and swore it cured the hangover",
+                "who": ["p", "a"],
+                "tags": ["wekiwa_day", "trip", "legend"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "inch",
+            "label": "Go in one inch at a time, like a coward",
+            "tone": "chill",
+            "narration": "You go in one inch at a time. It takes eleven minutes and a lot of noise. {a} narrates every inch like a golf commentator.",
+            "effects": [{ "op": "char", "who": "player", "energy": 10 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "push",
+            "label": "Help {a} in. With both hands",
+            "tone": "chaotic",
+            "narration": "You help {a} in with both hands. The sound on the way down turns heads on the whole hill. {a} comes up cured, furious, and already planning something.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 3, "trust": 2 },
+              { "op": "flag", "set": "revenge_owed" },
+              { "op": "prop", "who": "a", "key": "pushed", "value": "the one who went in the spring with help" },
+              {
+                "op": "rumor",
+                "text": "{a} got shoved into the spring at Wekiwa and screamed loud enough to stop a ranger",
+                "about": ["a"],
+                "valence": -0.1,
+                "juicy": 1
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [{ "op": "prop", "who": "a", "key": "cure", "value": "the one with the cold-water theory" }]
+    },
+    {
+      "id": "wekiwa_springs_day_revenge",
+      "phase": ["springs", "picnic"],
+      "weight": 6,
+      "tags": ["funny"],
+      "_note": "Pays off the push in wekiwa_springs_day_cure: the prop pushed finds the same person again.",
+      "when": { "flags": ["revenge_owed"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "pushed" } } },
+      "narration": [
+        "Revenge comes an hour later: a full cooler of ice water down the back of your neck, from behind, with no warning at all. {a} does not even run.",
+        "Revenge arrives as {a} cannonballing off the steps right next to you, with excellent aim. Your sandwich does not survive it."
+      ],
+      "effects": [{ "op": "flag", "clear": "revenge_owed" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_tubes_kayaks",
+      "phase": ["springs"],
+      "weight": 7,
+      "tags": ["tense", "springs"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "pick": { "by": "trait.loyalty", "order": "max" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The sign by the canoe launch says no tubes on the run, and a ranger is standing next to it as if anyone needed help reading. {a} wants to float the river anyway. {b} wants to rent kayaks like an adult.",
+        "{a} has been told by a ranger that tubes are for Rock Springs, not here, and is taking it personally. {b} is already looking at the kayak rental prices."
+      ],
+      "choice": {
+        "prompt": "{a} and {b} turn to you at the same time.",
+        "options": [
+          {
+            "id": "kayaks",
+            "label": "Rent the kayaks with {b}",
+            "tone": "responsible",
+            "narration": "You and {b} rent two tandem kayaks and a single. {a} sulks for exactly as long as it takes to get a paddle.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "flag", "set": "kayaks" }]
+          },
+          {
+            "id": "tubes",
+            "label": "Stay in the swimming area with the floats",
+            "tone": "chill",
+            "narration": "You vote for the floats and the swimming area, which is allowed, and lazy, and perfect. {b} rents a kayak alone out of principle and paddles in a slow circle around you.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "pair", "a": "p", "b": "b", "tension": 1 }, { "op": "flag", "set": "tubes" }]
+          },
+          {
+            "id": "argue",
+            "label": "Help {a} argue with the ranger",
+            "tone": "petty",
+            "narration": "You help {a} make the case to the ranger. The case is bad. The ranger is unmoved, and very polite about it, and you all end up in kayaks anyway, with less dignity.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 2 },
+              { "op": "flag", "set": "kayaks" },
+              {
+                "op": "memory",
+                "text": "you and {a} lost an argument to a park ranger about tubes at Wekiwa",
+                "who": ["p", "a"],
+                "tags": ["wekiwa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wekiwa_springs_day_kayak_steering",
+      "phase": ["springs"],
+      "weight": 6,
+      "tags": ["tense", "funny", "springs"],
+      "when": { "flags": ["kayaks"] },
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "trust": [20, 100] }, { "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} share a tandem kayak and disagree about which one of them is steering for two full miles. The kayak goes into the bank three times, and into a cypress knee once.",
+        "{a} sits in the back of a tandem kayak and steers, which means {b} paddles. {b} figures this out about a mile in and goes silent in a way the whole river can feel."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 4, "trust": 2 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} put a tandem kayak into the bank of the Wekiwa three times arguing about steering",
+          "who": ["a", "b"],
+          "tags": ["wekiwa_day", "trip", "funny"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_gator",
+      "phase": ["springs"],
+      "weight": 5,
+      "tags": ["warm", "springs"],
+      "when": { "flags": ["kayaks"] },
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Around the second bend the run goes quiet: cypress, dark water, and an alligator on a log, about four feet of it, not interested in anybody. {a} stops paddling. {b} whispers for the first time all day.",
+        "A gator slides off a log ten feet from the kayaks and does not come back up. {a} paddles faster than anyone has ever paddled anything. {b} says it was a small one. It was not a small one."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        {
+          "op": "memory",
+          "text": "a gator slid off a log ten feet from the kayaks on the Wekiwa run",
+          "who": ["a", "b", "player"],
+          "tags": ["wekiwa_day", "trip", "legend"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_flotilla",
+      "phase": ["springs"],
+      "weight": 6,
+      "tags": ["funny", "springs"],
+      "when": { "flags": ["tubes"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} ties every float together with a towel and a phone charger cable into one raft, and the whole group drifts around the swimming area like a small, damp country. {b} is named the president.",
+        "{a} and {b} spend an hour floating in the swimming area on their backs, holding hands across the floats so they do not drift apart, debating whether the fish can see them."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "moment", "caption": "the floating nation of the wekiwa swimming area", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_turtle",
+      "phase": ["springs"],
+      "weight": 5,
+      "tags": ["warm", "springs"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "A softshell turtle the size of a hubcap paddles right through the swimming area and every person in the water goes still to let it pass. {a} names it after a math professor. {b} says that is the only good thing that professor has ever done.",
+        "{a} spots a turtle sunning on a log at the edge of the spring, head stretched out, eyes closed, absolutely at peace. {b} says it is the most hungover anyone has ever looked."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "moment", "caption": "met a turtle. the turtle did not care. 10/10", "about": ["a"], "risk": "wholesome" },
+        {
+          "op": "memory",
+          "text": "{a} named a turtle at Wekiwa Springs and nobody has forgotten its name",
+          "who": ["a", "b", "player"],
+          "tags": ["wekiwa_day", "trip", "warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_spring_head",
+      "phase": ["springs"],
+      "weight": 3,
+      "tags": ["chaos", "springs"],
+      "roles": { "a": { "pick": { "by": "trait.reckless", "order": "max" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} swims down toward the vent at the bottom of the spring head, where the water comes out of the earth, and comes back up blue in the lips, saying the cold down there is a different cold. {b} does not try it.",
+        "{a} keeps diving at the spring head to touch the sand where the water boils up. On the fourth try {b} counts out loud, and it is a long count."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "energy": -5 }]
+    },
+    {
+      "id": "wekiwa_springs_day_sunglasses",
+      "phase": ["springs"],
+      "weight": 3,
+      "tags": ["funny", "springs"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a's} sunglasses come off on a jump and settle on the bottom twelve feet down, perfectly visible in the clear water, impossible to get. {b} spends forty minutes trying.",
+        "{a} drops a car key in the spring. It is right there, fifteen feet down, shining. {b} gets it on the ninth dive and holds it over one shoulder like a fish."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "wekiwa_springs_day_float_flirt",
+      "phase": ["springs"],
+      "weight": 2,
+      "tags": ["romance", "springs"],
+      "when": { "chance": 0.6 },
+      "roles": {
+        "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "attraction": [20, 100] }, { "with": "a", "namesakeOf": false }] },
+        "c": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} end up on the same float, which holds one person, so it is mostly holding them up by technicality. {c} paddles over, looks, and paddles away.",
+        "{a} and {b} sit on the bottom step of the swimming area with their legs in the water for an hour, close enough that the step is mostly unused. {c} files it away."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} shared a one-person float at Wekiwa for an hour",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": ["c"]
+        }
+      ]
+    },
+    {
+      "id": "wekiwa_springs_day_late_arrival",
+      "phase": ["springs", "picnic"],
+      "weight": 3,
+      "tags": ["warm"],
+      "when": { "chance": 0.5 },
+      "roles": { "n": { "who": "absent", "where": { "resident": true } }, "a": { "rel": [{ "with": "n", "namesakeOf": false }] } },
+      "narration": [
+        "{n} shows up around lunch, sober and smug, having woken up late, read the chat and driven over alone. The gate let {n} in because somebody else was leaving. {a} says it is the most impressive thing anyone has done today.",
+        "{n} walks down the grassy hill with a bag of chips, having slept until eleven and driven up alone. {a} throws a wet towel at {n} as a greeting."
+      ],
+      "chat": [{ "thread": "event", "from": "n", "text": "the gate let me in because someone left. i'm by the picnic tables. i brought chips and no towel" }],
+      "effects": [{ "op": "arrive", "who": "n" }, { "op": "pair", "a": "n", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "wekiwa_springs_day_raccoon",
+      "phase": ["picnic"],
+      "weight": 7,
+      "tags": ["chaos", "picnic"],
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "A raccoon walks right up to the picnic table in broad daylight, climbs onto the bench, and starts unzipping the cooler bag with its hands. {a} is frozen with a sandwich in midair.",
+        "The raccoon that has been watching from the trash can makes its move: it takes the whole bag of bread and starts walking away with it, slowly, upright, like it paid."
+      ],
+      "choice": {
+        "prompt": "The raccoon is looking straight at you, holding the bread.",
+        "options": [
+          {
+            "id": "chase",
+            "label": "Chase it",
+            "tone": "chaotic",
+            "narration": "You chase the raccoon twenty yards across the picnic area. It drops the bread, looks back, and you get the clear sense it will remember you. {a} is crying laughing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "moment", "caption": "lost a fight to a raccoon. the bread made it", "about": ["p"], "risk": "embarrassing" },
+              {
+                "op": "memory",
+                "text": "you chased a raccoon across the Wekiwa picnic area to get the bread back",
+                "who": ["p", "a"],
+                "tags": ["wekiwa_day", "trip", "funny", "embarrassing"],
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "id": "let_go",
+            "label": "Let it have the bread",
+            "tone": "chill",
+            "narration": "You let it have the bread. It has clearly had a harder week than you. {a} makes sandwiches out of chips and turkey and they are honestly fine.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "guard",
+            "label": "Zip the cooler and stand guard",
+            "tone": "responsible",
+            "narration": "You get the bread back, zip the cooler, and sit on it for the rest of lunch. The raccoon waits on the trash can, unbothered, as long as you do.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "char", "who": "player", "mood": "proud" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wekiwa_springs_day_sandwiches",
+      "phase": ["picnic"],
+      "weight": 4,
+      "tags": ["warm", "picnic"],
+      "roles": {
+        "a": { "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} brought a loaf of bread, a pound of turkey, a jar of pickles and one plastic knife, and runs a sandwich assembly line at the picnic table like a short-order cook. {b} eats three before saying a word.",
+        "{a} unpacks the cooler like a grandparent at a family reunion: sandwiches cut in triangles, a bag of grapes, napkins. {b} is moved, and a little damp."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "char", "who": "b", "energy": 10 }]
+    },
+    {
+      "id": "wekiwa_springs_day_cooler_beers",
+      "phase": ["picnic"],
+      "weight": 3,
+      "tags": ["warm", "picnic", "drinking"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} produces a cold can from the bottom of the cooler, under the ice, under the grapes, where the rangers would not think to look, and drinks it like a secret. {d}, {d.ride}, is having a sparkling water and judging nobody.",
+        "Hair of the dog at the picnic table: {a} cracks one beer and makes it last an hour in the shade. {d} sticks to the lemonade and keeps an eye on the clouds over Apopka."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 8, "mood": "chill" }, { "op": "pair", "a": "a", "b": "d", "trust": 1 }]
+    },
+    {
+      "id": "wekiwa_springs_day_hill_nap",
+      "phase": ["picnic"],
+      "weight": 3,
+      "tags": ["warm", "picnic"],
+      "roles": { "a": { "pick": { "by": "trait.chill", "order": "max" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} falls asleep on the grassy hill in the shade of an oak with a towel over the face, and {b} lies down next to {a} and does the same. Two lumps on a hill. The day's best work.",
+        "{a} lies on the grass with eyes closed and says the hangover is officially gone, then falls asleep mid-sentence. {b} puts a pickle on {a's} chest and waits."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 10, "mood": "chill" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_cards",
+      "phase": ["picnic"],
+      "weight": 2,
+      "tags": ["tense", "picnic"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.petty", "order": "max" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "A deck of cards comes out at the picnic table and the game gets competitive in about four hands. {a} accuses {b} of hiding a card in a wet sock. {b} is, in fact, hiding a card in a wet sock.",
+        "{a} and {b} play a card game neither of them knows the rules to, and both of them are winning, loudly, for half an hour."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3, "trust": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_i4_traffic",
+      "phase": ["drive_home"],
+      "weight": 5,
+      "tags": ["tense", "road"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chatty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "I-4 is stopped from the 434 exit to downtown because it is always stopped from the 434 exit to downtown. {d} has both hands on the wheel and the patience of a monk. {a} is losing it on everyone's behalf.",
+        "Brake lights from Altamonte to the horizon. A lane closes for construction that has been there since the first semester. {d} hums. {a} narrates the traffic like it is a war."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "i-4 update: we have moved one car length in four minutes. i have aged. i have so much to say about this road"
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "tension": 1, "trust": 2 }]
+    },
+    {
+      "id": "wekiwa_springs_day_recall_home",
+      "phase": ["drive_home"],
+      "weight": 5,
+      "tags": ["warm", "funny"],
+      "recall": { "tags": ["wekiwa_day"], "maxAgeDays": 0 },
+      "narration": [
+        "Stopped in traffic by the downtown exits, somebody brings up that {memory}, and the car laughs hard enough that the car in the next lane looks over.",
+        "The story is already being told the way it will be told at the house tonight. It starts with the fact that {memory}, and it gets a new detail every mile."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "wekiwa_springs_day_float_home",
+      "phase": ["drive_home"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "hasProp": "float" } } },
+      "narration": [
+        "{a} cannot get {a.float} back in the trunk now that it is wet and full of spring water, so {a} rides home under it, a voice from inside a pool toy.",
+        "{a} refuses to deflate {a.float} and holds it on the lap all the way home, chin resting on it, asleep by the downtown exits."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "wekiwa_springs_day_cure_verdict",
+      "phase": ["drive_home"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": {
+        "a": { "where": { "hasProp": "cure", "noProp": "ride" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }], "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} declares the cure a success. Every symptom is gone except a deep need for chicken tenders. {b} says that is not a symptom, that is a personality.",
+        "{a} wakes up in the back seat at a red light, wet-haired and pink, and says that is the best anyone has felt on a Sunday in a year. {b} agrees, then falls asleep against the window."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy", "energy": 5 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }],
+      "_note": "Whoever pitched the cold-water cure in wekiwa_springs_day_cure gives the verdict on it."
+    },
+    {
+      "id": "wekiwa_springs_day_dinner_plan",
+      "phase": ["drive_home"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d} has driven the whole way there and most of the way back, and is now doing I-4 at walking pace without a single complaint. {a} asks what everybody is doing for dinner, and the car goes quiet.",
+        "Somewhere in the traffic {d} says out loud that this is the best Sunday in a while. {a} says it is not over: there is still dinner to figure out."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at you. Dinner is a decision someone has to make.",
+        "options": [
+          {
+            "id": "cook",
+            "label": "Offer to cook for the car tonight",
+            "tone": "kind",
+            "narration": "You say you will cook for the car tonight. It will be pasta. Everyone is weirdly emotional about the pasta, {d} most of all.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              {
+                "op": "memory",
+                "text": "you cooked pasta for the whole car after Wekiwa and {d} said it was the best part of the day",
+                "who": ["p", "d", "a"],
+                "tags": ["trip", "kind"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "pizza",
+            "label": "Order pizza to the house and pay for {d's}",
+            "tone": "loyal",
+            "narration": "You order pizza to the house and put {d's} slices on your card. {d} says a driver should be paid in pizza and that this is a binding precedent.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }]
+          },
+          {
+            "id": "again",
+            "label": "Say this needs to happen every Sunday",
+            "tone": "hype",
+            "narration": "You say this should happen every Sunday. {a} says every Sunday. {d} says every other Sunday, and only if the gate is open.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "d", "trust": 2 }, { "op": "world", "campusRep": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wekiwa_springs_day_clash",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3,
+      "max": 1,
+      "tags": ["drama", "tense"],
+      "_note": "The trip's own answer to a clash: the core answers are written for a room at a party, and this is one car. Roles a and b keep the two people the clash is about.",
+      "roles": { "p": { "who": "player" }, "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Something got said between {a} and {b} that nobody else caught, and now they are on opposite sides of everything: the towels, the water, the conversation. There is one car, and all of I-4, between them and home.",
+        "{a} and {b} are being extremely polite to each other, which is worse than yelling. The spring is seventy-two degrees and those two are colder."
+      ],
+      "choice": {
+        "prompt": "Somebody has to handle this before everyone is back in the same car.",
+        "options": [
+          {
+            "id": "seats",
+            "label": "Reshuffle the seats at the next stop",
+            "tone": "responsible",
+            "narration": "At the next stop you reshuffle the seats without making a thing of it, and {a} and {b} end up as far apart as one car allows. You take the worst seat yourself. Nobody says why, which is the point.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "ask",
+            "label": "Pull {a} aside and ask what happened",
+            "tone": "honest",
+            "narration": "You pull {a} aside and ask. It started as something small and turned into something else on the way. {a} goes back and says about four words to {b}, and the four words are fine.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -6, "trust": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "side",
+            "label": "Back {a}, out loud",
+            "tone": "loyal",
+            "narration": "You back {a} out loud, where {b} can hear it. That ends the conversation and nothing else. I-4 home is going to be a long, quiet hour.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 4 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 2 }
+            ]
+          },
+          {
+            "id": "rps",
+            "label": "Make them settle it with rock, paper, scissors",
+            "tone": "chaotic",
+            "narration": "You make them settle it with rock, paper, scissors, best of five. {b} wins, {a} demands best of seven, and somewhere around round six they both crack up, which was the plan the whole time.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4, "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}

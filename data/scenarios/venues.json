@@ -258,5 +258,35 @@
     "palette": ["#9d0208", "#ffba08"],
     "emoji": "🏴‍☠️",
     "ueLevel": "L_ParadeRoute"
+  },
+  {
+    "id": "car_ride",
+    "name": "the car",
+    "kind": "road",
+    "area": "orlando",
+    "spots": ["back seat", "middle seat", "passenger seat", "trunk", "cupholder", "aux cord"],
+    "palette": ["#ffbe0b", "#3a0ca3"],
+    "emoji": "🚕",
+    "ueLevel": "L_CarRide"
+  },
+  {
+    "id": "campus_cantina",
+    "name": "the cantina",
+    "kind": "bar",
+    "area": "ucf_area",
+    "spots": ["patio", "bar", "salsa bar", "long table", "margarita machine", "parking lot"],
+    "palette": ["#2a9d8f", "#e9c46a"],
+    "emoji": "🥑",
+    "ueLevel": "L_Cantina"
+  },
+  {
+    "id": "cocoa_beach_strip",
+    "name": "the bars on A1A",
+    "kind": "bar",
+    "area": "cocoa_beach",
+    "spots": ["patio bar", "dance floor", "sand volleyball court", "bathroom line", "taco window", "sidewalk out front"],
+    "palette": ["#ff5d8f", "#00b4d8"],
+    "emoji": "🍹",
+    "ueLevel": "L_CocoaBeachStrip"
   }
 ]

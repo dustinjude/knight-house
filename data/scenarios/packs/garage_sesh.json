@@ -1,0 +1,891 @@
+{
+  "_notes": [
+    "A weeknight in the garage with the door half up: the circle, music low, and the conversations people only have out here. Warm and funny first; the tension is small and real (the future, a crush said out loud, the porch light next door).",
+    "The door is a choice up front (gs_door) that pays off later: down is the accidental hotbox (gs_hotbox), all the way up puts the circle on display for the street (gs_door_up). The plain warning answer brings the door down too.",
+    "The roof is rare on purpose: a low weight, a late clock and a ten-day cooldown. gs_roof_climber is the bonus for whoever the seed calls a climber, gs_roof the untagged version, and both share role a and the flag gs_roof_asked so only one asks. They queue gs_roof_stars when the player climbs and gs_roof_host (the house chat: the host would rather not know) when anybody does. The text is this pack's own: the extension ladder that hangs on hooks above the garage fridge.",
+    "Hits and drinks only come from beats, and every role that gets one asks noProp ride. Nobody drives for food: it is delivery. Guests go home by rideshare.",
+    "Tag bonuses and their understudies: stoner (gs_roll_stoner) has gs_roll_any, quiet (gs_quiet_one) has gs_one_liner, traveler (gs_travel_story) has gs_worst_job, hippie (gs_incense) has gs_box_fan, music_head (gs_music_head) has gs_aux_low, climber (gs_roof_climber) has gs_roof. gs_flirt leans on the romantic trait, with gs_chairs_together for anybody.",
+    "Hosted, so heat left over from the weekend can raise the house warning on a weeknight: gs_warning answers it, gs_dog answers the dog. Both are plain answers with no player and max 3.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json."
+  ],
+  "id": "garage_sesh",
+  "title": "Garage sesh",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "garage 🌙",
+  "offer": {
+    "tags": ["any"],
+    "weight": 0.5,
+    "when": { "dayTags": ["quiet_night", "taco_tuesday", "karaoke_night", "bar_night", "recovery_day"], "chance": 0.25 },
+    "blurbs": [
+      "The garage door at {venue} is halfway up. The chairs are out. No plans, which is the plan.",
+      "A weeknight in the garage at {venue}: box fan, camp chairs, music low.",
+      "Nobody is going out tonight. The garage is open anyway."
+    ]
+  },
+  "cast": { "base": "residents", "size": [7, 10], "crossGroup": 0.25, "pet": true },
+  "start": 1230,
+  "energyStart": 25,
+  "phases": [
+    {
+      "id": "door_half_up",
+      "label": "Door half up",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The garage on a weeknight: box fan going, the beer pong table folded against the wall, and a ring of camp chairs that nobody set up on purpose.",
+        "Somebody's work shoes are on the garage step. The beer fridge hums. Past the door the street is dark and still, the way East Orlando is on a weeknight."
+      ]
+    },
+    {
+      "id": "the_circle",
+      "label": "The circle",
+      "beats": [6, 8],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The chairs close into a circle. Music low, voices lower, and the box fan pushing everything out through the gap under the door.",
+        "This is the part of the night that only ever happens in the garage. People say things out here they would never say in the kitchen."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "It is late on a weeknight. Half the chairs are empty, the other half have blankets in them, and the conversation has gone soft and slow.",
+        "Past midnight the garage gets quiet in a good way: the box fan, a cricket somewhere behind the paint cans, and somebody's laugh, low."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "gs_intro",
+    "_note": "Queues the door vote as the first beat.",
+    "narration": [
+      "It is a weeknight at {venue}, so the garage door is halfway up, the box fan is on, the camp chairs are out, and the beer pong table is folded against the wall, resting between seasons.",
+      "Nobody planned this. Somebody opened the garage door halfway, somebody else brought out a chair, and now there is a ring of chairs and {pet} asleep in the middle of it."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "gs_door", "in": 1 },
+      { "op": "world", "drama": -1 }
+    ]
+  },
+  "outro": {
+    "id": "gs_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The chairs fold up one by one and lean against the beer pong table. The garage door comes down the last two feet with its long, tired groan, and the house goes quiet.",
+      "Somebody kills the box fan, and the garage is suddenly so quiet the fridge sounds loud. The last chair stays out. It always does."
+    ],
+    "effects": [{ "op": "world", "mess": 1 }]
+  },
+  "beats": [
+    {
+      "id": "gs_door",
+      "phase": ["door_half_up"],
+      "weight": 6,
+      "tags": ["garage"],
+      "_note": "Queued by the intro. Each answer sets a flag something later reads: door_down (gs_hotbox), door_up (gs_door_up).",
+      "when": { "notFlags": ["door_set"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "effects": [{ "op": "flag", "set": "door_set" }],
+      "narration": [
+        "{a} has one hand on the garage door button and is taking a vote: halfway up for the air, all the way down for the neighbors, or all the way up because it is a free country."
+      ],
+      "choice": {
+        "prompt": "It is a tie, and {a} is looking at you.",
+        "options": [
+          {
+            "id": "half",
+            "label": "Halfway, like always",
+            "tone": "chill",
+            "narration": "You vote halfway. The door stops where it has stopped a thousand times, right where the box fan can push everything out underneath it.",
+            "effects": [{ "op": "flag", "set": "door_half" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "down",
+            "label": "All the way down",
+            "tone": "responsible",
+            "narration": "You vote down. The door closes with its long groan, and the garage becomes a room, warm and close, with the box fan suddenly working a lot harder.",
+            "effects": [{ "op": "flag", "set": "door_down" }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "world", "houseHeat": -2 }]
+          },
+          {
+            "id": "up",
+            "label": "All the way up",
+            "tone": "chaotic",
+            "narration": "You vote all the way up. {a} hits the button, and the whole garage is open to the street and lit up like a stage, a ring of camp chairs on display for anybody driving by.",
+            "effects": [{ "op": "flag", "set": "door_up" }, { "op": "world", "houseHeat": 4, "partyEnergy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_hotbox",
+      "phase": ["the_circle", "late"],
+      "weight": 6,
+      "tags": ["funny", "garage"],
+      "when": { "flags": ["door_down"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "notTag": "quiet", "noProp": "ride" } }
+      },
+      "narration": [
+        "With the door all the way down, the garage has become its own weather system. {a} opens the side door to the yard, a cloud rolls out into the dark like a fog machine at a concert, and {b} cannot stop laughing about it."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "we hotboxed the garage by accident. i can hear colors" }],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 4 },
+        { "op": "char", "who": "b", "drunk": 4 },
+        { "op": "memory", "text": "{a} opened the garage side door and a cloud rolled out into the yard like a fog machine", "who": ["a", "b"], "tags": ["garage", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "gs_door_up",
+      "phase": ["the_circle"],
+      "weight": 5,
+      "tags": ["funny", "neighbors"],
+      "when": { "flags": ["door_up"] },
+      "roles": { "a": {} },
+      "narration": [
+        "A car slows on the street out front, headlights sweeping across a ring of people in camp chairs in a wide-open, fully lit garage. The car keeps going. {a} waves anyway.",
+        "A neighbor walking a small dog stops at the end of the driveway, takes in the whole wide-open garage, says 'evening,' and keeps walking. {a} says 'evening' back about ten seconds too late."
+      ],
+      "effects": [{ "op": "world", "houseHeat": 2, "partyEnergy": 2 }]
+    },
+    {
+      "id": "gs_first_pass",
+      "phase": ["the_circle"],
+      "weight": 12,
+      "tags": ["garage", "circle"],
+      "when": { "notFlags": ["first_pass"] },
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "effects": [{ "op": "flag", "set": "first_pass" }, { "op": "char", "who": "a", "drunk": 6 }],
+      "narration": [
+        "{a} sparks the first one of the night, takes a slow pull, and holds it out to you between two fingers like a question.",
+        "The first joint of the night starts with {a}, and you are on {a's} left. {a} turns, still in the middle of a story, and holds it out."
+      ],
+      "choice": {
+        "prompt": "No pressure in this garage. There never has been.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it",
+            "tone": "chill",
+            "narration": "You take it, hold it, pass it on. The box fan sounds better. The camp chair is suddenly the best chair ever built.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8, "mood": "chill" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it along",
+            "tone": "responsible",
+            "narration": "You pass it along without a hit, and nobody so much as blinks. {a} picks the story back up where it was.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "ask",
+            "label": "Ask {a} what it is",
+            "tone": "honest",
+            "narration": "You ask what it is. {a} says a name that sounds like a dessert and a racehorse at the same time, with total confidence. You take a small one, out of respect.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "ring",
+            "label": "Try to blow a smoke ring",
+            "tone": "chaotic",
+            "narration": "You try to blow a smoke ring. It comes out as a sort of smoke square, and the whole circle gives it a standing ovation anyway.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you blew a smoke square in the garage and got a standing ovation for it", "who": ["p", "a"], "tags": ["garage", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_munchies",
+      "phase": ["the_circle", "late"],
+      "weight": 5,
+      "tags": ["food"],
+      "when": { "flags": ["first_pass"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Around the third lap, {a} says the word 'nachos' out loud, quietly, and the whole circle goes still, like animals hearing something in the grass.",
+        "{a} has three delivery menus open on one phone and is reading all of them out loud, slowly, like poetry."
+      ],
+      "choice": {
+        "prompt": "Nobody is driving tonight, so it is delivery. {a} hands you the phone.",
+        "options": [
+          {
+            "id": "tacos",
+            "label": "Order half the taco place on University",
+            "tone": "chaotic",
+            "narration": "You order half the menu from the taco place on University. The delivery fee alone is a crime. Nobody in the circle has ever been prouder of you.",
+            "effects": [{ "op": "flag", "set": "food_order" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "queue", "beat": "gs_doorbell", "in": 2 }]
+          },
+          {
+            "id": "pizza",
+            "label": "Two large pizzas, one plain for the picky ones",
+            "tone": "kind",
+            "narration": "You order two large pizzas, one of them plain for the people who are like that. It is the most thoughtful thing anybody has done all week.",
+            "effects": [{ "op": "flag", "set": "food_order" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "queue", "beat": "gs_doorbell", "in": 2 }]
+          },
+          {
+            "id": "cereal",
+            "label": "Veto delivery: cereal party",
+            "tone": "chill",
+            "narration": "You veto delivery and bring out every box of cereal in the pantry and the whole gallon of milk. The circle eats out of plastic cups with plastic spoons and is completely, perfectly happy.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "mess": 3 },
+              { "op": "memory", "text": "you threw a cereal party in the garage at midnight on a weeknight", "who": ["p", "a"], "tags": ["garage", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_doorbell",
+      "phase": ["the_circle", "late"],
+      "weight": 1,
+      "tags": ["food", "funny"],
+      "after": "gs_munchies",
+      "_note": "Queued by a delivery order in gs_munchies; the flag keeps it from playing after the cereal.",
+      "when": { "flags": ["food_order"], "notFlags": ["food_in"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "The doorbell rings and every adult in a camp chair screams. {pet} goes off like a fire alarm. {a} goes to the door with a phone in one hand and the dog's collar in the other, and the driver does not make eye contact with anybody."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "food's here. if you touch my order i will know. i counted" }],
+      "effects": [{ "op": "flag", "set": "food_in" }, { "op": "world", "partyEnergy": 4, "mess": 3 }]
+    },
+    {
+      "id": "gs_hypothetical",
+      "phase": ["the_circle"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} puts it to the circle: ten million dollars, tax free, but never leaving Orange County again. Ever. {b} takes the deal immediately and is booed by everyone."
+      ],
+      "choice": {
+        "prompt": "The circle turns to you.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the money",
+            "tone": "hype",
+            "narration": "You take the money without blinking. You have already spent it on a house with two pools. {b} high-fives you across the circle.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 3 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "never",
+            "label": "Never. Not for a billion",
+            "tone": "honest",
+            "narration": "You say never, not for a billion: there is a whole world out there, there are mountains, there is snow. {a} points out that there is snow at the theme parks.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "brevard",
+            "label": "Only if the beach counts",
+            "tone": "deflect",
+            "narration": "You agree on one condition: the beach counts, so Brevard is in. The circle argues about it for forty minutes. It is the best forty minutes of the week.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_career",
+      "phase": ["the_circle", "late"],
+      "weight": 4,
+      "tags": ["warm", "garage"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [50, 100] }], "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "{a} has been quiet for a whole lap, and then says, to the lighter more than to anyone, that everybody else seems to know what they are doing after this, and {a} does not have a clue.",
+        "Somewhere in the second hour, {a} stops joking, leans toward you, and says that the big plan, the one {a} tells everybody's parents about, is not really a plan."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at the floor of the garage.",
+        "options": [
+          {
+            "id": "listen",
+            "label": "Ask one question, then listen",
+            "tone": "kind",
+            "narration": "You ask one question and then just listen, for a long time. When {a} finally looks up, something in the shoulders has come down an inch.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 10 },
+              { "op": "memory", "text": "you and {a} had the real talk about the future in the garage", "who": ["p", "a"], "tags": ["garage", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "same",
+            "label": "Admit you don't have one either",
+            "tone": "honest",
+            "narration": "You admit you don't have one either. Not even close. {a} laughs, a real laugh, and says that makes two of you, and it helps more than either of you expected.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 12 }, { "op": "world", "drama": -1 }]
+          },
+          {
+            "id": "plan",
+            "label": "Write {a} a five-year plan on a pizza box",
+            "tone": "hype",
+            "narration": "You grab a pizza box and a sharpie and write {a} a five-year plan on the spot. It is extremely ambitious. It includes a boat. {a} keeps the box.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "world", "partyEnergy": 2 },
+              { "op": "memory", "text": "you wrote {a} a five-year plan on a pizza box in the garage, and it includes a boat", "who": ["p", "a"], "tags": ["garage", "warm"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_crush",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "tags": ["romance", "garage"],
+      "_note": "The person {a} likes can be anyone the guards allow (canRomance, both single, neither in the protected couple); attractionBack on c reads how a feels about c. The rumour only comes from the option that says it out loud, and w is there to hear it.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "single": true, "protected": false } },
+        "c": { "who": "anyone", "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attractionBack": [55, 100] }] },
+        "w": {}
+      },
+      "narration": [
+        "{a} waits until the circle is loud about something else, leans over, and tells you, very quietly, that there is a thing for {c}. A real one. {w} is two chairs over and might have heard, and might not."
+      ],
+      "choice": {
+        "prompt": "{a} is watching your face to see how bad it is.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Tell {a} to go for it",
+            "tone": "hype",
+            "narration": "You tell {a} to go for it. Text tonight. {a} says absolutely not, and then, an hour later, the phone comes out.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "pair", "a": "a", "b": "c", "attraction": 3 }]
+          },
+          {
+            "id": "vault",
+            "label": "Promise it stays in the garage",
+            "tone": "loyal",
+            "narration": "You promise it stays in the garage. {a} squeezes your arm. {w} is studying the ceiling with a lot of interest.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+          },
+          {
+            "id": "loud",
+            "label": "Say the name a little too loud",
+            "tone": "chaotic",
+            "narration": "You say '{c}?' at a volume that carries. The circle goes silent, then explodes. {a} disappears into a blanket.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 },
+              { "op": "world", "partyEnergy": 3, "drama": 2 },
+              { "op": "rumor", "text": "{a} has a thing for {c} and admitted it in the garage", "about": ["a", "c"], "valence": 0.2, "juicy": 2, "witnesses": ["p", "w"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_bedtime",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 3,
+      "tags": ["garage"],
+      "roles": { "a": { "who": "resident", "where": { "not": "host" } } },
+      "narration": [
+        "{a} has an eight o'clock class and stands up before eleven like a soldier, to a chorus of boos from every chair. {a} takes the boos with a bow and goes upstairs.",
+        "{a} has to be at work at seven, announces it, folds a camp chair with great ceremony and goes to bed. The circle closes up the gap without a word."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "gs_palmetto",
+      "weight": 3,
+      "tags": ["funny", "chaos"],
+      "roles": { "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "A palmetto bug the size of a thumb walks into the middle of the circle like it was invited. Four people stand up on their camp chairs at once. {a} handles it with one flip-flop and is treated like a war hero for the rest of the night.",
+        "Something with a lot of legs comes out from behind the paint cans. The circle scatters. {a} traps it under a cup, slides a coaster underneath and walks it out to the street to a round of applause."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "{a} took care of a palmetto bug in the middle of the garage circle and was treated like a war hero", "who": ["a"], "tags": ["garage", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "gs_porch_light",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "tags": ["neighbors"],
+      "roles": { "a": {} },
+      "narration": [
+        "The porch light next door clicks on. The whole circle goes silent at once, like a class when the teacher walks in, and sits frozen until it clicks off again. {a} lets out a breath nobody knew was being held.",
+        "Next door's back door opens, and a voice says something to a dog. A garage full of people goes completely silent. {a} mouths 'is that' and is shushed by everybody."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -2, "partyEnergy": 1 }]
+    },
+    {
+      "id": "gs_roll_stoner",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 5,
+      "tags": ["stoner", "garage"],
+      "_note": "A bonus for whoever the seed calls a stoner. gs_roll_any is the untagged version.",
+      "roles": {
+        "p": { "who": "player" },
+        "s": { "where": { "tag": "stoner" } }
+      },
+      "narration": [
+        "{s} is rolling on the lid of a board game box and talking the whole time about humidity, with the focus of a surgeon and the vocabulary of a wine steward."
+      ],
+      "choice": {
+        "prompt": "{s} holds the papers out to you. 'You want to learn, or you want to watch?'",
+        "options": [
+          {
+            "id": "learn",
+            "label": "Learn",
+            "tone": "honest",
+            "narration": "You learn. Yours comes out looking like a party favor, and {s} smokes it anyway, out of respect for the effort.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "s", "trust": 5 },
+              { "op": "memory", "text": "you rolled your first one in the garage with {s} coaching, and it looked like a party favor", "who": ["p", "s"], "tags": ["garage", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "watch",
+            "label": "Watch the master",
+            "tone": "chill",
+            "narration": "You watch. {s} narrates the whole thing like a cooking show and finishes with a little flourish nobody asked for.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "race",
+            "label": "Bet you can do it faster",
+            "tone": "chaotic",
+            "narration": "You bet you can do it faster. You cannot. {s} finishes, lights it and passes it to you while you are still working on the first fold.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_roll_any",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 3,
+      "tags": ["garage"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} rolls one on the lid of a board game box, slowly and carefully, tongue out, and it comes out looking like a party favor. It works anyway. It always does."
+      ]
+    },
+    {
+      "id": "gs_quiet_one",
+      "phase": ["the_circle", "late"],
+      "weight": 5,
+      "tags": ["quiet", "funny"],
+      "_note": "A bonus for whoever the seed calls quiet: one line, and no chat. gs_one_liner is the version for anyone who has not said much.",
+      "roles": {
+        "q": { "where": { "tag": "quiet" } },
+        "a": {}
+      },
+      "narration": [
+        "{q} has not said a word in an hour, then says one sentence, dry as a bone, and it is the funniest thing anybody has said all week. {a} has to get up and walk a lap of the driveway to recover.",
+        "{q} has been listening to the whole circle all night and finally weighs in, four words long. It ends the argument. {a} just points at {q} like a game show host."
+      ],
+      "effects": [{ "op": "pair", "a": "q", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gs_one_liner",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "q": { "where": { "trait": { "chatty": [0, 50] } } },
+        "a": {}
+      },
+      "narration": [
+        "{q} has hardly said a thing all night, and then says one thing, very quietly, and the whole circle has to stop. {a} begs {q} to say it again, louder. {q} will not."
+      ],
+      "effects": [{ "op": "pair", "a": "q", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 1 }]
+    },
+    {
+      "id": "gs_travel_story",
+      "phase": ["the_circle"],
+      "weight": 4,
+      "tags": ["traveler", "story"],
+      "_note": "A bonus for whoever the seed calls a traveler. gs_worst_job is the untagged story.",
+      "roles": {
+        "t": { "where": { "tag": "traveler" } },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{t} tells the one about the overnight bus through the mountains, the goat, and the border crossing at four in the morning. The circle does not interrupt once, which in this garage is a record.",
+        "{t} has a story for every country there is and is working through them in order. Tonight is a hostel with no doors and a very confident rooster."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{t} please write a book. i will buy four copies and read one" }],
+      "effects": [{ "op": "pair", "a": "t", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "gs_worst_job",
+      "phase": ["the_circle"],
+      "weight": 3,
+      "tags": ["story", "funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} tells the circle about the worst job {a} ever had: a summer at a theme park, inside a costume, in August, in Orlando. {b} keeps asking follow-up questions until it is a horror movie."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "every time {a} tells the costume story it gets hotter in the costume. it's like 140 degrees in there now" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "gs_incense",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 4,
+      "tags": ["hippie"],
+      "_note": "A bonus for whoever the seed calls a hippie. gs_box_fan is the untagged version of somebody looking after the air.",
+      "roles": {
+        "h": { "where": { "tag": "hippie" } },
+        "a": {}
+      },
+      "narration": [
+        "{h} has lit a stick of incense on the shelf between the paint cans, 'for the vibe, and also the smell,' and nobody argues with the smell part. {a} asks what scent it is. {h} says 'yes.'"
+      ],
+      "effects": [{ "op": "pair", "a": "h", "b": "a", "trust": 2 }, { "op": "world", "drama": -1, "houseHeat": -1 }]
+    },
+    {
+      "id": "gs_box_fan",
+      "weight": 2,
+      "tags": ["garage"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} spends ten minutes aiming the box fan at the gap under the door, at the exact angle that pushes everything out toward the street and nothing toward the house next door. It is a science. {a} is the only one who understands it."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -2 }]
+    },
+    {
+      "id": "gs_music_head",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 4,
+      "tags": ["music", "music_head"],
+      "_note": "A bonus for whoever the seed calls a music head. gs_aux_low is the untagged version; both set aux_set.",
+      "when": { "notFlags": ["aux_set"] },
+      "roles": { "m": { "where": { "tag": "music_head" } } },
+      "narration": [
+        "{m} takes the aux and keeps it low: something slow, with a bassline the paint cans feel more than anybody hears. Nobody touches the volume all night.",
+        "{m} has a garage playlist and a separate late garage playlist, and knows to the minute when to switch. Tonight it is eleven fifteen."
+      ],
+      "effects": [{ "op": "flag", "set": "aux_set" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gs_aux_low",
+      "phase": ["door_half_up", "the_circle"],
+      "weight": 3,
+      "tags": ["music"],
+      "when": { "notFlags": ["aux_set"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} has the aux and plays everything at volume nine, which is the garage volume: loud enough to fill the quiet, quiet enough to talk over."
+      ],
+      "effects": [{ "op": "flag", "set": "aux_set" }, { "op": "world", "partyEnergy": 1 }]
+    },
+    {
+      "id": "gs_flirt",
+      "phase": ["the_circle", "late"],
+      "weight": 4,
+      "tags": ["romance"],
+      "_note": "Leans on the romantic trait rather than the flirt tag: the one person the seed calls a flirt is almost never in a room this small, and a trait lets whoever is the most romantic in the circle tonight play it. gs_chairs_together is the version for anybody.",
+      "roles": {
+        "f": { "where": { "trait": { "romantic": [70, 100] }, "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "f", "canRomance": true, "attraction": [20, 100] }] }
+      },
+      "narration": [
+        "{f} has a way of passing the joint that turns it into a whole conversation: the look, the half second where neither one lets go. {b} has noticed. Everybody has noticed."
+      ],
+      "effects": [{ "op": "pair", "a": "f", "b": "b", "attraction": 3, "attractionBack": 4 }]
+    },
+    {
+      "id": "gs_chairs_together",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attraction": [30, 100] }] }
+      },
+      "narration": [
+        "Somebody gets up for a seltzer, and when they come back, {a} and {b} have pulled their camp chairs together and are under one blanket, deep in a conversation nobody else is invited to.",
+        "{a} and {b} have been on the same topic for an hour, heads close together, and the circle has politely re-formed around them like water around a rock."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 }]
+    },
+    {
+      "id": "gs_couple",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple, in a warm beat about the two of them.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "x": { "where": { "protected": true } },
+        "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{x} and {y} are sharing one camp chair, which is not built for that, and it holds. Every so often {y} says something only {x} can hear, and {x} laughs into {y's} shoulder.",
+        "{x} falls asleep in the circle with a head on {y's} shoulder, and {y} spends the next hour not moving, passing everything one-handed."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }]
+    },
+    {
+      "id": "gs_roof_climber",
+      "phase": ["the_circle", "late"],
+      "weight": 0.7,
+      "cooldownDays": 10,
+      "tags": ["roof", "climber", "late"],
+      "_note": "Rare: low weight, a late clock (after half past eleven, so the circle or the late phase, with room left for what it queues), a cooldown. The bonus for whoever the seed calls a climber. gs_roof is the untagged version; both use role a and set gs_roof_asked.",
+      "when": { "clock": [1410, 1800], "notFlags": ["gs_roof_asked", "shutdown"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "tag": "climber" } }
+      },
+      "effects": [{ "op": "flag", "set": "gs_roof_asked" }],
+      "narration": [
+        "{a} has the extension ladder down off its hooks above the garage fridge and is already halfway up the side of the house, one hand on a rung, looking back down at the circle. 'Stars are out. Who's coming.'"
+      ],
+      "choice": {
+        "prompt": "{a} is holding the top of the ladder against the gutter, waiting on you.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb up after {a}",
+            "tone": "chaotic",
+            "narration": "You climb. The ladder rings with every step, the gutter gives a little, and then you are flat on your back on the garage roof under a sky with a lot more in it than you would expect this close to the city.",
+            "effects": [
+              { "op": "flag", "set": "gs_roof_up" },
+              { "op": "flag", "set": "gs_roof_open" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "queue", "beat": "gs_roof_stars", "in": 1 },
+              { "op": "queue", "beat": "gs_roof_host", "in": 2 },
+              { "op": "memory", "text": "you climbed onto the garage roof with {a} on a weeknight to look at the stars", "who": ["p", "a"], "tags": ["roof", "garage", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "hold",
+            "label": "Hold the ladder",
+            "tone": "loyal",
+            "narration": "You hold the bottom of the ladder with both hands and one foot. Every few minutes {a} leans out over the gutter to report another satellite.",
+            "effects": [{ "op": "flag", "set": "gs_roof_open" }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "queue", "beat": "gs_roof_host", "in": 2 }]
+          },
+          {
+            "id": "down",
+            "label": "Talk {a} down",
+            "tone": "responsible",
+            "narration": "You point out that the ladder is older than both of you and the gutter is held on by hope. {a} thinks about it, climbs down, and hangs the ladder back on its hooks.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_roof",
+      "phase": ["the_circle", "late"],
+      "weight": 0.4,
+      "cooldownDays": 10,
+      "tags": ["roof", "late"],
+      "when": { "clock": [1410, 1800], "notFlags": ["gs_roof_asked", "shutdown"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "trait": { "reckless": [60, 100] } } }
+      },
+      "effects": [{ "op": "flag", "set": "gs_roof_asked" }],
+      "narration": [
+        "{a} stands up, stretches, looks at the ladder hanging on its hooks above the garage fridge, then at you, and says the sky is clear tonight. That is the whole pitch."
+      ],
+      "choice": {
+        "prompt": "{a} is already lifting the ladder off the hooks.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Follow {a} up",
+            "tone": "chaotic",
+            "narration": "You follow {a} up the ladder and onto the garage roof. Up there it is cooler and quieter, and the sky has more in it than you would think this close to the airport.",
+            "effects": [
+              { "op": "flag", "set": "gs_roof_up" },
+              { "op": "flag", "set": "gs_roof_open" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "queue", "beat": "gs_roof_stars", "in": 1 },
+              { "op": "queue", "beat": "gs_roof_host", "in": 2 },
+              { "op": "memory", "text": "you climbed onto the garage roof with {a} on a weeknight to look at the stars", "who": ["p", "a"], "tags": ["roof", "garage", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "hold",
+            "label": "Stay at the bottom and hold it steady",
+            "tone": "loyal",
+            "narration": "You stay at the bottom and hold the ladder steady. {a} narrates the stars from the gutter like a tour guide who is making most of it up.",
+            "effects": [{ "op": "flag", "set": "gs_roof_open" }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "queue", "beat": "gs_roof_host", "in": 2 }]
+          },
+          {
+            "id": "wait",
+            "label": "Save it for a soberer night",
+            "tone": "responsible",
+            "narration": "You ask {a} to save it for a night when everybody has had less. {a} thinks about it, says that is annoyingly fair, and puts the ladder back.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_roof_stars",
+      "phase": ["late"],
+      "weight": 1,
+      "tags": ["roof", "wholesome", "late"],
+      "_note": "Queued when the player climbs. The flags keep it to a night the player is up there.",
+      "when": { "flags": ["gs_roof_up"], "notFlags": ["gs_roof_done"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Up on the roof nobody talks much. {a} finds the three stars in a row and names them, correctly, and is unbearable about it. {b}, who came up the ladder a few minutes behind you, finds a satellite and follows it all the way across.",
+        "The roof is quiet. Below, the circle is laughing at something. {b} comes up the ladder with a blanket and the last of the chips, and the three of you lie there passing the bag and counting the planes stacked up over the airport."
+      ],
+      "effects": [
+        { "op": "flag", "set": "gs_roof_done" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "the garage roof on a weeknight, everybody looking up", "about": ["a", "b"], "risk": "wholesome" },
+        { "op": "world", "drama": -1 }
+      ]
+    },
+    {
+      "id": "gs_roof_host",
+      "phase": ["late"],
+      "weight": 1,
+      "tags": ["roof", "host", "funny"],
+      "_note": "The host would rather not know. Queued when anybody goes up.",
+      "when": { "flags": ["gs_roof_open"], "notFlags": ["gs_roof_host"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} goes out to the garage fridge for a seltzer, notices the empty hooks where the ladder lives, looks at them for a long moment, and closes the fridge very slowly."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "the ladder is not on its hooks. i'm going to bed. i'm going to sleep tonight not knowing why the ladder is not on its hooks" }],
+      "effects": [{ "op": "flag", "set": "gs_roof_host" }, { "op": "world", "houseHeat": 2 }]
+    },
+    {
+      "id": "gs_last_lap",
+      "phase": ["late"],
+      "weight": 5,
+      "tags": ["garage", "late"],
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} holds up the last one of the night and looks around the circle at whoever is left. 'One more lap, or are we responsible adults with things to do tomorrow.'"
+      ],
+      "choice": {
+        "prompt": "The circle waits on you.",
+        "options": [
+          {
+            "id": "lap",
+            "label": "One more lap",
+            "tone": "chaotic",
+            "narration": "You vote one more lap. It goes around twice, somehow. Tomorrow is going to be a problem, and that is tomorrow's problem.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 6 }, { "op": "char", "who": "a", "drunk": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "bed",
+            "label": "Responsible adults",
+            "tone": "responsible",
+            "narration": "You say responsible adults. The circle groans and agrees. Chairs fold, and you are in bed before two, which on a weeknight in this house counts as a miracle.",
+            "effects": [{ "op": "end" }]
+          },
+          {
+            "id": "driveway",
+            "label": "Take two chairs out to the end of the driveway",
+            "tone": "kind",
+            "narration": "You and {a} carry two chairs out to the end of the driveway and sit facing the dark street, not saying much, until the sprinklers come on and chase you both inside.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you and {a} sat at the end of the driveway on a weeknight until the sprinklers chased you inside", "who": ["p", "a"], "tags": ["garage", "warm"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gs_rideshare",
+      "phase": ["late"],
+      "weight": 4,
+      "tags": ["ride"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} is not driving tonight, announces it to the whole circle like a vow, and orders a ride. {a} gets into the back seat holding a paper plate of whatever was left.",
+        "{a} has work in the morning, books a ride, and waits for it on the curb in one of the camp chairs, which is technically theft."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "gs_recall",
+      "phase": ["the_circle", "late"],
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["recall", "garage"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "recall": { "tags": ["garage"], "minAgeDays": 2 },
+      "narration": [
+        "{a} brings up, not for the first time, the night that {memory}. The circle has heard it. The circle would like to hear it again.",
+        "Somebody asks if anything good ever happens on a weeknight. {a} says, the night that {memory}, and the argument is over."
+      ]
+    },
+    {
+      "id": "gs_warning",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3,
+      "max": 3,
+      "tags": ["neighbors"],
+      "_note": "A plain answer: no player, no when, no cooldown, nobody in particular. It brings the door down, which gs_hotbox may pay off.",
+      "roles": { "a": {} },
+      "narration": [
+        "A text from next door lands on {a's} phone, one word long: 'smell?' {a} reads it out loud, and the garage door comes down the rest of the way, slowly, like the curtain at the end of a play.",
+        "The porch light next door comes on and stays on, which in this house means something. {a} gets up, lowers the garage door to the ground and turns the box fan around to face the yard."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -8 }, { "op": "flag", "set": "door_down" }]
+    },
+    {
+      "id": "gs_dog",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3,
+      "max": 3,
+      "tags": ["pet", "chaos"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} has found the bag of chips under {a's} camp chair and has been eating out of it, very quietly, for some time. The bag is now mostly {pet.kind}.",
+        "{pet} comes in through the side door at a dead run, soaking wet from the pool, and works around the circle shaking on each chair in turn. {a} gets the worst of it."
+      ],
+      "effects": [{ "op": "world", "mess": 4 }]
+    }
+  ]
+}

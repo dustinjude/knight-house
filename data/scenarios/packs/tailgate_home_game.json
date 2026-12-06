@@ -1,0 +1,3446 @@
+{
+  "_notes": [
+    "A home game from the first beer to the garage: the car gets loaded at the house at half past nine, the tent and the cooler go up on Memory Mall by eleven, the whole lawn walks north to the Bounce House at a quarter past three, kickoff at four, the result, the tents again in the dark, Knight's Pub, and home.",
+    "Nobody is named. People act like themselves through tags (shot_maker, stoner, gamer, film_buff, sports_fan, climber, hippie, flirt), the bridge, a namesake pair and a family pair, and every one of those beats is a bonus on a day that is full without them.",
+    "The result is a flag: won or lost, set by tailgate_result_win or tailgate_result_loss, with result_in so only one plays. They can play in final or postgame, so an overlay beat in the final slot does not swallow the score; their text says how it ended without saying where everyone is standing. Every beat after the game that leans on the score asks for the flag and has a neutral twin.",
+    "Ground rule 5: the intro queues tailgate_driver_called as the first beat, while everyone is still under one drink. On a quarter of days nobody drives (its chance) and tailgate_rideshare_plan says so instead. The ride home is tailgate_driver_roundup or tailgate_rideshare_surge at the pub, with tailgate_driver_arrival and tailgate_rideshare_arrival at the house as the net under them. Every role handed a drink, or picked as the drunkest, asks for noProp ride.",
+    "Small things that come back: the tent (prop tent, then the setup, the storm and the teardown), the tarp (flag tarp, then the storm), the sunscreen (prop burn, then the bathroom light at home), the visiting fan (flag rival_friend, then the pub), the simulated score (prop prediction, then the pub), the voice (prop hoarse, then home), the owner's rules (flag house_rules, then the hose). The result queues the paybacks that cannot wait for a draw; each drops on a day its setup never happened."
+  ],
+  "id": "tailgate_home_game",
+  "title": "Home game tailgate",
+  "kind": "tailgate",
+  "venue": "memory_mall_tailgate",
+  "hosted": false,
+  "chatName": "gameday 🏈",
+  "offer": {
+    "tags": ["home_game"],
+    "weight": 6,
+    "blurbs": [
+      "Black and gold. Memory Mall by eleven. Somebody said on Wednesday that they had the tent.",
+      "Home game. Kickoff is at four and the tailgate starts at eleven. That math is the whole point.",
+      "The cooler has been sitting by the front door since last night, empty, like a dog waiting for a walk."
+    ]
+  },
+  "cast": { "base": "residents", "size": [12, 22], "crossGroup": 0.5, "pet": false },
+  "start": 570,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "load_out",
+      "label": "Load out",
+      "venue": "knight_house",
+      "beats": [3, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Half past nine and the driveway is a staging area: two coolers, a folding table, camp chairs, and a bag of ice already sweating through to the concrete.",
+        "Game day starts at the kitchen island. Everything on it is black, gold or a can, and it is already eighty-one degrees outside."
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "Setup",
+      "venue": "memory_mall_tailgate",
+      "at": { "minutes": 660 },
+      "beats": [3, 3],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Memory Mall at eleven is a town that was grass at dawn: a few hundred pop-up tents, generators humming, every tent playing a different song at the same volume.",
+        "The lawn is claimed edge to edge. Smokers smoke, flags on fishing poles say CHARGE ON in gold, and a kid in a tiny jersey is asleep on a cooler."
+      ]
+    },
+    {
+      "id": "tailgate",
+      "label": "Tailgate",
+      "beats": [5, 5],
+      "minutesPerBeat": 30,
+      "narration": [
+        "Noon to three is the long middle of a tailgate: cornhole, the cooler, and the tent's one patch of shade, which the sun moves six inches at a time.",
+        "The sun is doing what it does over Memory Mall, which is everything, all at once. Nobody leaves the tent except to throw a bag or get a drink."
+      ]
+    },
+    {
+      "id": "the_walk",
+      "label": "The walk",
+      "venue": "bounce_house",
+      "at": { "minutes": 915 },
+      "beats": [2, 2],
+      "minutesPerBeat": 15,
+      "narration": [
+        "At a quarter past three the whole Mall starts moving north at once, a slow river of black and gold pouring up the sidewalks toward the Bounce House.",
+        "Tents empty in the same five minutes. The walk to the stadium is a parade nobody organized and everybody is in."
+      ]
+    },
+    {
+      "id": "first_half",
+      "label": "First half",
+      "at": { "minutes": 960 },
+      "beats": [3, 3],
+      "minutesPerBeat": 30,
+      "narration": [
+        "Kickoff. The student section is standing and will be standing for the next three and a half hours, because that is the deal.",
+        "The Bounce House at kickoff: aluminum bleachers, a sold-out bowl, and a noise that arrives in the shins before it gets to the ears."
+      ]
+    },
+    {
+      "id": "halftime",
+      "label": "Halftime",
+      "beats": [1, 1],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Halftime. The band takes the field, half the section goes for the concourse, and the other half sits down for the first time in ninety minutes.",
+        "The band spells something on the field that is only legible from the top row. The concession line goes out past the ramp."
+      ]
+    },
+    {
+      "id": "second_half",
+      "label": "Second half",
+      "beats": [3, 3],
+      "minutesPerBeat": 30,
+      "narration": [
+        "Second half. The sun finally drops behind the west stands and the whole student section exhales at once.",
+        "Third quarter, and the section has gone from loud to hoarse. Nobody has sat down. Nobody is going to."
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final",
+      "beats": [1, 1],
+      "minutesPerBeat": 10,
+      "narration": [
+        "Under two minutes. Everyone in the section is holding on to the person next to them, strangers included.",
+        "The last drive. A stadium full of people standing on aluminum, and the stands are moving."
+      ]
+    },
+    {
+      "id": "postgame",
+      "label": "Postgame",
+      "venue": "memory_mall_tailgate",
+      "at": { "minutes": 1170 },
+      "beats": [2, 2],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Back down to Memory Mall in the dark, where the tents look smaller and the trash cans are overflowing in a way that is almost beautiful.",
+        "The lawn after the game: string lights on half the tents, a generator coughing, and the cooler exactly where it was left, holding mostly water now."
+      ]
+    },
+    {
+      "id": "the_pub",
+      "label": "Knight's Pub",
+      "venue": "knights_pub",
+      "at": { "minutes": 1245 },
+      "beats": [2, 2],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Knight's Pub after a home game, a sweaty walk off campus: the line outside is half the student section, still in face paint, and the floor inside is already a lost cause.",
+        "The pub is wall to wall black and gold and nobody inside can talk above a croak. The bartenders have switched to hand signals."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "venue": "knight_house",
+      "at": { "minutes": 1320 },
+      "beats": [5, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Back at the house at ten, one carload at a time: sunburned, hoarse and still in gold. The garage door goes up and the camp chairs come out without anyone asking.",
+        "The house, finally. Shoes off at the door, face paint in the bathroom sink, and the dog going person to person checking for the smell of the grill."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "tailgate_intro",
+    "_note": "The day's skeleton. Overlays (relationships, romance_core, romance_more) take more than half of a tailgate's draws, so the beats the day cannot do without are queued, and the phases have fixed lengths so each one lands where it belongs: the ride on beat 1 while everyone is under one drink, the tent question on beat 2, and the result on beat 21, the final. A queued beat that cannot play is dropped, so exactly one of the two ride beats and exactly one result plays (the win rolls its chance first, the loss takes the rest). The result queues the rest of the evening. A queued beat ignores max, so every queued beat that can also be drawn carries a flag that keeps it to once a night.",
+    "narration": [
+      "Home game. The group chat has been a countdown since Wednesday, and this morning it is just the same two words over and over: charge on.",
+      "Game day. Somebody's alarm went off at seven playing the fight song, and the whole house heard it through the walls."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "tailgate_driver_called",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "tailgate_rideshare_plan",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "tailgate_tent_question",
+        "in": 2
+      },
+      {
+        "op": "queue",
+        "beat": "tailgate_result_win",
+        "in": 21
+      },
+      {
+        "op": "queue",
+        "beat": "tailgate_result_loss",
+        "in": 21
+      }
+    ]
+  },
+  "outro": {
+    "id": "tailgate_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The garage door comes down a little after one. The cooler is upside down on the driveway, drying, and somebody's gold beads are hanging off the mailbox where they were left for luck.",
+      "By one the house is quiet except for the washer, running a load of nothing but black and gold, and the box fan in the garage that nobody turned off."
+    ],
+    "effects": [{ "op": "world", "mess": 4 }]
+  },
+  "beats": [
+    {
+      "id": "tailgate_driver_called",
+      "phase": [
+        "load_out"
+      ],
+      "weight": 2,
+      "tags": [
+        "warm",
+        "ride"
+      ],
+      "_note": "Queued by the intro as the first beat. Ground rule 5: d gets ride while still sober, and the engine keeps d sober until the end of the night. On a quarter of days nobody drives and tailgate_rideshare_plan plays instead.",
+      "when": {
+        "notFlags": [
+          "ride_planned"
+        ],
+        "chance": 0.75
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d} is driving today and has the keys on a lanyard to prove it. The tent, the folding table and one cooler go in {d's} trunk, and {d} goes on water until midnight. {b} calls shotgun for a drive that is eleven minutes long.",
+        "{d} volunteers to drive before anyone has to ask, which means fourteen hours of water in the sun. {b} loads the trunk like there is a prize for it.",
+        "{d} has a case of seltzer under one arm and the keys in the other hand: driving today, dry today, and already tired of being thanked. {b} has called shotgun three times to make sure it counts."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "ride_planned"
+        },
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "tailgate_rideshare_plan",
+      "phase": [
+        "load_out"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny",
+        "ride"
+      ],
+      "_note": "The other half of the intro's queue: nobody took the keys today, so the day says out loud how everyone gets there and back.",
+      "when": {
+        "notFlags": [
+          "ride_planned"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Nobody is driving today. Game day parking on campus costs forty dollars and a piece of everyone's soul, so it is rideshares both ways, and {a} is already arguing with the surge price out loud.",
+        "The plan, announced by {a} from the kitchen island: nobody drives, everybody rideshares, and the cooler goes in whichever car is biggest. The plan has no second step.",
+        "{a} has done the math on campus parking and the math says rideshares, there and back, with the cooler riding on somebody's lap. Nobody drives today. That part is not up for a vote."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_planned"
+        },
+        {
+          "op": "flag",
+          "set": "no_driver"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_tent_question",
+      "phase": ["load_out"],
+      "weight": 3,
+      "tags": ["funny", "tent"],
+      "_note": "Queued by the intro, on some game days (chance, and never two games running). Whoever said on Wednesday that they had the tent gets the prop tent; the setup (queued for the first beat on the Mall), the storm and the teardown read it back.",
+      "cooldownDays": 13,
+      "when": { "notFlags": ["tent_known"], "chance": 0.6 },
+      "roles": {
+        "p": { "who": "player" },
+        "t": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "Somebody asks who has the tent. Every head in the kitchen turns to {t}, who said 'i got the tent' on Wednesday and has not mentioned it since. {t} walks out of the garage carrying {t.tent}.",
+        "The tent question comes up at 9:52. {t} said it was handled. {t} comes back from the garage with {t.tent} and the face of someone who believes in it."
+      ],
+      "effects": [
+        { "op": "flag", "set": "tent_known" },
+        { "op": "queue", "beat": "tailgate_tent_solo", "in": 2 },
+        { "op": "queue", "beat": "tailgate_tent_up", "in": 2 },
+        { "op": "prop", "who": "t", "key": "tent", "oneOf": ["a pop-up tent left over from somebody's graduation party", "a ten-by-ten pop-up with one leg held on by duct tape", "a canopy with a mattress store's logo on all four sides", "a beach umbrella and a fitted sheet", "a camo hunting blind that nobody can explain"] }
+      ],
+      "choice": {
+        "prompt": "{t} holds it up like a trophy and looks at you for a ruling.",
+        "options": [
+          {
+            "id": "back",
+            "label": "A tent is a tent. Load it.",
+            "tone": "loyal",
+            "narration": "You say a tent is a tent and carry one end of it to the car yourself. {t} looks at you like you just co-signed a loan.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "trust": 4 }]
+          },
+          {
+            "id": "tarp",
+            "label": "Grab the tarp and bungees from the garage too",
+            "tone": "responsible",
+            "narration": "You dig the blue tarp and a fistful of bungee cords out of the garage and put them in the trunk on top of everything. Nobody says thank you. Nobody has to yet.",
+            "effects": [{ "op": "flag", "set": "tarp" }, { "op": "pair", "a": "p", "b": "t", "tension": 1 }]
+          },
+          {
+            "id": "solo",
+            "label": "Rules are rules: {t} puts it up alone",
+            "tone": "petty",
+            "narration": "You announce that whoever brings the tent raises the tent, alone, while everyone else watches from chairs. The kitchen votes. It is unanimous except for {t}.",
+            "effects": [{ "op": "flag", "set": "tent_solo" }, { "op": "pair", "a": "p", "b": "t", "tension": 3 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_cooler_physics",
+      "phase": ["load_out"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "cooler"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} and {b} have the annual cooler argument: ice on the bottom so the cans sit on it, or ice on top so the cans sit in it. {a} wins by packing it while {b} is still explaining.",
+        "{b} packs the cooler cans first, ice last. {a} unpacks it and does it again the other way without a word, the way a person fixes a crooked picture frame."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "ice on top. this isn't a debate. this is physics. cold sinks" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2, "tension": 1 }, { "op": "flag", "set": "cooler_packed" }]
+    },
+    {
+      "id": "tailgate_breakfast_beer",
+      "phase": ["load_out"],
+      "weight": 4,
+      "tags": ["hype", "kitchen"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "It is not yet ten in the morning and {a} cracks a beer at the kitchen island with the solemnity of someone lighting a candle. 'It's a tailgate,' {a} says, to nobody, to everybody.",
+        "{a} opens the first can of the day at 9:58 and checks the clock to make sure it counts as morning. It does. That is the point."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 6, "mood": "hyped" }],
+      "choice": {
+        "prompt": "{a} holds a second can out to you.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it. It's a tailgate.",
+            "tone": "hype",
+            "narration": "You take it and touch cans with {a}. It tastes like ten in the morning, which is to say, like a decision.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "shotgun",
+            "label": "Shotgun it with {a} over the sink",
+            "tone": "chaotic",
+            "narration": "You and {a} shotgun two cans over the kitchen sink at ten in the morning. {a} wins. You both lose, a little, in the long run.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 14, "mood": "hyped" },
+              { "op": "char", "who": "a", "drunk": 6 },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "memory", "text": "you and {a} shotgunned beers over the kitchen sink at ten in the morning before a home game", "who": ["p", "a"], "tags": ["funny", "tailgate", "gameday"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "mimosa",
+            "label": "Make a mimosa. You are not an animal.",
+            "tone": "chill",
+            "narration": "You make a mimosa in a red cup with the last of the orange juice. {a} calls it brunch behavior. You call it pacing.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8 }]
+          },
+          {
+            "id": "coffee",
+            "label": "Coffee first. Beer at the Mall.",
+            "tone": "responsible",
+            "narration": "You pour a coffee and hold it up like a toast. {a} looks at you with real pity and finishes both cans.",
+            "effects": [{ "op": "char", "who": "p", "energy": 8 }, { "op": "char", "who": "a", "drunk": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_highlighter_shirt",
+      "phase": ["load_out"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} owns nothing gold and comes downstairs in a highlighter-yellow shirt from a charity 5K. {b} says it reads as gold from forty feet. It does not read as gold from four.",
+        "{a} has found the only gold item in the house: a yellow rain poncho, worn as a cape. {b} wants to say something and decides it is too early in the day."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} is wearing a safety vest to a football game. if we lose today i know why" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }, { "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "tailgate_jello_shots",
+      "phase": ["load_out"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": { "who": "resident" }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The jello shots made last night come out of the fridge in two flavors, black and gold, and the black ones are just grape with ambition. {a} counts them twice. {b} has already eaten one.",
+        "{a} carries the jello shot tray to the car like an organ for transplant. {b} walks alongside, taking one every few steps, as a toll."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "the jello shots are for the MALL. they're counted. {b} i can see you" }],
+      "effects": [{ "op": "char", "who": "b", "drunk": 6 }, { "op": "pair", "a": "a", "b": "b", "tension": 1, "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "tailgate_owner_rules",
+      "phase": ["load_out"],
+      "weight": 5,
+      "tags": ["host", "funny"],
+      "_note": "Sets house_rules, which tailgate_hose_down reads at the end of the night. Skipped when the player owns the house.",
+      "roles": { "o": { "who": "owner", "where": { "present": true } } },
+      "narration": [
+        "{o} reads the game day rules off the whiteboard on the fridge: nobody comes back inside in face paint without hosing off, nobody puts a wet towel on the couch, and the pool closes when the first person throws up.",
+        "Before anyone leaves, {o} stands in the doorway with the hose already coiled by the garage. The rule is simple: tonight, everyone who comes home painted gets sprayed before they get in."
+      ],
+      "chat": [{ "thread": "house", "from": "o", "text": "game day rules are on the fridge. face paint gets hosed off in the driveway. i'm not scrubbing gold off the couch again" }],
+      "effects": [{ "op": "flag", "set": "house_rules" }]
+    },
+    {
+      "id": "tailgate_tent_up",
+      "phase": ["setup"],
+      "weight": 7,
+      "tags": ["funny", "tent"],
+      "_note": "The tent from the kitchen goes up. tailgate_tent_solo is the version where the player made it a one-person job.",
+      "when": { "notFlags": ["tent_solo", "tent_up"] },
+      "roles": {
+        "p": { "who": "player" },
+        "t": { "where": { "hasProp": "tent" } },
+        "h": {}
+      },
+      "narration": [
+        "Raising {t.tent} takes four people, an instruction sheet in a language nobody speaks, and {t} in the middle shouting 'up, up, UP.' {h} gets a finger pinched in the frame and keeps going.",
+        "{t} and {h} wrestle {t.tent} into the air while the tent next door, a professional operation with stakes and sandbags, watches with open pity."
+      ],
+      "effects": [{ "op": "flag", "set": "tent_up" }, { "op": "queue", "beat": "tailgate_storm", "in": 4 }],
+      "choice": {
+        "prompt": "One corner of it is still on the ground and {t} is looking at you.",
+        "options": [
+          {
+            "id": "corner",
+            "label": "Take the corner",
+            "tone": "kind",
+            "narration": "You grab the last corner and walk it up until something clicks. It is not straight. It is up. {t} hugs a tent leg.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "trust": 4 }, { "op": "char", "who": "p", "energy": -4 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "read",
+            "label": "Read the instructions out loud, dramatically",
+            "tone": "chaotic",
+            "narration": "You read the instructions out loud like a war poem. Step four makes {h} cry laughing and let go of a pole, and the whole thing comes down once before it goes up for good.",
+            "effects": [
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 3 },
+              { "op": "moment", "caption": "{t} vs the tent. round one went to the tent", "about": ["t", "h"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "supervise",
+            "label": "Hold everyone's drinks and supervise",
+            "tone": "chill",
+            "narration": "You hold four drinks and offer notes. Every note is wrong. The tent goes up anyway, and {t} takes their drink back without a word.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_tent_solo",
+      "phase": ["setup"],
+      "weight": 9,
+      "tags": ["funny", "tent"],
+      "_note": "The payoff of the solo option in tailgate_tent_question.",
+      "when": { "flags": ["tent_solo"], "notFlags": ["tent_up"] },
+      "roles": { "t": { "where": { "hasProp": "tent" } }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "As decreed in the kitchen, {t} raises {t.tent} alone, in the sun, while the rest of the crew sits in camp chairs and gives notes. {a} scores each attempt out of ten. The final attempt gets a six.",
+        "{t} puts up {t.tent} single-handed for nineteen minutes while the crew watches from the shade of the tent next door. When it is finally up, {a} starts a slow clap that the whole row joins."
+      ],
+      "chat": [{ "thread": "event", "from": "t", "text": "tent is up. i did it alone. while you all watched. i'll remember every face" }],
+      "effects": [
+        { "op": "flag", "set": "tent_up" },
+        { "op": "queue", "beat": "tailgate_storm", "in": 4 },
+        { "op": "char", "who": "t", "energy": -10, "mood": "proud" },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "memory", "text": "{t} put up the tailgate tent alone while everyone watched from chairs", "who": ["t", "a"], "tags": ["funny", "legend", "tailgate"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "tailgate_spot_holder",
+      "phase": ["setup"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["warm", "legend"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "The crew has this spot because {a} walked over at six-forty this morning with one camp chair and sat on a patch of grass alone for four hours, holding it against all comers.",
+        "{a} has been on Memory Mall since dawn, guarding a rectangle of grass with one chair and a roll of caution tape. {b} arrives with an iced coffee and is greeted like a relief column."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "four hours in one chair defending this grass. i've seen things. i fought a family with a wagon. we have the spot" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "char", "who": "a", "mood": "proud", "energy": -8 },
+        { "op": "memory", "text": "{a} held the tailgate spot alone on Memory Mall from six-forty in the morning", "who": ["a", "b"], "tags": ["legend", "tailgate"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_gold_shots",
+      "phase": ["setup", "tailgate"],
+      "weight": 6,
+      "tags": ["hype"],
+      "_note": "The tag beat for whoever makes the shots. tailgate_shots_improvised is the understudy and plays when that person is not here or is the player.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker" } }, "p": { "who": "player" } },
+      "narration": [
+        "{s} sets a row of shot glasses along the tailgate of somebody's truck and pours something with gold flakes floating in it. No speech. The first glass slides to whoever is closest, and the tailgate has officially started.",
+        "Without a word {s} has turned the truck bed into a bar: a row of glasses, a bottle with flakes of gold drifting in it, and a little nod that means now."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "shots. truck bed" }],
+      "effects": [{ "op": "flag", "set": "shots_up" }, { "op": "world", "partyEnergy": 10 }, { "op": "char", "who": "s", "mood": "proud" }],
+      "choice": {
+        "prompt": "One of them is in front of you, flakes still spinning.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it, flakes and all",
+            "tone": "hype",
+            "narration": "You take it. It is cinnamon and fire and a little bit of glitter. {s} nods once, which from {s} is a parade.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 12, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "toast",
+            "label": "Make it a toast to the defense",
+            "tone": "loyal",
+            "narration": "You raise the glass and give a toast to the defense that goes on too long and lands anyway. Three strangers from the next tent drink to it with you.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 12 }, { "op": "world", "partyEnergy": 6, "campusRep": 1 }, { "op": "pair", "a": "p", "b": "s", "trust": 2 }]
+          },
+          {
+            "id": "ask",
+            "label": "Ask whether the flakes are real gold",
+            "tone": "deflect",
+            "narration": "You ask whether the flakes are real gold. {s} says 'yes' and does not elaborate, and somehow that settles it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 1 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass. It's eleven in the morning.",
+            "tone": "responsible",
+            "narration": "You slide it down the truck bed. There is a long day ahead and you have seen what this lawn does to people by four o'clock.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_shots_improvised",
+      "phase": ["setup", "tailgate"],
+      "weight": 3,
+      "tags": ["funny"],
+      "_note": "The understudy for tailgate_gold_shots. Its text never says nobody here can make a shot.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "Nobody has poured anything official yet, so {a} builds shots out of the cooler: a splash of seltzer, a splash from a bottle with no label, gold sprinkles from somebody's cupcake container. {b} takes one on principle.",
+        "{a} decides the tailgate cannot start without shots and pours them into the little plastic cups from the sauce station. {b} asks what they are. {a} says, 'School spirit.'"
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} made shots with sprinkles in them. they taste like a birthday party in hell. 10/10" }],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "world", "partyEnergy": 6 },
+        { "op": "memory", "text": "{a} made shots with cupcake sprinkles in them at the tailgate", "who": ["a", "b"], "tags": ["funny", "tailgate"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_two_tents",
+      "phase": ["setup", "tailgate"],
+      "weight": 4,
+      "tags": ["warm", "crossgroup"],
+      "_note": "The bridge brings the other crew's tent over. Skipped when the bridge is the player or not here.",
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "c": { "who": "group:dustin_crew" },
+        "m": { "where": { "group": "main_crew" } }
+      },
+      "narration": [
+        "{br} has a foot in two tents: this one, and one three rows over full of the other crew. By noon the two tents have been dragged together into one long tent with a seam down the middle that nobody respects.",
+        "{br} walks between two tailgates all morning like a diplomat, and then gives up and moves the other one over. {c} is the first across the seam, carrying a tray of wings for {m}."
+      ],
+      "chat": [{ "thread": "event", "from": "br", "text": "merged the tents. you're all one family now. sorry" }],
+      "effects": [{ "op": "pair", "a": "c", "b": "m", "trust": 4 }, { "op": "pair", "a": "br", "b": "c", "trust": 2 }, { "op": "world", "partyEnergy": 6 }]
+    },
+    {
+      "id": "tailgate_speaker_war",
+      "phase": ["setup", "tailgate"],
+      "weight": 4,
+      "tags": ["drama", "music"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.petty", "order": "max" } } },
+      "narration": [
+        "The tent next door has a speaker the size of a mini fridge and has decided the whole row will hear their playlist. {a} turns the crew's up to answer. Now there are two songs happening in the same air.",
+        "The next tent over turns their speaker up. {a} turns the crew's up. They turn theirs up. It has been going on for ten minutes and nobody can hear anything, including the songs."
+      ],
+      "choice": {
+        "prompt": "{a} has a hand on the tent's volume knob and is looking at you for the order.",
+        "options": [
+          {
+            "id": "max",
+            "label": "All the way up",
+            "tone": "chaotic",
+            "narration": "You give the nod. Ours goes to the top and starts to rattle. The tent next door looks over in horror, then in respect, then turns theirs off.",
+            "effects": [{ "op": "world", "partyEnergy": 8, "drama": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "truce",
+            "label": "Walk over and propose a truce: one song each",
+            "tone": "kind",
+            "narration": "You walk over and propose a deal: each tent picks one song, in turns. The tent next door, five people in matching shirts, agree on the spot and hand you a burger for your trouble.",
+            "effects": [{ "op": "world", "campusRep": 2, "partyEnergy": 3 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          },
+          {
+            "id": "sync",
+            "label": "Play their song four seconds behind them",
+            "tone": "petty",
+            "narration": "You find whatever they are playing and start it four seconds late on the crew's speaker. The echo is unbearable. They turn theirs off first, and {a} looks at you like you invented warfare.",
+            "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "mood": "amused" }]
+          },
+          {
+            "id": "concede",
+            "label": "Let them win. It's a long day.",
+            "tone": "chill",
+            "narration": "You wave the white napkin. The tent next door wins the volume and the crew's speaker goes back to being a vibe. {a} sulks for exactly one song.",
+            "effects": [{ "op": "world", "partyEnergy": -3 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_last_time",
+      "phase": [
+        "setup",
+        "tailgate"
+      ],
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": [
+        "recall",
+        "warm"
+      ],
+      "_note": "Pays off an earlier home game. A memory reads after that, so it stays in narration.",
+      "recall": {
+        "role": "a",
+        "tags": [
+          "tailgate"
+        ],
+        "minAgeDays": 5
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Unfolding the chairs, {a} brings up the time {memory}. Every tailgate is a sequel, and {b} would like this one to have a better script.",
+        "{a} is telling {b} about the time {memory}, and doing the voices. {b} has heard it twice already and lets it be told anyway."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "tailgate_homecoming",
+      "phase": ["setup", "tailgate"],
+      "weight": 6,
+      "tags": ["warm", "homecoming"],
+      "when": { "dayTags": ["homecoming"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Homecoming: every alum who ever lived within five miles of Alafaya is back on the Mall, some of them pushing tiny people in tiny jerseys. {a} gets recognized by a freshman-year roommate who now owns a minivan.",
+        "It is homecoming, so the Mall is twice as full and half of it is people in their thirties who keep saying 'this all used to be a parking lot.' {a} nods along to a story about 2011 for twenty minutes."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "just ran into my freshman roommate. they have a mortgage and a minivan and i have a jello shot. who's winning. don't answer" }],
+      "effects": [{ "op": "world", "partyEnergy": 5, "campusRep": 1 }]
+    },
+    {
+      "id": "tailgate_cornhole",
+      "phase": ["tailgate"],
+      "weight": 5,
+      "tags": ["hype", "games"],
+      "roles": {
+        "p": { "who": "player" },
+        "mate": { "pick": { "by": "trust:p", "order": "max" } },
+        "o1": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "o2": {}
+      },
+      "narration": [
+        "The cornhole boards are hand-painted, a gold Pegasus on each one, and {o1} and {o2} have been undefeated on them since eleven-thirty. They have started naming their throws.",
+        "{o1} sinks a bag through the hole without touching wood and does a full lap of the tent. {o2} is keeping the bracket on the back of a paper plate, and the next name on it is yours."
+      ],
+      "choice": {
+        "prompt": "{mate} is already holding two bags and waiting on you.",
+        "options": [
+          {
+            "id": "straight",
+            "label": "Play it straight with {mate}",
+            "tone": "loyal",
+            "narration": "You and {mate} lose twenty-one to nineteen on a bag that slides in off the back of the board, the worst way to lose. {mate} says the only thing that matters is that you lost together. It is not the only thing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "mate", "trust": 5 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "you and {mate} lost at cornhole on Memory Mall by one bag that slid in off the back of the board", "who": ["p", "mate", "o1"], "tags": ["funny", "tailgate"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Talk trash the entire game",
+            "tone": "petty",
+            "narration": "You talk the entire game, every throw. {o1} misses four in a row and you win on what can only be called psychological grounds.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o1", "tension": 4 }, { "op": "pair", "a": "p", "b": "mate", "trust": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "lefty",
+            "label": "Play left-handed, for the drama",
+            "tone": "chaotic",
+            "narration": "You announce you are playing left-handed and go zero for eight. One bag lands in a stranger's nachos. The whole tent loves it.",
+            "effects": [
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "moment", "caption": "{player} played cornhole left handed. 0 for 8. one bag in a stranger's nachos", "about": ["p"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "ref",
+            "label": "Ref instead",
+            "tone": "chill",
+            "narration": "You appoint yourself ref and call every bag in a sports announcer voice. Nobody asked. Everybody listens.",
+            "effects": [{ "op": "world", "partyEnergy": 2 }, { "op": "pair", "a": "p", "b": "o2", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_table_game",
+      "phase": ["setup", "tailgate"],
+      "weight": 5,
+      "tags": ["hype", "games"],
+      "_note": "A mini effect hands the folding table to the beer pong mini-game: the partner first, then the two opponents. Everyone at the table is drinking, so nobody holding ride is cast.",
+      "roles": {
+        "p": { "who": "player" },
+        "mate": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } },
+        "o1": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "o2": { "where": { "noProp": "ride" }, "rel": [{ "with": "o1", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "The chips come off the folding table and ten cups go on. That is how a folding table becomes a beer pong table on Memory Mall: in forty seconds, without discussion.",
+        "{o1} and {o2} have claimed the folding table, racked ten cups, and are bouncing a ping pong ball off the cooler lid to intimidate people."
+      ],
+      "chat": [{ "thread": "event", "from": "o1", "text": "table's open by the tent. bring a partner and something to cry into" }],
+      "choice": {
+        "prompt": "{o1} and {o2} are racked at the far end. {mate} is holding a ball and looking at you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Call next with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the near end. {o2} bounces a ball off the folding table, just to make a point about the folding table.",
+            "effects": [
+              { "op": "mini", "game": "beer_pong", "with": ["mate", "o1", "o2"] },
+              { "op": "flag", "set": "pong_played" },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "pair", "a": "p", "b": "mate", "trust": 4 },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          },
+          {
+            "id": "flip",
+            "label": "Make it flip cup: our tent against the next one",
+            "tone": "chaotic",
+            "narration": "You call flip cup instead, tent against tent, and the tent next door accepts before you finish the sentence. Eleven people, two tables, and one stranger who flips a cup on the first try and screams like the team just scored.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10, "mood": "hyped" },
+              { "op": "char", "who": "o1", "drunk": 6 },
+              { "op": "world", "partyEnergy": 10, "campusRep": 1 },
+              { "op": "memory", "text": "the whole tent played flip cup against the tent next door on Memory Mall", "who": ["p", "mate", "o1", "o2"], "tags": ["legend", "tailgate"], "weight": 2 },
+              { "op": "moment", "caption": "flip cup, tent vs tent. we lost. it doesn't matter", "about": ["mate", "o1"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "score",
+            "label": "Keep score from the cooler",
+            "tone": "chill",
+            "narration": "You sit on the cooler and keep score on the back of your hand. {mate} finds another partner, loses in four minutes, and blames you, technically correctly.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_heat",
+      "phase": ["tailgate"],
+      "weight": 4,
+      "tags": ["tense", "heat"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "drunk": [30, 100] }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "{a} has gone quiet in the way that means the heat has won: red in the face, sitting on the cooler, staring at the middle distance like it owes {a} money.",
+        "The sun has moved the shade off {a's} chair and {a} has not moved with it. Sweat has stopped, which is worse than sweat."
+      ],
+      "choice": {
+        "prompt": "{a} is not doing well, and you are the closest person.",
+        "options": [
+          {
+            "id": "water",
+            "label": "Shade, water, cold towel on the neck",
+            "tone": "responsible",
+            "narration": "You get {a} under the tent with a water and a towel from the bottom of the cooler, and stand there until the whole bottle is gone. Twenty minutes later {a} is back, embarrassed and fine.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "drunk": -10, "energy": 12 }]
+          },
+          {
+            "id": "union",
+            "label": "Walk {a} to the air conditioning in the student union",
+            "tone": "loyal",
+            "narration": "You walk {a} across the lawn to the student union and sit in the air conditioning for half an hour. You miss the cornhole final. {a} will not forget it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "a", "drunk": -8, "energy": 15 },
+              { "op": "char", "who": "p", "energy": 6 },
+              { "op": "memory", "text": "you walked {a} to the student union air conditioning when the tailgate heat got bad", "who": ["p", "a"], "tags": ["warm", "tailgate"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "beer",
+            "label": "Hand {a} a cold one and a pep talk",
+            "tone": "chaotic",
+            "narration": "You hand {a} a cold beer and tell {a} to push through. {a} pushes through for six minutes and then lies down in the grass behind the tent, where {a} stays for an hour.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 3 }, { "op": "char", "who": "a", "drunk": 6, "energy": -10 }, { "op": "world", "drama": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_sunscreen_medic",
+      "phase": ["setup", "tailgate"],
+      "weight": 5,
+      "tags": ["funny", "heat"],
+      "_note": "The tag beat. tailgate_sunscreen_wind is the understudy. Both give the one who skipped sunscreen the prop burn, which tailgate_sunburn_reveal reads at home.",
+      "when": { "notFlags": ["sunscreen_done"] },
+      "roles": { "h": { "where": { "tag": "hippie" } }, "a": { "where": { "notTag": "hippie" } } },
+      "narration": [
+        "{h} goes tent to tent with a stick of mineral sunscreen like a field medic, painting every nose in reach. {a} waves it off: 'I don't burn.' {h} looks at {a} with real pity and moves on.",
+        "{h} has brought sunscreen, a bag of oranges and a jug of something homemade with electrolytes in it, and is treating the tent like a clinic. {a} refuses all three."
+      ],
+      "effects": [
+        { "op": "flag", "set": "sunscreen_done" },
+        { "op": "prop", "who": "a", "key": "burn", "oneOf": ["a perfect white stripe where the sunglasses sat", "the outline of a lanyard burned across the collarbone", "one bright red arm, the drinking arm", "a nose the color of a stop sign"] },
+        { "op": "pair", "a": "h", "b": "a", "trust": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_sunscreen_wind",
+      "phase": ["setup", "tailgate"],
+      "weight": 3,
+      "tags": ["funny", "heat"],
+      "when": { "notFlags": ["sunscreen_done"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} sprays sunscreen into a fourteen-mile-an-hour wind. It lands on {b}, the cooler, a stranger's hot dog, and not one inch of {a}.",
+        "{a} uses the spray sunscreen like a crop duster and somehow misses only {a}. {b} is coated, the chips are coated, and {a} goes back to the cornhole boards uncovered."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} sunscreened everyone on memory mall except {a}. we'll see who's laughing at 6pm. it'll be me" }],
+      "effects": [
+        { "op": "flag", "set": "sunscreen_done" },
+        { "op": "prop", "who": "a", "key": "burn", "oneOf": ["a perfect white stripe where the sunglasses sat", "the outline of a lanyard burned across the collarbone", "one bright red arm, the drinking arm", "a nose the color of a stop sign"] },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_alumni",
+      "phase": ["tailgate"],
+      "weight": 5,
+      "tags": ["funny", "legend"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "The tent next door is alumni: a generator, a flatscreen, a smoker going since five in the morning, and a forty-four-year-old in a gold visor who just shotgunned a beer faster than anyone under thirty on this lawn.",
+        "Next door, a class from the last decade still has it: a banner with their graduation year, a brisket the size of a suitcase, and a visor-wearing champion taking shotgun challenges from anyone who thinks they are young enough."
+      ],
+      "choice": {
+        "prompt": "The visor points a fresh can at your tent. 'Any of you kids?'",
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept the challenge",
+            "tone": "hype",
+            "narration": "You shotgun against the visor and lose by two full seconds. The alumni tent applauds you anyway and sends over a paper plate of brisket as a consolation prize.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 14, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 7, "campusRep": 1 },
+              { "op": "memory", "text": "a forty-four-year-old alum in a gold visor beat you in a shotgun race on Memory Mall", "who": ["p", "a"], "tags": ["funny", "legend", "tailgate"], "weight": 2 },
+              { "op": "moment", "caption": "lost a shotgun race to a 44 year old. respect the visor", "about": ["p"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "volunteer",
+            "label": "Point at {a}",
+            "tone": "chaotic",
+            "narration": "You point at {a}. {a} accepts before you finish pointing, wins by a hair, and is carried once around the alumni tent on two strangers' shoulders.",
+            "effects": [
+              { "op": "char", "who": "a", "drunk": 10, "mood": "proud" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 9 },
+              { "op": "memory", "text": "{a} beat the alumni tent's shotgun champion and got carried around their tent", "who": ["a", "p"], "tags": ["legend", "tailgate"], "weight": 2 },
+              { "op": "rumor", "text": "{a} beat a forty-four-year-old in a shotgun race on Memory Mall and got carried around the tent", "about": ["a"], "valence": 0.4, "juicy": 1 }
+            ]
+          },
+          {
+            "id": "smoker",
+            "label": "Ask about the smoker instead",
+            "tone": "kind",
+            "narration": "You ask about the smoker and get a forty-minute oral history of brisket, plus a plate of it that might be the best thing you eat all year.",
+            "effects": [{ "op": "char", "who": "p", "energy": 8, "mood": "happy" }, { "op": "world", "campusRep": 2 }]
+          },
+          {
+            "id": "decline",
+            "label": "Decline. The visor has a reputation.",
+            "tone": "deflect",
+            "narration": "You raise both hands and back away. The visor nods, gracious in victory, and goes looking for younger prey.",
+            "effects": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_rival_gauntlet",
+      "phase": [
+        "tailgate"
+      ],
+      "weight": 6,
+      "tags": [
+        "drama",
+        "rival"
+      ],
+      "_note": "Sets rival_friend on the bow and on the cold can (a visitor who bows, or who is handed a drink, comes back); tailgate_rival_friend_returns pays it off at the pub. Its text never says who handed over the can.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.petty",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "A visiting fan in the other team's colors walks the length of Memory Mall alone with a cooler bag over one shoulder. Every tent boos on the way past, in order, like a wave. {a} is already cupping both hands.",
+        "Here comes the gauntlet: one visiting fan, head to toe in the wrong colors, walking straight down the middle of the Mall while three hundred tents boo in sequence. {a} has been waiting all day for this."
+      ],
+      "choice": {
+        "prompt": "The visitor is about ten feet from your tent.",
+        "options": [
+          {
+            "id": "boo",
+            "label": "Boo with {a}, with craft",
+            "tone": "petty",
+            "narration": "You and {a} deliver a boo with real craft, rising and falling. The visitor stops and bows. It is hard to stay mad at someone who bows.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_friend"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "beer",
+            "label": "Hold out a cold one",
+            "tone": "kind",
+            "narration": "You hold out a cold can as the visitor passes. They stop, take it, and stay for ten minutes of extremely civil trash talk about the secondary. {a} boos you, specifically.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_friend"
+              },
+              {
+                "op": "world",
+                "campusRep": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 3
+              },
+              {
+                "op": "memory",
+                "text": "you gave a visiting fan a cold one on Memory Mall and they stayed to talk trash about the secondary",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "tailgate"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "chant",
+            "label": "Start a chant that is actually funny",
+            "tone": "chaotic",
+            "narration": "You start a chant about the visitor's cooler bag. It is stupid. It catches. Four tents pick it up and the visitor laughs so hard they have to stop walking.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 7
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "moment",
+                "caption": "{player} started a chant on memory mall and it caught on. we're never recovering",
+                "about": [
+                  "p"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "stay",
+            "label": "Stay out of it",
+            "tone": "chill",
+            "narration": "You stay in your chair. The gauntlet passes. {a} does enough booing for both of you.",
+            "effects": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_storm",
+      "phase": ["tailgate"],
+      "weight": 5,
+      "tags": ["tense", "weather", "tent"],
+      "_note": "The afternoon storm, once at most. When the tarp came along from the garage, it queues tailgate_tarp_hero.",
+      "when": { "notFlags": ["storm"], "clock": [780, 930], "chance": 0.6 },
+      "roles": { "p": { "who": "player" }, "t": { "where": { "hasProp": "tent" } } },
+      "narration": [
+        "Right on schedule for a Florida afternoon, the sky over the stadium goes the color of a bruise and then it is raining sideways. Thirty people at once try to fit under {t.tent}, and the wind gets under one corner of it.",
+        "The storm comes in like it was called: thunder, then a wall of rain across the whole Mall. Every tent on the lawn becomes a sail, and {t.tent} is a bad sail."
+      ],
+      "effects": [{ "op": "flag", "set": "storm" }, { "op": "world", "partyEnergy": -4 }, { "op": "queue", "beat": "tailgate_tarp_hero", "in": 1 }],
+      "choice": {
+        "prompt": "One leg of {t's} tent is coming off the ground.",
+        "options": [
+          {
+            "id": "hold",
+            "label": "Grab the leg and hold on",
+            "tone": "loyal",
+            "narration": "You grab the leg and hang on with your whole body. The rain lasts eleven minutes. The tent survives. Your shoes do not.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "t", "trust": 5 },
+              { "op": "char", "who": "p", "energy": -8 },
+              { "op": "memory", "text": "you held {t's} tent down in the storm on Memory Mall", "who": ["p", "t"], "tags": ["legend", "tailgate"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "cooler",
+            "label": "Save the cooler",
+            "tone": "responsible",
+            "narration": "You drag the cooler under the folding table and sit on it like it is an egg. The tent does what it wants. The cooler is fine.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "tension": 2 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "dance",
+            "label": "Walk out and dance in it",
+            "tone": "chaotic",
+            "narration": "You walk out from under the tent and dance in the rain. Two strangers from the next tent join you, then six. It stops as fast as it started and the whole row cheers.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": 5, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 9 },
+              { "op": "moment", "caption": "{player} vs the afternoon storm. the storm lost", "about": ["p"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_tarp_hero",
+      "weight": 1,
+      "tags": ["warm", "weather"],
+      "after": "tailgate_storm",
+      "_note": "Queued by the storm. Plays only when the tarp came along (flag tarp), once.",
+      "when": { "flags": ["storm", "tarp"], "notFlags": ["tarp_used"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The blue tarp from the garage, the backup nobody wanted to carry, goes over the cooler and the speaker in thirty seconds flat, bungeed to the truck bed. {a} says it is the most beautiful thing on Memory Mall."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "whoever packed the tarp i would die for you. speaker survived. ice survived. faith restored" }],
+      "effects": [{ "op": "flag", "set": "tarp_used" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "tailgate_face_paint",
+      "phase": ["setup", "tailgate"],
+      "weight": 4,
+      "tags": ["funny", "face_paint"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} has the black and gold face paint sticks and has appointed themselves the tent's artist, with no qualifications. Two people already have stripes that wander.",
+        "{a} is doing face paint at the folding table with the confidence of a tattoo artist and the hands of someone three drinks in."
+      ],
+      "choice": {
+        "prompt": "{a} points a gold paint stick at you. 'Sit.'",
+        "options": [
+          {
+            "id": "full",
+            "label": "Full face, both colors",
+            "tone": "hype",
+            "narration": "You sit and let {a} go to work. It takes twelve minutes and you come out half black and half gold, straight down the middle. Strangers take your picture.",
+            "effects": [
+              { "op": "char", "who": "p", "mood": "hyped" },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "moment", "caption": "full face by {a}. half black half gold. i look insane. perfect", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "stripes",
+            "label": "Two stripes, nothing more",
+            "tone": "chill",
+            "narration": "You get two gold stripes under the eyes, which {a} executes with surprising care. Simple. Classic. You look like you know what a first down is.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "reverse",
+            "label": "Take the stick and paint {a} instead",
+            "tone": "petty",
+            "narration": "You take the stick and paint {a} a single gold eyebrow that goes much too high. {a} cannot see it and spends the afternoon looking permanently surprised.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2, "trust": 1 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "you painted {a} a single gold eyebrow at the tailgate and {a} wore it all day without knowing", "who": ["p", "a"], "tags": ["funny", "tailgate"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_face_paint_flirt",
+      "phase": ["tailgate"],
+      "weight": 3,
+      "tags": ["romance", "face_paint"],
+      "_note": "The flirt bonus: both single, both can romance, nobody protected. Nothing in it touches the player's own feelings.",
+      "roles": {
+        "f": { "where": { "tag": "flirt", "single": true } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "f", "canRomance": true }] }
+      },
+      "narration": [
+        "{f} is doing gold stripes for anyone who sits still, one careful finger under each eye. {b} has sat still for {f} three times now, and the stripes have not been getting worse.",
+        "{f} is touching up {b's} face paint for the fourth time. There is nothing left to touch up. Neither of them has noticed, and the whole tent has."
+      ],
+      "effects": [
+        { "op": "pair", "a": "f", "b": "b", "attraction": 6, "attractionBack": 5 },
+        { "op": "rumor", "text": "{f} did {b's} face paint four times at the tailgate and it was not about the face paint", "about": ["f", "b"], "valence": 0.2, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "tailgate_simulator",
+      "phase": ["setup", "tailgate"],
+      "weight": 4,
+      "tags": ["funny", "gamer"],
+      "_note": "A tag bonus. The prediction comes back after the result in tailgate_simulator_payoff.",
+      "roles": { "g": { "where": { "tag": "gamer" } }, "b": {} },
+      "narration": [
+        "{g} simulated today's game on a console last night, four times, best of four, and announces the official result to the tent: {g.prediction}. Nobody asked. Everybody is going to remember it.",
+        "{g} explains to {b}, at length, that the game has already been played, in a simulation, and the answer is {g.prediction}. {b} asks whether the simulation knows about the heat."
+      ],
+      "effects": [
+        { "op": "prop", "who": "g", "key": "prediction", "oneOf": ["a win by exactly three", "a blowout, forty-one to ten", "a loss in double overtime", "a win on a safety, somehow"] },
+        { "op": "pair", "a": "g", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_depth_chart",
+      "phase": ["setup", "tailgate"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "sports"],
+      "roles": { "s": { "where": { "tag": "sports_fan" } }, "b": {} },
+      "narration": [
+        "{s} explains the entire depth chart to {b}, who asked one question an hour ago. It is now a lecture, with a diagram drawn on a paper plate in barbecue sauce.",
+        "{s} knows the backup long snapper's hometown and is telling {b} about it with real emotion. {b} has started to care, which is the scary part."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "if the left tackle holds up we win by ten. screenshot this. i'm never wrong about the left tackle" }],
+      "effects": [{ "op": "pair", "a": "s", "b": "b", "trust": 2 }, { "op": "char", "who": "b", "mood": "amused" }]
+    },
+    {
+      "id": "tailgate_climber_tree",
+      "phase": ["tailgate"],
+      "weight": 3,
+      "tags": ["funny", "legend"],
+      "roles": { "c": { "where": { "tag": "climber" } }, "b": {} },
+      "narration": [
+        "A cornhole bag goes up into the big oak at the edge of the lawn and stays there. {c} is in the tree before the bag stops moving, and comes down with it and two other bags from previous seasons.",
+        "{b's} throw ends up thirty feet up in an oak. {c} hands a drink to the nearest person, climbs, and is back on the grass in under a minute holding the bag and a frisbee from some other decade."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "char", "who": "c", "mood": "proud" },
+        { "op": "memory", "text": "{c} climbed the oak on Memory Mall to get a cornhole bag and came down with three", "who": ["c", "b"], "tags": ["legend", "tailgate"], "weight": 1 },
+        { "op": "moment", "caption": "{c} went up a tree for one cornhole bag and came down with three", "about": ["c"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "tailgate_grill",
+      "phase": ["setup", "tailgate"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "food"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} has the tongs and the confidence of someone who watched one grilling video. The first burger is a hockey puck. The second is raw. The third is perfect, and {a} will talk about it until December.",
+        "{a} runs the little charcoal grill like a line cook in a rush, shouting 'behind' at nobody. {b} gets a hot dog that has been split, charred and somehow improved."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "third burger was elite. the first two should be investigated" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "tailgate_wrong_ticket",
+      "phase": ["tailgate", "the_walk"],
+      "weight": 4,
+      "tags": ["funny", "namesake"],
+      "_note": "The namesake bonus: two people with one first name and one student ticket transferred to the wrong one. The player is never one of them.",
+      "roles": {
+        "a": { "who": "namesake", "rel": [{ "with": "player", "namesakeOf": false }] },
+        "b": { "rel": [{ "with": "a", "namesakeOf": true }] }
+      },
+      "narration": [
+        "The student ticket somebody transferred last night went to the wrong {a}. {a.full} has two tickets. {b.full} has a screenshot of nothing. The gates open in forty minutes.",
+        "Ticket trouble: the transfer went to {a.full} instead of {b.full}, which is what happens when two people share a name and one person is in charge of the group's tickets."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "i have your ticket. i'm not saying i'm keeping it. i'm saying i'm thinking about it" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2, "tension": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "tailgate_matching_family",
+      "phase": [
+        "setup",
+        "tailgate"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "family"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "family": true
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} and {b} arrive in the same gold shirt, which neither of them planned, and spend ten minutes blaming each other for it in front of the whole tent.",
+        "{a} and {b} show up matching, top to bottom, by accident. Each insists the other copied. Nobody has believed either of them since they were kids."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "accidental matching. they will never live this down",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_walk_north",
+      "phase": ["the_walk"],
+      "weight": 5,
+      "tags": ["hype", "walk"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The walk is shoulder to shoulder up the sidewalk past the student union. {a} has {b} by the backpack strap so nobody gets lost, which is how {a} steers {b} directly into a palm tree.",
+        "Somewhere on the walk north a drumline starts up behind the crowd and everybody's pace changes to match it. {a} and {b} are marching without meaning to."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "the walk. black and gold as far as you can see", "tags": ["gameday"] }],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "tailgate_clear_bag",
+      "phase": ["the_walk"],
+      "weight": 5,
+      "tags": ["tense", "walk"],
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.chill", "order": "max" } } },
+      "narration": [
+        "At the gate, {a} discovers what everyone was told four times this week: clear bags only. {a} is holding a black backpack with a towel, two granola bars and a portable charger in it.",
+        "Security at the gate takes one look at {a's} backpack, which is not clear in any sense, and points back the way {a} came."
+      ],
+      "choice": {
+        "prompt": "The line is moving and {a} is looking at you like you have a plan.",
+        "options": [
+          {
+            "id": "run",
+            "label": "Jog it back to the tent with {a}",
+            "tone": "loyal",
+            "narration": "You and {a} jog the backpack all the way back to the tent and back again. You make kickoff with forty seconds to spare, soaked through, and {a} owes you for life.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "p", "energy": -10 },
+              { "op": "memory", "text": "you jogged {a's} backpack back to the tent so the two of you made kickoff with forty seconds to spare", "who": ["p", "a"], "tags": ["warm", "tailgate"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "pockets",
+            "label": "Empty it into every pocket you have",
+            "tone": "chaotic",
+            "narration": "You and {a} redistribute the backpack into eleven pockets. You go through the gate with a granola bar in each shoe. The empty bag goes in the bin, a martyr.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "hedge",
+            "label": "Stash it in the hedge and hope",
+            "tone": "chill",
+            "narration": "The backpack goes into the hedge by the gate. It is still there after the game, which feels like a miracle and is mostly just a hedge.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "lesson",
+            "label": "Tell {a} it's a learning experience",
+            "tone": "honest",
+            "narration": "You tell {a} this is how people learn, and go in. {a} learns it alone, walking back to the tent, and comes in during the first drive.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_band",
+      "phase": ["the_walk"],
+      "weight": 4,
+      "tags": ["warm", "walk"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The band comes up the sidewalk playing the fight song, and the whole walk parts to let it through. {a} sings every word, including several that are not the words.",
+        "The band cuts through the crowd at the gate, brass flashing, and for one song every person on the walk is the same person. {a} gets a little emotional about a tuba."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "char", "who": "a", "mood": "hyped" }]
+    },
+    {
+      "id": "tailgate_student_section",
+      "phase": ["first_half"],
+      "weight": 5,
+      "tags": ["hype", "stadium"],
+      "_note": "Gives a hoarse voice (prop hoarse) that tailgate_no_voice reads at home.",
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "The student section stands from the opening kick. {a} has decided that screaming on every third down is a personal responsibility, and by the end of the first quarter it has cost {a} the voice.",
+        "{a} is the loudest person in a loud section, screaming at the visitors' offense on every snap like it can hear. {b} has already moved one step to the left."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "hoarse", "oneOf": ["a voice like a garbage disposal", "about four words of voice left", "the voice of a haunted door"] },
+        { "op": "char", "who": "a", "mood": "hyped" },
+        { "op": "world", "partyEnergy": 6 }
+      ]
+    },
+    {
+      "id": "tailgate_first_drive_promise",
+      "phase": [
+        "first_half"
+      ],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": [
+        "chat",
+        "stadium"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "if we score on this first drive i'm buying everybody's first drink at the pub. this is binding. witnesses",
+          "replies": [
+            {
+              "id": "screenshot",
+              "label": "screenshotted. legally binding",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "i regret this already. we're on the 30"
+                }
+              ]
+            },
+            {
+              "id": "two",
+              "label": "make it two drinks or it's not a real promise",
+              "tone": "chaotic",
+              "effects": [
+                {
+                  "op": "world",
+                  "partyEnergy": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "...fine. TWO. now everybody shut up and watch"
+                }
+              ]
+            },
+            {
+              "id": "jinx",
+              "label": "you just jinxed the whole drive",
+              "tone": "honest",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "take it back. TAKE IT BACK"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_ref",
+      "phase": ["first_half", "second_half"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "stadium"],
+      "roles": { "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.petty", "order": "max" } } },
+      "narration": [
+        "A flag on third down, and {a} explains to the official, from row forty, in great detail, everything wrong with the official's eyes, choices and upbringing.",
+        "{a} has been keeping a list of every bad call on a phone note titled EVIDENCE. It is the first quarter. There are eleven entries."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "that's HOLDING?? that's holding? has the ref ever seen a hand before" }],
+      "effects": [{ "op": "world", "partyEnergy": 3 }, { "op": "char", "who": "a", "mood": "salty" }]
+    },
+    {
+      "id": "tailgate_lightning",
+      "phase": ["first_half"],
+      "weight": 4,
+      "tags": ["tense", "weather", "stadium"],
+      "when": { "notFlags": ["delay"], "chance": 0.4 },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Lightning within eight miles. The stands are cleared and a whole stadium packs into the concourses to wait it out, shoulder to shoulder, damp and furious.",
+        "The scoreboard says WEATHER DELAY in red, and the student section files down into the concourse like a fire drill nobody believes in. {a} is still holding a full drink."
+      ],
+      "effects": [{ "op": "flag", "set": "delay" }, { "op": "world", "partyEnergy": -5 }],
+      "choice": {
+        "prompt": "The delay is forty-five minutes and counting. {a} looks at you.",
+        "options": [
+          {
+            "id": "wait",
+            "label": "Wait it out with the section",
+            "tone": "loyal",
+            "narration": "You wait with everyone. The concourse starts a chant with no words in it, and it holds for forty minutes. When the stands reopen the section comes back louder than it left.",
+            "effects": [
+              { "op": "world", "partyEnergy": 7 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you waited out a lightning delay in the concourse and the student section came back louder", "who": ["p", "a"], "tags": ["legend", "tailgate"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "pretzel",
+            "label": "Make a run for the pretzel line while it's short",
+            "tone": "chaotic",
+            "narration": "It is not short. It is never short. You come back thirty-five minutes later with one pretzel, a lemonade and a new friend from the line.",
+            "effects": [{ "op": "char", "who": "p", "energy": 6 }, { "op": "world", "campusRep": 1 }]
+          },
+          {
+            "id": "nap",
+            "label": "Find a spot by the ramp and close your eyes",
+            "tone": "chill",
+            "narration": "You find a strip of concrete by the ramp and sleep for twenty minutes standing up, a skill you did not know you had. {a} takes a picture.",
+            "effects": [{ "op": "char", "who": "p", "energy": 14 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_concessions",
+      "phase": ["halftime"],
+      "weight": 5,
+      "tags": ["warm", "stadium"],
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "Halftime. The concession line is forty minutes long, the pretzel is eleven dollars, and {a} is hungry in a way that is starting to affect everyone.",
+        "{a} has not eaten since a burger at noon and has started describing food out loud, unprompted. The concession line goes all the way to the ramp."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at the line, then at you.",
+        "options": [
+          {
+            "id": "line",
+            "label": "Take orders and stand in line for everyone",
+            "tone": "kind",
+            "narration": "You take six orders on your phone and stand in line through the first drive of the third quarter. You come back with a cardboard tray and the gratitude of a nation.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "energy": -6 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you missed a whole drive standing in the concession line for everyone", "who": ["p", "a"], "tags": ["warm", "tailgate"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "card",
+            "label": "Send {a} with your card",
+            "tone": "deflect",
+            "narration": "You hand over your card. {a} comes back with a pretzel, nachos, two lemonades and a receipt that would make a grown accountant cry.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "granola",
+            "label": "Produce a smuggled granola bar",
+            "tone": "chill",
+            "narration": "You pull a granola bar out of your sock, smuggled through the gate, and split it in half. {a} treats it like communion.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "char", "who": "a", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_halftime_band",
+      "phase": ["halftime"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "stadium"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "The band forms a shape on the field. {a} reads it out loud from the top row with total confidence, wrong. {b} says it is clearly a Pegasus. It is clearly a word.",
+        "Halftime show: the band marches into a formation that {a} insists is a spaceship and {b} insists is a Pegasus. The jumbotron settles it. Neither of them accepts the jumbotron."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "tailgate_the_bounce",
+      "phase": ["second_half"],
+      "weight": 6,
+      "tags": ["hype", "stadium"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "End of the third quarter. The song comes on, the one that gave the stadium its name, and the student section jumps in time until the aluminum under everyone's feet visibly flexes. {a} grabs {b's} shoulder and does not let go.",
+        "The bounce: forty thousand people jumping to the same song, and the stands moving with them like a living thing. {a} looks at {b} mid-jump with the expression of someone who just understood religion."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 12 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "the bounce house bouncing. the stands moved. i have it on video", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "tailgate_phone_lights",
+      "phase": ["second_half"],
+      "weight": 4,
+      "tags": ["warm", "stadium"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Fourth quarter, and the stadium lights dip for the light show. Every phone in the place comes on at once and for a second the Bounce House is a sky. {a} holds a phone up high to get {b} and the whole section in one frame.",
+        "The lights go down and the student section becomes ten thousand phone flashlights swaying in time. {a} and {b} stop yelling for the length of one song."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "moment", "caption": "the light show from the student section. no caption. look at it", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "tailgate_wave",
+      "phase": ["first_half", "second_half"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "stadium"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The upper deck tries to start the wave. The student section refuses as one body, on principle. Then {a} starts one anyway, and it goes around the stadium twice.",
+        "{a} spends a full timeout trying to start the wave alone, standing up and sitting down with arms in the air, until three rows join out of pity and then the whole section joins out of momentum."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "tailgate_too_far_gone",
+      "phase": ["second_half"],
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["tense", "stadium"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "drunk": [65, 100] }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "{a} has hit the part of the day where standing on aluminum bleachers is a skill {a} no longer has. The row behind is getting nervous.",
+        "{a} has been at it since ten in the morning and it is showing: two near-falls into the row in front, and a long conversation with a cup that is already empty."
+      ],
+      "choice": {
+        "prompt": "{a} sways into you and stays there.",
+        "options": [
+          {
+            "id": "water",
+            "label": "Take {a} to the concourse for water",
+            "tone": "responsible",
+            "narration": "You walk {a} down to the concourse, buy the most expensive water in Florida, and stand there until {a} can say a whole sentence. You miss a touchdown. {a} remembers this one.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "a", "drunk": -15, "energy": 8 },
+              { "op": "char", "who": "p", "energy": -5 },
+              { "op": "memory", "text": "you missed a touchdown to get {a} water in the concourse", "who": ["p", "a"], "tags": ["warm", "tailgate"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "arm",
+            "label": "Hook an arm through {a's} and hold on",
+            "tone": "loyal",
+            "narration": "You hook an arm through {a's} and hold on for the rest of the quarter. You both stay upright. You both stay loud.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "p", "energy": -6 }]
+          },
+          {
+            "id": "film",
+            "label": "Film it for the archive",
+            "tone": "petty",
+            "narration": "You film forty seconds of {a} losing an argument with gravity. Somebody else catches {a} before it gets bad. The video is very funny. That is the problem.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 4 },
+              { "op": "moment", "caption": "{a} vs the bleachers. the bleachers are winning", "about": ["a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_result_win",
+      "phase": [
+        "final",
+        "postgame"
+      ],
+      "weight": 50,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "_note": "Queued by the intro for beat 21, the final, ahead of the loss: it rolls its chance first and the loss takes what is left. A ripple answer can push it back a beat into the postgame, so its text says how it ended and nothing about where everyone is standing. It queues the evening: the postgame for a win, the teardown, the two payoffs at the pub (the visitor, the simulation; each drops when its setup never happened), the net under the ride home at the house (the pub draws the ride itself first when it can), and the garage circle on the second beat at home, so the first is drawn.",
+      "when": {
+        "notFlags": [
+          "result_in"
+        ],
+        "chance": 0.55
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "It ends as a win, on a field goal that hits the upright and falls in anyway. {a} grabs {b} by both shoulders and screams one long vowel.",
+        "Win. The last kneel goes down in a wall of noise and the fight song gets sung so badly and so loudly that the band gives up and joins in. {a} has tears in both eyes and denies it.",
+        "It ends as a win: a pick-six with ninety seconds left that turns a nervous stadium into a riot. {a} hugs {b}, then a stranger, then {b} again.",
+        "Final: a win, by three touchdowns, the kind of game where the fourth quarter is a victory lap. {a} spends it teaching {b} a chant that has no words, only volume."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "won"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 15,
+          "campusRep": 1
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "memory",
+          "text": "the home game ended in a win and {a} screamed until there was nothing left",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "tailgate",
+            "gameday",
+            "win"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "moment",
+          "caption": "home win. voices gone. worth it",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_postgame_win",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_teardown",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_rival_friend_returns",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_simulator_payoff",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_driver_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_rideshare_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_ride_fallback",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_hose_down",
+          "in": 6
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_stoner",
+          "in": 7
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_chairs",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "tailgate_result_loss",
+      "phase": [
+        "final",
+        "postgame"
+      ],
+      "weight": 50,
+      "tags": [
+        "tense",
+        "result"
+      ],
+      "_note": "The other result, queued right behind the win. It queues the same evening with the postgame for a loss.",
+      "when": {
+        "notFlags": [
+          "result_in"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "It ends as a loss, on a fourth-down catch made in bounds by about one toe. The stadium goes quiet so fast it makes a sound. {a} sits down for the first time since four o'clock.",
+        "Loss. The visitors' corner goes wild and everyone else files out without talking, past the band, which keeps playing anyway, bless them. {b} puts an arm around {a} and leaves it there.",
+        "It ends as a loss in overtime, on a missed kick everyone will be describing to each other for a week. {a} stares at the field for a long minute after the stands start to empty.",
+        "Final: a loss, and not a close one. By the fourth quarter the student section has switched to cheering for the band. {a} cheers for the band louder than anyone."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "lost"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -10
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "salty"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_postgame_loss",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_teardown",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_rival_friend_returns",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_simulator_payoff",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_driver_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_rideshare_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_ride_fallback",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_hose_down",
+          "in": 6
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_stoner",
+          "in": 7
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_chairs",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "tailgate_postgame_win",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 8,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "_note": "Queued by the result. A queued beat ignores max, so the flag postgame_told keeps it to once.",
+      "when": {
+        "flags": [
+          "won"
+        ],
+        "notFlags": [
+          "postgame_told"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "After a win, Memory Mall turns back into a party in the dark: string lights on, speakers back up, and strangers from four tents down hugging {a} for reasons nobody tries to explain.",
+        "The Mall after a win is a second tailgate with worse lighting. {b} climbs onto the cooler and leads the fight song for a crowd of about thirty, none of whom were asked.",
+        "The walk back down to the Mall takes forty minutes because everyone has to high-five everyone. {a} high-fives a lamppost, apologizes to it, and high-fives it again."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "postgame_told"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 10
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_postgame_loss",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 8,
+      "tags": [
+        "warm",
+        "result"
+      ],
+      "_note": "Queued by the result. A queued beat ignores max, so the flag postgame_told keeps it to once.",
+      "when": {
+        "flags": [
+          "lost"
+        ],
+        "notFlags": [
+          "postgame_told"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "who": "resident"
+        }
+      },
+      "narration": [
+        "After a loss the Mall packs up in silence. {a} folds the table like it owes {a} money, and {b} carries the cooler, mostly water now, and says nothing the whole walk.",
+        "Nobody says the score. {a} picks up every can around the tent without being asked, and {b} hands out the last waters from the cooler like a nurse after a battle.",
+        "{a} and {b} sit on the cooler in the dark and replay the last drive with their hands, play by play, and get a different ending every time."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "postgame_told"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "partyEnergy": -4,
+          "campusRep": 1
+        }
+      ]
+    },
+    {
+      "id": "tailgate_absent_win",
+      "phase": [
+        "postgame",
+        "the_pub"
+      ],
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": [
+        "chat",
+        "result"
+      ],
+      "_note": "Someone from the crew who stayed home texts after a win. who: absent, so the line can only come from somebody who was not there.",
+      "when": {
+        "flags": [
+          "won"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": {
+            "group": "main_crew",
+            "notTag": "quiet"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "watched the whole thing from my couch. heard the stadium through my window on the last drive. i hate that i wasn't there",
+          "replies": [
+            {
+              "id": "next",
+              "label": "next home game you're coming. not a question",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "fine. save me a chair. not the broken one"
+                }
+              ]
+            },
+            {
+              "id": "rub",
+              "label": "you missed the best day of the year. it's on you",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "tension": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "muting this chat for 24 hours. enjoy your little win"
+                }
+              ]
+            },
+            {
+              "id": "tell",
+              "label": "come over tonight, we'll tell you everything",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "bring me a pretzel. i'm serious. an eleven dollar one"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tailgate_absent_loss",
+      "phase": [
+        "postgame",
+        "the_pub"
+      ],
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": [
+        "chat",
+        "result"
+      ],
+      "when": {
+        "flags": [
+          "lost"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": {
+            "group": "main_crew",
+            "notTag": "quiet"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "watched it on tv. that catch was out. i don't care what the replay said. are y'all ok",
+          "replies": [
+            {
+              "id": "not_ok",
+              "label": "we're not ok. come over",
+              "tone": "honest",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "on my way with ice cream. the big tub. nobody say the score"
+                }
+              ]
+            },
+            {
+              "id": "grieving",
+              "label": "can't talk. grieving",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "understood. observing a moment of silence for the secondary"
+                }
+              ]
+            },
+            {
+              "id": "elite",
+              "label": "the tailgate was still elite though",
+              "tone": "hype",
+              "effects": [
+                {
+                  "op": "world",
+                  "partyEnergy": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "that's the spirit. bitter but elite"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tailgate_win_shout",
+      "phase": [
+        "postgame",
+        "the_pub"
+      ],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": [
+        "chat",
+        "result"
+      ],
+      "when": {
+        "flags": [
+          "won"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "WE WON. i have no voice. i'm typing this with my whole soul"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "tailgate_loss_shout",
+      "phase": [
+        "postgame",
+        "the_pub"
+      ],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": [
+        "chat",
+        "result"
+      ],
+      "when": {
+        "flags": [
+          "lost"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "not talking about it. never talking about it. somebody hand me something cold and don't make eye contact"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 4,
+          "mood": "salty"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_teardown",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 6,
+      "tags": [
+        "tent",
+        "warm"
+      ],
+      "_note": "Queued by the result for the second postgame beat; it plays only on days somebody brought a tent, and the flag torn_down keeps it to once.",
+      "when": {
+        "notFlags": [
+          "torn_down"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "t": {
+          "where": {
+            "hasProp": "tent"
+          }
+        }
+      },
+      "narration": [
+        "Teardown. Getting {t.tent} back into its bag is not physically possible, and twelve hours of trash has to go somewhere that is not the lawn. {t} starts with the trash.",
+        "The tent was up for twelve hours and it does not want to come down. {t} stands holding the empty bag, looking with despair at {t.tent}."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "torn_down"
+        }
+      ],
+      "choice": {
+        "prompt": "{t} is holding the bag. Someone also has to deal with the trash.",
+        "options": [
+          {
+            "id": "fold",
+            "label": "Fold the tent with {t}",
+            "tone": "loyal",
+            "narration": "You and {t} wrestle it into a bag that was clearly made for a smaller tent. It takes twelve minutes and two people sitting on it. It counts.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -5
+              }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Take the trash bags",
+            "tone": "responsible",
+            "narration": "You take three trash bags and walk the whole footprint of the tent twice. When you are done there is nothing on the grass but a single gold bead, which you leave as a tribute.",
+            "effects": [
+              {
+                "op": "world",
+                "campusRep": 3
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -4
+              }
+            ]
+          },
+          {
+            "id": "leave_it",
+            "label": "Suggest leaving it up until next game",
+            "tone": "chaotic",
+            "narration": "You suggest leaving it up and coming back in two weeks. It is a terrible idea. {t} considers it for a full minute before saying no.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "chair",
+            "label": "Supervise from the last camp chair",
+            "tone": "chill",
+            "narration": "You sit in the last camp chair until someone folds it with you still in it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "tension": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_rival_friend_returns",
+      "phase": [
+        "the_pub"
+      ],
+      "weight": 9,
+      "tags": [
+        "warm",
+        "rival"
+      ],
+      "_note": "Queued by the result for the first beat at the pub, and drawable there; it drops unless the visitor was handed a can or bowed back (flag rival_friend). Pub only, since the text has a room in it.",
+      "when": {
+        "flags": [
+          "rival_friend",
+          "result_in"
+        ],
+        "notFlags": [
+          "rival_back"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The visiting fan from the afternoon turns up again, wrong colors and all, and raises a drink to the whole crew from across the room. {a} raises one back. Respect across enemy lines.",
+        "Here comes the visitor from the afternoon, cooler bag empty now, stopping to shake hands with everyone, including {a}, who swore never to shake hands with the other side and does it anyway."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_back"
+        },
+        {
+          "op": "world",
+          "campusRep": 2
+        },
+        {
+          "op": "memory",
+          "text": "a visiting fan found the crew again after the game to raise a can to them",
+          "who": [
+            "a"
+          ],
+          "tags": [
+            "warm",
+            "tailgate"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tailgate_simulator_payoff",
+      "phase": [
+        "postgame",
+        "the_pub"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "gamer"
+      ],
+      "_note": "Queued by the result for the first beat at the pub, behind the visitor, and drawable in the postgame and at the pub; it drops unless somebody made a prediction this morning.",
+      "when": {
+        "flags": [
+          "result_in"
+        ],
+        "notFlags": [
+          "sim_paid"
+        ]
+      },
+      "roles": {
+        "g": {
+          "where": {
+            "hasProp": "prediction"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{g} brings up the simulation again. The prediction was {g.prediction}. {g} is already arguing it was right in spirit, and the spirit is doing a lot of work.",
+        "{b} asks {g} how the simulation did. {g} says the simulation said {g.prediction} and that real life simply had different information."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "sim_paid"
+        },
+        {
+          "op": "pair",
+          "a": "g",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "amused"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_pub_croak",
+      "phase": ["the_pub"],
+      "weight": 4,
+      "tags": ["funny", "bar"],
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "Nobody in Knight's Pub can speak above a croak, so {a} orders a round by holding up fingers and pointing. The bartender has stopped expecting words from anyone in face paint.",
+        "{a} and {b} try to recap the game for a table of strangers and both voices give out on the same word. The strangers finish the sentence for them."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 6 }, { "op": "char", "who": "b", "drunk": 6 }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "tailgate_pub_round",
+      "phase": ["the_pub"],
+      "weight": 5,
+      "tags": ["warm", "bar"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} has won a high-top by the back booth through sheer force of will, and it is your turn to get the round.",
+        "{a} has a table, two stools, and a look that says the next round has been decided and it is yours."
+      ],
+      "choice": {
+        "prompt": "{a} slides an empty glass at you.",
+        "options": [
+          {
+            "id": "round",
+            "label": "Buy the round",
+            "tone": "kind",
+            "narration": "You fight your way to the bar and come back with a fistful of drinks. {a} toasts you by name, silently, because there is no voice left.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8 }, { "op": "char", "who": "a", "drunk": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "water",
+            "label": "Water round. It's been twelve hours.",
+            "tone": "responsible",
+            "narration": "You come back with four waters. {a} stares at them like a betrayal and then drinks two in a row.",
+            "effects": [{ "op": "char", "who": "p", "energy": 8 }, { "op": "char", "who": "a", "drunk": -6 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "pitchers",
+            "label": "Pitchers. Two of them.",
+            "tone": "chaotic",
+            "narration": "You come back with two pitchers and no glasses. It works out. Nobody knows how.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 14, "mood": "hyped" }, { "op": "char", "who": "a", "drunk": 10 }, { "op": "world", "partyEnergy": 8 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_driver_roundup",
+      "phase": [
+        "the_pub"
+      ],
+      "weight": 9,
+      "tags": [
+        "warm",
+        "ride"
+      ],
+      "_note": "Drawn at the pub; when it is not, tailgate_driver_arrival (queued by the result) tells the ride at the house instead. Text that names a prop only plays for someone who has it: no sober driver today, no beat, and tailgate_rideshare_surge covers the ride.",
+      "when": {
+        "notFlags": [
+          "ride_home"
+        ],
+        "clock": [
+          1250,
+          1319
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "c": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, has been on water since half past nine this morning and has earned the right to say when it is over. The keys come out. {b} and {c} get the back seat with the cooler between their knees; everybody else splits rideshares.",
+        "{d}, {d.ride}, stands by the door of the pub jingling the keys like a cowbell. {b} and {c} are loaded into the car first, the camp chairs go in after them, and the overflow books rideshares.",
+        "{d}, {d.ride}, has been nursing a soda water at the end of the bar with the patience of a saint, waiting for the signal. When it comes, {b} and {c} go first, the cooler goes in the trunk, and whoever does not fit books a rideshare from the curb."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "car leaves in 5. the cooler rides in the back seat. so do two of you. everyone else, rideshare. love you, hurry up"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_home"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "d",
+          "trust": 4
+        },
+        {
+          "op": "pair",
+          "a": "c",
+          "b": "d",
+          "trust": 4
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober all game day and drove everyone home from the pub",
+          "who": [
+            "d",
+            "b",
+            "c"
+          ],
+          "tags": [
+            "warm",
+            "gameday"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_rideshare_surge",
+      "phase": [
+        "the_pub"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "ride"
+      ],
+      "_note": "The pub's ride home on the days nobody drove; tailgate_rideshare_arrival is the net under it at the house.",
+      "when": {
+        "flags": [
+          "no_driver"
+        ],
+        "notFlags": [
+          "ride_home"
+        ],
+        "clock": [
+          1250,
+          1319
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} books the ride home at three times the normal price with one eye closed. It is a minivan, nine minutes out, driven by someone who has clearly done game nights before.",
+        "The rideshare surge after a home game is a crime. {a} pays it anyway and herds {b} and the camp chairs to the curb, because nobody is driving today and that was settled this morning.",
+        "The line for rideshares outside the pub is its own tailgate. {a} gets a car in eleven minutes by standing on the curb and refreshing like it is a sport, and {b} gets the front seat for asking first."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "surge is 3x. i'm paying it. pay me back in your hearts. minivan out front in 9"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_home"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_driver_arrival",
+      "phase": [
+        "home"
+      ],
+      "weight": 12,
+      "tags": [
+        "warm",
+        "ride"
+      ],
+      "_note": "Queued by the result for the first beat at the house: tells the ride home when nothing at the pub did.",
+      "when": {
+        "notFlags": [
+          "ride_home"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{d}, {d.ride}, pulls into the driveway with the first carload and the cooler, turns the engine off and just sits for a second in the quiet. Fourteen hours of water. {b} pats the dashboard like a horse.",
+        "The car pulls in with {d}, {d.ride}, at the wheel and {b} asleep against the window with a string of gold beads in one fist. {d} turns off the engine and says 'home' like a prayer."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_home"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "d",
+          "trust": 4
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober all game day and drove everyone home",
+          "who": [
+            "d",
+            "b"
+          ],
+          "tags": [
+            "warm",
+            "gameday"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_rideshare_arrival",
+      "phase": [
+        "home"
+      ],
+      "weight": 12,
+      "tags": [
+        "funny",
+        "ride"
+      ],
+      "when": {
+        "flags": [
+          "no_driver"
+        ],
+        "notFlags": [
+          "ride_home"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The rideshares pull up one after another and unload people still in face paint. {a} tips the last driver in leftover burgers, which is not how tipping works, and then in actual money.",
+        "Rideshares drop the crew at the curb in shifts. {a} climbs out of the last one, waves the driver off, and lies down on the front lawn for a minute just to feel something that is not standing."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_home"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_ride_fallback",
+      "phase": [
+        "home"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The last net under the ride home, queued behind the two arrivals: when the driver left early or picked up a drink somewhere and lost the keys, and nothing else said how everyone got back.",
+      "when": {
+        "notFlags": [
+          "ride_home"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "However the day was supposed to end, it ends with rideshares: three of them, ordered from the curb outside the pub, unloading at the house one after another. {a} is in the last one, asleep, and has to be told twice that this is the stop."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_home"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_hose_down",
+      "phase": [
+        "home"
+      ],
+      "weight": 7,
+      "tags": [
+        "funny",
+        "host"
+      ],
+      "_note": "The payoff of tailgate_owner_rules, on the way in, before the garage circle starts. Queued by the result for the first drawn beat at home; it drops unless the owner made the rule this morning.",
+      "when": {
+        "flags": [
+          "house_rules"
+        ],
+        "notFlags": [
+          "circle",
+          "hosed"
+        ]
+      },
+      "roles": {
+        "o": {
+          "who": "owner",
+          "where": {
+            "present": true
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{o} is waiting in the driveway with the hose, exactly as promised this morning, and nobody gets in the house with paint on. {a} takes it full in the face and says thanks.",
+        "As promised: {o} stands at the garage with the hose on the jet setting and a face like customs. {a} tries to argue that the paint is mostly sweat now. {a} gets hosed."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "hosed"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "pair",
+          "a": "o",
+          "b": "a",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "house rule: face paint gets hosed off in the driveway. no exceptions. {a} found out",
+          "about": [
+            "a",
+            "o"
+          ],
+          "risk": "embarrassing"
+        }
+      ]
+    },
+    {
+      "id": "tailgate_sunburn_reveal",
+      "phase": ["home"],
+      "weight": 7,
+      "tags": ["funny", "heat"],
+      "roles": { "a": { "where": { "hasProp": "burn" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} comes out of the bathroom with the face paint scrubbed off and {a.burn}. {b} says 'I don't burn' in {a's} voice and the room loses it.",
+        "Under the kitchen lights it is official: {a} has {a.burn}. {b} goes to get the aloe from the hall closet without being asked, laughing the whole way."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "update: {a} burns. {a} burns a lot. aloe is in the hall closet, prayers are free" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1, "tension": 1 },
+        { "op": "memory", "text": "{a} skipped sunscreen at the tailgate and came home with {a.burn}", "who": ["a", "b"], "tags": ["funny", "embarrassing"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "tailgate_win_pool",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["hype", "pool"],
+      "when": { "flags": ["won"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "drunk": [40, 100] }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "A home win means the pool. {a} is already standing at the edge of the deck in full black and gold, counting down from five, loudly, for the neighbors.",
+        "{a} announces that a win is not official until somebody goes in the pool in their jersey, and takes off exactly one shoe in preparation."
+      ],
+      "choice": {
+        "prompt": "{a} gets to three and holds out a hand to you.",
+        "options": [
+          {
+            "id": "jump",
+            "label": "Jump in with {a}",
+            "tone": "hype",
+            "narration": "You jump in together on one. The water hits like a slap and turns faintly gold around both of you. Four more people follow before anyone can find a towel.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": 6, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 8, "mess": 3 },
+              { "op": "memory", "text": "you and {a} jumped in the pool in black and gold after the home win", "who": ["p", "a"], "tags": ["legend", "tailgate", "win"], "weight": 2 },
+              { "op": "moment", "caption": "a win isn't official until somebody's in the pool. it's official", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "push",
+            "label": "Push {a} in on two",
+            "tone": "chaotic",
+            "narration": "You push {a} in on two. {a} surfaces sputtering and furious and laughing, and pulls you in by the ankle on the way out.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2, "trust": 2 },
+              { "op": "world", "partyEnergy": 6, "mess": 2 },
+              { "op": "memory", "text": "you pushed {a} into the pool on two instead of one after the home win", "who": ["p", "a"], "tags": ["funny", "tailgate"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "phones",
+            "label": "Collect everyone's phones first",
+            "tone": "responsible",
+            "narration": "You collect every phone on the deck in a dry hat and stand guard. Three people go in. Zero phones die. You are a hero nobody will thank.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_loss_couch",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["warm", "result"],
+      "when": { "flags": ["lost"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "After a loss the living room TV stays on the highlights with the sound off. {a} watches the fourth-down catch eleven times. {b} finally takes the remote away like it is a sharp object.",
+        "Nobody puts the game back on. {a} and {b} sit on the couch eating cold tailgate chips out of the bag and agree, without saying it, that next week is a new week."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "char", "who": "a", "mood": "sad" }]
+    },
+    {
+      "id": "tailgate_circle_stoner",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "_note": "Queued by the result for the third beat at the house (the first is the ride, the second is drawn or the hose), ahead of its understudy tailgate_circle_chairs. It queues the question that closes the night.",
+      "when": {
+        "notFlags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "stoner"
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "The garage door goes halfway up, the box fan comes on, and {s} rolls one on the lid of the cooler that has been everywhere today. The circle forms around it without a word.",
+        "{s} has the garage set up before anyone else is out of the shower: camp chairs from the Mall still sandy, the box fan, and a joint resting on the cooler lid like a centerpiece.",
+        "{s} lights the first one in the garage and passes it left, and the day starts coming back in pieces: the walk, the heat, the noise, told in no particular order."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        },
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "a",
+          "trust": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_best_part",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_mvp",
+          "in": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_circle_chairs",
+      "phase": [
+        "home"
+      ],
+      "weight": 4,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "when": {
+        "notFlags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The camp chairs that spent all day on Memory Mall end the night in a circle in the garage, still sandy, still sticky. {a} lights one, and the day starts getting told back in order.",
+        "Garage, door half up, box fan on. {a} and {b} drag the folding table from the Mall into the middle of the circle and nobody bothers putting anything on it.",
+        "The garage circle after a game day is quieter than the day was. {a} passes a lighter to {b} without looking, the box fan ticks, and somebody's phone plays the highlights with the sound off."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_best_part",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "tailgate_circle_mvp",
+          "in": 2
+        }
+      ]
+    },
+    {
+      "id": "tailgate_circle_best_part",
+      "phase": [
+        "home"
+      ],
+      "weight": 7,
+      "cooldownDays": 13,
+      "tags": [
+        "warm",
+        "garage"
+      ],
+      "_note": "Queued by whichever beat opened the circle, two beats on: the question that closes the night. It rests a game, and tailgate_circle_mvp, queued right behind it, takes the slot.",
+      "when": {
+        "flags": [
+          "circle"
+        ],
+        "notFlags": [
+          "circle_question"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "In the garage circle {a} asks the question everybody has been circling: best part of the day. Not the game. The day.",
+        "The joint comes around to {a}, who holds it and asks the room for the best moment of today. Not the score, {a} says. The moment."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle_question"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} passes it your way and waits for your answer.",
+        "options": [
+          {
+            "id": "storm",
+            "label": "The storm on the Mall",
+            "tone": "honest",
+            "when": {
+              "flags": [
+                "storm"
+              ]
+            },
+            "narration": "You say the storm, and the circle agrees at once: eleven minutes of sideways rain, a tent with one leg in the air, and everyone under it at the same time.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "memory",
+                "text": "the afternoon storm on Memory Mall was the best part of game day",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "tailgate"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "bounce",
+            "label": "When the stands moved",
+            "tone": "hype",
+            "narration": "You say the bounce, the end of the third quarter, when the whole section jumped and the stands jumped with it. {a} closes both eyes and nods slowly. Correct answer.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "now",
+            "label": "Right now, this",
+            "tone": "kind",
+            "narration": "You say right now, this garage. {a} says that is the cheesiest possible answer, and then nobody says anything for a while, which means everyone agrees.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "memory",
+                "text": "you said the garage circle was the best part of game day and nobody argued",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "pretzel",
+            "label": "Honestly? The pretzel.",
+            "tone": "deflect",
+            "narration": "You say the eleven-dollar pretzel, with feeling. {a} laughs so hard the joint goes out.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "amused"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_circle_mvp",
+      "phase": [
+        "home"
+      ],
+      "weight": 5,
+      "cooldownDays": 13,
+      "tags": [
+        "warm",
+        "garage"
+      ],
+      "_note": "Queued after the circle opens, behind tailgate_circle_best_part: on a night that one is resting, this one plays. They share the flag circle_question, so the circle gets one closing question. It needs the driver, so on a day nobody drove the slot is drawn.",
+      "when": {
+        "flags": [
+          "circle"
+        ],
+        "notFlags": [
+          "circle_question"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "d": {
+          "where": {
+            "hasProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} holds up an empty can like a microphone and announces the game day awards. Worst decision has already been settled by a show of hands. Most valuable person, apparently, is up to you.",
+        "In the garage circle {a} calls for the awards: best snack, worst sunburn, most valuable person. The first two go by acclamation. The circle turns to you for the third."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle_question"
+        }
+      ],
+      "choice": {
+        "prompt": "The whole circle is waiting on your pick.",
+        "options": [
+          {
+            "id": "driver",
+            "label": "{d}. On water since half past nine.",
+            "tone": "loyal",
+            "narration": "You give it to {d}, who drove, who stayed dry for fourteen hours in the sun and never once complained out loud. The garage gives {d} a standing ovation from camp chairs.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "d",
+                "mood": "proud"
+              },
+              {
+                "op": "memory",
+                "text": "you gave {d} the game day MVP for staying sober all day to drive",
+                "who": [
+                  "p",
+                  "d"
+                ],
+                "tags": [
+                  "warm",
+                  "gameday"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "speech",
+            "label": "{a}, for the speech alone",
+            "tone": "kind",
+            "narration": "You give it to {a} for the ceremony itself. {a} accepts with a speech longer than the ceremony.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "self",
+            "label": "Yourself. Obviously.",
+            "tone": "chaotic",
+            "narration": "You nominate yourself, second yourself, and accept. The circle boos with real affection and somebody throws a koozie at you.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "proud"
+              }
+            ]
+          },
+          {
+            "id": "cooler",
+            "label": "The cooler",
+            "tone": "deflect",
+            "narration": "You give it to the cooler, which went everywhere today and never complained. It wins unanimously. {a} drapes a string of gold beads over it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailgate_film_breakdown",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["funny", "film"],
+      "roles": { "f": { "where": { "tag": "film_buff" } }, "b": {} },
+      "narration": [
+        "{f} has the last drive up on the projector in the movie room and is breaking it down frame by frame like a director's commentary, pausing on a linebacker's face to whisper 'look at the fear.'",
+        "Upstairs in the movie room, {f} plays the biggest play of the game in slow motion, then backwards, then in slow motion again, narrating the camera work to {b}, who came up for a blanket."
+      ],
+      "effects": [{ "op": "pair", "a": "f", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "tailgate_no_voice",
+      "phase": ["home"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "hasProp": "hoarse" } }, "b": {} },
+      "narration": [
+        "{a} has {a.hoarse} and is still trying to tell the story of the third-down stop, mostly with hands. {b} translates for the room.",
+        "{a}, who has {a.hoarse}, is communicating entirely by pointing and facial expressions. {b} is getting about half of it and making up the rest."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "mood": "amused" }]
+    },
+    {
+      "id": "tailgate_photo_dump",
+      "phase": ["home"],
+      "weight": 5,
+      "cooldownDays": 13,
+      "tags": ["warm", "feed"],
+      "roles": { "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.chatty", "order": "max" } } },
+      "narration": [
+        "{a} is on the couch going through two hundred photos from the day, choosing nine, and narrating every one of them to whoever walks by."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "posting the dump. 214 photos, 9 good ones, 1 of the scoreboard. which one is the cover",
+          "replies": [
+            { "id": "group", "label": "the group one in front of the tent", "tone": "kind", "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }], "then": [{ "thread": "event", "from": "a", "text": "classic. correct. everyone's eyes are open for once" }] },
+            { "id": "worst", "label": "the blurry one of me mid scream", "tone": "chaotic", "effects": [{ "op": "world", "partyEnergy": 2 }], "then": [{ "thread": "event", "from": "a", "text": "done. you look possessed. it's art" }] },
+            { "id": "none", "label": "none of them, i look like a tomato", "tone": "honest", "then": [{ "thread": "event", "from": "a", "text": "too late. it's up. you look like a tomato that won" }] }
+          ]
+        }
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "game day. 9 photos. 1 scoreboard. 0 regrets", "tags": ["gameday"] }],
+      "effects": [{ "op": "world", "campusRep": 1 }]
+    },
+    {
+      "id": "tailgate_cooler_dump",
+      "phase": ["home"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny"],
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} dumps the cooler on the lawn at last: two inches of lukewarm water, one lonely seltzer, a hot dog bun nobody can account for, and a gold bead.",
+        "The cooler finally gets emptied in the side yard. Out comes the meltwater, a single floating can, and a set of car keys that belong to nobody here."
+      ],
+      "effects": [{ "op": "world", "mess": -1 }]
+    }
+  ]
+}

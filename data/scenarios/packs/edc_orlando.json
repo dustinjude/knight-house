@@ -1,0 +1,3065 @@
+{
+  "_notes": [
+    "EDC Orlando at Tinker Field, three days, played as one long night out. Every new day is a real morning: the phase at moves the clock, so drunk goes back to 0 and energy to 80. The run starts and ends at the house: getting ready on day one, a sore-feet noon on day two, and the garage circle after the last set on day three.",
+    "Chains. The shots that open the weekend (edc_shots_lineup for whoever is tagged shot_maker, edc_shots_improvised for everyone else, both queued by the intro, one plays). The totem (edc_totem_vote or edc_totem_npc, both queued by the intro; the prop totem; through security or into the bin with the flags totem_ok and totem_lost; the reunion beacon, the last song and the corner of the garage). Outfits (the prop outfit, the lime-green set and the flag matching, the sink on day two). The meeting spot (flag meet_spot, and the person who actually goes). The phone (prop phone, flag phone_dead, the rideshare lot). The stage nobody planned to love (flag stage_love, paid off by an option in the last set). The lost one on day two (prop lost, flag lost_one, a queued search and a queued reunion, found_one, and a fallback at the rideshare lot). The afterparty (prop afterparty on whoever went, back at the gate on day three). The sober driver on day three (prop ride) or a rideshare, every day.",
+    "The sober driver is cast by the first beat of the weekend, before anyone has had a drink, and holds the prop ride for all three days: one car, five seats, and the engine keeps the keys sober. Everyone who does not fit in the car takes a rideshare, there and back, every day. Every role that is handed a drink or a hit, and every role that gets into a rideshare, says noProp ride.",
+    "No weekday names anywhere: the run can start on any of the three dates. No real artists, no real songs, no real stage names. Memories are tagged edc so the circle on the last night can recall them."
+  ],
+  "id": "edc_orlando",
+  "title": "EDC Orlando",
+  "kind": "festival",
+  "venue": "tinker_field",
+  "hosted": false,
+  "chatName": "edc 🎡",
+  "offer": {
+    "tags": ["edc"],
+    "weight": 10,
+    "blurbs": [
+      "Three days at Tinker Field. The wristbands came in the mail and nobody has taken one off since.",
+      "{venue} is three days long, the group chat has a hundred unread messages about the totem, and nobody has agreed on anything.",
+      "Outfits are planned, the totem is not, and the rideshare to Tinker Field is going to cost a fortune.",
+      "One ferris wheel, one meeting spot nobody will remember, three days of glitter. {venue} is on."
+    ]
+  },
+  "cast": { "base": "main_crew", "size": [10, 16], "crossGroup": 0.4, "pet": false },
+  "start": 840,
+  "energyStart": 50,
+  "phases": [
+    {
+      "id": "ready",
+      "label": "Getting ready",
+      "venue": "knight_house",
+      "beats": [6, 7],
+      "minutesPerBeat": 18,
+      "narration": [
+        "Two in the afternoon and every bathroom in the house is taken by someone doing glitter. The living room smells like hairspray and sunscreen.",
+        "Getting ready. The kitchen island has turned into a vanity: four mirrors, a tackle box of rhinestones, and a phone propped against the fruit bowl playing a set from last year."
+      ]
+    },
+    {
+      "id": "gates",
+      "label": "The gates",
+      "venue": "tinker_field",
+      "beats": [2, 3],
+      "minutesPerBeat": 15,
+      "at": { "minutes": 975 },
+      "narration": [
+        "The rideshares drop everyone a block short because the street is closed, and the line for the gates is already wrapped around the stadium lot.",
+        "The gates. A few thousand people in mesh and fur and glitter, in eighty-four degrees, shuffling toward a row of security tents."
+      ]
+    },
+    {
+      "id": "sunset",
+      "label": "Sunset",
+      "beats": [2, 3],
+      "minutesPerBeat": 20,
+      "at": { "minutes": 1030 },
+      "narration": [
+        "The sun goes down behind the main stage a little after half past five, and for ten minutes the whole field is orange and nobody is looking at a phone.",
+        "Sunset over Tinker Field. The ferris wheel lights come on one ring at a time, and the first real bass of the night rolls across the grass."
+      ]
+    },
+    {
+      "id": "night_one",
+      "label": "Night one",
+      "beats": [4, 6],
+      "minutesPerBeat": 40,
+      "at": { "minutes": 1110 },
+      "narration": [
+        "Full dark. The lasers are on, the grass is already trampled flat, and the line for the bathrooms has its own weather.",
+        "Night one. Every stage is going at once, and from the middle of the field they blend into one long sound, like a dryer full of shoes."
+      ]
+    },
+    {
+      "id": "lot",
+      "label": "The rideshare lot",
+      "beats": [2, 2],
+      "minutesPerBeat": 20,
+      "at": { "minutes": 1460 },
+      "narration": [
+        "Past midnight at the rideshare lot by the stadium: a few thousand people holding phones up like lighters, and a surge price that climbs every time somebody refreshes.",
+        "The walk out funnels everyone onto one street, the street funnels everyone into one lot, and the lot has no signal at all."
+      ]
+    },
+    {
+      "id": "sore_feet",
+      "label": "Sore feet",
+      "venue": "knight_house",
+      "beats": [4, 5],
+      "minutesPerBeat": 30,
+      "at": { "dayOffset": 1, "minutes": 690 },
+      "narration": [
+        "Noon on day two. There is a line for the ice packs, and four people are still asleep on the living room floor in yesterday's glitter.",
+        "Day two starts at the kitchen island with electrolyte packets, cold pizza and a lot of people walking very carefully."
+      ]
+    },
+    {
+      "id": "back_in",
+      "label": "Back in",
+      "venue": "tinker_field",
+      "beats": [3, 4],
+      "minutesPerBeat": 25,
+      "at": { "dayOffset": 1, "minutes": 990 },
+      "narration": [
+        "Back through the gates at half past four: wristbands tapped, bags checked, feet already filing complaints. It is somehow hotter than yesterday.",
+        "Day two at {venue}. The field has the look of a place that held forty thousand people last night and got hosed down this morning."
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "The peak",
+      "beats": [5, 7],
+      "minutesPerBeat": 30,
+      "at": { "dayOffset": 1, "minutes": 1170 },
+      "narration": [
+        "The second night is the big one, and the field knows it: shoulder to shoulder from the main stage all the way back to the food trucks.",
+        "The peak. The lasers find the smoke, the smoke finds everybody, and the bass comes up through the soles of everyone's shoes."
+      ]
+    },
+    {
+      "id": "afterhours",
+      "label": "After hours",
+      "beats": [3, 3],
+      "minutesPerBeat": 20,
+      "at": { "dayOffset": 1, "minutes": 1460 },
+      "narration": [
+        "The same lot, the same missing signal. Half the group is talking about an afterparty and the other half is talking about beds.",
+        "The field empties out and nobody's legs work. Somebody has an address for an afterparty. Somebody else has a key to a house with beds in it."
+      ]
+    },
+    {
+      "id": "fumes",
+      "label": "Running on fumes",
+      "venue": "tinker_field",
+      "beats": [4, 5],
+      "minutesPerBeat": 30,
+      "at": { "dayOffset": 2, "minutes": 1020 },
+      "narration": [
+        "Day three. Nobody's feet work, nobody's voice works, and the wristbands have started to smell like a decision.",
+        "Running on fumes. The group walks in slower than on either day before, and the first stop is the shade under the ferris wheel."
+      ]
+    },
+    {
+      "id": "last_set",
+      "label": "The last set",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "at": { "dayOffset": 2, "minutes": 1230 },
+      "narration": [
+        "The last night. Everything from here on is the last something: the last sunset set, the last drop, the last time anybody says one more song.",
+        "The crowd on the last night is thinner and softer, and holding on to each other a little more than before."
+      ]
+    },
+    {
+      "id": "walk_out",
+      "label": "The walk out",
+      "beats": [2, 3],
+      "minutesPerBeat": 20,
+      "at": { "dayOffset": 2, "minutes": 1410 },
+      "narration": [
+        "The lights come up and the walk out begins: thousands of people moving at the speed of the slowest pair of feet.",
+        "The walk out. The field is a carpet of cups and lost kandi, and the ferris wheel turns once more with nobody on it."
+      ]
+    },
+    {
+      "id": "garage",
+      "label": "Garage circle",
+      "venue": "knight_house",
+      "beats": [5, 6],
+      "minutesPerBeat": 20,
+      "at": { "dayOffset": 2, "minutes": 1530 },
+      "narration": [
+        "Back at the house at half past one. The garage door goes up, the camp chairs come out, and every surface anybody touches turns to glitter.",
+        "The weekend ends where everything ends: the garage, the camp chairs, a box fan, and enough glitter on the floor to be seen from space."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "edc_intro",
+    "_note": "The intro queues the sober driver first, while nobody has had a drink, then the shots (one of the two plays) and the totem (the vote with the player, or the one where somebody decides alone).",
+    "narration": [
+      "Three days of EDC start at {venue} with every mirror taken, rideshares booked for four, and a group chat that has not stopped buzzing since breakfast.",
+      "The living room at {venue} has become a dressing room: mirrors propped on the couch, rhinestones on the coffee table, and a speaker playing last year's closing set at a volume the neighbors can rate."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "edc_sober_driver_called", "in": 1 },
+      { "op": "queue", "beat": "edc_shots_lineup", "in": 1 },
+      { "op": "queue", "beat": "edc_shots_improvised", "in": 1 },
+      { "op": "queue", "beat": "edc_totem_vote", "in": 2 },
+      { "op": "queue", "beat": "edc_totem_npc", "in": 2 },
+      { "op": "world", "mess": 4, "partyEnergy": 4 }
+    ]
+  },
+  "outro": {
+    "id": "edc_outro",
+    "_note": "Describes the house, so it is not played when the player left on a road trip.",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The garage door comes down a little after three. Three days of wristbands are still on three days of wrists, and the glitter on the garage floor is going to be found there until the house is sold.",
+      "By four in the morning every couch, floor and air mattress in the house is spoken for. Nobody has cut a wristband off. Somebody in the dark is still humming the last song of the last set, badly."
+    ],
+    "effects": [
+      { "op": "world", "mess": 6 }
+    ]
+  },
+  "beats": [
+    {
+      "id": "edc_shots_lineup",
+      "phase": ["ready"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro for whoever is tagged shot_maker. The fallback is edc_shots_improvised.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": {
+        "s": { "where": { "tag": "shot_maker" } },
+        "p": { "who": "player" }
+      },
+      "narration": [
+        "{s} lines up shots on the kitchen island between the glitter and the sunscreen, one for everyone who is not driving, and does not explain what is in them. It is not even three o'clock. The weekend has started.",
+        "Nobody has finished getting ready when {s} sets out a row of shot glasses on the kitchen island and pours them level by eye. That is the call. The glitter can wait."
+      ],
+      "chat": [
+        { "thread": "event", "from": "s", "text": "shots. island. three days starts now" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "char", "who": "s", "mood": "proud" }
+      ],
+      "choice": {
+        "prompt": "One of them is sitting in front of you with a sticky note on it that says DAY ONE.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the shot",
+            "tone": "hype",
+            "narration": "You take it. It tastes like lime and a long weekend. {s} nods once, which from {s} is a speech.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 12, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "s", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "second",
+            "label": "Take it and point at the bottle",
+            "tone": "chaotic",
+            "narration": "You put the glass down and point at the bottle. {s} pours a second one without comment. The rideshare is still an hour out, and nobody mentions it.",
+            "chat": [
+              { "thread": "event", "from": "s", "text": "{p} asked for a second one before 3pm. pacing is a myth" }
+            ],
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 22, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "A whole bottle of water first, then the shot",
+            "tone": "responsible",
+            "narration": "You drink a whole bottle of water at the island while everyone waits, then take the shot. {s} respects the order of operations.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10, "energy": 6 },
+              { "op": "pair", "a": "p", "b": "s", "trust": 2 }
+            ]
+          },
+          {
+            "id": "pass",
+            "label": "Slide it along: three days is a long time",
+            "tone": "responsible",
+            "narration": "You slide it down the island. It does not get far before somebody claims it.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": 5 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_shots_improvised",
+      "phase": ["ready"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "_note": "The fallback for edc_shots_lineup, also queued by the intro and dropped once shots_up is set. It plays when the shot maker stayed home and also when the shot maker is the player, so it never says nobody here can pour.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Nobody has poured anything yet, so {a} puts frozen mango, the last third of a handle and two electrolyte packets in the blender and calls it a pregame. {b} calls it hydration. It is not hydration.",
+        "{a} decides the weekend needs a house drink and builds one in the blender: ice, a bag of frozen mango, whatever is left in the handle and two electrolyte packets 'for balance.' {b} drinks the first cup and asks no questions."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{a} put electrolytes in the blender with the liquor so it counts as medicine. drinking it anyway" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "world", "partyEnergy": 6, "mess": 3 },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "memory", "text": "{a} made the EDC pregame in a blender with electrolyte packets in it", "who": ["a", "b"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_totem_vote",
+      "phase": ["ready"],
+      "weight": 3,
+      "tags": ["totem"],
+      "_note": "Queued by the intro together with edc_totem_npc. The chance lets the other one play some of the time. Every option hands the prop totem to the role t; the label never names it.",
+      "when": { "notFlags": ["totem_set"], "chance": 0.7 },
+      "roles": {
+        "p": { "who": "player" },
+        "t": { "where": { "noProp": "totem", "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } }
+      },
+      "narration": [
+        "{t} is in the garage with a ten-foot painter's pole, a roll of duct tape and no plan for the top of it. The rideshare is an hour out, and the group chat has proposed forty totems and agreed on none.",
+        "The totem is still undecided and the rideshare is an hour out. {t} has the pole, the zip ties and the deadline, and pulls you into the garage to end it."
+      ],
+      "chat": [
+        { "thread": "event", "from": "t", "text": "totem decision happening in the garage right now. this is a democracy (it is not)" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "totem_set" }
+      ],
+      "choice": {
+        "prompt": "{t} holds out the pole. Whatever goes on top is what everybody follows for three days.",
+        "options": [
+          {
+            "id": "dog",
+            "label": "The dog's face, giant, on cardboard",
+            "tone": "hype",
+            "narration": "You find the best photo of {pet} on anyone's phone and get it printed at poster size by a pharmacy that does not ask why. {pet} watches it get taped to the pole and leaves the room.",
+            "effects": [
+              { "op": "prop", "who": "t", "key": "totem", "value": "the giant cardboard dog face on a painter's pole" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 4 }
+            ]
+          },
+          {
+            "id": "noodle",
+            "label": "A pool noodle and a rubber chicken",
+            "tone": "chaotic",
+            "narration": "You zip-tie a rubber chicken to a pool noodle and the pool noodle to the pole. {t} steps back, looks at it for a long time, and says it is perfect.",
+            "effects": [
+              { "op": "prop", "who": "t", "key": "totem", "value": "a pool noodle with a rubber chicken zip-tied to the top" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 3 }
+            ]
+          },
+          {
+            "id": "sign",
+            "label": "A sign. Make it rude",
+            "tone": "petty",
+            "narration": "You write WHO FARTED on a sheet of foam board in gold glitter glue, in letters you can read from the back of a field. {t} laughs until it turns into a cough.",
+            "effects": [
+              { "op": "prop", "who": "t", "key": "totem", "value": "a foam board on a pole that says WHO FARTED in gold glitter" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "gator",
+            "label": "The inflatable alligator from the pool",
+            "tone": "chill",
+            "narration": "You fish the inflatable alligator out of the pool, dry it with a beach towel and duct-tape it to the top of the pole. It looks surprised. Everyone agrees that is the energy.",
+            "effects": [
+              { "op": "prop", "who": "t", "key": "totem", "value": "the inflatable alligator from the pool, duct-taped to a pole" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_totem_npc",
+      "phase": ["ready"],
+      "weight": 2,
+      "tags": ["totem", "funny"],
+      "_note": "The other half of the totem pair queued by the intro. Its own prop effect runs before its text, so it can name the totem it hands out.",
+      "when": { "notFlags": ["totem_set"] },
+      "roles": {
+        "t": { "where": { "noProp": "totem" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "t", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{t} comes out of the garage with the totem already built, {t.totem}, and announces that the vote is closed. {b} asks when there was a vote. There was not a vote."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "apparently we have a totem now. nobody voted. i love it" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "t", "key": "totem", "oneOf": [
+          "the giant cardboard dog face on a painter's pole",
+          "a pool noodle with a rubber chicken zip-tied to the top",
+          "a foam board on a pole that says WHO FARTED in gold glitter",
+          "the inflatable alligator from the pool, duct-taped to a pole"
+        ] },
+        { "op": "flag", "set": "totem_set" },
+        { "op": "char", "who": "t", "mood": "proud" }
+      ]
+    },
+    {
+      "id": "edc_outfit_reveal",
+      "phase": ["ready"],
+      "weight": 4,
+      "max": 2,
+      "tags": ["outfit"],
+      "roles": {
+        "a": { "where": { "noProp": "outfit" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} comes down the stairs in {a.outfit} and does one slow turn on the landing. {b} applauds with a hairbrush.",
+        "{a} walks out of the bathroom in {a.outfit} and stands in the hallway waiting for a reaction. {b} gives one, loudly, and the whole downstairs comes to see why."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{a} is wearing {a.outfit} and i need everyone to see this before it gets sweaty" }
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "fit check before edc 🎡", "with": ["b"] }
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "outfit", "oneOf": [
+          "a mesh top and a bucket hat covered in pins",
+          "a holographic jacket",
+          "a light-up vest that runs on four double-A batteries",
+          "neon cargo pants and a fanny pack full of glitter",
+          "a fishnet bodysuit under a vintage basketball jersey",
+          "a fuzzy alien-print set",
+          "a sequin bucket hat with shorts to match",
+          "a shirt cut into a vest and kandi up to both elbows"
+        ] },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "edc_matching_set",
+      "phase": ["ready"],
+      "weight": 3,
+      "tags": ["outfit", "funny"],
+      "roles": {
+        "a": { "where": { "noProp": "outfit", "notTag": "quiet" } },
+        "b": { "where": { "noProp": "outfit" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} walk out of two different rooms at the same moment in the same lime-green set. Neither of them knew. Both of them are furious. Neither of them is changing.",
+        "{a} and {b} meet in the upstairs hallway in the exact same lime-green set and stare at each other like a mirror that talks back. The rest of the house decides it was planned and will not hear otherwise."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "who told {b} what i was wearing. somebody in this chat is a snitch" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "outfit", "value": "the lime-green set" },
+        { "op": "prop", "who": "b", "key": "outfit", "value": "the lime-green set" },
+        { "op": "flag", "set": "matching" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "memory", "text": "{a} and {b} showed up to EDC in the same lime-green set by accident", "who": ["a", "b"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_outfit_player",
+      "phase": ["ready"],
+      "weight": 4,
+      "tags": ["outfit"],
+      "_note": "The player's outfit is a prop set only by these options. It can be named in chat later, never in narration.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "{a} is holding a lime-green set in one hand and a mesh top in the other, waiting for you to pick. The rideshare is thirty minutes out and getting closer."
+      ],
+      "choice": {
+        "prompt": "{a} needs an answer on the outfit.",
+        "options": [
+          {
+            "id": "match",
+            "label": "The lime-green set",
+            "tone": "loyal",
+            "narration": "You take the lime-green. {a} screams loud enough to bring someone up the stairs to check.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "outfit", "value": "the lime-green set" },
+              { "op": "flag", "set": "matching" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          },
+          {
+            "id": "mesh",
+            "label": "The mesh top, and a lot of glitter",
+            "tone": "hype",
+            "narration": "You take the mesh and let {a} do the glitter. It goes everywhere. It is on the ceiling fan, somehow.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "outfit", "value": "a mesh top and a lot of glitter" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "mess": 2 }
+            ]
+          },
+          {
+            "id": "comfy",
+            "label": "An old festival tee and the comfortable shoes",
+            "tone": "chill",
+            "narration": "You put on an old festival tee and the shoes with the most cushion. {a} calls it a statement. It is a statement about shoes.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "outfit", "value": "an old festival tee and the comfortable shoes" },
+              { "op": "char", "who": "p", "energy": 8 }
+            ]
+          },
+          {
+            "id": "dress",
+            "label": "Let {a} dress you",
+            "tone": "chaotic",
+            "narration": "You hold your arms out and close your eyes. Five minutes later you are wearing things you have never seen before, plus a cape, and {a} is taking photos as evidence.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "outfit", "value": "whatever got handed over, plus a cape" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "moment", "caption": "{p} in a cape, dressed by {a}", "about": ["p", "a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_ticket_money",
+      "phase": ["ready"],
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["chat", "money"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.loyalty", "order": "max" } }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "friendly reminder that i fronted the tickets and some of you still owe me. i can see who has read this",
+          "replies": [
+            {
+              "id": "pay",
+              "label": "sending it right now",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "event", "from": "a", "text": "a person of honor. the rest of you, i know where you sleep" }]
+            },
+            {
+              "id": "kandi",
+              "label": "can i pay you in kandi",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "event", "from": "a", "text": "the exchange rate on kandi is terrible and you know it" }]
+            },
+            {
+              "id": "paid",
+              "label": "i already paid you. check again",
+              "tone": "honest",
+              "then": [{ "thread": "event", "from": "a", "text": "you did. my bad. everyone else is still on the list" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edc_glitter_rule",
+      "phase": ["ready"],
+      "weight": 5,
+      "tags": ["house"],
+      "_note": "Skipped when the player owns the house. The rule is retired in edc_glitter_everywhere on the last night. edc_glitter_rule_house is the fallback when the owner is not here.",
+      "when": { "notFlags": ["glitter_rule"] },
+      "roles": {
+        "o": { "who": "owner", "where": { "present": true } },
+        "a": { "rel": [{ "with": "o", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{o} stands in the kitchen doorway and lays down the law: glitter goes on in the garage, and only in the garage. {a} is standing right behind {o} with glitter on both eyebrows and one forearm, holding very still."
+      ],
+      "chat": [
+        { "thread": "event", "from": "o", "text": "glitter stays in the garage. i am still finding last year's in the pool filter" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "glitter_rule" },
+        { "op": "pair", "a": "o", "b": "a", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_glitter_rule_house",
+      "phase": ["ready"],
+      "weight": 3,
+      "tags": ["house"],
+      "_note": "Fallback for edc_glitter_rule: anyone who lives here can lay the rule down.",
+      "when": { "notFlags": ["glitter_rule"] },
+      "roles": {
+        "o": { "where": { "resident": true, "notTag": "quiet" } },
+        "a": { "rel": [{ "with": "o", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{o} lives here and would like that remembered, so {o} tapes a sign to the kitchen door in marker: GLITTER IN THE GARAGE ONLY. {a} reads it with glitter already on both cheekbones and walks very carefully back out to the garage."
+      ],
+      "chat": [
+        { "thread": "event", "from": "o", "text": "house rule. glitter goes on in the garage. i will not be vacuuming the couch again" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "glitter_rule" },
+        { "op": "pair", "a": "o", "b": "a", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_wristband_panic",
+      "phase": ["ready"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} cannot find the wristband. Every drawer in the kitchen comes open, the couch cushions come off, and {b} empties the junk bowl onto the island. It is on {a's} wrist. It went on last night so it would not get lost.",
+        "{a} is turning the house upside down for the wristband with four people helping. {b} finds it first, on {a's} wrist, where it was put last night for safekeeping."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "update: {a} spent fifteen minutes looking for the wristband that was on {a's} wrist. we are in great hands" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "memory", "text": "{a} searched the whole house for an EDC wristband that was already on", "who": ["a"], "tags": ["edc", "embarrassing"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_hydration_pack",
+      "phase": ["ready"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} fills a hydration pack to the brim at the kitchen sink. {b} explains, for the third time today, that it has to be empty at the gate. {a} looks at the pack, looks at {b}, and drinks the whole thing standing at the sink."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_garage_preroll",
+      "phase": ["ready"],
+      "weight": 4,
+      "tags": ["weed", "garage"],
+      "_note": "A bonus for whoever is tagged stoner. edc_garage_preroll_plain is the same moment for anyone.",
+      "roles": {
+        "s": { "where": { "tag": "stoner", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "s", "namesakeOf": false }] },
+        "c": { "where": { "noProp": "ride" }, "rel": [{ "with": "s", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{s} is in the garage rolling for the road, because none of it is getting through security and everybody knows it. {b} and {c} supervise from the camp chairs and contribute nothing but opinions."
+      ],
+      "chat": [
+        { "thread": "event", "from": "s", "text": "garage. five minutes. none of this is getting through security so it is getting through us" }
+      ],
+      "effects": [
+        { "op": "char", "who": "s", "drunk": 6, "mood": "chill" },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "char", "who": "c", "drunk": 6 },
+        { "op": "pair", "a": "s", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_garage_preroll_plain",
+      "phase": ["ready"],
+      "weight": 2,
+      "tags": ["weed", "garage"],
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "chill": [50, 100] } } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} lights one in the garage with the door half up, for the road, since nothing is getting past the bag check. {b} takes a hit and starts repacking the clear bag in an order that makes sense to nobody."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 5, "mood": "chill" },
+        { "op": "char", "who": "b", "drunk": 5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_rideshare_xl",
+      "phase": ["ready"],
+      "weight": 5,
+      "tags": ["ride"],
+      "_note": "Everyone who does not fit in the sober driver's car takes a rideshare.",
+      "when": { "clock": [925, 975] },
+      "roles": {
+        "a": { "where": { "notTag": "quiet", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "One car has five seats and everybody else needs a ride, so {a} books two XLs to Tinker Field and reads the price out loud. Parking down there is a myth anyway. {b} is still looking for the other shoe."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "two xls, six minutes out. the price is in the chat. pay me or walk to tinker field" }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "edc_totem_through",
+      "phase": ["gates"],
+      "weight": 8,
+      "tags": ["totem"],
+      "when": { "flags": ["totem_set"], "notFlags": ["totem_ok", "totem_lost"] },
+      "roles": {
+        "t": { "where": { "hasProp": "totem" } }
+      },
+      "narration": [
+        "A guard at the security tent holds {t.totem} up against the height sign, squints, decides it is close enough, and waves {t} through. {t} carries it the last ten feet like the flag at an opening ceremony."
+      ],
+      "chat": [
+        { "thread": "event", "from": "t", "text": "the totem is in. repeat the totem is in. look up and you will find us" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "totem_ok" },
+        { "op": "char", "who": "t", "mood": "proud" },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "edc_totem_confiscated",
+      "phase": ["gates"],
+      "weight": 2,
+      "_note": "The only way the totem is lost. Every later totem beat asks notFlags totem_lost rather than totem_ok, so the totem is in unless security took it.",
+      "tags": ["totem", "funny"],
+      "when": { "flags": ["totem_set"], "notFlags": ["totem_ok", "totem_lost"] },
+      "roles": {
+        "t": { "where": { "hasProp": "totem" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "t", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{t} reaches the front of security with {t.totem}, and the guard just points at the bin. {t} says goodbye to it out loud. {b} takes a photo for the memorial."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "rip to the totem. lived for one rideshare and a security line. never forget" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "totem_lost" },
+        { "op": "char", "who": "t", "mood": "sad" },
+        { "op": "memory", "text": "{t} had to throw the totem in the bin at the EDC security tent", "who": ["t", "b"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_meet_spot",
+      "phase": ["gates"],
+      "weight": 6,
+      "tags": ["plan", "chat"],
+      "when": { "notFlags": ["meet_spot"] },
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.loyalty", "order": "max" } }
+      },
+      "narration": [
+        "{a} stops the whole group under the entrance arch and makes everyone repeat the plan: anyone who gets lost goes to the ferris wheel, on the hour. About half of them say it back. {a} counts that as a yes."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "for the record. phone dies, signal dies, you lose us: ferris wheel, on the hour, every hour. say it back",
+          "replies": [
+            {
+              "id": "say",
+              "label": "ferris wheel on the hour",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "thank you. one of you listens" }]
+            },
+            {
+              "id": "never",
+              "label": "nobody is getting lost",
+              "tone": "deflect",
+              "then": [{ "thread": "event", "from": "a", "text": "that is exactly what someone who is about to get lost would say" }]
+            },
+            {
+              "id": "which",
+              "label": "which side of the ferris wheel",
+              "tone": "chaotic",
+              "then": [{ "thread": "event", "from": "a", "text": "the side with me standing at it alone every hour" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "flag", "set": "meet_spot" }
+      ]
+    },
+    {
+      "id": "edc_wristband_tap",
+      "phase": ["gates"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a's} wristband will not scan. The gate beeps red three times while a few hundred people sigh at once. On the fourth try it goes green, and {a} walks through with both arms up like the end of a marathon."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{a} almost got turned away at the gate over a wristband. i aged ten years" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "edc_bag_check",
+      "phase": ["gates"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Bag check goes through {a's} clear bag one item at a time: sunscreen, earplugs, a sealed pack of gum, and a bag of gummy bears that the guard opens and inspects one bear at a time with a flashlight. {b} films the whole thing."
+      ],
+      "feed": [
+        { "from": "b", "kind": "story", "caption": "security checking {a's} gummy bears one at a time 🔦", "with": ["a"] }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_first_look",
+      "phase": ["gates", "sunset"],
+      "weight": 3,
+      "tags": ["wholesome"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Through the gates the field opens up all at once: the stages, the lights, the ferris wheel already turning. {a} grabs {b's} arm and points at it like nobody else can see it.",
+        "{a} stops dead just inside the gates to take it all in and gets walked into by four people in a row. {b} steers {a} out of the flow by one elbow and waits."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "hyped" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "edc_earplugs",
+      "phase": ["gates", "sunset"],
+      "weight": 2,
+      "tags": ["care"],
+      "roles": {
+        "a": { "where": { "trait": { "loyalty": [50, 100] } } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} hands out foam earplugs from a sandwich bag at the gate, one pair per person, like communion. {b} puts them in a pocket and forgets they exist until the bass stage."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_sunset_hippie",
+      "phase": ["sunset"],
+      "weight": 4,
+      "tags": ["wholesome"],
+      "_note": "A bonus for whoever is tagged hippie. edc_sunset_sit is the same sunset for anyone.",
+      "roles": {
+        "h": { "where": { "tag": "hippie" } },
+        "b": { "rel": [{ "with": "h", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{h} sits down cross-legged in the grass facing the sunset, in the middle of a few thousand people, and pulls {b} down too. For ten minutes the two of them are the calmest thing at {venue}."
+      ],
+      "effects": [
+        { "op": "char", "who": "h", "mood": "chill" },
+        { "op": "char", "who": "b", "mood": "chill" },
+        { "op": "pair", "a": "h", "b": "b", "trust": 4 },
+        { "op": "memory", "text": "{h} and {b} sat in the grass and watched the sun go down at EDC", "who": ["h", "b"], "tags": ["edc", "wholesome"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_sunset_sit",
+      "phase": ["sunset"],
+      "weight": 2,
+      "tags": ["wholesome"],
+      "roles": {
+        "a": { "where": { "trait": { "chill": [55, 100] } } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} finds a patch of grass nobody is standing on and lies flat on it to watch the sky go orange behind the main stage. {b} lies down too. Somebody steps carefully over both of them."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "chill" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "edc_couple_sunset",
+      "phase": ["sunset", "back_in", "fumes"],
+      "weight": 5,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple only appears in warm beats about the two of them.",
+      "roles": {
+        "a": { "where": { "protected": true } },
+        "b": { "where": { "protected": true }, "rel": [{ "with": "a", "status": ["dating"], "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} drift off to the edge of the field for the sunset, just the two of them, and come back fifteen minutes later with one photo they will post and one they will not."
+      ],
+      "feed": [
+        { "from": "a", "kind": "post", "caption": "sunset at edc with my favorite person", "with": ["b"] }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "char", "who": "a", "mood": "happy" },
+        { "op": "char", "who": "b", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "edc_group_photo",
+      "phase": ["sunset"],
+      "weight": 4,
+      "tags": ["photo"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} wants a group photo with the sunset behind everyone, which means walking backward into a crowd with a phone held over everybody's heads, yelling directions nobody can hear."
+      ],
+      "choice": {
+        "prompt": "{a} needs someone to take it.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it yourself",
+            "tone": "kind",
+            "narration": "You take it. You are not in it. It is the best photo of the weekend, and the only proof you were there is the angle.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "moment", "caption": "the whole crew at sunset, EDC day one", "about": ["a"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "stranger",
+            "label": "Hand the phone to a stranger",
+            "tone": "chill",
+            "narration": "You hand the phone to a stranger in a fuzzy hat, who takes eleven photos, one of them perfect, and gives you a bracelet for your trouble.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "kandi", "value": "a bracelet from the stranger who took the photo" },
+              { "op": "moment", "caption": "everybody in one photo at sunset, a stranger's thumb in the corner", "about": ["p", "a"], "risk": "wholesome" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "pose",
+            "label": "Make everyone do a dumb pose",
+            "tone": "chaotic",
+            "narration": "You call a pose, nobody hears which one, and everybody does a different one. It is somehow better.",
+            "effects": [
+              { "op": "moment", "caption": "everybody doing a different pose in front of the sunset", "about": ["p", "a"], "risk": "hype" },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_heat_november",
+      "phase": ["sunset", "back_in", "fumes"],
+      "weight": 2,
+      "max": 2,
+      "tags": ["heat"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "It is November and still eighty-six degrees. {a's} face glitter has slid down to the collarbones, and {b} pours half a bottle of water down the back of {a's} neck without asking. It is the kindest thing anyone does all day.",
+        "The heat has not heard that it is November. {a} stands directly in the spray of a misting fan with both eyes closed, and {b} has to physically move {a} so anybody else gets a turn."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_wheel_sunset",
+      "phase": ["sunset", "night_one"],
+      "weight": 3,
+      "tags": ["ferris_wheel"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "{a} is already in the ferris wheel line, twenty minutes from the front, holding a place and waving you in."
+      ],
+      "choice": {
+        "prompt": "Twenty minutes in line for the wheel, or the main stage right now.",
+        "options": [
+          {
+            "id": "ride",
+            "label": "Get in line with {a}",
+            "tone": "chill",
+            "narration": "You get in line. At the top the whole field is spread out underneath you in lights, and {a} stops talking for the first time all day.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you and {a} rode the ferris wheel at EDC and could see the whole field from the top", "who": ["p", "a"], "tags": ["edc", "wholesome"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "stage",
+            "label": "Pull {a} out of line and go to the main stage",
+            "tone": "hype",
+            "narration": "You pull {a} out of the line and toward the main stage. {a} complains the whole way there and then does not stop dancing for an hour.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "char", "who": "p", "energy": -6 },
+              { "op": "world", "partyEnergy": 5 }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Ride it and film the entire thing",
+            "tone": "chaotic",
+            "narration": "You ride it with your phone out the whole time, narrating like a nature documentary. {a} is in every shot, laughing, telling you to stop.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "moment", "caption": "{a} on the ferris wheel, narrated like a nature documentary", "about": ["a"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_first_bracelet",
+      "phase": ["sunset", "night_one"],
+      "weight": 3,
+      "tags": ["kandi"],
+      "_note": "A bonus for whoever is tagged free_spirit. The strangers trading bracelets also turn up in edc_kandi_trade_player and edc_bracelet_adopted for anyone.",
+      "roles": {
+        "f": { "where": { "tag": "free_spirit", "noProp": "kandi" } },
+        "b": { "rel": [{ "with": "f", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{f} disappears into a crowd of strangers for five minutes and comes back with {f.kandi} and the handshake to prove it: peace, love, unity, respect, and a bracelet changes wrists. {b} wants one now."
+      ],
+      "effects": [
+        { "op": "prop", "who": "f", "key": "kandi", "value": "a stranger's kandi bracelet" },
+        { "op": "flag", "set": "kandi_on" },
+        { "op": "pair", "a": "f", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_rail",
+      "phase": ["night_one", "peak"],
+      "weight": 3,
+      "tags": ["rail"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "trait": { "reckless": [45, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "{a} has found a gap at the rail at the main stage, two bodies wide, and is holding it with both elbows against a crowd that wants it badly."
+      ],
+      "choice": {
+        "prompt": "{a} is waving you in. Whoever leaves the rail does not get back.",
+        "options": [
+          {
+            "id": "hold",
+            "label": "Squeeze in and hold the rail",
+            "tone": "hype",
+            "narration": "You squeeze in. For two hours your ribs are against a steel barrier, your face is twenty feet from a speaker stack, and you and {a} do not move for anything.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -15, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "memory", "text": "you and {a} held the rail at the main stage for two hours at EDC", "who": ["p", "a"], "tags": ["edc", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Get water for both of you first",
+            "tone": "responsible",
+            "narration": "You go for water, and by the time you are back the gap has closed around {a} like it was never there. You pass a bottle forward over twelve strangers. It arrives.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "char", "who": "p", "energy": 4 }
+            ]
+          },
+          {
+            "id": "back",
+            "label": "Stay back with the group",
+            "tone": "chill",
+            "narration": "You stay back where there is room to breathe. {a} turns into a pair of arms waving at the rail and stays that way for the rest of the set.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": -1 },
+              { "op": "char", "who": "p", "energy": 6 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_water_line",
+      "phase": ["night_one", "back_in", "peak", "fumes"],
+      "weight": 2,
+      "max": 2,
+      "tags": ["water"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The water station line is forty people long and moves like the DMV. {a} and {b} spend twenty minutes in it to fill two bottles and come out the far side close personal friends with a stranger who sells insurance.",
+        "{a} and {b} stand in the water station line long enough to hear a whole set from it. The water is warm. They drink all of it right there and get back in line."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "char", "who": "a", "energy": 6 },
+        { "op": "char", "who": "b", "energy": 6 }
+      ]
+    },
+    {
+      "id": "edc_side_stage_music",
+      "phase": ["night_one"],
+      "weight": 4,
+      "tags": ["music", "stage_love"],
+      "_note": "The stage nobody planned to love, found by whoever is tagged music_head. edc_side_stage_stumble finds it for anyone. Either one sets stage_love, which opens an option in the last set.",
+      "when": { "notFlags": ["stage_love"] },
+      "roles": {
+        "m": { "where": { "tag": "music_head" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "m", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "m", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{m} hears something coming out of the small tent behind the food trucks and walks away from the main stage mid-song without a word. {b} and {c} follow out of loyalty. Nobody had this stage on the schedule. Nobody comes back for two hours."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "we lost {m} to the small tent. update, we live in the small tent now. come to the small tent" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "stage_love" },
+        { "op": "pair", "a": "m", "b": "b", "trust": 4 },
+        { "op": "pair", "a": "m", "b": "c", "trust": 4 },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "memory", "text": "{m} dragged {b} and {c} to a stage nobody had on the schedule and it was the best set of the night", "who": ["m", "b", "c"], "tags": ["edc", "music"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "edc_side_stage_stumble",
+      "phase": ["sunset", "night_one"],
+      "weight": 2,
+      "tags": ["music", "stage_love"],
+      "when": { "notFlags": ["stage_love"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} cut through the small tent on the way to the bathrooms and never make it to the bathrooms. There are maybe sixty people in there, a DJ nobody has heard of and a fog machine working overtime, and every one of them is losing it."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "forget the main stage. small tent behind the food trucks. trust me for once in your life" }
+      ],
+      "effects": [
+        { "op": "flag", "set": "stage_love" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "memory", "text": "{a} and {b} found a stage nobody had heard of at EDC and did not leave it for two hours", "who": ["a", "b"], "tags": ["edc", "music"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_bass_stage",
+      "phase": ["night_one", "peak"],
+      "weight": 3,
+      "tags": ["music"],
+      "_note": "A bonus for whoever is tagged hip_hop.",
+      "roles": {
+        "h": { "where": { "tag": "hip_hop" } },
+        "b": { "rel": [{ "with": "h", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{h} pulls {b} into the bass stage, where the sub-bass is moving everybody's pant legs, and stands dead center nodding slowly, like someone reviewing a contract and planning to sign it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "h", "b": "b", "trust": 3 },
+        { "op": "char", "who": "b", "mood": "hyped" },
+        { "op": "world", "partyEnergy": 6 }
+      ]
+    },
+    {
+      "id": "edc_raver_kandi",
+      "phase": ["night_one", "back_in"],
+      "weight": 3,
+      "tags": ["kandi"],
+      "_note": "A bonus for whoever is tagged raver.",
+      "roles": {
+        "r": { "where": { "tag": "raver" } },
+        "b": { "rel": [{ "with": "r", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{r} came in wearing kandi up to both elbows and is trading it off one bracelet at a time to anyone who knows the handshake. Within the hour {b} has three, {r} has twenty new friends, and the elbows are showing."
+      ],
+      "effects": [
+        { "op": "flag", "set": "kandi_on" },
+        { "op": "pair", "a": "r", "b": "b", "trust": 3 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "edc_phone_low",
+      "phase": ["night_one"],
+      "weight": 3,
+      "tags": ["phone"],
+      "when": { "notFlags": ["phone_dead"] },
+      "roles": {
+        "a": { "where": { "notTag": "quiet", "noProp": "phone" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a's} phone is at four percent and still filming every drop, held up high over the crowd. Nobody is surprised when the screen goes black in the middle of the best one."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{a's} phone is dead. if you see {a}, grab {a} and do not let go" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "phone", "value": "dead" },
+        { "op": "flag", "set": "phone_dead" },
+        { "op": "memory", "text": "{a} filmed EDC until the phone died in the middle of the best drop", "who": ["a"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_where_are_you",
+      "phase": ["night_one", "peak"],
+      "weight": 3,
+      "tags": ["phone", "chat"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "The signal on the field is one bar on a good minute. {a's} text was sent forty minutes ago and lands now, followed by four more, all of them the same question."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "where are you. where are you. i am by the thing",
+          "replies": [
+            {
+              "id": "which",
+              "label": "which thing",
+              "tone": "honest",
+              "then": [{ "thread": "event", "from": "a", "text": "the thing with the lights" }]
+            },
+            {
+              "id": "wheel",
+              "label": "ferris wheel. on the hour",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "it is eleven minutes past. i will wait forty-nine minutes" }]
+            },
+            {
+              "id": "other",
+              "label": "we're by the other thing",
+              "tone": "chaotic",
+              "then": [{ "thread": "event", "from": "a", "text": "perfect. great. very helpful. going to the thing" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edc_meet_spot_alone",
+      "phase": ["night_one", "peak", "fumes"],
+      "weight": 3,
+      "tags": ["funny"],
+      "_note": "The meeting spot nobody goes to.",
+      "when": { "flags": ["meet_spot"] },
+      "roles": {
+        "a": { "where": { "trait": { "loyalty": [50, 100] } } }
+      },
+      "narration": [
+        "{a} goes to the ferris wheel on the hour, exactly as agreed, and waits there alone for twenty minutes eating a turkey leg. Nobody comes. Nobody was ever going to come."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "at the ferris wheel. on the hour. like we agreed. like adults" }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "salty" },
+        { "op": "memory", "text": "{a} waited alone at the EDC meeting spot for twenty minutes because nobody else remembered it", "who": ["a"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_fireworks_one",
+      "phase": ["night_one"],
+      "weight": 3,
+      "tags": ["fireworks", "wholesome"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Fireworks go up over the main stage right on the drop, and {a} stops dancing to watch them with {b}, both of them with their mouths open like they have never seen fire before."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "first night fireworks 🎆", "with": ["b"] }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_bridge_merge",
+      "phase": ["night_one", "peak"],
+      "weight": 3,
+      "tags": ["crew"],
+      "_note": "The bridge brings the other crew in. A bonus: it only plays when the bridge and somebody from the other group are both here.",
+      "roles": {
+        "g": { "who": "bridge", "where": { "present": true } },
+        "o": { "who": "group:dustin_crew", "rel": [{ "with": "g", "namesakeOf": false }] },
+        "c": { "where": { "group": "main_crew" }, "rel": [{ "with": "g", "namesakeOf": false }, { "with": "o", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{g} walks up out of the crowd with {o} and the rest of the other crew in tow, and two group chats become one circle in front of the bass stage. {c} hugs {o} like it has been a year."
+      ],
+      "chat": [
+        { "thread": "event", "from": "o", "text": "found you. we have been on the wrong side of the ferris wheel for an hour" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "o", "b": "c", "trust": 4 },
+        { "op": "world", "partyEnergy": 5 }
+      ]
+    },
+    {
+      "id": "edc_namesakes",
+      "phase": ["gates", "night_one", "back_in", "peak"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "who": "namesake" },
+        "b": { "rel": [{ "with": "a", "namesakeOf": true }] }
+      },
+      "narration": [
+        "Somebody yells '{a}!' across the water station line, and {a} and {b} both turn around. It was neither of them. They decide to stay together for the rest of the set anyway, out of solidarity."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "edc_kandi_trade_player",
+      "phase": ["night_one", "back_in", "peak"],
+      "weight": 3,
+      "tags": ["kandi"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "A stranger in a fuzzy bucket hat steps in front of you with a bracelet held up between two fingers and waits. {a} leans over and whispers that you have to do the handshake."
+      ],
+      "choice": {
+        "prompt": "Peace, love, unity, respect. The stranger is still waiting.",
+        "options": [
+          {
+            "id": "trade",
+            "label": "Do the handshake and trade",
+            "tone": "kind",
+            "narration": "You do the handshake one word at a time, and the bracelet slides from the stranger's wrist onto yours. The stranger hugs you. {a} takes full credit.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "kandi", "value": "a stranger's bracelet" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "flag", "set": "kandi_on" },
+              { "op": "memory", "text": "a stranger at EDC traded you a bracelet for the handshake", "who": ["p"], "tags": ["edc", "wholesome"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "wing",
+            "label": "Wing the handshake",
+            "tone": "chaotic",
+            "narration": "You do a handshake. It is not the handshake. The stranger gives you the bracelet anyway, out of pity, and {a} does an impression of it for the rest of the night.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "kandi", "value": "a pity bracelet" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 2 }
+            ]
+          },
+          {
+            "id": "give",
+            "label": "Trade away one of {a's} bracelets instead",
+            "tone": "petty",
+            "narration": "You slide a bracelet off {a's} wrist and trade it before {a} can stop you. The stranger is thrilled. {a} is not, and says so for ten minutes.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 4, "trust": 1 }
+            ]
+          },
+          {
+            "id": "none",
+            "label": "Say you have nothing to trade",
+            "tone": "honest",
+            "narration": "You say you have nothing to trade. The stranger gives you one anyway, says that is the whole point, and disappears back into the crowd.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "kandi", "value": "a bracelet from a stranger who wanted nothing back" },
+              { "op": "flag", "set": "kandi_on" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_overheated",
+      "phase": ["night_one", "back_in", "peak", "fumes"],
+      "weight": 2,
+      "tags": ["care", "heat"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "drunk": [25, 100] }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "{a} has gone a color that is not a festival color and is insisting, loudly, that everything is fine, while sitting down in the middle of the walkway."
+      ],
+      "choice": {
+        "prompt": "{a} says it is fine. It is not fine.",
+        "options": [
+          {
+            "id": "medic",
+            "label": "Walk {a} to the medical tent",
+            "tone": "responsible",
+            "narration": "You walk {a} to the medical tent, where a volunteer hands over a cold pack and a lecture about water. Twenty minutes later {a} is a normal color again and a little embarrassed.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "a", "drunk": -15, "energy": 15, "mood": "tired" },
+              { "op": "memory", "text": "you walked {a} to the medical tent at EDC when the heat got to {a}", "who": ["p", "a"], "tags": ["edc", "care"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "shade",
+            "label": "Water, shade and fifteen minutes",
+            "tone": "kind",
+            "narration": "You sit {a} down in the shade behind the food trucks with two bottles of water and do not let {a} up for fifteen minutes. It works. {a} owes you, and knows it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "a", "drunk": -8, "energy": 10 }
+            ]
+          },
+          {
+            "id": "tough",
+            "label": "Tell {a} to walk it off",
+            "tone": "chaotic",
+            "narration": "You tell {a} to walk it off. {a} walks it off straight to a trash can and stays there a while. Somebody else goes for the water.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 4 },
+              { "op": "char", "who": "a", "mood": "sad" },
+              { "op": "world", "drama": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_surge_price",
+      "phase": ["lot", "afterhours"],
+      "weight": 4,
+      "tags": ["ride"],
+      "when": { "notFlags": ["afterparty_you"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet", "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} holds a phone up so everyone can see the price of a ride back to East Orlando: ninety-four dollars, and climbing while they watch."
+      ],
+      "choice": {
+        "prompt": "The sober car is already full, and the surge is not coming down by itself.",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Book it and split it",
+            "tone": "responsible",
+            "narration": "You book it. Split six ways it is sixteen dollars a head, and nobody has ever been so happy to pay sixteen dollars.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 2 }
+            ]
+          },
+          {
+            "id": "walk",
+            "label": "Walk a mile to beat the surge",
+            "tone": "chaotic",
+            "narration": "You lead six people in light-up shoes a mile down a dark road until the price drops by half. Three of them complain the entire way. All of them make it.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -10 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you marched everyone a mile from EDC in the middle of the night to beat the surge", "who": ["p", "a"], "tags": ["edc", "legend"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "wait",
+            "label": "Sit on the curb and wait it out",
+            "tone": "chill",
+            "narration": "You sit down on the curb. Forty minutes later the price is back to normal and {a} is asleep on your shoulder with a pretzel in one hand.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "char", "who": "p", "energy": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_rideshare_lot",
+      "phase": ["lot", "afterhours"],
+      "weight": 3,
+      "max": 2,
+      "tags": ["ride"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The rideshare lot is a few thousand people holding phones up for one bar of signal. {a} is trying to match a license plate to a car that may not exist, and {b} is sitting on the curb eating a pretzel the size of a steering wheel.",
+        "{a} and {b} stand in the rideshare lot reading plates out loud. Every car that pulls up is somebody else's. A minivan finally honks for them forty minutes after it was booked."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_hot_dog_cart",
+      "phase": ["lot", "afterhours", "walk_out"],
+      "weight": 2,
+      "tags": ["food"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Outside the gates a hot dog cart is doing better business than anyone else in Orlando tonight. {a} buys three and eats two before {b} can ask for one, then hands over the third like it was always the plan."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_phone_dead_lot",
+      "phase": ["lot"],
+      "weight": 7,
+      "tags": ["phone"],
+      "when": { "flags": ["phone_dead"] },
+      "roles": {
+        "a": { "where": { "hasProp": "phone", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a's} phone has been dead since the drop, so {a} is navigating the rideshare lot by following {b's} bucket hat through the dark. {b's} phone is at two percent. It is a team effort and the team is losing."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "edc_drive_home_408",
+      "phase": ["lot", "afterhours"],
+      "weight": 2,
+      "max": 2,
+      "tags": ["ride"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The rideshare takes the 408 east with the windows cracked, and {a} falls asleep sitting bolt upright with {b's} bucket hat still on. {b} lets it go. The hat can be recovered in the morning.",
+        "Halfway down the 408, {a} starts a singalong in the back of the rideshare that nobody joins. {b} records all of it, for later."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_morning_recap",
+      "phase": ["sore_feet"],
+      "weight": 4,
+      "tags": ["recap"],
+      "_note": "Within the run, yesterday's memories are one day old on day two. The memory is a's and nobody named tells it, so nobody retells a story about themselves in the third person even when b is in it too.",
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "recall": { "role": "a", "tags": ["edc"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "Over frozen waffles at the kitchen island, the story comes up again: {memory}. {a} lets it be told, with corrections, and {b} laughs so hard a waffle ends up on the floor."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_cooler_feet",
+      "phase": ["sore_feet"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is sitting on the edge of the pool deck with both feet in the cooler that held the drinks yesterday. {b} has just realized it is the same cooler the drinks go in today and is deciding whether to say anything."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 8 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_electrolytes",
+      "phase": ["sore_feet"],
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["care", "chat"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.loyalty", "order": "max" } }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "electrolyte packets on the island. one each. two if you threw up. i am counting",
+          "replies": [
+            {
+              "id": "two",
+              "label": "taking two, no further questions",
+              "tone": "honest",
+              "then": [{ "thread": "event", "from": "a", "text": "that is between you and god" }]
+            },
+            {
+              "id": "saint",
+              "label": "you're a saint",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "i know. drink it" }]
+            },
+            {
+              "id": "scared",
+              "label": "it's noon and i'm already scared of tonight",
+              "tone": "chill",
+              "then": [{ "thread": "event", "from": "a", "text": "good. fear keeps you hydrated" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "proud" }
+      ]
+    },
+    {
+      "id": "edc_hair_of_dog",
+      "phase": ["sore_feet"],
+      "weight": 4,
+      "tags": ["drinks"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [45, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "{a} is making mimosas in a water pitcher at a quarter past twelve and calling it brunch. Nobody is stopping it. Several people are holding out cups."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 6 }
+      ],
+      "choice": {
+        "prompt": "{a} pours one for you without asking.",
+        "options": [
+          {
+            "id": "drink",
+            "label": "Drink it",
+            "tone": "chaotic",
+            "narration": "You drink it. It is mostly champagne. Day two has officially started, and it started at noon.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "oj",
+            "label": "Mostly orange juice, please",
+            "tone": "chill",
+            "narration": "You ask for mostly orange juice. {a} tops it up with an expression of deep disappointment. It is a good mimosa anyway.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Water. Save it for tonight",
+            "tone": "responsible",
+            "narration": "You fill a water bottle instead and drink the whole thing at the counter. {a} calls you a narc and pours your mimosa into {a's} own cup.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": 8 },
+              { "op": "char", "who": "a", "drunk": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_tap_out",
+      "phase": ["sore_feet"],
+      "weight": 3,
+      "tags": ["leave"],
+      "when": { "minPresent": 9 },
+      "roles": {
+        "a": { "where": { "resident": false, "noProp": ["lost", "ride"] } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} sits down on the couch, watches everyone putting the glitter back on, and announces that day two is not happening: the feet have voted. {b} argues for ten minutes, gets nowhere, and {a} goes home to sleep for fourteen hours."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "i am out today. my feet filed for divorce. bring me back a bracelet" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "leave", "who": "a" }
+      ]
+    },
+    {
+      "id": "edc_pool_float",
+      "phase": ["sore_feet"],
+      "weight": 2,
+      "tags": ["pool"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} has been face down on a pool float in the middle of the pool for an hour with one hand trailing in the water. Every few minutes {b} checks from the lanai that the hand is still moving."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 10, "mood": "chill" }
+      ]
+    },
+    {
+      "id": "edc_outfit_wash",
+      "phase": ["sore_feet"],
+      "weight": 3,
+      "tags": ["outfit"],
+      "roles": {
+        "a": { "where": { "hasProp": "outfit" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is at the kitchen sink with yesterday's outfit, {a.outfit}, scrubbing it with dish soap because it is being worn again today and that is final. {b} offers to help and gets handed a sponge."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_blisters",
+      "phase": ["sore_feet"],
+      "weight": 2,
+      "cooldownDays": 30,
+      "tags": ["chat"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} crosses the kitchen on the outside edges of both feet, slowly, like the floor is a beach in July."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "who has blister bandages. asking for my entire foot" }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "tired" }
+      ]
+    },
+    {
+      "id": "edc_hookup_roast",
+      "phase": ["fumes"],
+      "weight": 6,
+      "tags": ["romance", "recap"],
+      "_note": "The morning after, inside the run: day three roasts the pair who left in one rideshare on day two (the prop one_stop finds them, the recall reads the memory edc_one_stop left). The chat roasts and nothing behind the door is described.",
+      "roles": {
+        "a": { "where": { "hasProp": "one_stop" } },
+        "w": { "where": { "notTag": "quiet", "noProp": "one_stop" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "recall": { "role": "a", "tags": ["hookup"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "The roast starts the second {a} sits down, because everybody knows that {memory}. {a} denies nothing, confirms nothing, and asks who wants water. {w} is not letting it go."
+      ],
+      "chat": [
+        { "thread": "event", "from": "w", "text": "{a} has been smiling at a phone for twenty minutes and we all know exactly why" }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "amused" },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "edc_lost_one",
+      "phase": ["back_in"],
+      "weight": 6,
+      "tags": ["lost"],
+      "_note": "Losing one person for three hours. The lost one leaves with the prop lost; the search is queued two beats on and both reunions four beats on, and whichever is cast first sets found_one. edc_found_at_lot catches anyone still missing at the end of the night.",
+      "when": { "notFlags": ["lost_one"], "minPresent": 8 },
+      "roles": {
+        "x": { "where": { "noProp": ["totem", "ride"] } },
+        "f": { "where": { "notTag": "quiet" }, "rel": [{ "with": "x", "namesakeOf": false }], "pick": { "by": "trust:x", "order": "max" } }
+      },
+      "narration": [
+        "{x} goes to the bathroom during a set change and does not come back. Twenty minutes is normal. Forty is a pattern. By the hour mark {f} has checked every bathroom line on that side of the field twice."
+      ],
+      "chat": [
+        { "thread": "event", "from": "f", "text": "has anyone seen {x}. phone goes straight to voicemail. this is not a drill" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "x", "key": "lost", "value": "lost" },
+        { "op": "flag", "set": "lost_one" },
+        { "op": "leave", "who": "x" },
+        { "op": "world", "drama": 2 },
+        { "op": "queue", "beat": "edc_lost_search", "in": 2 },
+        { "op": "queue", "beat": "edc_found_by_totem", "in": 4 },
+        { "op": "queue", "beat": "edc_found_one", "in": 4 }
+      ]
+    },
+    {
+      "id": "edc_lost_search",
+      "phase": ["back_in", "peak"],
+      "weight": 2,
+      "tags": ["lost"],
+      "when": { "flags": ["lost_one"], "notFlags": ["found_one"] },
+      "roles": {
+        "p": { "who": "player" },
+        "x": { "who": "absent", "where": { "hasProp": "lost" } },
+        "f": { "where": { "notTag": "quiet" }, "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Still no {x}. {f} has a plan, and the plan is to split up, which is exactly how this started."
+      ],
+      "choice": {
+        "prompt": "{f} wants to know where you are going to look.",
+        "options": [
+          {
+            "id": "wheel",
+            "label": "Stand at the ferris wheel, like the rules say",
+            "tone": "responsible",
+            "narration": "You go and stand at the ferris wheel like the rules say. It is a long wait. You get to know a group from Jacksonville very well.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "f", "trust": 3 },
+              { "op": "char", "who": "p", "energy": 4 }
+            ]
+          },
+          {
+            "id": "search",
+            "label": "Walk every bathroom line on the field",
+            "tone": "loyal",
+            "narration": "You walk every bathroom line on the field calling {x's} name into the dark. A lot of strangers answer to it. None of them are {x}.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "x", "trust": 4 },
+              { "op": "char", "who": "p", "energy": -10 }
+            ]
+          },
+          {
+            "id": "post",
+            "label": "Write a description for the chat",
+            "tone": "honest",
+            "narration": "You write a description of {x} for the chat: last seen, wearing, height. {f} adds the last line.",
+            "chat": [
+              { "thread": "event", "from": "f", "text": "if anyone sees {x}: last seen by the bathrooms, phone dead, answers to snacks" }
+            ],
+            "effects": [
+              { "op": "pair", "a": "p", "b": "f", "trust": 2 }
+            ]
+          },
+          {
+            "id": "dance",
+            "label": "Keep dancing. {x} will turn up",
+            "tone": "chill",
+            "narration": "You keep dancing. {f} keeps looking at you like you are a bad parent.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "f", "tension": 3 },
+              { "op": "char", "who": "p", "mood": "chill" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_found_by_totem",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["lost", "totem"],
+      "_note": "The chance on both reunions means the lost one is sometimes still missing at the end of the night, which is when edc_found_at_lot plays.",
+      "when": { "flags": ["lost_one"], "notFlags": ["found_one", "totem_lost"], "chance": 0.5 },
+      "roles": {
+        "x": { "who": "absent", "where": { "hasProp": "lost" } },
+        "t": { "where": { "hasProp": "totem" }, "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Three hours after the bathroom, {x} finds the group the only way it can be done: by walking toward {t.totem} until it is close enough to touch. {x} has a stranger's kandi up to one elbow, a phone that died hours ago, and a story nobody fully believes."
+      ],
+      "chat": [
+        { "thread": "event", "from": "t", "text": "{x} is found. the totem works. i have held this thing up for three hours for this exact moment" }
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "flag", "set": "found_one" },
+        { "op": "pair", "a": "x", "b": "t", "trust": 6 },
+        { "op": "world", "partyEnergy": 6 },
+        { "op": "memory", "text": "{x} got lost at EDC for three hours and found everyone again by following the totem", "who": ["x", "t"], "tags": ["edc", "legend"], "weight": 2 },
+        { "op": "rumor", "text": "{x} came back from three hours lost at EDC with a stranger's number written on one arm", "about": ["x"], "valence": 0.1, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "edc_found_one",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["lost"],
+      "when": { "flags": ["lost_one"], "notFlags": ["found_one"], "chance": 0.45 },
+      "roles": {
+        "x": { "who": "absent", "where": { "hasProp": "lost" } },
+        "f": { "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{x} turns up at the ferris wheel on the hour, three hours late, with a stranger's kandi up to one elbow and no idea anybody was looking. {f} hugs {x} hard enough to lift both feet off the ground and then, immediately, starts yelling."
+      ],
+      "chat": [
+        { "thread": "event", "from": "f", "text": "found {x}. at the ferris wheel. on the hour. the system works" }
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "flag", "set": "found_one" },
+        { "op": "pair", "a": "x", "b": "f", "trust": 8 },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "memory", "text": "{x} went missing at EDC for three hours and turned up at the ferris wheel like nothing had happened", "who": ["x", "f"], "tags": ["edc", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "edc_found_at_lot",
+      "phase": ["afterhours"],
+      "weight": 30,
+      "tags": ["lost", "funny"],
+      "_note": "The fallback reunion: nobody stays lost overnight.",
+      "when": { "flags": ["lost_one"], "notFlags": ["found_one"] },
+      "roles": {
+        "x": { "who": "absent", "where": { "hasProp": "lost" } },
+        "f": { "where": { "notTag": "quiet" }, "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{x} is already sitting on the curb at the rideshare lot when everyone gets there: phone dead, perfectly calm, halfway through a churro. It was, apparently, the obvious place to wait."
+      ],
+      "chat": [
+        { "thread": "event", "from": "f", "text": "{x} has been at the rideshare lot for an hour. eating a churro. while we searched an entire festival" }
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "flag", "set": "found_one" },
+        { "op": "pair", "a": "x", "b": "f", "trust": 5, "tension": 3 },
+        { "op": "memory", "text": "{x} got lost at EDC and was found at the rideshare lot eating a churro", "who": ["x", "f"], "tags": ["edc", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_day_pass",
+      "phase": ["back_in"],
+      "weight": 3,
+      "tags": ["arrival"],
+      "_note": "arrive only works on a role cast with who absent, and its chat comes from someone already here.",
+      "roles": {
+        "x": { "who": "absent", "where": { "noProp": ["lost", "afterparty"], "trait": { "social": [50, 100] } } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{x} turns up at the gate for day two rested, showered and smug, with glitter applied in a real mirror, and walks straight into a group running on four hours of sleep. {b} hugs {x} like someone home from a war."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{x} is here and smells like a shower. we hate {x}. welcome" }
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "char", "who": "x", "mood": "hyped" },
+        { "op": "pair", "a": "x", "b": "b", "trust": 3 },
+        { "op": "world", "partyEnergy": 6 }
+      ]
+    },
+    {
+      "id": "edc_art_car",
+      "phase": ["back_in", "peak", "fumes"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "An art car shaped like an enormous snail crawls through the crowd at walking speed with a DJ booth on its back. {a} follows it for ten minutes before anyone notices, and {b} has to go and retrieve {a} like a toddler at a mall."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "edc_rail_peak",
+      "phase": ["peak"],
+      "weight": 2,
+      "tags": ["rail"],
+      "roles": {
+        "a": { "where": { "trait": { "reckless": [50, 100] } } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} get to the rail for the headliner and do not move for two hours: not for water, not for the bathroom, not when a stranger offers twenty dollars for the spot. They come back hoarse, soaked and smug."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 5 },
+        { "op": "char", "who": "a", "energy": -10 },
+        { "op": "char", "who": "b", "energy": -10 },
+        { "op": "memory", "text": "{a} and {b} held the rail for the whole headliner set at EDC", "who": ["a", "b"], "tags": ["edc", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "edc_fireworks_peak",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["fireworks"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The fireworks on the second night are bigger, timed to the biggest drop of the weekend, and {a} grabs {b} and {c} by the shoulders and screams something none of them will ever be able to repeat."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "the fireworks tonight. i literally cannot 🎆", "with": ["b", "c"] }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_ferris_wheel_night",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["romance", "ferris_wheel"],
+      "_note": "The player's own attraction moves only inside the options. What the other person feels is theirs.",
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "single": true }, "rel": [{ "with": "p", "canRomance": true, "status": ["none", "crush"], "attraction": [25, 100] }], "pick": { "by": "attraction:p", "order": "max" } }
+      },
+      "narration": [
+        "The ferris wheel loads people two at a time, and when the gondola swings down for the next pair, {a} is the one standing next to you."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "p", "attraction": 5 }
+      ],
+      "choice": {
+        "prompt": "The door latches. The whole festival is lit up below, and the gondola is smaller than it looked from the ground.",
+        "options": [
+          {
+            "id": "close",
+            "label": "Sit close",
+            "tone": "flirty",
+            "narration": "You sit close. At the top the wheel stops to load someone else, and for two full minutes neither of you looks at the view.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "attraction": 10, "attractionBack": 8, "trust": 3 },
+              { "op": "memory", "text": "you and {a} rode the ferris wheel at EDC and did not look at the view", "who": ["p", "a"], "tags": ["edc", "romance"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "point",
+            "label": "Point out where everyone is",
+            "tone": "kind",
+            "narration": "You find the group from the top, a cluster of light-up shoes in a sea of lights, and {a} leans over to look. It is a nice ride. It is a nice ride with a friend.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4, "attractionBack": 2 }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film the view for the group chat",
+            "tone": "deflect",
+            "narration": "You film the view for the group chat with {a} narrating. The video is mostly wind. {a} looks at you once, while you are not filming.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2, "attractionBack": -2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_flirt_bracelet",
+      "phase": ["night_one", "peak"],
+      "weight": 3,
+      "tags": ["romance", "kandi"],
+      "_note": "A bonus for whoever is tagged flirt. canRomance and single on both keep it away from family, the pet and the protected couple. edc_lost_together is the same spark for anyone.",
+      "roles": {
+        "a": { "where": { "tag": "flirt", "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"], "namesakeOf": false }], "pick": { "by": "attraction:a", "order": "max" } }
+      },
+      "narration": [
+        "{a} trades a bracelet with {b} and does the handshake very slowly. Peace takes a second. Love takes two. Respect takes about four, and {b} does not let go of {a's} hand when it is over."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8 },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "edc_lost_together",
+      "phase": ["night_one", "peak", "last_set"],
+      "weight": 2,
+      "tags": ["romance", "rumor"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush", "talking"], "attraction": [30, 100], "namesakeOf": false }], "pick": { "by": "attraction:a", "order": "max" } },
+        "w": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} keep losing the group at the same time and finding it again at the same time, twenty minutes later, from the same direction, with no explanation. {w} has started keeping a tally."
+      ],
+      "chat": [
+        { "thread": "event", "from": "w", "text": "{a} and {b} have gotten lost together three times now. at this point it is a lifestyle" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6 },
+        { "op": "rumor", "text": "{a} and {b} kept getting lost together at EDC", "about": ["a", "b"], "valence": 0.1, "juicy": 2, "witnesses": ["w"] },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "edc_bracelet_adopted",
+      "phase": ["back_in", "peak", "fumes"],
+      "weight": 2,
+      "tags": ["kandi", "wholesome"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} spends a whole set trading kandi with a group of strangers from Tampa and is formally adopted by the end of it. {b} is invited to the adoption, accepts, and is given a bracelet that spells SNACK."
+      ],
+      "effects": [
+        { "op": "flag", "set": "kandi_on" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "edc_headliner_drop",
+      "phase": ["peak", "last_set"],
+      "weight": 4,
+      "tags": ["hype", "music"],
+      "_note": "The headliner's drop raises the crowd surge on purpose, so the festival's own answers below get played: a field this size does not wait for the energy meter.",
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The headliner lets the track go silent for ten full seconds and kills every light on the field. Forty thousand people hold the same breath. {a} grabs {b's} arm. Then it drops."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "that drop. i need a minute. or a medic" }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 12 },
+        { "op": "char", "who": "a", "mood": "hyped" },
+        { "op": "char", "who": "b", "mood": "hyped" },
+        { "op": "ripple", "tag": "Event.CrowdSurge" }
+      ]
+    },
+    {
+      "id": "edc_driver_lot",
+      "phase": ["lot", "afterhours"],
+      "weight": 4,
+      "max": 2,
+      "tags": ["warm", "ride"],
+      "_note": "The sober driver's car, on the nights it goes home with people in it. Nobody leaves the run: they come back tomorrow.",
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "b": { "rel": [{ "with": "d", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "d", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d}, {d.ride}, is the only person at the rideshare lot who is not waiting for a rideshare. The car is three blocks away, and {d} is collecting {b} and {c} for it like a tour guide with a flag.",
+        "{d} has been on sparkling water since the afternoon and walks the car's four passengers out of the lot in a line, {b} at the front and {c} at the back, nobody allowed to stop for a hot dog."
+      ],
+      "chat": [
+        { "thread": "event", "from": "d", "text": "car people, the car is three blocks east. i am not coming to find you. {b} {c} that means you" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "d", "trust": 3 },
+        { "op": "pair", "a": "c", "b": "d", "trust": 3 }
+      ]
+    },
+    {
+      "id": "edc_surge_plain",
+      "ripple": "Event.CrowdSurge",
+      "weight": 1,
+      "max": 3,
+      "tags": ["chaos"],
+      "_note": "The festival's own answer to a crowd surge on the field. The clock keeps it off the house phases, where ripples_core answers instead.",
+      "when": { "clock": [990, 1525] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The crowd at the main stage leans forward all at once like a wave hitting a pier, and {a} and {b} get carried ten feet sideways without their feet touching the grass. They land laughing, one bucket hat short.",
+        "The drop lands and the whole field goes up at once. {a} ends up on {b's} shoulders for a full minute, which neither of them planned and both of them will be telling people about."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 4 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "the whole field going up at once", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "edc_surge_shoulders",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3,
+      "cooldownDays": 15,
+      "tags": ["chaos"],
+      "when": { "clock": [990, 1525], "chance": 0.6 },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The headliner drops the track everyone came for and the crowd surges toward the stage. {a} gets a hand on your shoulder so the two of you do not get pulled apart."
+      ],
+      "choice": {
+        "prompt": "A stranger behind you is offering to put you up on shoulders.",
+        "options": [
+          {
+            "id": "up",
+            "label": "Go up on shoulders",
+            "tone": "hype",
+            "narration": "You go up. For one song you can see the whole field, the lasers cutting through the smoke over everybody's heads, and the whole field can see you. {a} films it.",
+            "effects": [
+              { "op": "char", "who": "p", "mood": "hyped" },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "moment", "caption": "{p} up on shoulders over the whole field", "about": ["p"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "edge",
+            "label": "Get the two of you out to the edge",
+            "tone": "responsible",
+            "narration": "You get {a} by the wrist and work sideways out of the crush to where there is air. From the edge it looks like the ocean. It looks better from here.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "energy": 5 }
+            ]
+          },
+          {
+            "id": "lift",
+            "label": "Put {a} up instead",
+            "tone": "loyal",
+            "narration": "You and the stranger lift {a} up. {a} screams the whole song and comes down with a voice that will not be back until next week.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "a", "mood": "hyped" },
+              { "op": "memory", "text": "you put {a} up on shoulders for the biggest drop at EDC", "who": ["p", "a"], "tags": ["edc", "legend"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_clash_stage",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 2,
+      "max": 2,
+      "tags": ["drama"],
+      "_note": "The festival's own answer to a clash on the field. It cools the pair down and raises nothing.",
+      "when": { "clock": [990, 1525] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "It comes to a head at the water station: {a} wants the main stage, {b} wants the bass stage, and both of them have been keeping score since the gates. The group splits down the middle for one set and meets back at the ferris wheel afterward, a little embarrassed about all of it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -6, "trust": 2 },
+        { "op": "world", "drama": -2 }
+      ]
+    },
+    {
+      "id": "edc_afterparty_pitch",
+      "phase": ["afterhours"],
+      "weight": 9,
+      "tags": ["afterparty"],
+      "_note": "The afterparty-versus-bed argument with the player in it. Whoever goes without the player leaves with the prop afterparty and turns up at the gate on day three. Going sets afterparty_you, which keeps the rideshare price choice from asking afterward.",
+      "when": { "notFlags": ["afterparty_called"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet", "noProp": ["ride", "lost"], "trait": { "social": [50, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "{a} has an address for an afterparty in a warehouse downtown that starts at one and 'goes until it doesn't,' and is pitching it to the whole lot like a timeshare."
+      ],
+      "effects": [
+        { "op": "flag", "set": "afterparty_called" }
+      ],
+      "choice": {
+        "prompt": "{a} is looking right at you. The gates open again in about fifteen hours.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Go to the afterparty",
+            "tone": "hype",
+            "narration": "You go. The warehouse has one ceiling fan, two hundred people and a DJ who does not stop until the windows go blue. At four in the morning {a} buys you a water and calls it dinner.",
+            "effects": [
+              { "op": "flag", "set": "afterparty_you" },
+              { "op": "char", "who": "p", "energy": -20, "drunk": 10, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you and {a} went to a warehouse afterparty after EDC and stayed until the windows went blue", "who": ["p", "a"], "tags": ["edc", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Bed. There is a whole other day",
+            "tone": "responsible",
+            "narration": "You say bed. {a} calls you a coward, with love, and goes anyway.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": 10 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "prop", "who": "a", "key": "afterparty", "value": "the warehouse afterparty" },
+              { "op": "leave", "who": "a" }
+            ]
+          },
+          {
+            "id": "hour",
+            "label": "One hour, then a ride home",
+            "tone": "chill",
+            "narration": "You go for exactly one hour, which turns into two, and get a ride home with the sky going grey. {a} waves goodbye from the middle of the floor without looking.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -8, "drunk": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "prop", "who": "a", "key": "afterparty", "value": "the warehouse afterparty" },
+              { "op": "leave", "who": "a" }
+            ]
+          },
+          {
+            "id": "talk",
+            "label": "Talk {a} into going home",
+            "tone": "honest",
+            "narration": "You talk {a} down from the warehouse one argument at a time. The ride home is quiet, and {a} is asleep before the 408.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "a", "energy": 10 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_afterparty_raver",
+      "phase": ["afterhours"],
+      "weight": 4,
+      "tags": ["afterparty"],
+      "_note": "A bonus for whoever is tagged raver or always_out. edc_afterparty_crew is the same exit for anyone reckless enough.",
+      "when": { "minPresent": 8 },
+      "roles": {
+        "r": { "where": { "tagsAny": ["raver", "always_out"], "noProp": ["ride", "afterparty", "lost"] } },
+        "b": { "where": { "noProp": ["ride", "afterparty", "lost"] }, "rel": [{ "with": "r", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{r} does not even pretend to consider bed. There is an afterparty in a warehouse downtown, and {r} is already walking toward it with {b} in tow and a rideshare on the way."
+      ],
+      "chat": [
+        { "thread": "event", "from": "r", "text": "warehouse afterparty, address in my dms. sleep is for day four" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "r", "key": "afterparty", "value": "the warehouse afterparty" },
+        { "op": "prop", "who": "b", "key": "afterparty", "value": "the warehouse afterparty" },
+        { "op": "char", "who": "r", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "pair", "a": "r", "b": "b", "trust": 3 },
+        { "op": "leave", "who": "r" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "edc_afterparty_crew",
+      "phase": ["afterhours"],
+      "weight": 2,
+      "tags": ["afterparty"],
+      "when": { "minPresent": 8 },
+      "roles": {
+        "a": { "where": { "noProp": ["ride", "afterparty", "lost"], "trait": { "reckless": [55, 100] } } },
+        "b": { "where": { "noProp": ["ride", "afterparty", "lost"] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} decide, in the middle of the rideshare lot, that two days of EDC is not enough and a warehouse afterparty is the answer. Nobody can talk them out of it. Two people try."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "afterparty", "value": "the warehouse afterparty" },
+        { "op": "prop", "who": "b", "key": "afterparty", "value": "the warehouse afterparty" },
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "edc_bed_argument",
+      "phase": ["lot", "afterhours"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} have the afterparty argument in the rideshare lot at full volume. {a} says sleep is for the dead. {b} points out that at this rate, so is {a}. The lot takes sides."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 2 },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "edc_one_stop",
+      "phase": ["afterhours"],
+      "weight": 3,
+      "tags": ["romance", "late"],
+      "_note": "Two people who can romance and are already into each other leave in the same car. The memory is tagged hookup; edc_hookup_roast and the ambient morning-after recall it. Nothing behind the door is described.",
+      "roles": {
+        "a": { "where": { "single": true, "noProp": "ride" } },
+        "b": { "where": { "single": true, "noProp": "ride" }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush", "talking"], "attraction": [30, 100], "attractionBack": [30, 100], "namesakeOf": false }], "pick": { "by": "attraction:a", "order": "max" } },
+        "w": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} skip the afterparty argument entirely and get into the same rideshare. {w} catches a look at the screen as the door closes. One stop."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "so {a} and {b} just got in the same car. one stop. just the one",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "i saw nothing",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "w", "trust": 2 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "you saw nothing. i saw everything" }]
+            },
+            {
+              "id": "good",
+              "label": "good for them honestly",
+              "tone": "kind",
+              "then": [{ "thread": "dm:w", "from": "w", "text": "about time. i have been watching this all weekend" }]
+            },
+            {
+              "id": "screenshot",
+              "label": "tell me you got a screenshot",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "obviously. it is already in three other chats" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8 },
+        { "op": "prop", "who": "a", "key": "one_stop", "value": "one stop" },
+        { "op": "prop", "who": "b", "key": "one_stop", "value": "one stop" },
+        { "op": "memory", "text": "{a} and {b} left EDC in the same rideshare with one stop on it", "who": ["a", "b"], "tags": ["romance", "hookup", "edc"], "weight": 2 },
+        { "op": "rumor", "text": "{a} and {b} left EDC together in one rideshare", "about": ["a", "b"], "valence": 0.1, "juicy": 3, "witnesses": ["w"] }
+      ]
+    },
+    {
+      "id": "edc_sober_driver_called",
+      "phase": ["ready"],
+      "weight": 2,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the intro as the first beat of the weekend, before anybody has had a drink. Ground rule 5: the driver is cast from people at drunk 0-7, holds ride for all three days, and the engine keeps them out of the drinking. The one who pours the shots is not the one who stays off them.",
+      "when": { "clock": [0, 900] },
+      "roles": {
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d} is driving all weekend and says so at the front door: car keys on a lanyard, a case of sparkling water under one arm, five seats and a parking pass that cost more than some people's tickets. {b} calls shotgun for a ride that lasts three days."
+      ],
+      "chat": [
+        { "thread": "event", "from": "d", "text": "i am driving all three days. sober all weekend. five seats. throw up in my car and you are paying for the detail" }
+      ],
+      "effects": [
+        { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+        { "op": "pair", "a": "d", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "edc_fumes_voice",
+      "phase": ["fumes"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet", "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} has no voice left at all. Every word comes out as a croak, so {a} has switched to pointing, and somehow the pointing is louder."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "no voice. communicating by pointing and this chat only. i am pointing at the bar" }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "amused" }
+      ]
+    },
+    {
+      "id": "edc_whatever_is_clean",
+      "phase": ["fumes"],
+      "weight": 3,
+      "tags": ["outfit", "funny"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Day three outfits are whatever was clean. {a} is wearing a shirt from a charity 5K that nobody in the house ran, and {b} is in swim trunks and a light-up belt and has decided that is a look."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "edc_never_again",
+      "phase": ["fumes"],
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["chat"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "three days was a mistake. never again. say it back",
+          "replies": [
+            {
+              "id": "never",
+              "label": "never again",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "thank you. see you next year" }]
+            },
+            {
+              "id": "next",
+              "label": "same time next year",
+              "tone": "hype",
+              "effects": [{ "op": "world", "partyEnergy": 3 }],
+              "then": [{ "thread": "event", "from": "a", "text": "obviously. i am not insane" }]
+            },
+            {
+              "id": "liar",
+              "label": "you're buying tickets the day they drop",
+              "tone": "honest",
+              "then": [{ "thread": "event", "from": "a", "text": "i am buying tickets the day they drop" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edc_lost_callback",
+      "phase": ["fumes", "last_set"],
+      "weight": 3,
+      "tags": ["lost", "funny"],
+      "when": { "flags": ["found_one"] },
+      "roles": {
+        "x": { "where": { "hasProp": "lost" } },
+        "b": { "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Every time the group moves on day three, {b} keeps one hand on the back of {x's} shirt. Nobody discussed this. {x} has stopped objecting."
+      ],
+      "effects": [
+        { "op": "pair", "a": "x", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_afterparty_return",
+      "phase": ["fumes"],
+      "weight": 6,
+      "max": 2,
+      "tags": ["afterparty", "arrival"],
+      "roles": {
+        "x": { "who": "absent", "where": { "hasProp": "afterparty" } },
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "x", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{x} meets the group at the gate looking like someone who slept standing up, which is close: the afterparty ended at six, and the nap was in a hammock in a stranger's yard."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "{x} survived the afterparty. barely. looks like a raccoon that has seen things" }
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "char", "who": "x", "mood": "tired" },
+        { "op": "pair", "a": "x", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_shade_nap",
+      "phase": ["fumes"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} takes a nap face down in the grass under the ferris wheel at six in the evening, with {b} sitting guard next to a sign written on a napkin: ALIVE, JUST TIRED."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 15 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_kandi_count",
+      "phase": ["fumes", "last_set"],
+      "weight": 2,
+      "tags": ["kandi"],
+      "when": { "flags": ["kandi_on"] },
+      "roles": {
+        "a": { "pick": { "by": "trait.social", "order": "max" } }
+      },
+      "narration": [
+        "{a} counts the kandi on both arms in the shade: thirty-one bracelets, every one from a stranger, every one with a name already forgotten."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "edc_last_set_choice",
+      "phase": ["last_set"],
+      "weight": 6,
+      "tags": ["music"],
+      "_note": "The small tent option only shows when somebody found the stage nobody planned to love.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The closing sets are about to start, and the group is splitting in the dark over where to spend the last hour of the weekend. {a} is waiting to see which way you go."
+      ],
+      "choice": {
+        "prompt": "The last set of the weekend. Where do you watch it from?",
+        "options": [
+          {
+            "id": "main",
+            "label": "The main stage, for the fireworks",
+            "tone": "hype",
+            "narration": "You go to the main stage with {a} and get there for the last twenty minutes: the confetti, the fireworks, a whole field singing a song with no words in it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "you watched the last set of EDC from the main stage with {a}", "who": ["p", "a"], "tags": ["edc", "music"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "tent",
+            "label": "The small tent from the first night",
+            "tone": "loyal",
+            "when": { "flags": ["stage_love"] },
+            "narration": "You go back to the small tent. Same sixty people, same fog machine, and they cheer when the group walks in like it is a reunion. It is the best hour of the weekend, and nobody will ever be able to explain why.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "mood": "happy" },
+              { "op": "memory", "text": "you closed out EDC in the small tent nobody had heard of", "who": ["p", "a"], "tags": ["edc", "music"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "rail",
+            "label": "One more run at the rail",
+            "tone": "chaotic",
+            "narration": "You and {a} make a run at the rail for the last set and get within three people of it. Close enough. You stay there, crushed and happy, until the lights come up.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -10 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          },
+          {
+            "id": "grass",
+            "label": "Sit in the grass at the back with everybody",
+            "tone": "chill",
+            "narration": "You sit in the grass at the back with whoever is left, and the closing set comes across the field soft and huge, and nobody says anything for a long time.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "p", "mood": "chill" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_fireworks_last",
+      "phase": ["last_set"],
+      "weight": 4,
+      "tags": ["fireworks", "wholesome"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The last fireworks of the weekend go up over the main stage. {a} cries a little, then a lot, and blames the smoke. {b} also blames the smoke."
+      ],
+      "feed": [
+        { "from": "b", "kind": "post", "caption": "last fireworks of the weekend. not crying, it is the smoke", "with": ["a"] }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "edc_last_photo",
+      "phase": ["last_set", "walk_out"],
+      "weight": 3,
+      "tags": ["photo"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} gets everyone still standing into one last photo under the ferris wheel: three days of glitter, a lot of traded bracelets, and nobody's real face."
+      ],
+      "feed": [
+        { "from": "a", "kind": "post", "caption": "three days. no notes. edc 🎡", "with": ["b", "c"] }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_totem_last",
+      "phase": ["last_set"],
+      "weight": 4,
+      "tags": ["totem"],
+      "when": { "notFlags": ["totem_lost"] },
+      "roles": {
+        "t": { "where": { "hasProp": "totem" } }
+      },
+      "narration": [
+        "For the last song {t} lifts the totem, {t.totem}, as high as it goes, with both arms shaking, and the strangers around it hold their phones up to film it like it is part of the show."
+      ],
+      "effects": [
+        { "op": "char", "who": "t", "mood": "proud" },
+        { "op": "memory", "text": "{t} held the totem up for the last song of EDC", "who": ["t"], "tags": ["edc", "legend"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "edc_stage_love_return",
+      "phase": ["fumes", "last_set"],
+      "weight": 3,
+      "tags": ["music"],
+      "when": { "flags": ["stage_love"] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} drags {b} back to the small tent from the first night for one more song from the DJ nobody had heard of. The same sixty people are there, and they cheer when the two of them walk in."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "edc_sober_driver_roundup",
+      "phase": ["walk_out"],
+      "weight": 8,
+      "tags": ["warm", "ride"],
+      "_note": "Text that names a prop is only cast on someone who has it: no sober driver this weekend, no beat, and edc_rideshare_last covers the ride home.",
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "b": { "where": { "resident": false }, "rel": [{ "with": "d", "namesakeOf": false }] },
+        "c": { "where": { "resident": false }, "rel": [{ "with": "d", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d}, {d.ride}, has been on sparkling water for three days for exactly this, and walks {b} and {c} to the parking lot like a field trip: phones out, shoes on, nobody sits on the kandi."
+      ],
+      "chat": [
+        { "thread": "event", "from": "d", "text": "car leaves the lot in fifteen. {b} {c} if you are not there you are walking to east orlando" }
+      ],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "d", "trust": 4 },
+        { "op": "pair", "a": "c", "b": "d", "trust": 4 },
+        { "op": "leave", "who": "b" },
+        { "op": "leave", "who": "c" },
+        { "op": "leave", "who": "d" }
+      ]
+    },
+    {
+      "id": "edc_rideshare_last",
+      "phase": ["walk_out"],
+      "weight": 4,
+      "tags": ["ride"],
+      "roles": {
+        "a": { "where": { "resident": false, "noProp": "ride" } },
+        "b": { "where": { "resident": false, "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} split the last rideshare of the weekend and are asleep against each other before the 408. The driver turns the music down out of respect."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "edc_walk_out_kandi",
+      "phase": ["walk_out"],
+      "weight": 3,
+      "tags": ["kandi"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The walk out moves at the speed of the slowest pair of feet. {a} keeps stopping to pick lost kandi up off the ground, saying every bracelet deserves a home, and {b} has stopped trying to hurry it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_walk_out_wheel",
+      "phase": ["walk_out"],
+      "weight": 3,
+      "tags": ["wholesome"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "{a} turns around at the exit for one last photo of the ferris wheel. It comes out blurry. It is going to be the lock screen until next November."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "edc_circle_opens",
+      "phase": ["garage"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "Sets the flag circle. Every other circle beat asks for it, so the chairs always come out first.",
+      "when": { "notFlags": ["circle"] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The garage door goes up and the camp chairs come out. {a} sits down for the first time in three days and makes a noise like a pool float losing air. {b} turns on the box fan, and the glitter on everybody lifts off and drifts across the garage.",
+        "Somebody drags the cooler into the middle of the garage for a table. {a} and {b} set the camp chairs in a circle without a word, and every chair that gets sat in leaves a ring of glitter behind."
+      ],
+      "effects": [
+        { "op": "flag", "set": "circle" },
+        { "op": "world", "partyEnergy": -4, "mess": 6 },
+        { "op": "char", "who": "a", "mood": "chill" },
+        { "op": "char", "who": "b", "mood": "chill" }
+      ]
+    },
+    {
+      "id": "edc_glitter_everywhere",
+      "phase": ["garage"],
+      "weight": 8,
+      "tags": ["garage", "funny"],
+      "_note": "Pays off edc_glitter_rule. It does not need the owner in the garage, only the rule to have been laid down.",
+      "when": { "flags": ["circle", "glitter_rule"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The glitter rule from day one is formally dead. The garage floor is mostly glitter, the kitchen door is glittering, and {a} is glittering most of all. {b} calls for a moment of silence, and gets one."
+      ],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "the glitter rule is dead. the glitter won. we live in a disco ball now" }
+      ],
+      "effects": [
+        { "op": "world", "mess": 4 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_circle_pass",
+      "phase": ["garage"],
+      "weight": 10,
+      "tags": ["garage", "circle", "late"],
+      "_note": "end in an option is how the player goes to bed: the night stops after this beat and the outro plays.",
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The joint comes around the circle and {a} holds it out to you without looking, still in the middle of a sentence about the fireworks.",
+        "The circle is on its second lap. {a} takes a hit, holds it, and passes it your way with glitter still stuck to one eyebrow."
+      ],
+      "choice": {
+        "prompt": "Three days in. It is yours if you want it.",
+        "options": [
+          {
+            "id": "hit",
+            "label": "Hit it",
+            "tone": "chill",
+            "narration": "You take the hit and pass it on. The box fan gets louder, the playlist gets better, and the camp chair turns out to be the best chair ever built.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 8, "mood": "chill" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 }
+            ]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it along",
+            "tone": "responsible",
+            "narration": "You pass it along. Nobody blinks. {a} goes straight back to the fireworks.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "char", "who": "p", "energy": 3 }
+            ]
+          },
+          {
+            "id": "favorite",
+            "label": "Make everyone say a favorite moment",
+            "tone": "kind",
+            "narration": "You make the circle go around with favorite moments. It takes forty minutes. Nobody picks the same one, and every single one starts with 'okay, so.'",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you made the garage circle go around with favorite moments from EDC", "who": ["p", "a"], "tags": ["edc", "wholesome"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Bed. Three days is enough",
+            "tone": "responsible",
+            "narration": "You stand up, say goodnight to a chorus of boos, and go to bed with glitter in places glitter should not be able to reach.",
+            "effects": [
+              { "op": "end" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edc_circle_stoner",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["garage", "circle", "weed"],
+      "_note": "A bonus for whoever is tagged stoner. The circle is full without it.",
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "s": { "where": { "tag": "stoner", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "s", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{s} is holding court in the circle with a ranked list of every set of the weekend, delivered with total confidence and no notes. {b} disagrees with number three, and the whole circle has to take sides."
+      ],
+      "effects": [
+        { "op": "char", "who": "s", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 4 },
+        { "op": "pair", "a": "s", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "edc_circle_totem",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["garage", "totem"],
+      "when": { "flags": ["circle"], "notFlags": ["totem_lost"] },
+      "roles": {
+        "t": { "where": { "hasProp": "totem" } }
+      },
+      "narration": [
+        "The totem goes in the corner of the garage, where it is going to live now: {t.totem}, three days older and a little bent. {t} salutes it, and the circle raises whatever is in hand."
+      ],
+      "effects": [
+        { "op": "char", "who": "t", "mood": "proud" }
+      ]
+    },
+    {
+      "id": "edc_circle_recap",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["garage", "recap"],
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "recall": { "role": "a", "tags": ["edc"], "maxAgeDays": 2 },
+      "narration": [
+        "Somebody brings up the fact that {memory}, and the circle laughs harder than anybody did at the time, {a} included. {b} laughs so hard the lighter goes under the couch."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "edc_wristband_cut",
+      "phase": ["garage"],
+      "weight": 3,
+      "tags": ["garage", "funny"],
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} gets the kitchen scissors to cut the wristband off and cannot do it. Three days. {b} says to leave it on for a week. {a} puts the scissors down and leaves it on."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "edc_glitter_shower",
+      "phase": ["garage"],
+      "weight": 2,
+      "tags": ["garage", "funny"],
+      "when": { "flags": ["circle"] },
+      "roles": {
+        "a": { "where": { "resident": true } }
+      },
+      "narration": [
+        "{a} goes inside to shower and comes back to the circle ten minutes later, clean, damp and still covered in glitter. It is in the ears now. It lives there."
+      ],
+      "effects": [
+        { "op": "world", "mess": 2 }
+      ]
+    }
+  ]
+}

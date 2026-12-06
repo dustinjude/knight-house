@@ -1,0 +1,1496 @@
+{
+  "id": "relationships",
+  "title": "Friendships",
+  "kind": "overlay",
+  "into": "any",
+  "share": 0.2,
+  "_notes": "Friendship, not romance. Every beat is keyed on how two people already stand: trust, tension, status, same group or not, family, a seed friend link. The overlay joins every kind of night, road trips included, so nothing here names a room: the only beats that mention the garage are phase-gated to the end-of-night circles (garage_circle, last_circle, circle, garage), and anyone handed the joint there asks noProp ride. Two-step arcs queue their second half with a low weight and an after, so the follow-up keeps its people and is almost never drawn cold. Memories are tagged friendship, grudge, squashed, apology, covered, owes_you, organizer_promise so later beats can recall them.",
+  "beats": [
+    {
+      "id": "relationships_small_thing",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["warm", "friendship"],
+      "_note": "The start of two people becoming friends: one small thing that gets noticed. Trust between them is middling and they are not already a seed friend link or family.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [28, 64], "status": ["none"], "family": false, "bond": false }] }
+      },
+      "narration": [
+        "{b's} phone is on three percent. {a} produces a charger from somewhere, plugs it in, and does not make a thing of it, which is the part {b} keeps thinking about.",
+        "{a} has been holding a spot for {b} for twenty minutes and has turned away two people for it. {b} sits down like it was always the plan.",
+        "{a} remembers something {b} mentioned weeks ago, a sibling's surgery, and asks how it went. {b} has to stop and think about who else asked. Nobody did.",
+        "{a} is the only one who laughs at the thing {b} said ten minutes ago. Late, and a little too loud, but it counts."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 6 },
+        { "op": "memory", "text": "{a} looked out for {b} without being asked", "who": ["a", "b"], "tags": ["friendship", "warm"], "weight": 1 },
+        { "op": "queue", "beat": "relationships_small_thing_back", "in": 2 }
+      ]
+    },
+    {
+      "id": "relationships_small_thing_back",
+      "weight": 0.2,
+      "after": "relationships_small_thing",
+      "tags": ["warm", "friendship"],
+      "_note": "Queued by relationships_small_thing. The trust range is wide so the same two people still fit after the first push.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [28, 90], "family": false }] }
+      },
+      "narration": [
+        "An hour later {b} turns up at {a's} elbow with a cup of water, no ice, because {a} said something earlier about not doing ice. Neither of them mentions that it is two for two now.",
+        "{b} returns the favor without being asked: covers {a's} share of something, waves off the payback, and changes the subject before {a} can argue.",
+        "{b} saves the last good spot for {a} and defends it with a jacket and a look. That is how it is between these two now, apparently."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 6 },
+        { "op": "memory", "text": "{a} and {b} started looking out for each other", "who": ["a", "b"], "tags": ["friendship"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "relationships_actual_friends",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["warm", "friendship"],
+      "_note": "The payoff. Recalls a friendship memory of a's, at least three days old, so the friendship has some history in the save before the text claims it.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [62, 100], "status": ["none"], "family": false, "bond": false }] }
+      },
+      "recall": { "role": "a", "tags": ["friendship"], "minAgeDays": 3 },
+      "narration": [
+        "{a} brings up the night that {memory}, and {b} keeps asking for more of it. Neither of them has noticed they have been talking for an hour, or that they are friends now, the real kind.",
+        "{a} is telling {b} about the night that {memory}, and {b} is laughing in all the right places. Somewhere along the way these two became actual friends, and neither could say when."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "me and {b}. that's the post", "with": ["b"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "memory", "text": "{a} and {b} turned into actual friends", "who": ["a", "b"], "tags": ["milestone"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "relationships_p_new_friend",
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["warm", "friendship"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [28, 60], "status": ["none"] }] }
+      },
+      "narration": [
+        "{a} has ended up next to you three times tonight, which is either a coincidence or a decision. Now {a} asks what you are doing next weekend, and it does not sound like small talk.",
+        "{a} keeps finding reasons to finish stories near you. The latest one ends with {a} asking, a little too casually, whether you ever do anything on Sundays."
+      ],
+      "choice": {
+        "prompt": "{a} is waiting on an answer.",
+        "options": [
+          {
+            "id": "invite", "label": "Pull {a} into the next plan", "tone": "kind",
+            "narration": "You tell {a} about the thing next weekend and say come. {a} says yes before you finish the sentence and puts it in a calendar right there, which is how you know it was a real question.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "a", "mood": "happy" },
+              { "op": "memory", "text": "{a} got pulled into your plans for next weekend", "who": ["p", "a"], "tags": ["friendship"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "raincheck", "label": "Say you're slammed, and name a real rain check", "tone": "honest",
+            "narration": "You say next weekend is a mess, then name the one after. {a} does not push. {a} also does not forget: there will be a text about it by Tuesday.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "vague", "label": "Keep it vague", "tone": "deflect",
+            "narration": "You say 'we'll see' in the voice everyone uses for no. {a} hears it, nods, and drifts off to talk to somebody else.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": -2 }, { "op": "char", "who": "a", "mood": "sad" }]
+          },
+          {
+            "id": "tonight", "label": "Why wait. Do something stupid tonight", "tone": "chaotic",
+            "narration": "You decide next weekend is too far away and pitch a terrible idea for the next hour instead. {a} is in. It is a terrible idea. You are friends now, apparently.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you and {a} made friends over one terrible idea", "who": ["p", "a"], "tags": ["friendship"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_old_friends_tested",
+      "weight": 2,
+      "cooldownDays": 8,
+      "tags": ["drama", "friendship"],
+      "_note": "An old friendship (high trust, not family) hits a weird patch. The follow-up is queued and usually patches half of it.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [72, 100], "tension": [0, 40], "status": ["none"], "family": false }] }
+      },
+      "narration": [
+        "{a} and {b} used to be a set. Tonight {b} keeps checking a phone, {a} keeps noticing, and neither one says the true thing, which is that it has been a while since they hung out on purpose.",
+        "{a} starts a story with 'remember when' and {b} does not remember. It was a big one. {a} finishes it anyway, to nobody in particular.",
+        "{b} has a new inside joke with people {a} barely knows, and uses it twice in front of {a}. The second time, {a} stops laughing politely."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 8, "trust": -2 },
+        { "op": "memory", "text": "{a} and {b} hit a weird patch", "who": ["a", "b"], "tags": ["drama"], "weight": 1 },
+        { "op": "queue", "beat": "relationships_old_friends_air", "in": 3 }
+      ]
+    },
+    {
+      "id": "relationships_old_friends_air",
+      "weight": 0.2,
+      "after": "relationships_old_friends_tested",
+      "tags": ["warm", "friendship"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [50, 100], "family": false }] }
+      },
+      "narration": [
+        "{a} and {b} end up alone for five minutes and finally say it. 'Missed this.' 'Yeah. Me too.' That is the whole conversation, and it fixes about half of it.",
+        "{b} finds {a} later and says sorry for being a ghost lately, with no excuse attached. {a} pretends not to need it. {a} needed it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -10, "trust": 5 },
+        { "op": "memory", "text": "{a} and {b} said the quiet part out loud and were better for it", "who": ["a", "b"], "tags": ["friendship"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "relationships_p_old_friend",
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["friendship"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [68, 100], "tension": [0, 50], "status": ["none"] }], "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "{a} has been within waving distance of you all night and has not come over once. It is noticeable, mostly because {a} always comes over.",
+        "{a} laughs at something on the other side of the group, catches your eye, and looks away first. Something is off, and it is small enough that nobody else would see it."
+      ],
+      "choice": {
+        "prompt": "{a} is pretending not to look over.",
+        "options": [
+          {
+            "id": "ask", "label": "Go over and ask what's up", "tone": "honest",
+            "narration": "You sit down next to {a} and ask, plainly. It turns out to be nothing and also something: {a} thought you were mad, you thought {a} was busy. Ten minutes and it is sorted.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6, "tension": -5 }]
+          },
+          {
+            "id": "text", "label": "Text {a}: are we fighting or what", "tone": "chaotic",
+            "narration": "You send it from twenty feet away. {a} reads it, laughs out loud, and comes over.",
+            "chat": [{ "thread": "dm:a", "from": "a", "text": "lmao no. get over here" }],
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4, "tension": -3 }]
+          },
+          {
+            "id": "wait", "label": "Let {a} come to you", "tone": "chill",
+            "narration": "You leave it. {a} does not come over. Tomorrow it will be slightly harder to bring up.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 4 }]
+          },
+          {
+            "id": "pull", "label": "Pull {a} into whatever you're doing", "tone": "kind",
+            "narration": "You wave {a} in like there was never a question. {a} hesitates for half a second and then does not stop talking for an hour.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "a", "mood": "happy" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_petty_start",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["drama", "petty"],
+      "_note": "Beef over something small and real. Two pushes in one night (this and the queued one) get a pair past 20 tension, where amb_still_salty can carry it between nights.",
+      "roles": {
+        "a": { "where": { "trait": { "petty": [50, 100] }, "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "tension": [0, 30], "trust": [20, 78], "status": ["none"], "family": false }] },
+        "w": { "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a} sends {b} a payment request for four dollars and fifty cents, for half a pizza from last week, with a pizza emoji. In front of {w}. {b} pays it, which is somehow worse.",
+        "{b} borrowed {a's} charger a month ago and gave it back bent at the neck. {a} brings it up tonight, out of nowhere, with {w} standing right there.",
+        "{a} finds out from {w} that {b} has been telling the parking garage story wrong, and wrong in {b's} favor. {a} is not letting it go.",
+        "{b} finished {a's} hot sauce, the good one, and put the empty bottle back in the fridge door. {a} is still talking about it, and {w} has now heard it three times."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "some people are not who you think they are. that's all i'll say" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 9 },
+        { "op": "rumor", "text": "{a} and {b} are fighting about something extremely small", "about": ["a", "b"], "valence": -0.2, "juicy": 1, "witnesses": ["w"] },
+        { "op": "world", "drama": 2 },
+        { "op": "queue", "beat": "relationships_petty_grows", "in": 3 }
+      ]
+    },
+    {
+      "id": "relationships_petty_grows",
+      "weight": 0.2,
+      "after": "relationships_petty_start",
+      "tags": ["drama", "petty"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "tension": [5, 100], "family": false }] }
+      },
+      "narration": [
+        "Round two: {b} has a version of the story now, and in {b's} version {a} is the problem. {a} hears it secondhand inside of ten minutes.",
+        "{a} and {b} reach for the same thing at the same time, and both let go at once, which is how two people say they are not speaking without saying a word.",
+        "{b} makes a joke that is clearly about {a}, and everyone who knows laughs a beat too late. {a} knows."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 10 },
+        { "op": "memory", "text": "{a} and {b} turned a nothing fight into a real one", "who": ["a", "b"], "tags": ["drama", "grudge"], "weight": 2 },
+        { "op": "world", "drama": 2 }
+      ]
+    },
+    {
+      "id": "relationships_pick_side_dm",
+      "weight": 2,
+      "cooldownDays": 18,
+      "tags": ["drama", "side"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] },
+        "b": { "rel": [{ "with": "a", "tension": [25, 100], "family": false }, { "with": "player", "trust": [40, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "ok be honest. was {b} out of line or am i crazy",
+          "replies": [
+            {
+              "id": "yours", "label": "you're not crazy. that was out of line", "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 5 }, { "op": "pair", "a": "player", "b": "b", "tension": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "thank you. i knew i wasn't crazy" }]
+            },
+            {
+              "id": "both", "label": "honestly you're both being a little insane", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }, { "op": "pair", "a": "a", "b": "b", "tension": -3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "wow. ok. fair. still mad" }]
+            },
+            {
+              "id": "out", "label": "i love you both and i'm staying out of it", "tone": "deflect",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "coward. respect though" }]
+            },
+            {
+              "id": "talk", "label": "say it to {b}, not me. you'll feel better", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -5 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ugh. fine. maybe. don't be right at me" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationships_p_pick_side",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["drama", "side"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [45, 100] }] },
+        "b": { "rel": [{ "with": "a", "tension": [28, 100], "family": false }, { "with": "p", "trust": [45, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} are mid-argument when both of them turn to you at the same moment. 'Tell {b},' says {a}. 'Tell {a},' says {b}. There is no version of this where you stay out of it.",
+        "{b} says something about {a}, {a} says something worse back, and then they both look straight at you, like you are the judge and this is the appeal."
+      ],
+      "choice": {
+        "prompt": "Both of them are waiting.",
+        "options": [
+          {
+            "id": "back_a", "label": "Back {a}", "tone": "loyal",
+            "narration": "You back {a}. {a} stands a little taller. {b} looks at you like you have just been added to a list.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 7 }, { "op": "pair", "a": "p", "b": "b", "tension": 6 }, { "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+          },
+          {
+            "id": "back_b", "label": "Back {b}", "tone": "loyal",
+            "narration": "You back {b}. {b} says 'thank you' to the sky. {a} goes very quiet in a way you will be hearing about.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 7 }, { "op": "pair", "a": "p", "b": "a", "tension": 6 }, { "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+          },
+          {
+            "id": "both", "label": "Tell them what you actually think", "tone": "honest",
+            "narration": "You tell them they are both half right and both being dramatic about it. Nobody likes it. It lands anyway, a little.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2, "tension": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2, "tension": 2 }
+            ]
+          },
+          {
+            "id": "coin", "label": "Settle it with a coin flip", "tone": "chaotic",
+            "narration": "You pull out a coin. Nobody is ready for how seriously the coin flip gets taken. {a} wins and refuses to accept that it counts.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "world", "drama": -1, "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_p_loyalty_test",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["drama", "loyalty"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [60, 100] }] },
+        "b": { "rel": [{ "with": "a", "trust": [30, 100], "family": false }, { "with": "p", "trust": [35, 100] }] }
+      },
+      "narration": [
+        "{a} grabs your arm, fast. {a} told {b} earlier that the two of you had plans tonight, to get out of something {b} had invited {a} to. Now {b} is here, walking over, and {a} needs you to have had plans.",
+        "{a} leans in and talks very quickly: {b} thinks {a} bailed on {b's} thing because of a family dinner, there was no family dinner, and {b} is about to ask you about it."
+      ],
+      "choice": {
+        "prompt": "{b} is three steps away.",
+        "options": [
+          {
+            "id": "cover", "label": "Go along with it", "tone": "loyal",
+            "narration": "You back the story up, with details nobody asked for. {b} buys it. {a} squeezes your arm on the way past, and owes you one now.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "you lied to {b} to cover for {a}", "who": ["p", "a"], "tags": ["covered", "you_covered"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "truth", "label": "Tell {b} the truth", "tone": "honest",
+            "narration": "You tell {b} the story is not true. {b} looks at {a}. {a} looks at the floor. You were right, and it costs you {a} for the rest of the night.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 10 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 8 },
+              { "op": "memory", "text": "you told {b} the truth about {a} bailing", "who": ["p", "a", "b"], "tags": ["drama", "honest"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "dodge", "label": "Suddenly need the bathroom", "tone": "deflect",
+            "narration": "You remember an urgent need to be elsewhere and leave {a} to it. {a} manages, badly. Neither of them is happy with you, and neither can say exactly why.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": -3 }, { "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+          },
+          {
+            "id": "own", "label": "Stand there until {a} tells it straight", "tone": "responsible",
+            "narration": "You do not lie and you do not leave. You stand there until {a} tells {b} the truth, sorry included. It is excruciating. {b} takes it better than either of you expected.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_cover",
+      "weight": 2,
+      "cooldownDays": 12,
+      "tags": ["friendship", "loyalty"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [60, 100] }] },
+        "c": { "rel": [{ "with": "a", "trust": [0, 72] }, { "with": "b", "trust": [0, 100] }] }
+      },
+      "narration": [
+        "{c} wants to know who told everyone about {c's} thing, and {a} says 'me', fast. It was {b}. {b} catches {a's} eye and mouths 'thanks' twice.",
+        "{c} wants to know whose idea that was. {a} puts a hand up before {b} can move. {b} will not forget that, and neither will {c}, for different reasons.",
+        "{c} is asking around about who lost the spare key, and {a} takes it, no hesitation. It was {b}. {b} is going to be buying {a} things for a month."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 8 },
+        { "op": "pair", "a": "a", "b": "c", "tension": 5 },
+        { "op": "memory", "text": "{a} took the blame for {b} with {c}", "who": ["a", "b"], "tags": ["covered", "friendship"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "relationships_p_cover",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["drama", "loyalty"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [50, 100] }] },
+        "c": { "rel": [{ "with": "a", "trust": [0, 80] }, { "with": "p", "trust": [25, 100] }] }
+      },
+      "narration": [
+        "{c} wants to know who told everybody about {c's} thing, and it was {a}. {a} is standing right next to you and has gone completely still.",
+        "{c} is asking who started the story going around tonight, and the answer is {a}, who is at your shoulder trying very hard to look like a lamp."
+      ],
+      "choice": {
+        "prompt": "{c} turns to you.",
+        "options": [
+          {
+            "id": "take", "label": "Say it was you", "tone": "loyal",
+            "narration": "You say it was you, and that you're sorry. {c} takes that in, cold. {a} is going to be buying you things for a month.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "tension": 8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 9 },
+              { "op": "memory", "text": "you took the heat with {c} that should have gone to {a}", "who": ["p", "a"], "tags": ["covered", "you_covered"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "look", "label": "Say nothing. Look at {a}", "tone": "honest",
+            "narration": "You do not say a word. You just look at {a}, and so does {c}. {a} confesses before anyone has to ask again.",
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "tension": 7 }, { "op": "pair", "a": "a", "b": "c", "tension": 8 }]
+          },
+          {
+            "id": "vague", "label": "Say everybody was talking about it", "tone": "deflect",
+            "narration": "You say everybody was talking about it, which is true enough. {c} lets it go, for now. {a} breathes out.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "a", "b": "c", "tension": 3 }]
+          },
+          {
+            "id": "own", "label": "Nudge {a} forward to own it", "tone": "responsible",
+            "narration": "You put a hand on {a's} back and nudge. {a} owns it, badly, with a lot of 'I mean'. {c} is mad, but at the right person, and it is over faster than anybody expected.",
+            "effects": [{ "op": "pair", "a": "a", "b": "c", "tension": 4 }, { "op": "pair", "a": "p", "b": "c", "trust": 3 }, { "op": "pair", "a": "p", "b": "a", "trust": -1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_cover_payback",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["friendship", "loyalty", "callback"],
+      "_note": "Recalls a covered-for-you memory: someone the player took the heat for pays it back.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [55, 100] }] }
+      },
+      "recall": { "role": "a", "tags": ["you_covered"], "minAgeDays": 2, "maxAgeDays": 45 },
+      "narration": [
+        "It gets paid back tonight, because {memory}: somebody asks who did something stupid, and {a} says 'me' before anyone can even glance in your direction.",
+        "Some debts get paid in kind. Because {memory}, {a} spends the night quietly running interference: fielding questions, changing subjects, standing between you and anything awkward."
+      ],
+      "chat": [{ "thread": "dm:a", "from": "a", "text": "we're even. don't make me do that again" }],
+      "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+    },
+    {
+      "id": "relationships_apology_lands",
+      "weight": 3,
+      "cooldownDays": 4,
+      "tags": ["wholesome", "apology"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "tension": [18, 100], "status": ["none", "beef"], "family": false }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "{a} walks straight up to {b} and says, 'I was a dick. That's it, that's the apology.' {b} laughs before deciding to, and that is the end of it.",
+        "{a} apologizes to {b} with no 'but' in it anywhere. {b} is so thrown that the grudge just slides out of {b's} hands.",
+        "{a} hands {b} the good seat, the last one, and says sorry while doing it. Whatever was weird between them is gone in about four seconds."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -14, "trust": 4 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -12 },
+        { "op": "memory", "text": "{a} said sorry to {b} and meant it", "who": ["a", "b"], "tags": ["apology", "friendship"], "weight": 2 },
+        { "op": "world", "drama": -2 }
+      ]
+    },
+    {
+      "id": "relationships_apology_flops",
+      "weight": 3,
+      "cooldownDays": 4,
+      "tags": ["drama", "apology"],
+      "roles": {
+        "a": { "where": { "trait": { "petty": [45, 100] } } },
+        "b": { "rel": [{ "with": "a", "tension": [15, 100], "family": false }] },
+        "w": { "where": { "notTag": "quiet" }, "rel": [{ "with": "b", "trust": [45, 100] }] }
+      },
+      "narration": [
+        "{a} tells {b} 'sorry it came across like that.' {w} actually winces. {b} says 'wow' and walks off, and the walking off is the loudest thing that has happened in an hour.",
+        "{a} apologizes to {b} the way people return shoes with the receipt: technically, and wanting credit for it. {w} watches the whole thing and starts drafting a text.",
+        "{a's} apology to {b} has three 'buts' in it. {b} counts them out loud, on fingers, while {w} looks for an exit."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "i just watched the worst apology in recorded history" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 8 },
+        { "op": "rumor", "text": "{a} gave {b} a 'sorry it came across like that' and thought it counted", "about": ["a"], "valence": -0.4, "juicy": 2, "witnesses": ["w"] },
+        { "op": "memory", "text": "{a's} apology to {b} made it worse", "who": ["a", "b"], "tags": ["grudge", "drama"], "weight": 1 },
+        { "op": "world", "drama": 2 }
+      ]
+    },
+    {
+      "id": "relationships_p_apology",
+      "weight": 4,
+      "cooldownDays": 10,
+      "tags": ["apology"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "tension": [15, 100] }], "pick": { "by": "tension:p", "order": "max" } }
+      },
+      "narration": [
+        "{a} comes over and stands there a second too long. Then: 'Hey. I was out of line. I'm sorry.' No 'but'. It looks like it took {a} the whole night to work up to.",
+        "{a} finds you away from everyone and gets it out in one breath: sorry, that was not cool, no excuse. Then {a} waits, hands in pockets, like a kid outside a principal's office."
+      ],
+      "choice": {
+        "prompt": "{a} is waiting.",
+        "options": [
+          {
+            "id": "accept", "label": "Accept it, properly", "tone": "kind",
+            "narration": "You say thanks, and that you're good. You mean it. {a} breathes out like a tire losing air.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": -14, "trust": 5 },
+              { "op": "memory", "text": "{a} said sorry and you took it", "who": ["p", "a"], "tags": ["apology", "friendship"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "specific", "label": "Say thanks, then say what actually bugged you", "tone": "honest",
+            "narration": "You say thanks, and then you say the one specific thing. {a} nods through all of it and does not argue. It is better than fine, eventually.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -10, "trust": 6 }]
+          },
+          {
+            "id": "minute", "label": "Say you heard it, and you need a minute", "tone": "honest",
+            "narration": "You say you heard it, and you need a minute. {a} says okay and means that too. Nothing is fixed. Something is started.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": -4 }]
+          },
+          {
+            "id": "louder", "label": "Make {a} say it again, louder", "tone": "petty",
+            "narration": "You cup a hand to your ear. {a} says it again, louder, and then a third time to everyone in earshot at your insistence. It is humiliating. It works.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": -9, "trust": 2 },
+              { "op": "moment", "caption": "{a}, apologizing to {p} for the third time, by request", "about": ["a", "p"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_circle_squash",
+      "phase": ["garage_circle", "last_circle", "circle", "garage"],
+      "weight": 14,
+      "cooldownDays": 3,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "notFlags": ["relationships_circle_peace"] },
+      "_note": "Squashing beef in the garage circle. Three effects take a pair from beef (70) to well under the 35 where it ends, and under the 20 where amb_still_salty would pick them up again. Everyone handed the joint asks noProp ride.",
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "tension": [22, 100], "family": false }] },
+        "w": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "trust": [45, 100] }, { "with": "b", "trust": [45, 100] }] }
+      },
+      "narration": [
+        "The joint goes around and stops at {w}, who passes it to {a} and says, 'Not until these two are done.' {a} looks at {b}. It takes three minutes and one very bad impression, and then it keeps going around.",
+        "{w} drags two camp chairs next to each other and points. {a} and {b} sit in them, because it is too late at night to be dramatic in a camp chair. By the end of the joint it is handled.",
+        "Somebody turns the box fan toward {a} and {b} like a spotlight. {w} says, 'Okay. Go.' It is stupid and it works: they are laughing by the second lap of the circle."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -15, "trust": 4 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -15 },
+        { "op": "pair", "a": "a", "b": "b", "tension": -10 },
+        { "op": "flag", "set": "relationships_circle_peace" },
+        { "op": "pair", "a": "w", "b": "a", "trust": 2 },
+        { "op": "pair", "a": "w", "b": "b", "trust": 2 },
+        { "op": "memory", "text": "{w} made {a} and {b} squash it in the garage circle", "who": ["a", "b", "w"], "tags": ["squashed", "friendship"], "weight": 2 },
+        { "op": "moment", "caption": "the garage circle peace talks. {a} and {b}, signed and sealed", "about": ["a", "b", "w"], "risk": "wholesome" },
+        { "op": "world", "drama": -3 }
+      ]
+    },
+    {
+      "id": "relationships_p_circle_squash",
+      "phase": ["garage_circle", "last_circle", "circle", "garage"],
+      "weight": 12,
+      "cooldownDays": 10,
+      "tags": ["garage", "circle", "drama"],
+      "when": { "notFlags": ["relationships_circle_peace"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "p", "trust": [45, 100] }] },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "tension": [25, 100], "family": false }, { "with": "p", "trust": [45, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} are on opposite sides of the circle, and the joint keeps skipping one of them on purpose. Everyone has noticed. It lands in your hand, and everyone looks at you.",
+        "The circle has gone quiet because {a} and {b} are both in it and not looking at each other. The lighter comes around to you, and so does every pair of eyes in the garage."
+      ],
+      "effects": [{ "op": "flag", "set": "relationships_circle_peace" }],
+      "choice": {
+        "prompt": "The circle is waiting on you.",
+        "options": [
+          {
+            "id": "broker", "label": "Hold it hostage until they each say one nice thing", "tone": "responsible",
+            "narration": "You hold the joint hostage until {a} and {b} each say one nice thing about the other. {a's} is a stretch. {b's} is real. The circle applauds.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -15 },
+              { "op": "pair", "a": "a", "b": "b", "tension": -12, "trust": 3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              { "op": "memory", "text": "you made {a} and {b} make up in the garage circle", "who": ["p", "a", "b"], "tags": ["squashed", "friendship"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "impressions", "label": "Do an impression of each of them until they crack", "tone": "chaotic",
+            "narration": "You do {a}. Then you do {b}. They are united, finally, in how much they hate your impressions.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -12 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "world", "drama": -2 }
+            ]
+          },
+          {
+            "id": "long_way", "label": "Pass it the long way round and let them sit in it", "tone": "chill",
+            "narration": "You pass it the long way round. {a} and {b} stay salty, but quietly, which in the circle counts as peace.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }]
+          },
+          {
+            "id": "side", "label": "Pass it to {a}, pointedly", "tone": "petty",
+            "narration": "You pass it to {a}, and only {a}, and make sure {b} sees. {b} sees.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "pair", "a": "p", "b": "b", "tension": 7 }, { "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_circle_old_friends",
+      "phase": ["garage_circle", "last_circle", "circle", "garage"],
+      "weight": 12,
+      "cooldownDays": 4,
+      "tags": ["wholesome", "garage", "circle", "friendship"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [70, 100], "tension": [0, 30], "family": false }] }
+      },
+      "narration": [
+        "Somewhere past three, {a} and {b} start doing a bit from freshman year, word for word, and nobody else in the circle understands a single line of it. They do not slow down for anybody.",
+        "{a} falls asleep sitting up in a camp chair, and {b} quietly takes the lighter, the phone and the half a burrito out of {a's} lap and keeps them safe until morning.",
+        "The circle is down to five people, and two of them are {a} and {b}, who have been sitting with their chairs touching for an hour, saying almost nothing. It is the most comfortable silence in the garage."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "memory", "text": "{a} and {b} closed out the garage circle together", "who": ["a", "b"], "tags": ["friendship"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_circle_cross",
+      "phase": ["garage_circle", "last_circle", "circle", "garage"],
+      "weight": 12,
+      "cooldownDays": 4,
+      "tags": ["wholesome", "garage", "circle", "cross_group"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55], "tension": [0, 30] }] }
+      },
+      "narration": [
+        "The circle shrinks to the people who never leave, and it turns out {a} and {b} are two of them. They have not talked all night. They talk now, about home, about nothing, until the box fan is the loudest thing in the garage.",
+        "{a} and {b} are the last two awake in the circle, from different crews, sharing the one working lighter. By the time the sky goes gray at the bottom of the garage door they have swapped numbers and one secret each."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 8 },
+        { "op": "memory", "text": "{a} and {b} were the last two awake in the garage circle", "who": ["a", "b"], "tags": ["friendship", "cross_group"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_bridge_stretched",
+      "weight": 3,
+      "cooldownDays": 7,
+      "tags": ["cross_group", "bridge"],
+      "_note": "The bridge is in the main crew by the seed, so a is from the other group and b from the bridge's own. The bridge is cast with present: true because the beat is about the bridge being in the room. No chat line: the bridge is one of the quiet ones.",
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "a": { "rel": [{ "with": "br", "sameGroup": false }] },
+        "b": { "rel": [{ "with": "br", "sameGroup": true }, { "with": "a", "sameGroup": false }] }
+      },
+      "narration": [
+        "{br} is standing exactly halfway between two conversations, half in each. {a} wants {br} for one thing, {b} wants {br} for another, and both of them think they asked first.",
+        "{a} has a plan for later, {b} has a different plan for later, and both plans assume {br} is coming. {br} has been 'one sec' to both of them for ten minutes.",
+        "Both group chats are going off in {br's} pocket at once. {br} looks at the phone, looks at {a}, looks at {b}, and puts the phone face down."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 4 },
+        { "op": "char", "who": "br", "energy": -10 },
+        { "op": "memory", "text": "{br} got pulled in two directions all night", "who": ["br", "a", "b"], "tags": ["bridge"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_bridge_both",
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["wholesome", "cross_group", "bridge"],
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "a": { "rel": [{ "with": "br", "sameGroup": false, "trust": [40, 100] }] },
+        "b": { "rel": [{ "with": "br", "sameGroup": true, "trust": [40, 100] }, { "with": "a", "sameGroup": false, "trust": [0, 50] }] }
+      },
+      "narration": [
+        "{br} gives up on choosing and steers {a} over to where {b} is standing. 'Both of these idiots are going to get along or I am going home.' Nobody wants {br} to go home.",
+        "{br} solves it the {br} way: says nothing, picks a spot exactly halfway between both crews, and stands in it until {a} and {b} come to {br}. Then {br} leaves them there together."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 7 },
+        { "op": "pair", "a": "br", "b": "a", "trust": 2 },
+        { "op": "pair", "a": "br", "b": "b", "trust": 2 },
+        { "op": "world", "drama": -1 }
+      ]
+    },
+    {
+      "id": "relationships_p_bridge",
+      "weight": 4,
+      "cooldownDays": 21,
+      "tags": ["cross_group", "bridge"],
+      "roles": {
+        "p": { "who": "player" },
+        "br": { "who": "bridge", "where": { "present": true } },
+        "b": { "rel": [{ "with": "br", "sameGroup": false }, { "with": "p", "sameGroup": false, "trust": [0, 50] }] }
+      },
+      "narration": [
+        "{br} has to go deal with something in the other crew and parks {b} next to you on the way. 'Keep {b} alive. Ten minutes.' It has been twenty-five minutes.",
+        "{br} brought {b}, introduced {b} to exactly one person, which was you, and then vanished. {b} has been standing next to you ever since, holding a phone like a shield."
+      ],
+      "choice": {
+        "prompt": "{b} is looking around for a familiar face.",
+        "options": [
+          {
+            "id": "adopt", "label": "Adopt {b} for the night", "tone": "kind",
+            "narration": "You introduce {b} to everyone within reach. By the time {br} comes back, {b} has a nickname and does not want to leave.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 8 },
+              { "op": "pair", "a": "p", "b": "br", "trust": 4 },
+              { "op": "memory", "text": "you adopted {b} from the other crew for a night", "who": ["p", "b", "br"], "tags": ["friendship", "cross_group"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "roast", "label": "Bond over roasting {br}", "tone": "chaotic",
+            "narration": "You and {b} find common ground fast: {br}, and everything {br} does. By the time {br} gets back there is a list, and it has numbers.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 6 }, { "op": "pair", "a": "p", "b": "br", "trust": 1 }]
+          },
+          {
+            "id": "small_talk", "label": "Make small talk until {br} gets back", "tone": "chill",
+            "narration": "You talk about classes. {b} talks about classes. It is fine. It is the most fine thing that has ever happened.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 2 }]
+          },
+          {
+            "id": "hand_off", "label": "Hand {b} off to the next person who walks past", "tone": "deflect",
+            "narration": "You hand {b} to the next person who walks by and slide away. {br} hears about it, and says nothing, which from {br} is a lot.",
+            "effects": [{ "op": "pair", "a": "p", "b": "br", "trust": -4 }, { "op": "pair", "a": "p", "b": "b", "trust": -2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_cross_friction",
+      "weight": 3,
+      "cooldownDays": 9,
+      "tags": ["drama", "cross_group"],
+      "_note": "Tension 9 between present members of different groups raises Event.CrossGroupClash once a night, answered by the ripple packs.",
+      "roles": {
+        "a": { "where": { "trait": { "petty": [35, 100] } } },
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 48], "family": false }] }
+      },
+      "narration": [
+        "{a} makes a joke about the name of the other crew's group chat. {b} is in that group chat, standing right there, and did not need to hear it.",
+        "{b} says something about how 'that crew' always ends up wherever this crew is. {a} hears it as an insult, and {b} did mean it at least forty percent as one.",
+        "{a} and {b} disagree about whose turn it is to pay, and since they run with different crews, it becomes an argument about which crew is cheaper. Both crews have opinions."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 9 },
+        { "op": "rumor", "text": "{a} was talking shit about the other crew, to {b's} face", "about": ["a"], "valence": -0.3, "juicy": 1, "witnesses": ["b"] },
+        { "op": "world", "drama": 2 }
+      ]
+    },
+    {
+      "id": "relationships_cross_friends",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["wholesome", "cross_group", "friendship"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 50], "tension": [0, 25], "family": false }] }
+      },
+      "narration": [
+        "{a} and {b} find out they grew up forty minutes apart, went to rival high schools, and had the same terrible chemistry teacher, who apparently taught at both. It is the best news either of them has had all week.",
+        "{a} and {b} discover a shared, deeply unpopular opinion about pineapple on pizza and go off together to defend it to strangers.",
+        "{b} spots the sticker on {a's} water bottle and says 'no way.' Same tiny state park, same trail, same summer. Neither of them has ever met another person who has been."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "found my person in the other group chat. sorry to both group chats", "with": ["a"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 10 },
+        { "op": "moment", "caption": "{a} and {b}, newly inseparable, both crews confused", "about": ["a", "b"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a} and {b} became friends across crews and nobody saw it coming", "who": ["a", "b"], "tags": ["friendship", "cross_group"], "weight": 2 },
+        { "op": "queue", "beat": "relationships_cross_friends_chats", "in": 2 }
+      ]
+    },
+    {
+      "id": "relationships_cross_friends_chats",
+      "weight": 0.2,
+      "after": "relationships_cross_friends",
+      "tags": ["funny", "cross_group"],
+      "_note": "Queued. a and b are kept; c and d are cast fresh from each one's own crew.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false }] },
+        "c": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "sameGroup": true }] },
+        "d": { "where": { "notTag": "quiet" }, "rel": [{ "with": "b", "sameGroup": true }] }
+      },
+      "chat": [
+        { "thread": "event", "from": "c", "text": "since when are {a} and {b} friends" },
+        { "thread": "event", "from": "d", "text": "since about an hour ago. we've lost {b}. {b} belongs to your crew now" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "relationships_family_united",
+      "weight": 6,
+      "cooldownDays": 5,
+      "tags": ["drama", "family"],
+      "_note": "family: true finds relatives without naming anybody. They back each other first and check the facts later.",
+      "roles": {
+        "s": {},
+        "t": { "rel": [{ "with": "s", "family": true }] },
+        "x": { "where": { "notTag": "quiet" }, "rel": [{ "with": "s", "tension": [8, 100] }, { "with": "t", "family": false }], "pick": { "by": "tension:s", "order": "max" } }
+      },
+      "narration": [
+        "{x} says {s} is lying about how the story went. {t} was not even there, and immediately says, 'No, that's exactly how it went.' That is the rule between those two: backing first, facts later.",
+        "{x} gets one dig in at {s} and turns around into {t}, who has apparently been standing there the whole time. {x} decides, out loud, that the dig was a compliment.",
+        "{s} and {t} disagree with each other about everything, loudly, all the time, and the second {x} agrees with one of them, they both turn on {x}."
+      ],
+      "chat": [{ "thread": "event", "from": "x", "text": "note to self. never take on both of them at once" }],
+      "effects": [
+        { "op": "pair", "a": "x", "b": "s", "tension": 4 },
+        { "op": "pair", "a": "x", "b": "t", "tension": 5 },
+        { "op": "pair", "a": "s", "b": "t", "trust": 3 },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "relationships_family_shorthand",
+      "weight": 6,
+      "cooldownDays": 4,
+      "tags": ["warm", "family"],
+      "roles": {
+        "s": {},
+        "t": { "rel": [{ "with": "s", "family": true }] }
+      },
+      "narration": [
+        "{s} raises one eyebrow at {t} from ten feet away. {t} nods once. Thirty seconds later both of them have their shoes on, and nobody else knows what was decided.",
+        "{s} starts a sentence and {t} finishes it with a completely different ending, and both of them agree that the second ending was the point.",
+        "{t} has been holding {s's} phone, keys and half of {s's} food since they got here, without being asked. That is just the arrangement, and it has been since they were kids."
+      ],
+      "effects": [
+        { "op": "pair", "a": "s", "b": "t", "trust": 2 },
+        { "op": "memory", "text": "{s} and {t} ran the whole night on eyebrows and nods", "who": ["s", "t"], "tags": ["family"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_p_family",
+      "weight": 6,
+      "cooldownDays": 14,
+      "tags": ["family", "drama"],
+      "roles": {
+        "p": { "who": "player" },
+        "s": { "rel": [{ "with": "p", "tension": [5, 100] }] },
+        "t": { "rel": [{ "with": "s", "family": true }] }
+      },
+      "narration": [
+        "{s} has picked a fight with you about nothing, and it is thirty seconds old when {t} steps in beside {s}, arms folded. {t} has not heard what it is about. {t} does not need to.",
+        "{s} is arguing with you about which exit everyone should take home, and {t}, who was not part of the conversation at all, appears at {s's} shoulder with a strong opinion about the exit."
+      ],
+      "choice": {
+        "prompt": "Two against one.",
+        "options": [
+          {
+            "id": "fold", "label": "Concede immediately", "tone": "chill",
+            "narration": "You hold up both hands. {s} wins. {t} nods like justice was served and goes back to whatever {t} was doing.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "tension": -5 }]
+          },
+          {
+            "id": "charm", "label": "Make your case to {t} instead", "tone": "chaotic",
+            "narration": "You ignore {s} entirely and make your case to {t}. It works for one glorious second, then {t} remembers which side {t} is on.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "trust": 3 }, { "op": "pair", "a": "p", "b": "s", "tension": -2 }]
+          },
+          {
+            "id": "stand", "label": "Hold your ground", "tone": "honest",
+            "narration": "You hold your ground. {s} holds theirs. {t} holds {s's}. It ends in a draw that both of them will report as a win.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "tension": 4, "trust": 1 }, { "op": "pair", "a": "p", "b": "t", "tension": 3 }]
+          },
+          {
+            "id": "point_out", "label": "Point out {t} doesn't even know what this is about", "tone": "petty",
+            "narration": "You point out that {t} does not even know what this is about. {t} says, 'Don't need to.' {s} is delighted. You lose, but it was worth it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "tension": -3 }, { "op": "pair", "a": "p", "b": "t", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_bond_aux",
+      "weight": 4,
+      "cooldownDays": 5,
+      "tags": ["warm", "music", "bond"],
+      "when": { "notFlags": ["relationships_bond"] },
+      "_note": "A seed friend link between two music heads. bond: true finds the pair, the tag casts them. relationships_bond_any is the understudy without the tag.",
+      "roles": {
+        "m": { "where": { "tag": "music_head" } },
+        "n": { "where": { "tag": "music_head" }, "rel": [{ "with": "m", "bond": true }] }
+      },
+      "narration": [
+        "{m} and {n} are sharing one pair of earbuds, one ear each, in the middle of everything, listening to something neither of them will explain. Every so often they look at each other and nod.",
+        "{n} plays {m} eight seconds of a track off a phone speaker. {m} names the producer before the drop. {n} is unbearable about it for twenty minutes.",
+        "{m} and {n} have been arguing about the same album for years and are arguing about it again tonight, happily, with hand gestures."
+      ],
+      "chat": [{ "thread": "event", "from": "n", "text": "{m} has the best ears in this city and i will not be taking questions" }],
+      "effects": [
+        { "op": "flag", "set": "relationships_bond" },
+        { "op": "pair", "a": "m", "b": "n", "trust": 3 },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "relationships_bond_any",
+      "weight": 3,
+      "cooldownDays": 4,
+      "tags": ["warm", "bond"],
+      "when": { "notFlags": ["relationships_bond"] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "bond": true }] }
+      },
+      "narration": [
+        "{a} says one word. {b} loses it completely. Nobody else will ever know what the word refers to, and {a} and {b} intend to keep it that way.",
+        "{b} gets {a} a plate without asking and it is exactly right, down to no onions. That is what a few years does.",
+        "{a} and {b} have a whole conversation using only lyrics and eyebrows. It is unclear what was decided, but both of them seem satisfied."
+      ],
+      "effects": [{ "op": "flag", "set": "relationships_bond" }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "relationships_p_aux_duo",
+      "weight": 4,
+      "cooldownDays": 21,
+      "tags": ["music", "bond", "funny"],
+      "when": { "notFlags": ["relationships_bond"] },
+      "roles": {
+        "p": { "who": "player" },
+        "m": { "where": { "tag": "music_head" }, "rel": [{ "with": "p", "trust": [30, 100] }] },
+        "n": { "where": { "tag": "music_head" }, "rel": [{ "with": "m", "bond": true }, { "with": "p", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "{m} and {n} have been trading songs back and forth off one phone, and have just looked at you at the same time. 'Settle it,' {n} says. 'Whose was better.'",
+        "{n} hands you one earbud and {m} hands you the other, each with a different song in it. 'Blind test,' {m} says. 'No pressure. Friendships are at stake.'"
+      ],
+      "effects": [{ "op": "flag", "set": "relationships_bond" }],
+      "choice": {
+        "prompt": "They both want an answer.",
+        "options": [
+          {
+            "id": "m", "label": "{m's}, obviously", "tone": "loyal",
+            "narration": "You say {m's}. {m} does a lap. {n} plays the next one louder, to prove a point.",
+            "effects": [{ "op": "pair", "a": "p", "b": "m", "trust": 4 }, { "op": "pair", "a": "p", "b": "n", "tension": 2 }]
+          },
+          {
+            "id": "n", "label": "{n's}, no contest", "tone": "loyal",
+            "narration": "You say {n's}. {n} points at {m} without a word. {m} demands a recount.",
+            "effects": [{ "op": "pair", "a": "p", "b": "n", "trust": 4 }, { "op": "pair", "a": "p", "b": "m", "tension": 2 }]
+          },
+          {
+            "id": "both_mid", "label": "Both mid. Play something else", "tone": "honest",
+            "narration": "You say both were mid. They look at each other, and for the first time tonight they agree on something: you are wrong.",
+            "effects": [{ "op": "pair", "a": "p", "b": "m", "trust": 1 }, { "op": "pair", "a": "p", "b": "n", "trust": 1 }, { "op": "pair", "a": "m", "b": "n", "trust": 2 }]
+          },
+          {
+            "id": "playlist", "label": "Ask them to build you a playlist for finals", "tone": "kind",
+            "narration": "You ask for something to get you through finals. They spend twenty minutes building it, arguing over every slot. It is the best thing anyone has made you all year.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "m", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "n", "trust": 4 },
+              { "op": "memory", "text": "{m} and {n} built you a playlist and fought over every song on it", "who": ["p", "m", "n"], "tags": ["friendship", "music"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_namesake_mixup",
+      "weight": 6,
+      "cooldownDays": 6,
+      "tags": ["funny", "namesake"],
+      "_note": "who: namesake and namesakeOf find the two people who share a first name. The player is kept out of it.",
+      "roles": {
+        "a": { "who": "namesake", "rel": [{ "with": "player", "namesakeOf": false }] },
+        "b": { "who": "namesake", "rel": [{ "with": "a", "namesakeOf": true }] },
+        "c": { "rel": [{ "with": "a", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "{c} thanks {b.full} for the ride last week. It was {a.full} who gave the ride. {b.full} accepts the thanks graciously and says 'any time', which is fraud.",
+        "{c} spends five minutes catching up with {b.full} on a story that belongs to {a.full}. {b.full} plays along the whole way and adds a detail.",
+        "{c} sends a request for twelve dollars to the wrong one. {b.full} pays it without a word. {a.full}, who actually owed it, decides this is not the time to mention that."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "c", "b": "b", "trust": 2 },
+        { "op": "memory", "text": "{c} mixed up {a.full} and {b.full} and {b.full} just went with it", "who": ["a", "b", "c"], "tags": ["namesake", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_namesake_text",
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": ["funny", "namesake"],
+      "roles": {
+        "a": { "who": "namesake", "rel": [{ "with": "player", "namesakeOf": false }] },
+        "b": { "who": "namesake", "rel": [{ "with": "a", "namesakeOf": true }] },
+        "c": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [45, 100] }] }
+      },
+      "narration": ["Two phones buzz at once, in two different pockets, for the same reason."],
+      "chat": [
+        { "thread": "event", "from": "c", "text": "{a} where are you. i have your jacket" },
+        { "thread": "event", "from": "b", "text": "which one of us" },
+        { "thread": "event", "from": "a", "text": "if it's the denim one it's mine. if it's ugly it's the other one's" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2, "trust": 1 }]
+    },
+    {
+      "id": "relationships_absent_saw_story",
+      "weight": 3,
+      "cooldownDays": 28,
+      "tags": ["drama", "left_out"],
+      "_note": "Someone who was not asked sees the night on their phone. Only at a big enough night that is not invite-only, because the reply can bring them over.",
+      "when": { "minPresent": 8, "notFlags": ["invite_only"] },
+      "roles": {
+        "a": { "who": "absent", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "cool cool cool. love seeing everyone out tonight. on my phone. from my bed",
+          "replies": [
+            {
+              "id": "come", "label": "my bad, that's on me. come through", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 5 }, { "op": "arrive", "who": "a" }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "omw. this better be worth putting real pants back on" }]
+            },
+            {
+              "id": "last_minute", "label": "it was super last minute, i swear", "tone": "deflect",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": -1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "mm. sure. have fun" }]
+            },
+            {
+              "id": "busy", "label": "honestly i thought you were busy. should've asked", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i'm never busy. remember that next time" }]
+            },
+            {
+              "id": "muted", "label": "you were in the chat. you muted it", "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 4 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i muted it ONE time" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "sad" }]
+    },
+    {
+      "id": "relationships_left_out_present",
+      "weight": 3,
+      "cooldownDays": 12,
+      "tags": ["drama", "left_out"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [45, 100], "family": false }] },
+        "c": { "rel": [{ "with": "b", "trust": [55, 100] }, { "with": "a", "trust": [0, 100] }] }
+      },
+      "narration": [
+        "{b} and {c} are planning next weekend out loud, right in front of {a}: who is driving, whose couch, who brings the speaker. {a} waits for the part where {a} comes in. It does not come.",
+        "{c} shows {b} photos from the springs last weekend. {a} is standing right there, was not at the springs, and did not know there was a springs."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 6 },
+        { "op": "char", "who": "a", "mood": "sad" },
+        { "op": "memory", "text": "{a} got left out of plans {b} was making", "who": ["a", "b"], "tags": ["left_out", "drama"], "weight": 1 },
+        { "op": "queue", "beat": "relationships_left_out_fix", "in": 2 }
+      ]
+    },
+    {
+      "id": "relationships_left_out_fix",
+      "weight": 0.2,
+      "after": "relationships_left_out_present",
+      "tags": ["warm", "left_out"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [35, 100], "family": false }] }
+      },
+      "narration": [
+        "{b} clocks it late, but clocks it. Twenty minutes later {b} finds {a} and says, 'Next weekend. Coming. Not a question.' {a} pretends it does not matter, very badly.",
+        "{b} adds {a} to the plan chat without a word. {a's} phone buzzes, {a} looks over, and {b} is already pretending to be busy with something else."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -8, "trust": 5 },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "relationships_p_organizer",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["friendship", "organizer"],
+      "roles": {
+        "p": { "who": "player" },
+        "o": { "where": { "trait": { "social": [55, 100] } }, "rel": [{ "with": "p", "trust": [50, 100] }], "pick": { "by": "trait.social", "order": "max" } }
+      },
+      "narration": [
+        "{o} drops down next to you with the face of someone who has answered the same question nine times. {o} is the one who runs every plan in the chat, the times, the rides, who brings what, and tonight four separate people have asked {o} what the plan is.",
+        "{o's} phone has lit up eleven times in five minutes, all of it people asking {o} things they could look up. {o} turns it face down on your knee and says, 'Hold this. Forever.'"
+      ],
+      "choice": {
+        "prompt": "{o} is not really asking for anything. That is sort of the problem.",
+        "options": [
+          {
+            "id": "take_next", "label": "Say you'll plan the next one, start to finish", "tone": "responsible",
+            "narration": "You say the next one is yours: the chat, the times, the rides, all of it. {o} looks at you like you just offered a kidney.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "o", "trust": 8 },
+              { "op": "char", "who": "o", "mood": "happy" },
+              { "op": "memory", "text": "you promised to plan the next one, start to finish", "who": ["p", "o"], "tags": ["organizer_promise"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "thanks", "label": "Make everyone thank {o}, out loud", "tone": "kind",
+            "narration": "You get everyone's attention and make them say thank you to {o}, out loud, in unison. It is corny. {o} pretends to hate it and does not.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "o", "trust": 5 },
+              { "op": "world", "drama": -1 },
+              { "op": "moment", "caption": "a round of applause for {o}, who makes every plan happen", "about": ["o"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "airplane", "label": "Put {o's} phone on airplane mode", "tone": "chaotic",
+            "narration": "You switch {o's} phone to airplane mode and hand it back. Within ten minutes nobody knows where anything is. {o} watches the chaos with enormous peace.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o", "trust": 4 }, { "op": "char", "who": "o", "mood": "amused" }, { "op": "world", "drama": 1 }]
+          },
+          {
+            "id": "shrug", "label": "Say that's what happens when you're good at it", "tone": "chill",
+            "narration": "You say that's the price of being good at it. {o} laughs, but it does not really land, and {o} picks the phone back up.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o", "tension": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_organizer_quits",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["funny", "organizer"],
+      "roles": {
+        "o": { "where": { "trait": { "social": [55, 100] }, "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } },
+        "a": { "where": { "notTag": "quiet" }, "rel": [{ "with": "o", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a} asks {o} what the plan is after this, and {o} hands {a} the phone, the group chat, and every decision for the rest of the night."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "ok what's the plan after this" },
+        { "thread": "event", "from": "o", "text": "i don't know. somebody else decide. i'm retiring" },
+        { "thread": "event", "from": "a", "text": "wait is that allowed" }
+      ],
+      "effects": [
+        { "op": "char", "who": "o", "mood": "tired" },
+        { "op": "pair", "a": "a", "b": "o", "tension": 3 },
+        { "op": "memory", "text": "{o} quit planning in the middle of a night, publicly", "who": ["o", "a"], "tags": ["organizer"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "relationships_organizer_payoff",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["organizer", "callback"],
+      "_note": "The promise from relationships_p_organizer comes due.",
+      "roles": {
+        "o": { "rel": [{ "with": "player", "trust": [40, 100] }] }
+      },
+      "recall": { "role": "o", "tags": ["organizer_promise"], "minAgeDays": 3, "maxAgeDays": 40 },
+      "narration": [
+        "{o} has not forgotten that {memory}. {o} brings it up tonight, sweetly, in front of people."
+      ],
+      "chat": [
+        {
+          "thread": "dm:o", "from": "o", "text": "so. the next plan. the one you're doing. what's the date",
+          "replies": [
+            {
+              "id": "date", "label": "saturday after next. chat goes out tomorrow", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "o", "trust": 4 }],
+              "then": [{ "thread": "dm:o", "from": "o", "text": "i'm screenshotting this" }]
+            },
+            {
+              "id": "forgot", "label": "i forgot. i'm a fraud. doing it tonight", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "o", "trust": 1 }],
+              "then": [{ "thread": "dm:o", "from": "o", "text": "fraud. but a fixable one" }]
+            },
+            {
+              "id": "construct", "label": "plans are a social construct", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "o", "tension": 4 }],
+              "then": [{ "thread": "dm:o", "from": "o", "text": "so is my patience" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationships_p_secret",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["warm", "friendship"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [58, 100], "tension": [0, 40] }] }
+      },
+      "narration": [
+        "{a} goes quiet halfway through a sentence and then says it, lower: switching majors, and nobody at home knows yet. Then {a} waits.",
+        "{a} pulls you a few steps away from everyone and says it fast: a job interview, in another state, next month, and not a single other person knows."
+      ],
+      "choice": {
+        "prompt": "{a} is watching your face.",
+        "options": [
+          {
+            "id": "vault", "label": "Promise it stays between you", "tone": "loyal",
+            "narration": "You say it stays here. {a} visibly relaxes and keeps talking, about the real version of it, for the next half hour.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "memory", "text": "{a} told you something nobody else knows yet", "who": ["p", "a"], "tags": ["secret", "friendship"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "good_call", "label": "Tell {a} it sounds like the right call", "tone": "kind",
+            "narration": "You say it sounds like the right call, and you'd say so to anybody. {a} needed someone to say it first.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "mood": "happy" }]
+          },
+          {
+            "id": "hard_questions", "label": "Ask the hard questions", "tone": "honest",
+            "narration": "You ask the two questions {a} has been avoiding. {a} does not love it. {a} also answers both, out loud, for the first time.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4, "tension": 2 }]
+          },
+          {
+            "id": "joke", "label": "Make a joke to break the tension", "tone": "chaotic",
+            "narration": "You make a joke. It lands, sort of. {a} laughs, says 'yeah', and does not bring it up again tonight.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_p_jealous_friend",
+      "weight": 3,
+      "cooldownDays": 24,
+      "tags": ["friendship", "drama"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "protected": false }, "rel": [{ "with": "p", "trust": [65, 100], "status": ["none"] }] },
+        "b": { "where": { "protected": false }, "rel": [{ "with": "p", "trust": [30, 64], "status": ["none"] }, { "with": "a", "trust": [0, 70], "family": false }] }
+      },
+      "narration": [
+        "{b} has been glued to your side for the last hour, mid-story, every story. {a}, who is usually the one glued to your side, has been watching this from about eight feet away.",
+        "{b} keeps finishing your sentences tonight, and getting them right. {a} keeps noticing, and has started finishing them wrong, on purpose, from the other side of the group."
+      ],
+      "choice": {
+        "prompt": "{a} is still watching.",
+        "options": [
+          {
+            "id": "include", "label": "Wave {a} over to join", "tone": "kind",
+            "narration": "You wave {a} over and make {b} start the story again from the top. By the end {a} and {b} are finishing each other's sentences, and you are briefly the odd one out.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "pair", "a": "a", "b": "b", "trust": 6 }]
+          },
+          {
+            "id": "go_to_a", "label": "Go stand with {a}", "tone": "loyal",
+            "narration": "You excuse yourself and go stand next to {a}. 'Oh, are we done with the new one?' {a} says, very obviously pleased.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "pair", "a": "p", "b": "b", "trust": -2 }]
+          },
+          {
+            "id": "text", "label": "Text {a} one word: jealous?", "tone": "petty",
+            "narration": "You send it from eight feet away. {a} reads it, looks up, and mouths something unprintable. Point made, point received.",
+            "chat": [{ "thread": "dm:a", "from": "a", "text": "absolutely not. (yes)" }],
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2, "tension": 2 }]
+          },
+          {
+            "id": "stay", "label": "Stay where you are", "tone": "chill",
+            "narration": "You stay where you are. {b} keeps talking. When you look up again, {a} has left the conversation and, as far as you can tell, the area.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 5 }, { "op": "pair", "a": "p", "b": "b", "trust": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_p_spot_twenty",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["money", "friendship"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [40, 88] }] }
+      },
+      "narration": [
+        "{a} leans over and asks, very casually, whether you could spot twenty until Friday. It is the casual part that gives it away: {a} has been working up to this for ten minutes."
+      ],
+      "choice": {
+        "prompt": "{a} is doing a bad job of looking relaxed.",
+        "options": [
+          {
+            "id": "lend", "label": "Hand it over, no questions", "tone": "kind",
+            "narration": "You hand over a twenty and change the subject so {a} does not have to say anything else. {a} says thank you twice anyway.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you spotted {a} twenty until Friday", "who": ["p", "a"], "tags": ["owes_you", "money"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "interest", "label": "Sure, at three hundred percent interest", "tone": "chaotic",
+            "narration": "You agree to the loan at three hundred percent interest, compounding hourly. {a} signs a napkin. In this friend group a napkin is legally binding.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you loaned {a} twenty dollars on a napkin contract", "who": ["p", "a"], "tags": ["owes_you", "money"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "broke", "label": "Say you're running on fumes too", "tone": "honest",
+            "narration": "You say you're broke too. {a} laughs, relieved it was not just {a}, and the two of you split whatever is in your pockets for the rest of the night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "what_for", "label": "Ask what it's for", "tone": "petty",
+            "narration": "You ask what it's for. {a} says 'stuff', then 'things', then gives up and goes to ask somebody else.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_payback_quarters",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["money", "funny", "callback"],
+      "roles": {
+        "a": { "rel": [{ "with": "player", "trust": [35, 100] }] }
+      },
+      "recall": { "role": "a", "tags": ["owes_you"], "minAgeDays": 2, "maxAgeDays": 30 },
+      "narration": [
+        "Tonight that debt gets paid, because {memory}: {a} hands it back in quarters, one at a time, maintaining eye contact the whole way.",
+        "The debt is settled tonight, because {memory} and {a} keeps receipts. It comes back as a crumpled ten, two fives and a gas station scratch-off as interest."
+      ],
+      "chat": [{ "thread": "dm:a", "from": "a", "text": "we're square. don't spend it all in one place" }],
+      "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }]
+    },
+    {
+      "id": "relationships_p_behind_back",
+      "weight": 3,
+      "cooldownDays": 28,
+      "tags": ["drama", "loyalty"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "who": "absent", "rel": [{ "with": "p", "trust": [60, 100], "status": ["none"] }] },
+        "c": { "rel": [{ "with": "a", "trust": [0, 60] }, { "with": "p", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "{c} starts in on {a}, who is not here: the flaking, the phone, the thing at the last party. A couple of people are laughing. {c} looks at you, expecting you to join in, because you know {a} better than anyone here."
+      ],
+      "choice": {
+        "prompt": "{c} is waiting for a laugh.",
+        "options": [
+          {
+            "id": "shut_down", "label": "{a} isn't here to answer. Drop it", "tone": "loyal",
+            "narration": "You say {a} is not here to answer, so that is enough. The laughing stops. {c} shrugs it off, a little red.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "c", "tension": 6 },
+              { "op": "rumor", "text": "{c} was talking shit about {a} and {p} shut it down", "about": ["c"], "valence": -0.3, "juicy": 2 }
+            ]
+          },
+          {
+            "id": "join", "label": "Laugh along and add a detail", "tone": "petty",
+            "narration": "You laugh along and add one detail of your own. It gets the biggest laugh of the night. It will get back to {a} by Tuesday.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 6 },
+              { "op": "rumor", "text": "{p} and {c} were roasting {a} behind {a's} back", "about": ["p", "c"], "valence": -0.5, "juicy": 2 }
+            ]
+          },
+          {
+            "id": "subject", "label": "Change the subject, hard", "tone": "deflect",
+            "narration": "You change the subject to the weather, hard. Everyone lets you. Nobody is sure whose side you are on.",
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "trust": -1 }]
+          },
+          {
+            "id": "tell", "label": "Say you'll be telling {a}, word for word", "tone": "honest",
+            "narration": "You say you'll be passing this along to {a}, word for word. {c} stops mid-sentence and suddenly needs to be somewhere else.",
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "tension": 4 }, { "op": "pair", "a": "a", "b": "c", "tension": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_p_introduce",
+      "weight": 3,
+      "cooldownDays": 24,
+      "tags": ["friendship", "warm"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [55, 100] }] },
+        "b": { "rel": [{ "with": "p", "trust": [55, 100] }, { "with": "a", "trust": [0, 50], "family": false }] }
+      },
+      "narration": [
+        "{a} and {b} are both talking to you and not to each other, and every few minutes one of them says something the other one would love. Perfect friend material. Neither of them has any idea."
+      ],
+      "choice": {
+        "prompt": "Three-way conversation, two-way traffic.",
+        "options": [
+          {
+            "id": "introduce", "label": "Introduce them properly", "tone": "kind",
+            "narration": "You point at {a}, point at {b}, and list the three things they have in common. It takes them about a minute to stop needing you.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "trust": 9 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "memory", "text": "you set {a} and {b} up as friends and it took", "who": ["p", "a", "b"], "tags": ["friendship"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "let_it_run", "label": "Let them figure it out", "tone": "chill",
+            "narration": "You let it run. By the end of the night {a} and {b} have found each other on their own, and neither of them knows you saw it coming.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+          },
+          {
+            "id": "blackmail", "label": "Tell each the worst story about the other", "tone": "chaotic",
+            "narration": "You tell {a} the worst story you know about {b}, and {b} the worst one about {a}. Mutual blackmail is a strong foundation. They are friends within the hour.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 7 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "pair", "a": "p", "b": "b", "tension": 2 }]
+          },
+          {
+            "id": "keep", "label": "Keep them both to yourself", "tone": "petty",
+            "narration": "You keep them both talking to you, one at a time, like a switchboard. It is very flattering and slightly evil.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "pair", "a": "p", "b": "b", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "relationships_grudge_sideways",
+      "weight": 2,
+      "cooldownDays": 6,
+      "tags": ["drama", "grudge", "callback"],
+      "_note": "A grudge from earlier comes out sideways at someone who did nothing.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [45, 100], "tension": [0, 30], "family": false }] }
+      },
+      "recall": { "role": "a", "tags": ["grudge"], "minAgeDays": 1, "maxAgeDays": 14 },
+      "narration": [
+        "{a} is still carrying the fact that {memory}, and tonight it comes out sideways, at {b}, who did nothing except ask how {a} was doing.",
+        "{a} gets a little room tonight from everyone who knows that {memory}. {b} does not know, asks one cheerful question, and gets the full weight of it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 6 },
+        { "op": "char", "who": "a", "mood": "salty" }
+      ]
+    },
+    {
+      "id": "relationships_retell",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["warm", "callback", "friendship"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [60, 100] }] }
+      },
+      "recall": { "role": "a", "tags": ["friendship", "squashed", "apology"], "minAgeDays": 2 },
+      "narration": [
+        "For somebody who was not there, {b} retells the night that {memory}, and {a} corrects every single detail. The corrections are the best part, and both of them know it.",
+        "Someone new asks what {a} is like, and {b} launches straight into the night that {memory}. {a} adds sound effects."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "relationships_tension_tells",
+      "weight": 6,
+      "cooldownDays": 4,
+      "tags": ["drama", "petty"],
+      "_note": "Bad blood that is already there (tension 40 and up, beef included), visible without anyone saying it.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "tension": [40, 100] }] },
+        "w": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [40, 100] }, { "with": "b", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} are in the same group photo, at opposite ends, both smiling with their mouths only. {w} is in the middle and can feel it.",
+        "{a} laughs at a joke, sees that {b} also laughed at it, and stops. {w} watches this happen and quietly moves to stand between them."
+      ],
+      "chat": [{ "thread": "dm:w", "from": "w", "text": "not to be dramatic but i'm standing between {a} and {b} and i think i'm load bearing" }],
+      "effects": [{ "op": "world", "drama": 2 }, { "op": "pair", "a": "w", "b": "a", "trust": 1 }]
+    }
+  ]
+}

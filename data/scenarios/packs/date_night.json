@@ -1,0 +1,1223 @@
+{
+  "_notes": [
+    "A date with the person the player is seeing: a slice at Lazy Moon, a walk around Lake Eola, then the movie room at the house with the door open, because there are housemates. The group chat interrupts, and the night builds to whether the two of you walk into Saturday's party together.",
+    "The date is whoever has status talking or dating with the player. The intro queues two beats and exactly one of them plays: date_night_meet_here when that person came along, date_night_meet_arrives (an arrive effect) when they did not. Both hand the date the prop date_night and set the flag date_night_on, and every date beat asks for that prop, so the same person is the date all night even if the player is talking to two people.",
+    "offer.when cannot say 'talking or dating' (playerIs with a list needs all of them, and a talking player is still single), so the offer asks for dating. The beats read right for either.",
+    "The drive: the date_night_ride choice comes right after the meet. Whoever takes the prop ride asks drunk 0-7, every role handed a drink asks noProp ride, and the pitcher is never offered to a player who said they would drive. The third answer is a rideshare both ways.",
+    "Beats with no date in them (the slices, the swans, the fountain, the housemates walking past, the dog) keep the night full when the date cannot be cast; the simulator plays every pack for every player, single or not. Housemates are cast as anyone who lives at the house and is not seeing the player, so the date is never the one walking past the door.",
+    "The protected couple is only ever warm here: the tense beats (the ex at the counter, the Saturday question, the hallway goodnight) say playerNot protected, and date_night_protected_couch is theirs."
+  ],
+  "id": "date_night",
+  "title": "Date night",
+  "kind": "hangout",
+  "venue": "lazy_moon",
+  "chatName": "tonight 🍕",
+  "offer": {
+    "tags": ["any"],
+    "weight": 1,
+    "when": { "playerIs": "dating", "chance": 0.3 },
+    "blurbs": [
+      "A slice at {venue}, a lap around Lake Eola, the movie room after. Just the two of you, give or take a house full of people.",
+      "Pizza the size of a hubcap, then the lake. It counts as a date if somebody says it out loud.",
+      "Tonight is two people, a corner booth at {venue}, and a group chat that has been told to behave.",
+      "The swans at Lake Eola are out late tonight. So, possibly, are you.",
+      "{venue}, then the lake, then the movie room with the door open, because there are housemates.",
+      "Somebody suggested a date night. Somebody else already knows which booth.",
+      "Two slices, one lake, no group chat. The group chat has been informed. The group chat has opinions.",
+      "{pet} is not invited. {pet} will be waiting by the front door anyway."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [4, 6],
+    "pet": true,
+    "_note": "The brief asks for base small. With small, attendance() orders people by their trust with the player as it stands right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day' (seen with this pack: the preview for kelsey, seed 11, lost one friend and gained another between two calls on the same day). main_crew at size 4-6 is drawn from a hash of the day, so the preview holds. The date is cast by status, not by who came: date_night_meet_arrives brings them in when they are not in the group. Switch back to small once attendance for small is stable within a day."
+  },
+  "start": 1110,
+  "energyStart": 30,
+  "phases": [
+    {
+      "id": "slice",
+      "label": "Lazy Moon",
+      "beats": [5, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Lazy Moon at dinner time: a line to the door, a chalkboard of specials nobody reads, and slices the size of a car door coming out of the oven two at a time.",
+        "Lazy Moon is half full of people from the same eight a.m. lecture, all pretending they have never seen each other before."
+      ]
+    },
+    {
+      "id": "lake",
+      "label": "Lake Eola",
+      "venue": "lake_eola",
+      "beats": [5, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Downtown, Lake Eola is doing its evening thing: the fountain lit up, the skyline upside down in the water, and the swans patrolling the edge like they own it.",
+        "The path around Lake Eola is joggers, people walking dogs, somebody selling glow sticks out of a backpack, and a breeze off the water that almost counts as cool."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Back at the house",
+      "venue": "knight_house",
+      "beats": [5, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Back at the house. The projector in the movie room takes a full minute to warm up, and the door stays open: the house has a rule about that, and the house has a lot of housemates.",
+        "The house is quiet for once, or quiet for this house: something on the living room TV, somebody in the kitchen, and the movie room door propped open on purpose."
+      ]
+    }
+  ],
+  "intro": {
+    "narration": [
+      "The plan for tonight is short: a slice at Lazy Moon, a lap around Lake Eola, and the movie room after. The group chat has been told it is not invited, which the group chat took personally.",
+      "Tonight has a plan, and the plan has three stops: Lazy Moon, the lake, the house. Phones face down, in theory."
+    ],
+    "_note": "Every phase has a fixed number of beats (5, 5, 5), so the intro can book the date's anchors into exact slots: the meet in slot 1 (it chains the ride, the order and the drink), the walk in slot 6 (the first at the lake), the drive's payoff in 7, the movie room in 11 (the first at the house), the Saturday question in 13 and goodnight in 15. A booked beat that cannot be cast (nobody to date, the wrong driver) is dropped and the slot is drawn as usual. Each anchor also asks the clock of its own stop, so a beat pushed late by a ripple answer is dropped rather than played in the wrong place. Overlays take about half of the free draws on a hangout; the anchors are what keep the night about the date.",
+    "effects": [
+      { "op": "queue", "beat": "date_night_meet_here", "in": 1 },
+      { "op": "queue", "beat": "date_night_meet_arrives", "in": 1 },
+      { "op": "queue", "beat": "date_night_loop", "in": 6 },
+      { "op": "queue", "beat": "date_night_parking_you", "in": 7 },
+      { "op": "queue", "beat": "date_night_parking_d", "in": 7 },
+      { "op": "queue", "beat": "date_night_surge", "in": 7 },
+      { "op": "queue", "beat": "date_night_movie_room", "in": 11 },
+      { "op": "queue", "beat": "date_night_party_ping", "in": 13 },
+      { "op": "queue", "beat": "date_night_protected_couch", "in": 13 },
+      { "op": "queue", "beat": "date_night_goodnight_rideshare", "in": 15 },
+      { "op": "queue", "beat": "date_night_goodnight_driver", "in": 15 },
+      { "op": "queue", "beat": "date_night_goodnight_hall", "in": 15 }
+    ]
+  },
+  "outro": {
+    "narration": [
+      "The night ends where they all end eventually: the house dark except for the movie room, the projector humming over a menu screen, and a phone buzzing face down with a group chat that never sleeps.",
+      "By the time the house goes quiet, the projector is showing its screensaver to nobody, and {pet} has taken the whole couch for good."
+    ]
+  },
+  "beats": [
+    {
+      "id": "date_night_meet_here",
+      "phase": ["slice"],
+      "weight": 1,
+      "tags": ["romance", "warm"],
+      "_note": "Queued by the intro. Plays when the person the player is seeing came along tonight; the prop date_night marks them as the date for every beat after.",
+      "when": { "notFlags": ["date_night_on"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "rel": [{ "with": "p", "status": ["talking", "dating"] }], "pick": { "by": "attraction:p", "order": "max" } }
+      },
+      "narration": [
+        "{d} is already at the counter with two waters and both menus open to the same page, and lights up at the sight of you, like somebody in a movie.",
+        "{d} got here first and has been holding a place in the line by standing in it very wide, elbows out, like a crime scene."
+      ],
+      "effects": [
+        { "op": "prop", "who": "d", "key": "date_night", "value": "tonight's date" },
+        { "op": "flag", "set": "date_night_on" },
+        { "op": "pair", "a": "d", "b": "p", "trust": 1 },
+        { "op": "queue", "beat": "date_night_ride", "in": 1 }
+      ]
+    },
+    {
+      "id": "date_night_meet_arrives",
+      "phase": ["slice"],
+      "weight": 1,
+      "tags": ["romance", "warm"],
+      "_note": "Queued by the intro beside meet_here. When the date did not come along with the group, they arrive now. If meet_here already played, the flag drops this one.",
+      "when": { "notFlags": ["date_night_on"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "who": "absent", "rel": [{ "with": "p", "status": ["talking", "dating"] }], "pick": { "by": "attraction:p", "order": "max" } }
+      },
+      "narration": [
+        "{d} comes through the door at {venue} four minutes late and out of breath, holding up both hands: 'University Boulevard. Do not ask about University Boulevard.'",
+        "{d} turns up in the line beside you, apologizing for being late, and is not late. {d} is two minutes early and was worried about it the whole way over."
+      ],
+      "effects": [
+        { "op": "arrive", "who": "d" },
+        { "op": "prop", "who": "d", "key": "date_night", "value": "tonight's date" },
+        { "op": "flag", "set": "date_night_on" },
+        { "op": "pair", "a": "d", "b": "p", "trust": 1 },
+        { "op": "queue", "beat": "date_night_ride", "in": 1 }
+      ]
+    },
+    {
+      "id": "date_night_ride",
+      "phase": ["slice"],
+      "weight": 1,
+      "tags": ["ride"],
+      "_note": "Ground rule 5, decided before anyone orders. Whoever takes ride asks drunk 0-7. The flags tell the later beats who is driving. The chain goes on: the order next, then whichever of the three drink beats fits the answer (their flags and ride props make them exclusive, so the other two are dropped). Overlays take about half the draws on a hangout, so the chain is what keeps the first stop about the date.",
+      "when": { "flags": ["date_night_on"], "clock": [1120, 1215] },
+      "roles": {
+        "p": { "who": "player", "where": { "drunk": [0, 7] } },
+        "d": { "where": { "hasProp": "date_night", "drunk": [0, 7] }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "Lake Eola is twenty-five minutes downtown with no traffic, and there is always traffic, and there is the small matter of who is driving there and back."
+      ],
+      "effects": [{ "op": "queue", "beat": "date_night_order", "in": 1 }],
+      "choice": {
+        "prompt": "{d} asks how you want to do the drive.",
+        "options": [
+          {
+            "id": "you_drive",
+            "label": "You drive, and you're on water all night",
+            "tone": "responsible",
+            "narration": "You call it: you drive, and you are on water all night. {d} salutes the water.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "ride", "value": "driving tonight" },
+              { "op": "flag", "set": "date_night_you_drive" }
+            ]
+          },
+          {
+            "id": "d_drives",
+            "label": "{d} drives",
+            "tone": "chill",
+            "narration": "{d} drives, and announces a strict root beer limit for the night, for {d}, not for you. You get exactly one vote on the music.",
+            "effects": [
+              { "op": "prop", "who": "d", "key": "ride", "value": "driving tonight" },
+              { "op": "flag", "set": "date_night_d_drives" }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Rideshare both ways. Nobody drives",
+            "tone": "hype",
+            "narration": "Rideshare both ways: nobody drives, everybody wins. {d} is already reading what a pitcher costs.",
+            "effects": [{ "op": "flag", "set": "date_night_rideshare" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_order",
+      "phase": ["slice"],
+      "weight": 8,
+      "tags": ["romance", "food"],
+      "when": { "clock": [1120, 1215] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} has read the whole menu twice and is clearly going to order whatever you order. It is a test, and nobody has said what passing looks like."
+      ],
+      "effects": [
+        { "op": "queue", "beat": "date_night_pitcher", "in": 1 },
+        { "op": "queue", "beat": "date_night_designated", "in": 1 },
+        { "op": "queue", "beat": "date_night_d_designated", "in": 1 }
+      ],
+      "choice": {
+        "prompt": "The counter is waiting.",
+        "options": [
+          {
+            "id": "pie",
+            "label": "Split a whole pie",
+            "tone": "hype",
+            "narration": "You order a whole pie for two. It arrives on a tray the size of a coffee table, and {d} laughs so hard at it that a table of freshmen turns around.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3, "attraction": 2, "attractionBack": 3 }]
+          },
+          {
+            "id": "trade",
+            "label": "Two slices, two kinds, trade halves",
+            "tone": "kind",
+            "narration": "Two slices, two kinds, trade halves. {d} makes the trade with great ceremony and then immediately wants the other half back.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3, "attraction": 2, "attractionBack": 2 }]
+          },
+          {
+            "id": "order_for_you",
+            "label": "Let {d} order for you",
+            "tone": "flirty",
+            "narration": "You let {d} order for you. {d} takes the job extremely seriously, asks the counter two questions about the crust, and gets it exactly right.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 3, "attractionBack": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_pitcher",
+      "phase": ["slice"],
+      "weight": 6,
+      "after": "date_night_ride",
+      "tags": ["romance", "drinks"],
+      "_note": "Only when nobody at this table is driving: the player and the date both ask noProp ride, and the flag keeps it from a player who said they would drive.",
+      "when": { "notFlags": ["date_night_you_drive"], "clock": [1120, 1215] },
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "d": { "where": { "hasProp": "date_night", "noProp": "ride" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "Lazy Moon has a pitcher special written on the chalkboard in three colors of marker, and {d} has looked at it twice."
+      ],
+      "choice": {
+        "prompt": "{d} raises an eyebrow at the chalkboard.",
+        "options": [
+          {
+            "id": "pitcher",
+            "label": "Split a pitcher",
+            "tone": "hype",
+            "narration": "You split a pitcher of something cheap and cold. By the bottom of it {d} is telling you about a middle school talent show, in detail, with choreography.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 14 },
+              { "op": "char", "who": "d", "drunk": 14 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 }
+            ]
+          },
+          {
+            "id": "one_each",
+            "label": "One beer each, and that's it",
+            "tone": "responsible",
+            "narration": "One each, nursed. It lasts the whole conversation, which is about dogs, then about fear, then somehow about dogs again.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "char", "who": "d", "drunk": 8 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 2 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Waters. Keep a clear head for this one",
+            "tone": "kind",
+            "narration": "You stick to water. {d} says that is either very responsible or very romantic and decides, after some thought, both.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2, "attractionBack": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_designated",
+      "phase": ["slice"],
+      "weight": 6,
+      "after": "date_night_ride",
+      "tags": ["romance", "drinks", "ride"],
+      "_note": "The player is driving: the date has one beer, and the player has none.",
+      "when": { "flags": ["date_night_you_drive"], "clock": [1120, 1215] },
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride" } },
+        "d": { "where": { "hasProp": "date_night", "noProp": "ride" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} orders one beer, and then, out of solidarity with the driver, makes a big show of not enjoying it at all."
+      ],
+      "effects": [
+        { "op": "char", "who": "d", "drunk": 8 },
+        { "op": "pair", "a": "d", "b": "p", "trust": 2 }
+      ]
+    },
+    {
+      "id": "date_night_d_designated",
+      "phase": ["slice"],
+      "weight": 6,
+      "after": "date_night_ride",
+      "tags": ["romance", "drinks", "ride"],
+      "_note": "The date is driving and has the prop ride, so the date drinks nothing. Only the player, who is not driving, can be handed a beer.",
+      "when": { "flags": ["date_night_d_drives"], "clock": [1120, 1215] },
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "d": { "where": { "hasProp": "ride" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} is driving, so {d} orders a root beer, asks for it in a pint glass, and drinks it very slowly, for the look of the thing."
+      ],
+      "choice": {
+        "prompt": "{d} slides the drink menu over to you.",
+        "options": [
+          {
+            "id": "beer",
+            "label": "Get a beer. Somebody should",
+            "tone": "chill",
+            "narration": "You get a beer. {d} toasts it with the root beer, completely straight-faced, and declares this the most responsible {d} has ever looked.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8 }, { "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          },
+          {
+            "id": "match",
+            "label": "Match {d}: root beer, pint glass",
+            "tone": "kind",
+            "narration": "You order the same thing. The two of you clink root beers like a toast at a wedding, and somebody at the next table looks genuinely moved.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2, "attractionBack": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_question",
+      "phase": ["slice", "lake"],
+      "weight": 6,
+      "tags": ["romance", "warm"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "Out of nowhere, {d} asks a real question: what you were like at fourteen. Not the funny version. The real one.",
+        "{d} asks what you would do if money did not matter, and then, before a joke can happen, says, 'No jokes. Real answer.'"
+      ],
+      "choice": {
+        "prompt": "{d} is actually waiting for an answer.",
+        "options": [
+          {
+            "id": "real",
+            "label": "Give the real answer",
+            "tone": "honest",
+            "narration": "You give the real answer, the long one. {d} does not interrupt once, and at the end says, 'Okay. Thank you for that,' like it was a gift.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6, "attractionBack": 4 }]
+          },
+          {
+            "id": "bit_then_real",
+            "label": "Do a bit first, then the real answer",
+            "tone": "flirty",
+            "narration": "You do a bit first, and {d} laughs, and then you give the real answer anyway, quieter. {d} leans in for that part.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4, "attraction": 2, "attractionBack": 4 }]
+          },
+          {
+            "id": "turn_around",
+            "label": "Turn it around and ask {d}",
+            "tone": "deflect",
+            "narration": "You turn the question around. {d} sees exactly what you did, and answers anyway, all the way, which tells you a lot about {d}.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_ex_at_counter",
+      "phase": ["slice"],
+      "weight": 2,
+      "cooldownDays": 14,
+      "tags": ["romance", "drama", "jealousy"],
+      "_note": "The date's ex turns up. x is a rival for the date in the rule-4 sense. Never for the protected couple.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "protected": false }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] },
+        "x": { "who": "anyone", "where": { "protected": false }, "rel": [{ "with": "d", "status": ["exes"], "rival": true }] }
+      },
+      "narration": [
+        "{x} is at the counter picking up a to-go order. {x} used to be with {d}. {d} has spotted {x} and is suddenly very interested in the napkin dispenser."
+      ],
+      "choice": {
+        "prompt": "{x} has seen you both and is coming over to say hi.",
+        "options": [
+          {
+            "id": "warm",
+            "label": "Say hi warmly, like adults",
+            "tone": "kind",
+            "narration": "You say hi, warmly, and ask about the to-go order. {x} says 'pepperoni' and leaves. {d} lets out a breath that has been held since the counter.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4 }, { "op": "pair", "a": "d", "b": "x", "tension": -2 }]
+          },
+          {
+            "id": "arm",
+            "label": "Put an arm around {d}",
+            "tone": "petty",
+            "narration": "You put an arm around {d} at exactly the right moment. {x} clocks it, says a polite hi, and goes. {d} pretends to be embarrassed and is not.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attractionBack": 3 }, { "op": "pair", "a": "d", "b": "x", "tension": 2 }]
+          },
+          {
+            "id": "let_d",
+            "label": "Let {d} handle it",
+            "tone": "chill",
+            "narration": "You let {d} handle it. It takes ninety seconds, nobody dies, and {d} comes back and says, 'So. That was {x}.' The whole story comes out later, and it is a good one.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_counter_friend",
+      "phase": ["slice"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": {
+        "f": { "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{f} is at {venue} too, picking up a to-go order, and takes a very long time picking it up. {f} waves. {f} keeps waving.",
+        "{f} turns up at {venue} by what {f} insists is a total coincidence, orders one slice, and eats it extremely slowly two tables away."
+      ],
+      "effects": [{ "op": "pair", "a": "f", "b": "player", "trust": 1 }]
+    },
+    {
+      "id": "date_night_slice_size",
+      "phase": ["slice"],
+      "weight": 1,
+      "tags": ["food"],
+      "narration": [
+        "The slices at {venue} come out folded over the edge of the paper plate like a towel on a rack. Somebody at the next table tries to eat one without folding it and loses.",
+        "A slice at {venue} is roughly the size of a steering wheel and costs less than downtown parking. Nobody in recorded history has finished two."
+      ]
+    },
+    {
+      "id": "date_night_freshmen",
+      "phase": ["slice"],
+      "weight": 1,
+      "tags": ["funny"],
+      "narration": [
+        "A table of freshmen in matching lanyards is splitting one slice six ways and taking turns with the crust. It is the most efficient thing anybody at {venue} has done all week.",
+        "A study group at the long table in the back has given up on studying and is now ranking every professor they have ever had, loudly, with a scoring system."
+      ]
+    },
+    {
+      "id": "date_night_booth",
+      "phase": ["slice"],
+      "weight": 2,
+      "tags": ["chill"],
+      "roles": { "p": { "who": "player" } },
+      "narration": [
+        "The corner booth just opened up. So did a little table on the patio, where it is still eighty-four degrees and the lovebugs are holding a convention."
+      ],
+      "choice": {
+        "prompt": "Inside or out?",
+        "options": [
+          {
+            "id": "booth",
+            "label": "The corner booth",
+            "tone": "chill",
+            "narration": "You take the corner booth. It is sticky in one specific spot, which you find immediately, and everything else about it is perfect.",
+            "effects": []
+          },
+          {
+            "id": "patio",
+            "label": "The patio, lovebugs and all",
+            "tone": "chaotic",
+            "narration": "You take the patio. A lovebug lands on the crust and refuses to leave, and it becomes the story of the night.",
+            "effects": [{ "op": "char", "who": "p", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_crew_ping",
+      "phase": ["slice"],
+      "weight": 1,
+      "cooldownDays": 21,
+      "tags": ["chat", "funny"],
+      "roles": {
+        "w": { "who": "anyone", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "sameGroup": true, "status": ["none", "crush"] }] }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "who's at lazy moon. somebody's story has lazy moon in the background and now i need a slice",
+          "replies": [
+            {
+              "id": "not_telling",
+              "label": "not telling",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "w", "text": "that's a yes. i'm not coming. i'm thinking about coming" }]
+            },
+            {
+              "id": "full",
+              "label": "get your own. this booth is full",
+              "tone": "petty",
+              "then": [{ "thread": "crew", "from": "w", "text": "rude. noted. enjoy your full booth" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date_night_loop",
+      "phase": ["lake"],
+      "weight": 9,
+      "tags": ["romance", "warm"],
+      "when": { "clock": [1225, 1340] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "The walk around Lake Eola is just under a mile. Halfway round, {d} bumps your shoulder, on purpose, and then pretends it was the path."
+      ],
+      "choice": {
+        "prompt": "Half a lake to go.",
+        "options": [
+          {
+            "id": "hand",
+            "label": "Take {d's} hand",
+            "tone": "flirty",
+            "narration": "You take {d's} hand. {d} acts like nothing happened for about four steps, then swings it, a little, like a kid.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 4, "attractionBack": 5, "trust": 2 }]
+          },
+          {
+            "id": "race",
+            "label": "Race {d} to the next bench",
+            "tone": "chaotic",
+            "narration": "You race {d} to the next bench. {d} cheats, wins, and lies down across the bench to celebrate, and a jogger has to go around.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "slow",
+            "label": "Slow down and actually talk",
+            "tone": "kind",
+            "narration": "You slow down to a stroll and the conversation goes somewhere it has not been before. You go around the lake twice without noticing the first lap end.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 5, "attractionBack": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_swan_boat",
+      "phase": ["lake"],
+      "weight": 8,
+      "tags": ["romance", "funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "The swan boats are tied up for the night in a long white row, nose to tail. {d} looks at them, then at you, with an idea that is not legal."
+      ],
+      "choice": {
+        "prompt": "{d} is already eyeing the knot on the nearest one.",
+        "options": [
+          {
+            "id": "talk_out",
+            "label": "Talk {d} out of it",
+            "tone": "responsible",
+            "narration": "You talk {d} out of it, mostly by pointing at the security camera. {d} salutes the swans and lets it go.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          },
+          {
+            "id": "photo",
+            "label": "Take a picture with the swans instead",
+            "tone": "hype",
+            "narration": "You get a picture of the two of you with a whole row of swan boats behind you, lined up like a wedding party. {d} makes it the lock screen before the walk is over.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 },
+              { "op": "moment", "caption": "{d} and {player} and a whole row of swan boats", "about": ["p", "d"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "daylight",
+            "label": "Promise a swan boat in daylight, next weekend",
+            "tone": "kind",
+            "narration": "You promise a swan boat in daylight, next weekend, paid for and legal. {d} makes you shake on it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 3, "attractionBack": 2 },
+              { "op": "memory", "text": "you and {d} promised each other a swan boat ride at Lake Eola", "who": ["p", "d"], "tags": ["romance"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_group_chat",
+      "phase": ["lake", "home"],
+      "weight": 7,
+      "cooldownDays": 21,
+      "tags": ["chat", "funny"],
+      "_note": "The group chat finds out. The sender is in the player's crew and is not the date.",
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] },
+        "w": { "who": "anyone", "where": { "notTag": "quiet" }, "rel": [{ "with": "p", "sameGroup": true, "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "Your phone goes off, then again, then a third time, and {d's} goes off right along with it. The group chat has found out."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "wait. are you two on a DATE right now. someone saw you at lazy moon. i have sources",
+          "replies": [
+            {
+              "id": "yes",
+              "label": "yes. leave us alone",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "d", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "w", "text": "fine. leaving you alone. screenshotting first though" }]
+            },
+            {
+              "id": "no_comment",
+              "label": "no comment",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "w", "text": "no comment means yes. everybody knows no comment means yes" }]
+            },
+            {
+              "id": "pocket",
+              "label": "phone's going in my pocket now. bye",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "w", "text": "bye?? BYE?? fine. have fun. use your manners" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date_night_parking_you",
+      "phase": ["lake"],
+      "weight": 9,
+      "tags": ["ride", "funny"],
+      "when": { "flags": ["date_night_you_drive"], "clock": [1225, 1340], "notFlags": ["date_night_paid"] },
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride" } },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "Parking downtown is twelve dollars of 'event pricing,' and there is no event. {d} pays it before anybody can argue and holds up the receipt like a trophy."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "p", "trust": 2 }, { "op": "flag", "set": "date_night_paid" }]
+    },
+    {
+      "id": "date_night_parking_d",
+      "phase": ["lake"],
+      "weight": 9,
+      "tags": ["ride", "funny"],
+      "when": { "flags": ["date_night_d_drives"], "clock": [1225, 1340], "notFlags": ["date_night_paid"] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride" }, "rel": [{ "with": "player", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} circles the same three blocks twice looking for street parking, refuses on principle to pay twelve dollars for the garage, and finally finds a spot a ten-minute walk from the lake. The walk counts as part of the date."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "player", "trust": 1 }, { "op": "flag", "set": "date_night_paid" }]
+    },
+    {
+      "id": "date_night_surge",
+      "phase": ["lake"],
+      "weight": 9,
+      "tags": ["ride", "funny"],
+      "when": { "flags": ["date_night_rideshare"], "clock": [1225, 1340], "notFlags": ["date_night_paid"] },
+      "roles": {
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "player", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "The rideshare back up to the house is going to cost twice what it did coming down, because it is late, it is downtown, and the price knows it. {d} insists on splitting it to the cent."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "player", "trust": 1 }, { "op": "flag", "set": "date_night_paid" }]
+    },
+    {
+      "id": "date_night_bench",
+      "phase": ["lake"],
+      "weight": 6,
+      "tags": ["romance", "warm"],
+      "roles": {
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "player", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "There is exactly one free bench on the north side of the lake, and {d} claims it like a flag on the moon. The fountain goes pink. Nobody says anything for a while, and it is fine.",
+        "{d} sits on the low wall by the water and points out which lit windows downtown are probably people still at work, and makes up a whole life for each one."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "player", "trust": 2 }]
+    },
+    {
+      "id": "date_night_swans",
+      "phase": ["lake"],
+      "weight": 1,
+      "tags": ["chill"],
+      "narration": [
+        "The real swans at Lake Eola have clocked off for the night and are floating in a tight group near the boathouse, like a union meeting.",
+        "One swan has stationed itself on the path and is hissing at a tourist with a selfie stick. Everybody else gives it a wide, respectful berth."
+      ]
+    },
+    {
+      "id": "date_night_fountain",
+      "phase": ["lake"],
+      "weight": 1,
+      "tags": ["chill"],
+      "narration": [
+        "The fountain in the middle of the lake changes color every few minutes: blue, then pink, then a green nobody asked for. Every couple on the path stops for the pink one."
+      ]
+    },
+    {
+      "id": "date_night_goose",
+      "phase": ["lake"],
+      "weight": 1,
+      "tags": ["funny"],
+      "narration": [
+        "A goose is standing in the exact middle of the walking path and letting everybody walk around it, one at a time, like a toll booth."
+      ]
+    },
+    {
+      "id": "date_night_amphitheater",
+      "phase": ["lake"],
+      "weight": 1,
+      "tags": ["funny"],
+      "narration": [
+        "Somebody on the amphitheater steps is rehearsing a speech to an audience of nobody, out loud, with hand gestures. It is going well. The ducks seem convinced."
+      ]
+    },
+    {
+      "id": "date_night_skyline",
+      "phase": ["lake"],
+      "weight": 1,
+      "tags": ["chill"],
+      "narration": [
+        "From the far side of the lake the whole downtown skyline sits in the water upside down, and it is the one view in Orlando nobody charges for."
+      ]
+    },
+    {
+      "id": "date_night_lake_crew",
+      "phase": ["lake"],
+      "weight": 1,
+      "cooldownDays": 21,
+      "tags": ["chat", "funny"],
+      "roles": {
+        "w": { "who": "anyone", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "sameGroup": true, "status": ["none", "crush"] }] }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "is anyone doing anything tonight or are we all just lying in our rooms like ghosts",
+          "replies": [
+            {
+              "id": "out",
+              "label": "out. busy. bye",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "w", "text": "out?? with WHO" }]
+            },
+            {
+              "id": "midnight",
+              "label": "ask me again at midnight",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "w", "text": "midnight. setting an alarm. you can't escape me" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date_night_door_open",
+      "phase": ["home"],
+      "weight": 2,
+      "tags": ["funny", "house"],
+      "_note": "A housemate is anyone who lives at the house and is not seeing the player, so it is never the date.",
+      "roles": {
+        "h": { "who": "anyone", "where": { "resident": true }, "rel": [{ "with": "player", "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "The movie room door stays open, house rule. {h} walks past it twice in five minutes to get what is, both times, the same glass of water.",
+        "{h} walks past the open movie room door, stops, backs up three steps, waves, and walks on. Nobody in this house has ever done anything subtle."
+      ],
+      "effects": [{ "op": "pair", "a": "h", "b": "player", "trust": 1 }]
+    },
+    {
+      "id": "date_night_pet_couch",
+      "phase": ["home"],
+      "weight": 2,
+      "tags": ["pet", "warm"],
+      "narration": [
+        "{pet} has followed everybody up to the movie room and taken the middle of the couch, chin on the armrest, with the confidence of someone who pays rent.",
+        "{pet} hears the projector fan start and arrives at a full gallop, because the movie room is where the blanket is, and the blanket is {pet's}."
+      ]
+    },
+    {
+      "id": "date_night_house_chat",
+      "phase": ["home"],
+      "weight": 1,
+      "cooldownDays": 21,
+      "tags": ["chat", "house"],
+      "roles": {
+        "r": { "who": "anyone", "where": { "resident": true, "notTag": "quiet" }, "rel": [{ "with": "player", "status": ["none", "crush"] }] }
+      },
+      "chat": [{ "thread": "house", "from": "r", "text": "whoever's in the movie room. the door stays open. this is a house rule. i made it up just now and it's a rule" }]
+    },
+    {
+      "id": "date_night_pick_movie",
+      "phase": ["home"],
+      "weight": 2,
+      "tags": ["chill"],
+      "roles": { "p": { "who": "player" } },
+      "narration": [
+        "The projector takes a full minute to warm up, which is exactly enough time for an argument about what to watch."
+      ],
+      "choice": {
+        "prompt": "What goes up on the wall?",
+        "options": [
+          {
+            "id": "scary",
+            "label": "Something scary",
+            "tone": "chaotic",
+            "narration": "Something scary. It is not that scary. Everybody in the room jumps at the same part anyway, and nobody admits it.",
+            "effects": [{ "op": "char", "who": "p", "mood": "amused" }]
+          },
+          {
+            "id": "comfort",
+            "label": "A comfort show, from episode one, again",
+            "tone": "chill",
+            "narration": "Episode one, again. Everybody knows every line, and half of them get said out loud.",
+            "effects": [{ "op": "char", "who": "p", "mood": "chill" }]
+          },
+          {
+            "id": "nature",
+            "label": "A nature documentary, for the narrator's voice",
+            "tone": "kind",
+            "narration": "A nature documentary. Twenty minutes in there is a very dramatic octopus, and the room is more invested than it has been in anything all year.",
+            "effects": [{ "op": "char", "who": "p", "mood": "happy" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_late_eggs",
+      "phase": ["home"],
+      "weight": 1,
+      "tags": ["food", "house"],
+      "roles": {
+        "h": { "who": "anyone", "where": { "resident": true }, "rel": [{ "with": "player", "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{h} is at the kitchen island making eggs at an hour when nobody should be making eggs, and offers some to everybody who walks past."
+      ],
+      "effects": [{ "op": "pair", "a": "h", "b": "player", "trust": 2 }]
+    },
+    {
+      "id": "date_night_lanai",
+      "phase": ["home"],
+      "weight": 1,
+      "tags": ["chill", "house"],
+      "narration": [
+        "Out on the lanai the pool light is on and the ceiling fan is losing to the humidity. A frog has gotten in through the screen again and is sitting on the table like it was invited."
+      ]
+    },
+    {
+      "id": "date_night_garage",
+      "phase": ["home"],
+      "weight": 2,
+      "tags": ["garage", "house"],
+      "_note": "The smoke circle is only ever offered to a player who is not driving tonight.",
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "h": { "who": "anyone", "where": { "resident": true }, "rel": [{ "with": "p", "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "The garage door is halfway up, and {h} leans out of a small, quiet circle in there to ask if anybody wants in for one round."
+      ],
+      "choice": {
+        "prompt": "{h} is holding the door up with one hand.",
+        "options": [
+          {
+            "id": "in",
+            "label": "In, for one round",
+            "tone": "chill",
+            "narration": "You duck under the door for one round. It is three people, a box fan and a debate about whether birds are real, and it lasts exactly as long as it needs to.",
+            "effects": [{ "op": "char", "who": "p", "mood": "chill" }, { "op": "pair", "a": "p", "b": "h", "trust": 2 }]
+          },
+          {
+            "id": "pass",
+            "label": "Wave, and keep going",
+            "tone": "deflect",
+            "narration": "You wave and keep going. {h} salutes with two fingers and lowers the door back down.",
+            "effects": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_movie_room",
+      "phase": ["home"],
+      "weight": 9,
+      "tags": ["romance", "warm"],
+      "when": { "clock": [1345, 2400] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "The projector is warm, the lights are off, the door is open, and {d} has claimed the blanket and is holding one corner of it up in your direction."
+      ],
+      "choice": {
+        "prompt": "{d} is holding the blanket open.",
+        "options": [
+          {
+            "id": "under",
+            "label": "Get under the blanket",
+            "tone": "flirty",
+            "narration": "You get under the blanket. {d} tucks the corner in around you like it is a job that matters, and does not watch much of whatever is on.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 4, "attractionBack": 5, "trust": 2 }]
+          },
+          {
+            "id": "steal",
+            "label": "Steal the whole blanket",
+            "tone": "chaotic",
+            "narration": "You steal the whole blanket. {d} declares war, loses the war, and ends up half under it anyway, which may have been the plan.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3, "attractionBack": 2 }]
+          },
+          {
+            "id": "feet",
+            "label": "Take the far end, feet in {d's} lap",
+            "tone": "kind",
+            "narration": "You take the far end of the couch and put your feet in {d's} lap. {d} rests a hand on your ankle for the whole movie and seems to forget it is there.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4, "attractionBack": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_walk_by",
+      "phase": ["home"],
+      "weight": 5,
+      "tags": ["funny", "house"],
+      "roles": {
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "player", "status": ["talking", "dating"] }] },
+        "h": { "who": "anyone", "where": { "resident": true }, "rel": [{ "with": "player", "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{h} walks past the open movie room door, stops, backs up, and says 'oh, hi, {d}' in the voice of a game show host. {h} is going to do this again.",
+        "{h} comes in to get something from the movie room that has never been in the movie room, looks at {d}, looks at the screen, and leaves holding a coaster."
+      ],
+      "effects": [{ "op": "pair", "a": "h", "b": "d", "trust": 1 }]
+    },
+    {
+      "id": "date_night_pet_choice",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["pet", "warm"],
+      "roles": {
+        "d": { "where": { "hasProp": "date_night" }, "rel": [{ "with": "player", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{pet} has picked {d}. {pet} is lying across {d's} feet and will not be moved, and {d} has the face of a person who has just been adopted."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "pet", "trust": 3 }]
+    },
+    {
+      "id": "date_night_party_ping",
+      "phase": ["home"],
+      "weight": 8,
+      "cooldownDays": 14,
+      "tags": ["chat", "romance"],
+      "_note": "The group chat asks the question; the next beat is the two of them answering it.",
+      "when": { "playerNot": "protected", "clock": [1345, 2400], "notFlags": ["date_night_asked"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "protected": false }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] },
+        "w": { "who": "anyone", "where": { "notTag": "quiet" }, "rel": [{ "with": "p", "sameGroup": true, "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "Your phone buzzes on the couch cushion at the same moment as {d's}. The group chat has a question about Saturday."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "party saturday. everyone's coming. and yes that means you two. are you walking in TOGETHER or are we doing the thing where you show up ten minutes apart"
+        }
+      ],
+      "effects": [{ "op": "flag", "set": "date_night_asked" }, { "op": "queue", "beat": "date_night_party_decision", "in": 1 }]
+    },
+    {
+      "id": "date_night_party_decision",
+      "phase": ["home"],
+      "weight": 3,
+      "tags": ["romance"],
+      "_note": "The climax. Walking in together makes it official for a couple still talking (dating follows talking; for a couple already dating the status effect does nothing, and the narration does not claim a change).",
+      "when": { "playerNot": "protected", "clock": [1345, 2400], "notFlags": ["date_night_decided"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "protected": false }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} reads the group chat, puts the phone face down, and asks, a little too casually, whether the two of you are walking in together on Saturday."
+      ],
+      "effects": [{ "op": "flag", "set": "date_night_decided" }],
+      "choice": {
+        "prompt": "{d} is waiting, and pretending not to.",
+        "options": [
+          {
+            "id": "together",
+            "label": "Walk in together",
+            "tone": "loyal",
+            "narration": "You say together. {d} says 'together' back, like trying the word out, and then again, like keeping it. The group chat is going to lose its mind.",
+            "effects": [
+              { "op": "status", "a": "p", "b": "d", "set": "dating" },
+              { "op": "pair", "a": "p", "b": "d", "trust": 6, "attraction": 4, "attractionBack": 6 },
+              { "op": "memory", "text": "you and {d} decided to walk into Saturday's party together", "who": ["p", "d"], "tags": ["romance"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "apart",
+            "label": "Show up ten minutes apart and let them do the math",
+            "tone": "chaotic",
+            "narration": "You say ten minutes apart, and let everybody do the math. {d} says that is evil, and agrees immediately.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 },
+              { "op": "memory", "text": "you and {d} planned to show up to Saturday's party ten minutes apart and let everybody guess", "who": ["p", "d"], "tags": ["romance", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "skip",
+            "label": "Skip the party. Do this again instead",
+            "tone": "kind",
+            "narration": "You say skip it: same booth, same lake, same couch, next week too. {d} says that is the best offer anyone has made all week.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 5, "attractionBack": 5 },
+              { "op": "offer", "scenario": "date_night", "days": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_protected_couch",
+      "phase": ["home"],
+      "weight": 9,
+      "tags": ["romance", "wholesome"],
+      "_note": "The protected couple's own version of the home stretch: warm, and every option is a good one.",
+      "when": { "playerIs": "protected", "clock": [1345, 2400] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "protected": true }, "rel": [{ "with": "p", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{d} has the remote, the blanket, and the exact snack you were about to ask for, already lined up on the arm of the couch. This is what a date looks like after enough of them."
+      ],
+      "choice": {
+        "prompt": "{d} holds up the remote: your pick.",
+        "options": [
+          {
+            "id": "rerun",
+            "label": "The show you've both seen six times",
+            "tone": "chill",
+            "narration": "The show you have both seen six times. {d} mouths along to the good parts, and you both fall asleep before the end, which is the tradition.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          },
+          {
+            "id": "new",
+            "label": "Something new, and talk through all of it",
+            "tone": "chaotic",
+            "narration": "Something new, which the two of you talk through from the opening credits on, loudly enough that a housemate yells up the stairs.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }, { "op": "char", "who": "p", "mood": "amused" }]
+          },
+          {
+            "id": "roof",
+            "label": "Skip the screen. Go up on the roof",
+            "tone": "kind",
+            "narration": "You skip the screen and climb out onto the roof. {d} brings the blanket. The stars over East Orlando are not great, but they are there, and so are the two of you.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 },
+              { "op": "moment", "caption": "the roof, the blanket, {d} and {player}", "about": ["p", "d"], "risk": "wholesome" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_goodnight_rideshare",
+      "phase": ["home"],
+      "weight": 12,
+      "tags": ["romance", "late"],
+      "_note": "The date does not live at the house and is not driving: a rideshare home. The night ends here.",
+      "when": { "clock": [1450, 2400], "playerNot": "protected" },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "resident": false, "noProp": "ride" }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "It is midnight, give or take, and the house has gone quiet the way it only does this late. {d} is at the front door with a phone out and a rideshare four minutes away, not leaving yet."
+      ],
+      "choice": {
+        "prompt": "Four minutes.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {d} goodnight",
+            "tone": "flirty",
+            "narration": "You kiss {d} goodnight. It takes a while. The rideshare waits, and then waits some more, and the driver is very patient about it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 5, "attractionBack": 6, "trust": 2 }, { "op": "end" }]
+          },
+          {
+            "id": "curb",
+            "label": "Wait on the curb with {d} until the car comes",
+            "tone": "kind",
+            "narration": "You wait on the curb with {d} until the car comes, swatting lovebugs and talking about nothing. {d} texts you from the back seat before it reaches the end of the street.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4, "attractionBack": 3 }, { "op": "end" }]
+          },
+          {
+            "id": "hug",
+            "label": "A long hug at the door",
+            "tone": "chill",
+            "narration": "A long hug at the door, then the door closes, and your phone buzzes before you are back to the stairs. It is {d}. It says 'that was good.'",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3, "attractionBack": 3 }, { "op": "end" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_goodnight_driver",
+      "phase": ["home"],
+      "weight": 12,
+      "tags": ["romance", "late", "ride"],
+      "_note": "The date drove tonight, holds ride, and has had nothing but root beer: the engine keeps whoever holds ride sober.",
+      "when": { "clock": [1450, 2400], "flags": ["date_night_d_drives"], "playerNot": "protected" },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "resident": false }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "It is late. {d} is at the front door, keys in hand, stone sober after a whole night of root beer, and not leaving yet."
+      ],
+      "choice": {
+        "prompt": "{d} jingles the keys, slowly.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {d} goodnight",
+            "tone": "flirty",
+            "narration": "You kiss {d} goodnight at the door. The porch light clicks off on its timer halfway through, and neither of you does anything about it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 5, "attractionBack": 6, "trust": 2 }, { "op": "end" }]
+          },
+          {
+            "id": "car",
+            "label": "Walk {d} to the car",
+            "tone": "kind",
+            "narration": "You walk {d} out to the car and lean on the door while {d} finds a reason not to start it yet. Then another reason.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4, "attractionBack": 3 }, { "op": "end" }]
+          },
+          {
+            "id": "text",
+            "label": "Make {d} text you when home",
+            "tone": "responsible",
+            "narration": "You make {d} promise to text when home. Twenty-two minutes later: 'home. that was really good. goodnight.'",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4 }, { "op": "end" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date_night_goodnight_hall",
+      "phase": ["home"],
+      "weight": 12,
+      "tags": ["romance", "late", "house"],
+      "_note": "The date lives at the house too, so goodnight is a hallway. Not for the protected couple, who have their own beat.",
+      "when": { "clock": [1450, 2400], "playerNot": "protected" },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "date_night", "resident": true }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }
+      },
+      "narration": [
+        "{d} lives here too, which means goodnight happens in the upstairs hallway, at a whisper, outside a door with a housemate behind it."
+      ],
+      "choice": {
+        "prompt": "{d} is leaning on the door frame, in no hurry.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {d} goodnight, quietly",
+            "tone": "flirty",
+            "narration": "You kiss {d} goodnight, quietly. Behind a door somewhere, a housemate coughs, very deliberately, and the two of you cannot stop laughing for a while.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "attraction": 5, "attractionBack": 6, "trust": 2 }, { "op": "end" }]
+          },
+          {
+            "id": "stairs",
+            "label": "Sit on the stairs and keep talking",
+            "tone": "kind",
+            "narration": "You sit on the stairs and keep talking until the windows start going gray at the edges. {pet} comes up and lies across both of your feet.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 5, "attractionBack": 3 }, { "op": "end" }]
+          },
+          {
+            "id": "race",
+            "label": "Say goodnight, then race {d} to the bathroom",
+            "tone": "chaotic",
+            "narration": "You say goodnight, and then both of you lunge for the bathroom at the same moment, and lose to a housemate who was already in there. It is still a good night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }, { "op": "end" }]
+          }
+        ]
+      }
+    }
+  ]
+}

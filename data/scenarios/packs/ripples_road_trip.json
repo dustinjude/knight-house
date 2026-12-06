@@ -1,0 +1,228 @@
+{
+  "_notes": [
+    "More answers to Event.SpontaneousRoadTrip, the 'what if we just went' that comes up in the garage circle. These ones turn the idea into a plan for tomorrow night and put the sunrise run (spontaneous_road_trip) on the menu with an offer effect, so the trip itself is a night of its own with a sober driver named at the start.",
+    "Ground rule 5: nobody leaves tonight. Every scene says so in its own text: 'nobody can drive tonight', or tonight's sober driver (hasProp ride) is the one who says not tonight. None of these sets left_on_trip and none of them ends the night.",
+    "They take turns with the answers in ripples_core: each has a when.chance and a cooldown, and the plain answer that must always be there (rip_trip_group_chat) stays in ripples_core. Ties in weight go to ripples_core, which loads first. Every scene is tagged chaos like the core ones, so the party's energy moves both the same way.",
+    "The pact memory is tagged trip_pact, and spontaneous_road_trip_pact recalls it in the garage when the trip happens."
+  ],
+  "id": "ripples_road_trip",
+  "title": "Road trip ripples",
+  "kind": "ripple",
+  "beats": [
+    {
+      "id": "ripples_road_trip_pact",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.5,
+      "cooldownDays": 12,
+      "tags": ["chaos", "trip"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} wants the beach for the sunrise, right now, and has the drive time up on a phone as evidence. Nobody can drive tonight, and {a} knows it, so it becomes an oath instead: tomorrow night, two a.m., one sober driver, no backing out.",
+        "{a} says the beach, now, sunrise, and then looks around and does the math: everybody here has been drinking, so nobody can drive tonight. {a} makes it a promise for tomorrow night instead and holds out a pinky."
+      ],
+      "choice": {
+        "prompt": "{a} is holding out a pinky to you. Tomorrow night, two a.m.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Swear to it",
+            "tone": "hype",
+            "narration": "You hook the pinky. {a} announces it to the whole room: tomorrow night, two a.m., the beach, with a sober driver or not at all. It is now law.",
+            "effects": [
+              { "op": "offer", "scenario": "spontaneous_road_trip", "days": 2 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              {
+                "op": "memory",
+                "text": "you and {a} swore on a pinky to drive to Cocoa Beach for the sunrise the next night, with somebody sober driving",
+                "who": ["p", "a"],
+                "tags": ["trip_pact", "trip"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "springs",
+            "label": "Counter with Wekiwa, in daylight",
+            "tone": "responsible",
+            "narration": "You counter with Wekiwa Springs in the daytime: a real night's sleep, somebody sober at the wheel, and seventy-two-degree water for the hangover. {a} calls it the coward's sunrise, and agrees.",
+            "effects": [{ "op": "offer", "scenario": "wekiwa_springs_day", "days": 2 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "laugh",
+            "label": "Laugh it off",
+            "tone": "chill",
+            "narration": "You laugh it off. {a} says you will regret this when the sunrise photos get posted, and the photos never get posted, because nobody goes.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_road_trip_driver_tomorrow",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 4.5,
+      "cooldownDays": 12,
+      "tags": ["chaos", "trip"],
+      "_note": "Text that names a prop is only cast on someone who has it: this scene needs tonight's sober driver.",
+      "when": { "chance": 0.3 },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is campaigning for a sunrise run and turns to {d}, {d.ride}. {d} has three people to get home tonight and says so, then adds the dangerous part: tomorrow night, two a.m., {d} will drive.",
+        "{a} asks {d}, {d.ride}, for a ride to the beach, now. {d} says no, tonight the car goes home, full stop. Then {d} says tomorrow night is wide open, and the whole circle hears it."
+      ],
+      "choice": {
+        "prompt": "{d} looks at you. It is a real offer, and {d} does not make many.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Take {d} up on it for tomorrow",
+            "tone": "hype",
+            "narration": "You take {d} up on it, out loud, in front of witnesses. {a} is already planning snacks. {d} says two a.m. means two a.m., and that the car leaves without anybody who is late.",
+            "effects": [
+              { "op": "offer", "scenario": "spontaneous_road_trip", "days": 2 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              {
+                "op": "memory",
+                "text": "{d} promised to drive you and {a} to the beach for the sunrise the next night, stone sober, and you said yes in front of everyone",
+                "who": ["p", "d", "a"],
+                "tags": ["trip_pact", "trip"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "enough",
+            "label": "Tell {d} the ride home tonight is plenty",
+            "tone": "kind",
+            "narration": "You tell {d} the ride home tonight is already plenty. {d} looks relieved in a way that says it was going to happen anyway, and would have been fine, and is grateful.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          },
+          {
+            "id": "tonight",
+            "label": "Push for tonight anyway",
+            "tone": "chaotic",
+            "narration": "You push for tonight. {d} says no, kindly, the way you say no to a dog holding a ball. The car goes home tonight. {a} high-fives you for trying.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "tension": 2 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_road_trip_dm",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.1,
+      "cooldownDays": 15,
+      "tags": ["chaos", "trip"],
+      "_note": "No choice, so it can answer outside a night too: the question to the player is a DM with replies, and the go reply carries the offer.",
+      "when": { "chance": 0.35 },
+      "roles": { "a": { "who": "anyone", "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} has had an idea, and since nobody can drive tonight, the idea arrives as a text.",
+        "{a} goes quiet over a phone for a full minute, which is never good. Nobody can drive tonight, so what comes out is a plan."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "real question. tomorrow night. 2am. cocoa. sunrise. i'll find someone sober to drive. are you in or are you scared",
+          "replies": [
+            {
+              "id": "go",
+              "label": "in. obviously",
+              "tone": "hype",
+              "effects": [
+                { "op": "offer", "scenario": "spontaneous_road_trip", "days": 2 },
+                { "op": "pair", "a": "player", "b": "a", "trust": 4 },
+                {
+                  "op": "memory",
+                  "text": "you told {a} you were in for a two a.m. sunrise run to Cocoa Beach, with somebody sober driving",
+                  "who": ["player", "a"],
+                  "tags": ["trip_pact", "trip"],
+                  "weight": 2
+                }
+              ],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "screenshotting this. it's legally binding now" }]
+            },
+            {
+              "id": "sleep",
+              "label": "in if i can sleep the whole drive",
+              "tone": "chill",
+              "effects": [
+                { "op": "offer", "scenario": "spontaneous_road_trip", "days": 2 },
+                { "op": "pair", "a": "player", "b": "a", "trust": 2 },
+                {
+                  "op": "memory",
+                  "text": "you told {a} you were in for a two a.m. sunrise run to Cocoa Beach, on the condition that you could sleep the whole drive",
+                  "who": ["player", "a"],
+                  "tags": ["trip_pact", "trip"],
+                  "weight": 1
+                }
+              ],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you can sleep in the trunk for all i care. you're coming" }]
+            },
+            {
+              "id": "no",
+              "label": "i have a 9am and a soul",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "the soul is optional. the offer stands until it doesn't" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ripples_road_trip_plan_made",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.2,
+      "cooldownDays": 10,
+      "tags": ["chaos", "trip"],
+      "_note": "Without the player: the plan gets made around them, and the trip lands on their menu anyway.",
+      "when": { "chance": 0.3 },
+      "roles": {
+        "a": { "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "pick": { "by": "trait.loyalty", "order": "max" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} wants the beach right now. Nobody is sober enough to drive, and for once everybody admits it, so {b} turns it into a plan: tomorrow night, two a.m., {b} drives and does not drink, and whoever is awake is in.",
+        "{a} has the drive time up and the whole room is in, except for the part where nobody can drive tonight. {b} volunteers for tomorrow instead: two a.m., stone sober, one car, no refunds."
+      ],
+      "chat": [{ "thread": "crew", "from": "b", "text": "fine. tomorrow. 2am. i'll drive and i won't drink. sunrise at cocoa. whoever's awake is in" }],
+      "effects": [
+        { "op": "offer", "scenario": "spontaneous_road_trip", "days": 2 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} planned a two a.m. sunrise run to Cocoa Beach for the next night, with somebody sober at the wheel",
+          "who": ["a", "b"],
+          "tags": ["trip_pact", "trip"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "ripples_road_trip_talked_down",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 4.2,
+      "cooldownDays": 10,
+      "tags": ["chaos", "trip"],
+      "_note": "Without the player, and with tonight's sober driver: the answer is no, and nobody leaves. Heavier than rip_trip_sober_driver so the two take turns on nights that have a driver.",
+      "when": { "chance": 0.25 },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} asks {d}, {d.ride}, to drive everybody to the beach for the sunrise. {d} has three people to get home first and says the beach will still be there next weekend. {a} says the sun will not. The sun will.",
+        "{a} spends ten minutes working on {d}, {d.ride}, for a ride to the coast. {d} listens to the whole pitch, says it was a good pitch, and says no."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "d", "tension": 1, "trust": 1 }]
+    }
+  ]
+}

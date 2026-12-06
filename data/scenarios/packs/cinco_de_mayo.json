@@ -1,0 +1,1976 @@
+{
+  "_notes": [
+    "Cinco de Mayo downtown: a noon pregame at the house, the block party at Wall St. Plaza from two, the slump around six, a second wind under the string lights, the ride home, and the earliest garage circle of the year.",
+    "Nobody is named here. People act through tags, traits and props; every tag beat has a fallback, and the night is full without any of them.",
+    "Ground rule 5: cinco_de_mayo_ride_plan (queued first by the intro, before anyone drinks) hands out the prop ride or sets a rideshare. Every role handed a drink, or picked by drunk, has noProp ride. Every player drink option is hidden by the flag p_driving.",
+    "Small things early that pay off late: the sombrero (pregame) ends on a nail in the garage or under the dog; the exam (pregame or afternoon) ends in the garage or by text; the tanning oil (pregame) shows up as a two-tone burn or a frozen bottle; the taco promise to the dog is kept in the garage; the bull bet pays off in a shirt.",
+    "Memories from tonight carry the tag cinco, so the garage recap and the morning-after beats in ambient_core can find them."
+  ],
+  "id": "cinco_de_mayo",
+  "title": "Cinco de Mayo downtown",
+  "kind": "holiday",
+  "venue": "wall_st_plaza",
+  "chatName": "cinco de drinko 🍋",
+  "offer": {
+    "tags": ["cinco_de_mayo"],
+    "weight": 9,
+    "blurbs": [
+      "The block party at {venue} starts at two. Somebody has already bought limes in a quantity that is a decision.",
+      "Finals week, and Cinco de Mayo lands in the middle of it anyway. {venue} starts pouring at two.",
+      "There is a bag of limes, a bottle of SPF 50 and a plan on the kitchen island. The plan is {venue} at two."
+    ]
+  },
+  "cast": { "base": "main_crew", "size": [9, 16], "crossGroup": 0.4, "pet": false },
+  "start": 735,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "pregame",
+      "label": "Noon pregame",
+      "beats": [5, 5],
+      "minutesPerBeat": 12,
+      "venue": "knight_house",
+      "narration": [
+        "Twelve-fifteen on a weekday in finals week, and the kitchen island already has limes, salt, a blender and a stack of flashcards nobody is looking at.",
+        "Noon. The blinds are open, the blender is going, and the house smells like limes and SPF 50. Downtown starts at two."
+      ]
+    },
+    {
+      "id": "ride_in",
+      "label": "The ride in",
+      "beats": [1, 1],
+      "minutesPerBeat": 15,
+      "venue": "car_ride",
+      "narration": [
+        "The 408 into downtown at half past one, the sun straight overhead and a paper flag in every other car window.",
+        "Into downtown in the hottest part of the day. The asphalt on the off-ramp is shimmering."
+      ]
+    },
+    {
+      "id": "afternoon",
+      "label": "Two o'clock",
+      "beats": [5, 6],
+      "minutesPerBeat": 30,
+      "venue": "wall_st_plaza",
+      "narration": [
+        "Wall St. Plaza at two in the afternoon: a stage at one end, a taco truck at the other, paper flags strung over the street, and not one square foot of shade.",
+        "The block party is open. There is a fifteen-foot inflatable cactus outside the bar on the corner, the asphalt is giving off visible heat, and the frozen-margarita machines are already losing."
+      ]
+    },
+    {
+      "id": "slump",
+      "label": "The slump",
+      "beats": [3, 4],
+      "minutesPerBeat": 40,
+      "venue": "wall_st_plaza",
+      "narration": [
+        "Somewhere around five the day turns. The sun is still up, the music is still loud, and half the group is sitting on the curb staring at nothing.",
+        "Three and a half hours of sun and tequila land on everyone at once. The plaza goes quiet the way a room does after an argument."
+      ]
+    },
+    {
+      "id": "second_wind",
+      "label": "Second wind",
+      "beats": [3, 4],
+      "minutesPerBeat": 35,
+      "venue": "wall_st_plaza",
+      "narration": [
+        "The sun drops behind the buildings on Orange, the string lights over Wall St. come on, and the street gets its second wind all at once.",
+        "Shade at last, from the buildings. The street that was dying an hour ago is louder now than it was at two."
+      ]
+    },
+    {
+      "id": "ride_home",
+      "label": "The ride home",
+      "beats": [1, 1],
+      "minutesPerBeat": 30,
+      "venue": "car_ride",
+      "narration": [
+        "Dusk on the 408 going east, downtown going orange and then purple in the back window, everyone a little pink.",
+        "Downtown empties toward the parking garages. Everyone is sunburned, sticky and quiet, and the ride home is a long one."
+      ]
+    },
+    {
+      "id": "garage",
+      "label": "Garage",
+      "beats": [4, 4],
+      "minutesPerBeat": 25,
+      "venue": "knight_house",
+      "narration": [
+        "Back at the house hours earlier than any night out has ever ended. Camp chairs, the box fan on high, and every shoulder in the circle pink.",
+        "The garage door goes up on a night that is somehow still young. Everyone smells like limes and sunscreen, and nobody can lean back in a camp chair without wincing."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "cinco_de_mayo_intro",
+    "_note": "Names Wall St. Plaza outright: the intro plays after the first phase has begun, so {venue} here would render the house. Queues the ride plan first (before anyone has a drink), the shots second (one of the two plays), the sombrero third, the first margarita as the first beat at the plaza (beat 7: five pregame beats and one ride), and the slump at beat 14, which is always in the slump phase.",
+    "narration": [
+      "Cinco de Mayo lands in finals week this year and nobody at the house is pretending otherwise. The plan is Wall St. Plaza at two, and the pregame starts at noon.",
+      "It is a weekday in the middle of finals, it is ninety-one degrees, and the kitchen island is covered in limes. Downtown starts at two."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "cinco_de_mayo_ride_plan", "in": 1 },
+      { "op": "queue", "beat": "cinco_de_mayo_shots_lineup", "in": 2 },
+      { "op": "queue", "beat": "cinco_de_mayo_shots_improvised", "in": 2 },
+      { "op": "queue", "beat": "cinco_de_mayo_sombrero", "in": 3 },
+      { "op": "queue", "beat": "cinco_de_mayo_first_margarita", "in": 7 },
+      { "op": "queue", "beat": "cinco_de_mayo_slump", "in": 14 },
+      { "op": "world", "partyEnergy": 4 }
+    ]
+  },
+  "outro": {
+    "id": "cinco_de_mayo_outro",
+    "_note": "Says nothing about where the player is: they may have gone home in daylight, gone to bed early, or stayed in the circle.",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "Downtown, a street sweeper works its way down Wall St. through lime wedges, paper flags and one abandoned shoe. Out east, the house goes quiet before midnight for once, and finals are still there in the morning.",
+      "Wall St. Plaza is hosed down by eleven, the paper flags left up for whoever comes next. At the house the lights go off early, every shoulder in every bed is pink, and the flashcards on the kitchen island are exactly where somebody left them at noon."
+    ],
+    "effects": [{ "op": "world", "mess": 3 }]
+  },
+  "beats": [
+    {
+      "id": "cinco_de_mayo_ride_plan",
+      "phase": ["pregame"],
+      "weight": 2,
+      "tags": ["ride", "warm"],
+      "_note": "Queued by the intro as the first beat, before anyone has had a drink. The driver is cast sober and never the shot maker.",
+      "roles": {
+        "p": { "who": "player", "where": { "drunk": [0, 7] } },
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} reads the downtown parking situation off a phone like a hurricane warning: event pricing in every garage, Wall St. closed to cars, and surge pricing peaking at sunset. {d} is holding a seltzer and has not touched the tequila.",
+        "Before the first lime is cut, {a} asks the question that matters on a holiday that starts at two and has no clear end: who is getting everybody home. {d} is holding a seltzer and looking at it."
+      ],
+      "choice": {
+        "prompt": "Somebody has to stay sober from noon to dark, and the kitchen is looking at you and {d}.",
+        "options": [
+          {
+            "id": "dd",
+            "label": "Let {d} drive",
+            "tone": "loyal",
+            "narration": "{d} takes the keys and says it out loud: sober until the car is back in the driveway. Somebody starts a slow clap.",
+            "effects": [
+              { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+              { "op": "flag", "set": "dd_car" },
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Rideshares both ways, split down the middle",
+            "tone": "chill",
+            "narration": "Rideshares both ways, split even. {d} puts the seltzer back in the fridge and picks up a lime.",
+            "effects": [{ "op": "flag", "set": "rideshare" }, { "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          },
+          {
+            "id": "self",
+            "label": "Drive, and stay dry all day",
+            "tone": "responsible",
+            "narration": "You take the keys off the hook. Lime seltzer for you until the car is back in the driveway, and {a} raises a tequila in your honor.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "ride", "value": "the sober driver" },
+              { "op": "flag", "set": "p_driving" },
+              { "op": "char", "who": "p", "mood": "proud" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_shots_lineup",
+      "phase": ["pregame"],
+      "weight": 2,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro. The fallback, cinco_de_mayo_shots_improvised, is queued for the same beat and dropped once shots_up is set.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker" } }, "p": { "who": "player" } },
+      "narration": [
+        "{s} sets up tequila shots down the kitchen island, a lime wedge balanced on each one and the salt shaker at the end like a referee. It is twenty to one in the afternoon.",
+        "At a quarter to one {s} clears the island with one forearm and lines up shots in a perfect row. Nobody asked. Everybody is grateful."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "tequila. island. it's cinco" }],
+      "effects": [{ "op": "flag", "set": "shots_up" }, { "op": "world", "partyEnergy": 10 }, { "op": "char", "who": "s", "mood": "proud" }],
+      "choice": {
+        "prompt": "One of them has stopped in front of you.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Salt, shot, lime",
+            "tone": "hype",
+            "when": { "notFlags": ["p_driving"] },
+            "narration": "You take it in the right order, like the instructions on a fire extinguisher. {s} nods once, which from {s} is a standing ovation.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 10, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "s", "trust": 2 }]
+          },
+          {
+            "id": "straight",
+            "label": "No salt, no lime, no fear",
+            "tone": "chaotic",
+            "when": { "notFlags": ["p_driving"] },
+            "narration": "You take it straight. Your whole face reorganizes itself. {s} says that is the most respect {s} has had for anyone since February.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 12, "mood": "hyped" }, { "op": "world", "partyEnergy": 3 }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "lime",
+            "label": "Just eat the lime",
+            "tone": "deflect",
+            "narration": "You eat the lime off the top and slide the glass to the next person. It is technically a legal move.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 1 }]
+          },
+          {
+            "id": "pace",
+            "label": "Pace yourself: it is a twelve-hour day",
+            "tone": "responsible",
+            "narration": "You slide it down the island. Twelve hours is a long time, and somebody on this island has to see the end of it.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_shots_improvised",
+      "phase": ["pregame"],
+      "weight": 2,
+      "tags": ["funny", "kitchen"],
+      "_note": "The fallback for cinco_de_mayo_shots_lineup: plays when the shot maker is absent or is the player, so it never says nobody here can pour.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "Nobody has poured anything, so {a} fills the blender with ice, tequila, a can of limeade and no measurements of any kind. The first one comes out the color of a highlighter, and {b} drinks it anyway.",
+        "{a} decides the day cannot start without margaritas and makes a pitcher by eye, adding tequila every time it tastes like something else. {b} takes one sip and has to sit down on a barstool."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} made margaritas with no measuring cups and no conscience. it's 12:45. get in here" }],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "world", "partyEnergy": 6, "mess": 3 },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "memory", "text": "{a} made the Cinco de Mayo margaritas by eye and they came out the color of a highlighter", "who": ["a", "b"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_sombrero",
+      "phase": ["pregame"],
+      "weight": 1,
+      "tags": ["funny", "kitchen"],
+      "_note": "Queued by the intro for the third beat. Every option starts a thread: the player wears it (sombrero_p), someone else does (sombrero_other), or it stays home with the dog (sombrero_home). Payoffs downtown and in the garage.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "shy" } },
+        "b": {}
+      },
+      "narration": [
+        "There is a sombrero on the kitchen island, still in the party-store bag. It is the size of a patio umbrella, it still has the tag on, and nobody in the house remembers buying it.",
+        "Somebody pulls a sombrero out of the hall closet, still in its plastic bag. It is enormous, it is sequined, and not one person in the house will admit to buying it."
+      ],
+      "choice": {
+        "prompt": "The sombrero is on the island, and the kitchen is waiting for you to decide its fate.",
+        "options": [
+                    {
+            "id": "crown",
+            "label": "Crown {a}",
+            "tone": "chaotic",
+            "narration": "You put it on {a's} head. {a} checks the reflection in the microwave door and decides it stays on until midnight.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "sombrero", "value": "the mystery sombrero" },
+              { "op": "flag", "set": "sombrero" },
+              { "op": "flag", "set": "sombrero_other" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+{
+            "id": "wear",
+            "label": "Put it on",
+            "tone": "hype",
+            "narration": "You put it on. It fits like it was bought for you, which, for all anyone can prove, it was.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "sombrero", "value": "the mystery sombrero" },
+              { "op": "flag", "set": "sombrero" },
+              { "op": "flag", "set": "sombrero_p" },
+              { "op": "moment", "caption": "{p} in the sombrero nobody remembers buying", "about": ["p"], "risk": "hype" },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          },
+          {
+            "id": "receipt",
+            "label": "Check the bag for a receipt",
+            "tone": "honest",
+            "narration": "The receipt is crumpled in the bottom of the bag: a party store on Colonial, 2:14 a.m., last Saturday, paid with {b's} card. {b} has no memory of last Saturday after midnight, and puts the sombrero on, because a sombrero you paid for is a sombrero you wear.",
+            "effects": [
+              { "op": "prop", "who": "b", "key": "sombrero", "value": "the mystery sombrero" },
+              { "op": "flag", "set": "sombrero" },
+              { "op": "flag", "set": "sombrero_other" },
+              { "op": "char", "who": "b", "mood": "annoyed" },
+              { "op": "memory", "text": "{b} bought a giant sombrero at 2:14 in the morning and has no memory of it", "who": ["b", "p"], "tags": ["funny", "legend", "cinco"], "weight": 2 },
+              { "op": "rumor", "text": "{b} bought a giant sombrero at two in the morning and doesn't remember doing it", "about": ["b"], "valence": -0.2, "juicy": 1 }
+            ]
+          },
+          {
+            "id": "hang",
+            "label": "Hang it by the garage door for later",
+            "tone": "chill",
+            "narration": "You hang it on the hook by the garage door. {pet} lies down directly underneath it and looks at everyone like it is a shrine.",
+            "effects": [{ "op": "flag", "set": "sombrero_home" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_sunscreen",
+      "phase": ["pregame"],
+      "weight": 8,
+      "tags": ["funny", "kitchen"],
+      "_note": "Sets the prop burn (payoffs: cinco_de_mayo_burn_shows, cinco_de_mayo_burn_you) or the prop spared with the flag oil_hidden (payoff: cinco_de_mayo_garage_oil).",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} is getting ready for six hours of direct sun with a bottle of coconut tanning oil that says SPF 4 and has a picture of a sunset on it. {a} calls it a base layer.",
+        "{a} has skipped the sunscreen and gone straight to tanning oil, applied like somebody basting a turkey. There is not one cloud over Orange County."
+      ],
+      "choice": {
+        "prompt": "{a} holds out the bottle to you.",
+        "options": [
+          {
+            "id": "let",
+            "label": "Let {a} learn",
+            "tone": "petty",
+            "narration": "You say nothing. The sun will say it for you.",
+            "effects": [{ "op": "prop", "who": "a", "key": "burn", "value": "the tanning oil" }]
+          },
+          {
+            "id": "real",
+            "label": "Make {a} use the real sunscreen",
+            "tone": "responsible",
+            "narration": "You hand over the SPF 50 and stand there until {a} uses it. {a} calls you a narc, then thanks you, then calls you a narc again.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3, "tension": 1 }]
+          },
+          {
+            "id": "hide",
+            "label": "Hide the oil in the freezer",
+            "tone": "kind",
+            "narration": "While {a} is looking for a hair tie, you put the oil in the freezer behind the ice trays and leave the SPF 50 where it was. {a} uses it without reading the label.",
+            "effects": [{ "op": "prop", "who": "a", "key": "spared", "value": "the frozen oil" }, { "op": "flag", "set": "oil_hidden" }]
+          },
+          {
+            "id": "both",
+            "label": "Oil up too, for solidarity",
+            "tone": "chaotic",
+            "narration": "You oil up too. The two of you shine like rotisserie chickens and smell like a piña colada.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "burn", "value": "the tanning oil" },
+              { "op": "prop", "who": "p", "key": "burn", "value": "the tanning oil" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_exam",
+      "phase": ["pregame", "afternoon"],
+      "weight": 6,
+      "tags": ["tense", "finals"],
+      "_note": "Starts the exam thread on x (prop exam): exam_watch (payoff cinco_de_mayo_exam_five, cinco_de_mayo_exam_garage), exam_loose (cinco_de_mayo_exam_loose, cinco_de_mayo_exam_garage_loose) or exam_gone (cinco_de_mayo_exam_text).",
+      "roles": { "p": { "who": "player" }, "x": { "where": { "noProp": "ride", "notTag": "quiet" } } },
+      "narration": [
+        "{x} has a final at eight tomorrow morning and a stack of flashcards in a back pocket, held together with a hair tie. The plan, apparently, is to study between drinks.",
+        "{x} mentions, very casually, that there is a final tomorrow at eight a.m. Statistics. The flashcards are coming downtown too, in a sandwich bag, in case of rain."
+      ],
+      "choice": {
+        "prompt": "{x} wants one person in charge of the getting-home part.",
+        "options": [
+          {
+            "id": "swear",
+            "label": "Swear on it: home by seven",
+            "tone": "responsible",
+            "narration": "You shake on it. {x} sets an alarm for seven o'clock called GO HOME YOU IDIOT and shows it to you like a signed contract.",
+            "effects": [
+              { "op": "prop", "who": "x", "key": "exam", "value": "the one with the eight a.m. final" },
+              { "op": "flag", "set": "exam_set" },
+              { "op": "flag", "set": "exam_watch" },
+              { "op": "pair", "a": "p", "b": "x", "trust": 4 }
+            ]
+          },
+          {
+            "id": "send",
+            "label": "Send {x} to study right now",
+            "tone": "honest",
+            "narration": "You take the cup out of {x's} hand and point in the direction of home. {x} calls you a narc, and then goes, flashcards first.",
+            "effects": [
+              { "op": "prop", "who": "x", "key": "exam", "value": "the one with the eight a.m. final" },
+              { "op": "flag", "set": "exam_gone" },
+              { "op": "pair", "a": "p", "b": "x", "trust": 2, "tension": 3 },
+              { "op": "memory", "text": "you sent {x} off to study for a final before Cinco de Mayo had even started", "who": ["p", "x"], "tags": ["warm", "cinco"], "weight": 1 },
+              { "op": "leave", "who": "x" }
+            ]
+          },
+          {
+            "id": "state",
+            "label": "Finals are a state of mind",
+            "tone": "chaotic",
+            "narration": "You hand {x} a drink and say the flashcards will still be there tomorrow. {x} looks at the flashcards, then the drink, and makes a choice.",
+            "effects": [
+              { "op": "prop", "who": "x", "key": "exam", "value": "the one with the eight a.m. final" },
+              { "op": "flag", "set": "exam_loose" },
+              { "op": "char", "who": "x", "drunk": 8, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "x", "trust": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_limes",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} is squeezing forty limes by hand at the kitchen island because bottled juice is 'a betrayal,' and finds a paper cut at lime number twelve. {b}, in charge of salt, has salted the entire counter."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 2, "mess": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_lime_shirt",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} walks in wearing the same lime-green shirt as {b}, from the same store, in the same size. Neither will change, so they agree to stand at opposite ends of every photo."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "twins (derogatory)", "with": ["a"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2, "tension": 2 },
+        { "op": "memory", "text": "{a} and {b} wore the same lime-green shirt to Cinco de Mayo and neither would change", "who": ["a", "b"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_pregame_roast",
+      "phase": ["pregame"],
+      "weight": 2,
+      "tags": ["funny", "kitchen"],
+      "_note": "Recalls any older funny or embarrassing memory, so its text names nobody as the teller or the subject.",
+      "recall": { "tags": ["embarrassing", "funny", "legend"], "minAgeDays": 1 },
+      "roles": { "a": {} },
+      "narration": [
+        "Somebody at the island brings up that {memory}, and the whole kitchen has to stop for a minute. {a} laughs so hard a lime goes on the floor."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "amused" }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cinco_de_mayo_the_battle",
+      "phase": ["pregame", "afternoon"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.chatty", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} explains to anyone in range that Cinco de Mayo is about the Battle of Puebla in 1862, not Mexican independence, which is in September. {b} waits politely for the end and asks whether that means salt or no salt."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_dog_window",
+      "phase": ["pregame"],
+      "weight": 3,
+      "tags": ["warm"],
+      "_note": "The dog is not coming downtown (cast.pet is false); {pet} still renders. Payoff: cinco_de_mayo_garage_dog_taco.",
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} watches everyone get ready from the couch with the face of someone being written out of a will. {a} kneels down and promises {pet}, out loud and in front of witnesses, to bring back a taco."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "dog_taco", "value": "the taco promise" },
+        { "op": "flag", "set": "dog_promise" },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_ride_dd",
+      "phase": ["ride_in"],
+      "weight": 10,
+      "tags": ["ride", "warm"],
+      "when": { "flags": ["dd_car"], "notFlags": ["p_driving"] },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{d}, {d.ride}, merges onto the 408 with every window down because the car's AC died in March. {a} hangs a paper flag out the passenger window like the car is in a parade.",
+        "{d} drives into downtown with both hands on the wheel and a lime seltzer in the cupholder, the only sober person in a car that already smells like tequila. {a} narrates every billboard."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_ride_p",
+      "phase": ["ride_in"],
+      "weight": 10,
+      "tags": ["ride", "funny"],
+      "when": { "flags": ["p_driving"] },
+      "roles": { "p": { "who": "player", "where": { "hasProp": "ride" } }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} rides shotgun, reads every billboard on the 408 out loud in a game-show voice, and calls the downtown exit wrong twice."
+      ],
+      "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_ride_rideshare",
+      "phase": ["ride_in"],
+      "weight": 10,
+      "tags": ["ride", "funny"],
+      "when": { "notFlags": ["dd_car", "p_driving"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The rideshare driver has a tiny sombrero hanging from the mirror and has been doing downtown drop-offs since eleven. {a} asks how the day has been, and the driver says, 'Long,' and turns the music up.",
+        "Two rideshares downtown, three minutes apart. In the first one {a} talks the driver into the aux and plays the same song three times before Colonial."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_ride_fallback",
+      "phase": ["ride_in"],
+      "weight": 0.3,
+      "tags": ["ride", "funny"],
+      "_note": "Holds for any ride in: the sober driver, the player's car or a rideshare.",
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} counts sombreros in other cars on the 408 and gets to fourteen before the downtown exit. {b} says the one on the dog does not count."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_first_margarita",
+      "phase": ["afternoon"],
+      "weight": 30,
+      "tags": ["hype"],
+      "when": { "clock": [840, 935] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "Two o'clock. The first frozen margarita of the day comes over the bar in a plastic cup the size of a vase, and {a} holds it up to the sun like a newborn. {b} is already halfway through one.",
+        "The block party opens at two on the dot, and {a} is first in line at the frozen-margarita stand, back three minutes later with a tray and the face of someone who has done a great thing. {b} gets the first one."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 }
+      ],
+      "choice": {
+        "prompt": "{a} bought a round, and one of them has your name on it.",
+        "options": [
+          {
+            "id": "drink",
+            "label": "Drink it like the day is young",
+            "tone": "hype",
+            "when": { "notFlags": ["p_driving"] },
+            "narration": "You drink it. Brain freeze, the first of the day, and not the last.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 10, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "pitcher",
+            "label": "Order a pitcher for the group",
+            "tone": "chaotic",
+            "when": { "notFlags": ["p_driving"] },
+            "narration": "You come back from the bar with a pitcher and a stack of cups. That was the moment the day stopped being a plan.",
+            "chat": [{ "thread": "event", "from": "b", "text": "{p} ordered a pitcher at two in the afternoon. none of us are making it to six" }],
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 12, "mood": "hyped" },
+              { "op": "char", "who": "a", "drunk": 6 },
+              { "op": "char", "who": "b", "drunk": 6 },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Water first, then we'll see",
+            "tone": "responsible",
+            "narration": "You get a water first. {a} calls you the most boring person on Wall St. and then, ten minutes later, gets one too.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }, { "op": "char", "who": "a", "energy": 5 }]
+          },
+          {
+            "id": "seltzer",
+            "label": "Lime seltzer: you're the ride",
+            "tone": "kind",
+            "when": { "flags": ["p_driving"] },
+            "narration": "{a} brings you a lime seltzer with a tiny paper umbrella in it, a gesture of respect from the drinking community.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_no_shade",
+      "phase": ["afternoon", "slump"],
+      "weight": 8,
+      "tags": ["funny", "heat"],
+      "roles": { "a": {}, "b": {}, "c": {} },
+      "narration": [
+        "There is no shade on Wall St. Plaza except one strip along the wall of the bank, eighteen inches wide, and {a}, {b} and {c} stand in it single file like they are waiting for a bus. It moves an inch every few minutes and they move with it, a sundial with drinks."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "pair", "a": "b", "b": "c", "trust": 1 },
+        { "op": "memory", "text": "{a}, {b} and {c} spent an hour of Cinco de Mayo single file in an eighteen-inch strip of shade", "who": ["a", "b", "c"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_packed",
+      "phase": ["afternoon", "second_wind"],
+      "weight": 6,
+      "tags": ["chaos", "crowd"],
+      "_note": "Raises Event.CrowdSurge; this pack's own answer, cinco_de_mayo_conga, plays next.",
+      "when": { "clock": [840, 1235] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The plaza is shoulder to shoulder from the stage to the taco truck. {a} gets from the bar back to the group in eleven minutes, two drinks held overhead, and loses half of each to strangers' shoulders on the way.",
+        "Wall St. is packed so tight that {b} has stopped trying to walk anywhere and is just going wherever the crowd goes. {a} shouts from six feet away and might as well be in Tampa."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "ripple", "tag": "Event.CrowdSurge" }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_conga",
+      "ripple": "Event.CrowdSurge",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 1,
+      "tags": ["chaos", "crowd"],
+      "_note": "This pack's answer to a crowd surge. Ripple answers ignore phase, so the clock and home_ride keep it downtown.",
+      "when": { "clock": [840, 1240], "notFlags": ["home_ride"] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "A conga line comes through the crowd like a weather system, forty people long, led by a stranger in a luchador mask, and it takes {a} with it without slowing down.",
+        "Out of nowhere there is a conga line: forty strangers, a paper flag in every other hand, winding between the bar and the stage. It swallows {a} whole and keeps going."
+      ],
+      "choice": {
+        "prompt": "It is coming back around, and there is a gap right in front of you.",
+        "options": [
+          {
+            "id": "join",
+            "label": "Join the line",
+            "tone": "hype",
+            "narration": "You grab the hips in front of you and go. Three laps of the plaza later you are somehow at the front, leading forty strangers past the taco truck.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -5, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "you and {a} got swept into a forty-person conga line on Wall St. Plaza", "who": ["p", "a"], "tags": ["funny", "cinco"], "weight": 1 },
+              { "op": "moment", "caption": "{p} leading a conga line of total strangers", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "steer",
+            "label": "Steer it at the taco truck",
+            "tone": "chaotic",
+            "narration": "You grab the front and steer. Forty strangers follow you to the taco truck, and the truck sells out of al pastor in nine minutes.",
+            "effects": [{ "op": "world", "partyEnergy": 6, "drama": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "hold",
+            "label": "Hold everyone's drinks",
+            "tone": "kind",
+            "narration": "You end up holding six drinks, two phones and a sombrero that does not belong to anyone you know. {a} comes back a lap later, soaked and proud.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_storm",
+      "phase": ["afternoon", "slump"],
+      "weight": 7,
+      "tags": ["weather", "warm"],
+      "when": { "clock": [930, 1040] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "shy" } } },
+      "narration": [
+        "The afternoon storm arrives on schedule: the sky over Lake Eola goes the color of a bruise, then it opens. The plaza empties into every doorway on the block in under a minute, except for {a}, who is standing in the middle of the street with both arms out."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": -4 }],
+      "choice": {
+        "prompt": "{a} is waving you out into it.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Go stand in it with {a}",
+            "tone": "chaotic",
+            "narration": "You walk out into it. It is warm, like a shower somebody left running, and it lasts exactly eleven minutes. Afterward the whole street steams.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "energy": 8 },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "memory", "text": "you and {a} stood in the middle of Wall St. in the four o'clock storm while everyone else ran", "who": ["p", "a"], "tags": ["warm", "legend", "cinco"], "weight": 2 },
+              { "op": "moment", "caption": "{p} and {a} vs the four o'clock storm", "about": ["p", "a"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "awning",
+            "label": "Squeeze under a bar awning",
+            "tone": "chill",
+            "narration": "Forty strangers under one awning. You learn the full life stories of three people from Kissimmee before the rain stops.",
+            "effects": [{ "op": "char", "who": "p", "energy": 3 }]
+          },
+          {
+            "id": "umbrella",
+            "label": "Hold the sombrero over as many people as fit",
+            "tone": "kind",
+            "when": { "flags": ["sombrero"], "notFlags": ["sombrero_gone"] },
+            "narration": "The sombrero turns out to be mostly waterproof, and it fits four people under it if nobody breathes.",
+            "effects": [{ "op": "world", "partyEnergy": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_bull",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 8,
+      "tags": ["funny", "contest"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Somebody has put a mechanical bull in the middle of the plaza on an inflatable mat, under a sign that says EIGHT SECONDS WINS A SHIRT. {a} lasts three and lands on the mat like a starfish.",
+        "There is a mechanical bull outside the bar on the corner, a line of twenty people, and a prize shirt for anyone who stays on eight seconds. {a} goes first, lasts four, and gets off the mat laughing."
+      ],
+      "choice": {
+        "prompt": "The operator points at you next.",
+        "options": [
+          {
+            "id": "bet",
+            "label": "Bet {a} ten dollars it can't do eight seconds",
+            "tone": "chaotic",
+            "narration": "You bet {a} ten dollars that eight seconds is impossible. {a} stares at the bull like it just insulted the whole family.",
+            "effects": [
+              { "op": "flag", "set": "bull_bet" },
+              { "op": "queue", "beat": "cinco_de_mayo_bull_rematch", "in": 2 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "ride",
+            "label": "Get on the bull",
+            "tone": "hype",
+            "narration": "You last six seconds and leave a shoe on it. The operator hands the shoe back with both hands, like a folded flag.",
+            "feed": [{ "from": "b", "kind": "post", "caption": "six seconds of pure athleticism. one shoe", "with": ["p"] }],
+            "effects": [
+              { "op": "char", "who": "p", "energy": -6, "mood": "proud" },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "memory", "text": "you lasted six seconds on the mechanical bull at Wall St. Plaza and left a shoe on it", "who": ["p", "a", "b"], "tags": ["funny", "legend", "cinco"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film {a} in slow motion",
+            "tone": "petty",
+            "narration": "You film {a's} ride in slow motion. In slow motion it is a short film about loss.",
+            "chat": [{ "thread": "event", "from": "a", "text": "if that video goes anywhere i'm moving to ocala" }],
+            "effects": [
+              { "op": "moment", "caption": "{a} vs the bull, in slow motion", "about": ["a"], "risk": "embarrassing" },
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 }
+            ]
+          },
+          {
+            "id": "judge",
+            "label": "Hold the drinks and judge",
+            "tone": "chill",
+            "narration": "You hold the drinks and give {a} a four out of ten for the ride and a nine for the landing.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_bull_rematch",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 1,
+      "tags": ["funny", "contest"],
+      "_note": "Queued by the bet in cinco_de_mayo_bull; keeps a. The flag bull_bet keeps it from being drawn on its own.",
+      "when": { "flags": ["bull_bet"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride", "notTag": "quiet" } } },
+      "narration": [
+        "{a} comes back for the rematch with a plan: shoes off, sunglasses off, one shot of tequila for courage. Nine seconds. The operator hands over {a.bull_shirt} like an Olympic medal, and {a} puts it on over the shirt already on."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{p} owes me ten dollars. cash or tacos" }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "bull_shirt", "value": "the EIGHT SECONDS shirt" },
+        { "op": "flag", "set": "bull_done" },
+        { "op": "char", "who": "a", "drunk": 6, "mood": "proud" },
+        { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+        { "op": "memory", "text": "{a} won the bull-riding shirt at Cinco de Mayo on a ten-dollar bet", "who": ["a", "p"], "tags": ["legend", "cinco"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_mariachi",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 3,
+      "tags": ["warm", "music"],
+      "roles": { "a": {} },
+      "narration": [
+        "A mariachi band in full silver-trimmed suits sets up on the corner in ninety-degree heat and plays like the weather is somebody else's problem. {a} tips five dollars and requests a song by humming it, badly, and they know it anyway."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "cinco_de_mayo_horn_section",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 3,
+      "tags": ["music"],
+      "_note": "A bonus for a music head; cinco_de_mayo_mariachi is the version for anyone.",
+      "roles": { "a": { "where": { "tag": "music_head" } } },
+      "narration": [
+        "{a} stands two feet from the band's trumpet player for an entire song, nodding at a level that suggests professional interest. Afterward {a} asks about the mouthpiece, gets a ten-minute answer, and listens to all ten minutes."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cinco_de_mayo_wedding",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 3,
+      "tags": ["funny", "crowd"],
+      "roles": { "a": { "where": { "notTag": "shy" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "A wedding party in matching shirts that say LAST FIESTA has taken over the middle of the plaza, and {a} has somehow ended up in the front row of their group photo, holding the sign."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is in a stranger's wedding photo. front row",
+          "replies": [
+            { "id": "go", "label": "we're going to that wedding", "tone": "chaotic", "then": [{ "thread": "event", "from": "b", "text": "it's saturday. in ocala. we're going" }] },
+            { "id": "copy", "label": "get a copy of that photo", "tone": "hype", "then": [{ "thread": "event", "from": "b", "text": "already asked. they're sending it" }] },
+            { "id": "fetch", "label": "go get them back", "tone": "responsible", "then": [{ "thread": "event", "from": "b", "text": "tried. they gave me a shirt. i'm in it now too" }] }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "{a} ended up in the front row of a stranger's wedding photo at Cinco de Mayo", "who": ["a", "b"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_lovebugs",
+      "phase": ["afternoon", "slump"],
+      "weight": 2,
+      "tags": ["funny", "florida"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "It is May, so the lovebugs are back, stuck together in pairs and landing in every drink on the plaza. {a} fishes one out of a margarita with a straw and keeps going; {b} has given up on the idea of a clean drink entirely."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_bathroom_line",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "shy" } } },
+      "narration": [
+        "The line for the four porta-potties at the end of Wall St. is forty people deep and has its own government. {a} comes back twenty-five minutes later with two new friends, a phone number and the full story of a stranger's divorce."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "amused" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_sombrero_beacon",
+      "phase": ["afternoon", "slump"],
+      "weight": 8,
+      "tags": ["funny"],
+      "when": { "flags": ["sombrero_other"], "notFlags": ["sombrero_gone"] },
+      "roles": { "a": { "where": { "hasProp": "sombrero" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} in {a.sombrero} turns out to be the most useful thing anyone brought downtown: from anywhere on the plaza, the group is wherever the sombrero is."
+      ],
+      "chat": [{ "thread": "crew", "from": "b", "text": "meet at the sombrero. that's the whole plan" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_sombrero_you",
+      "phase": ["afternoon", "slump"],
+      "weight": 8,
+      "tags": ["funny"],
+      "when": { "flags": ["sombrero_p"] },
+      "roles": { "p": { "who": "player", "where": { "hasProp": "sombrero" } }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Strangers keep asking for photos with you and the sombrero. {a} has started charging a dollar a photo and has made fourteen dollars, none of which you will ever see."
+      ],
+      "chat": [{ "thread": "crew", "from": "a", "text": "{p}'s sombrero has made 14 dollars. i'm the manager. it's a business now" }],
+      "effects": [
+        { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+        { "op": "memory", "text": "{a} charged strangers a dollar a photo with you in the sombrero", "who": ["p", "a"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_shade_romance",
+      "phase": ["afternoon", "slump"],
+      "weight": 3,
+      "tags": ["romance", "heat"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "attraction": [20, 100] }] },
+        "c": {}
+      },
+      "narration": [
+        "A box truck parked at the end of the block throws a shadow exactly two people wide. {a} and {b} have been standing in it for half an hour, closer than the shade strictly requires, and neither has suggested going back into the sun."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 5, "attractionBack": 5 },
+        { "op": "rumor", "text": "{a} and {b} spent half an hour pressed together in the shade of a box truck at Cinco de Mayo", "about": ["a", "b"], "valence": 0.2, "juicy": 1, "witnesses": ["c"] }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_player_shade",
+      "phase": ["afternoon", "slump"],
+      "weight": 3,
+      "tags": ["romance", "heat"],
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "single": true }, "rel": [{ "with": "player", "canRomance": true, "attraction": [25, 100] }] }
+      },
+      "narration": [
+        "The only real shade near the stage is the umbrella over the frozen-drink stand, and {a} is holding a spot under it like a parking space."
+      ],
+      "choice": {
+        "prompt": "{a} shuffles over to make room for exactly one more.",
+        "options": [
+          {
+            "id": "squeeze",
+            "label": "Squeeze in",
+            "tone": "flirty",
+            "narration": "You squeeze in. It is very hot and very close, and neither of you mentions either thing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "attraction": 6, "attractionBack": 5, "trust": 2 },
+              { "op": "memory", "text": "you and {a} shared the only shade near the stage for a whole set", "who": ["p", "a"], "tags": ["romance", "cinco"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Bring {a} an ice water and stay in the sun",
+            "tone": "kind",
+            "narration": "You bring {a} a water with ice in it. {a} holds it against {a's} neck and looks at you like you invented ice.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4, "attractionBack": 3 }]
+          },
+          {
+            "id": "group",
+            "label": "Stay out in the sun with the group",
+            "tone": "chill",
+            "narration": "You stay with the group in the sun. {a} keeps the spot and waves you over twice more.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_spill",
+      "phase": ["afternoon", "slump", "second_wind"],
+      "weight": 4,
+      "tags": ["drama", "tense"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "rel": [{ "with": "a", "trust": [30, 100] }], "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "A stranger backs into {a} and sends a full frozen margarita down the back of {a's} shirt. The stranger says 'my bad' and keeps walking, and {b} wants a better apology than that, loudly."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "annoyed" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "drama": 2 }],
+      "choice": {
+        "prompt": "{b} is already following the stranger into the crowd.",
+        "options": [
+          {
+            "id": "between",
+            "label": "Get between them",
+            "tone": "responsible",
+            "narration": "You get in front of {b} and walk backward with both hands up until the stranger is gone. {b} is mad at you for ten minutes and then is not.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "tension": 3, "trust": 2 }]
+          },
+          {
+            "id": "back",
+            "label": "Back {b} up",
+            "tone": "loyal",
+            "narration": "You go with {b}. The stranger turns out to be twice anyone's size and apologizes to {a} very sincerely anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 4 }, { "op": "world", "drama": 4 }]
+          },
+          {
+            "id": "fix",
+            "label": "Get {a} napkins and a new margarita",
+            "tone": "kind",
+            "narration": "You come back with a stack of bar napkins and a fresh margarita, and by then {b} has forgotten the stranger existed.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "drunk": 6, "mood": "happy" }]
+          },
+          {
+            "id": "laugh",
+            "label": "Laugh: it's a margarita, not a crime",
+            "tone": "petty",
+            "narration": "You laugh. {a} laughs too, eventually, and {b} stays mad at the stranger on everyone's behalf for an hour.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "tension": 4 }, { "op": "char", "who": "a", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_heat",
+      "phase": ["afternoon", "slump"],
+      "weight": 4,
+      "tags": ["tense", "heat"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} goes quiet, then pale, then sits down hard on the curb with both hands flat on the asphalt. Too much sun, not enough water, and a margarita doing the opposite of helping."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": -10, "mood": "anxious" }, { "op": "world", "drama": 1 }],
+      "choice": {
+        "prompt": "{a} says it is fine. It is not fine.",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Get {a} into the AC of a bar",
+            "tone": "responsible",
+            "narration": "The bar on the corner lets you both in for the air conditioning on the condition that somebody buys something. You buy {a} a six-dollar water. Best six dollars of the day.",
+            "effects": [{ "op": "char", "who": "a", "energy": 15, "mood": "chill" }, { "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+          },
+          {
+            "id": "ice",
+            "label": "Ice on the back of the neck",
+            "tone": "kind",
+            "narration": "You get a cup of ice from the taco truck and hold it on the back of {a's} neck until the color comes back.",
+            "effects": [{ "op": "char", "who": "a", "energy": 10 }, { "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "home",
+            "label": "Put {a} in a rideshare home",
+            "tone": "honest",
+            "narration": "You walk {a} to the corner of Orange and Wall and wait there until the car pulls up.",
+            "chat": [{ "thread": "dm:a", "from": "a", "text": "the ac in this car is a religious experience. thank you" }],
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "{a} overheated at Cinco de Mayo and you got {a} into a rideshare home", "who": ["p", "a"], "tags": ["warm", "cinco"], "weight": 1 },
+              { "op": "leave", "who": "a" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_slump",
+      "phase": ["slump"],
+      "weight": 40,
+      "tags": ["slump"],
+      "_note": "Queued by the intro for beat 14 (always in the slump phase). It can also be drawn on its own; the flag slumped keeps the queued copy from playing a second time.",
+      "when": { "clock": [1040, 1150], "notFlags": ["slumped"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Six o'clock, and the slump hits all at once. {a} is flat on a bench with one arm over both eyes, {b} is sitting on the curb staring at a lime, and the music sounds farther away than it did an hour ago.",
+        "Around six the day runs out of gas. Half the group is on the curb, {a} has fallen asleep standing up against a light pole, and {b} has said 'I could go home' twice, which is twice more than anyone wants to hear it."
+      ],
+      "effects": [{ "op": "flag", "set": "slumped" }, { "op": "world", "partyEnergy": -6 }],
+      "choice": {
+        "prompt": "The sun is still up, and everyone is looking at you to decide whether today is over.",
+        "options": [
+          {
+            "id": "rally",
+            "label": "Rally: order another round",
+            "tone": "hype",
+            "when": { "notFlags": ["p_driving"] },
+            "narration": "You come back with a round and a speech about how it is still light out. The speech is bad. The round works.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 10, "mood": "hyped" }, { "op": "world", "partyEnergy": 10 }]
+          },
+          {
+            "id": "tacos",
+            "label": "Tacos first, then decide",
+            "tone": "chill",
+            "narration": "You declare a taco break. Nobody argues with a taco break.",
+            "effects": [{ "op": "queue", "beat": "cinco_de_mayo_taco_truck", "in": 1 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "call_it",
+            "label": "Call it while it's still light",
+            "tone": "responsible",
+            "narration": "You call it. The day has been six hours long already, and nobody who is staying holds it against you.",
+            "effects": [
+              { "op": "flag", "set": "home_early" },
+              { "op": "queue", "beat": "cinco_de_mayo_home_daylight_drive", "in": 1 },
+              { "op": "queue", "beat": "cinco_de_mayo_home_daylight", "in": 1 },
+              { "op": "memory", "text": "you called it at six on Cinco de Mayo and went home while it was still light", "who": ["p"], "tags": ["cinco"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "ice",
+            "label": "Pour ice down {b's} back",
+            "tone": "chaotic",
+            "narration": "You pour a cup of ice down the back of {b's} shirt. {b} screams, chases you twice around the mechanical bull, and is wide awake for the rest of the night.",
+            "effects": [
+              { "op": "char", "who": "b", "energy": 10, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "b", "tension": 2, "trust": 2 },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_rally_tag",
+      "phase": ["slump", "second_wind"],
+      "weight": 14,
+      "tags": ["hype"],
+      "_note": "Who rallies after the slump: someone tagged for it, else cinco_de_mayo_rally_generic.",
+      "after": "cinco_de_mayo_slump",
+      "when": { "notFlags": ["rally_done"] },
+      "roles": { "a": { "where": { "tagsAny": ["high_energy", "always_out", "down_for_anything"], "noProp": "ride" } } },
+      "narration": [
+        "{a} has been face down on a bench since five-thirty, and then the band starts something with a horn line and {a} is up: on the bench, then off it, pulling people off the curb by both hands. The slump is over by force."
+      ],
+      "effects": [{ "op": "flag", "set": "rally_done" }, { "op": "world", "partyEnergy": 12 }, { "op": "char", "who": "a", "energy": 15, "mood": "hyped" }]
+    },
+    {
+      "id": "cinco_de_mayo_rally_generic",
+      "phase": ["slump", "second_wind"],
+      "weight": 8,
+      "tags": ["hype"],
+      "after": "cinco_de_mayo_slump",
+      "when": { "notFlags": ["rally_done"] },
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "{a} gets a second wind from one bite of elote and is suddenly organizing a dance circle in the middle of Wall St. with the energy of a camp counselor on the last night of camp."
+      ],
+      "effects": [{ "op": "flag", "set": "rally_done" }, { "op": "world", "partyEnergy": 10 }, { "op": "char", "who": "a", "energy": 15, "mood": "hyped" }]
+    },
+    {
+      "id": "cinco_de_mayo_taco_truck",
+      "phase": ["slump", "second_wind"],
+      "weight": 8,
+      "tags": ["food", "warm"],
+      "roles": { "p": { "who": "player" }, "c": { "where": { "notTag": "quiet" } }, "e": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The taco truck on the corner of Orange and Wall has a line twenty deep and a hand-painted sign: AL PASTOR, CARNE ASADA, NO SUBSTITUTIONS, NO EXCEPTIONS. {c} has been holding a place in line for twenty minutes and is two people from the window."
+      ],
+      "effects": [{ "op": "char", "who": "c", "energy": 8 }, { "op": "char", "who": "e", "energy": 8 }, { "op": "world", "partyEnergy": 4 }],
+      "choice": {
+        "prompt": "{c} turns around and asks who is paying.",
+        "options": [
+          {
+            "id": "cover",
+            "label": "Cover everyone",
+            "tone": "kind",
+            "narration": "You buy eleven tacos. It is the best fifty dollars spent downtown today, and {e} says so with a mouth full of carne asada.",
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "trust": 3 }, { "op": "pair", "a": "p", "b": "e", "trust": 3 }, { "op": "char", "who": "p", "energy": 8 }]
+          },
+          {
+            "id": "split",
+            "label": "Split it to the cent",
+            "tone": "honest",
+            "narration": "You send everyone a request for $4.17. {e} pays in eleven seconds. {c} pays sometime in June.",
+            "chat": [{ "thread": "event", "from": "e", "text": "paid. {p} has become an accountant" }],
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "tension": 1 }, { "op": "char", "who": "p", "energy": 8 }]
+          },
+          {
+            "id": "cut",
+            "label": "Walk straight to the window like you were already there",
+            "tone": "chaotic",
+            "narration": "It works for nine seconds, until the person who was actually next taps you on the shoulder and you walk back past twenty people who all saw it.",
+            "effects": [{ "op": "world", "drama": 2 }, { "op": "char", "who": "p", "mood": "salty" }]
+          },
+          {
+            "id": "elote",
+            "label": "Get elote instead",
+            "tone": "chill",
+            "narration": "The elote is a whole meal on a stick, and you have mayo and cotija up to the wrist before {c} even reaches the window.",
+            "effects": [{ "op": "char", "who": "p", "energy": 8, "mood": "happy" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_salsa_dare",
+      "phase": ["slump", "second_wind"],
+      "weight": 6,
+      "tags": ["funny", "food"],
+      "_note": "A bonus for someone down for anything; cinco_de_mayo_taco_salsa is the version for anyone.",
+      "roles": { "a": { "where": { "tag": "down_for_anything" } }, "b": {} },
+      "narration": [
+        "The taco truck has a squeeze bottle labeled DIABLO with a handwritten warning taped to it. {a} reads the warning, nods, and puts it on everything, and two bites later is crying silently and saying it is fine while {b} holds out a horchata."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "proud" },
+        { "op": "memory", "text": "{a} put the DIABLO salsa on everything at Cinco de Mayo and cried through two tacos", "who": ["a", "b"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_taco_salsa",
+      "phase": ["slump", "second_wind"],
+      "weight": 3,
+      "tags": ["funny", "food"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} asks the person at the taco window which salsa is hotter, the red or the green. The answer is 'yes,' and {b} watches {a} find out."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_traveler_tacos",
+      "phase": ["slump", "second_wind"],
+      "weight": 6,
+      "tags": ["food"],
+      "roles": { "a": { "where": { "tag": "traveler" } } },
+      "narration": [
+        "{a} takes one bite of al pastor and declares it the best in Orlando and the third best {a} has ever had, then ranks the other two in detail for anyone in line who will listen."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "cinco_de_mayo_burn_shows",
+      "phase": ["slump", "second_wind"],
+      "weight": 25,
+      "tags": ["funny", "heat"],
+      "roles": { "a": { "where": { "hasProp": "burn" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The tanning oil has done what tanning oil does. {a} is burned on one side only, the side that faced Orange Ave all afternoon: one arm stop-sign red, the other untouched, a clean line straight down the nose."
+      ],
+      "chat": [{ "thread": "crew", "from": "b", "text": "{a} is two different colors. like a cookie" }],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "salty" },
+        { "op": "moment", "caption": "{a}, two-tone", "about": ["a"], "risk": "embarrassing" },
+        { "op": "memory", "text": "{a} wore tanning oil to Cinco de Mayo and burned on one side only", "who": ["a", "b"], "tags": ["embarrassing", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_burn_you",
+      "phase": ["slump", "second_wind"],
+      "weight": 25,
+      "tags": ["funny", "heat"],
+      "roles": { "p": { "who": "player", "where": { "hasProp": "burn" } }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Your shoulders have gone past pink into a color with a name like Brick or Ember, and {a} winces on your behalf every time the light hits them."
+      ],
+      "chat": [{ "thread": "crew", "from": "a", "text": "{p} is the color of a stop sign and still saying it's fine" }],
+      "effects": [
+        { "op": "char", "who": "p", "energy": -5 },
+        { "op": "memory", "text": "you oiled up for Cinco de Mayo and burned the color of a stop sign", "who": ["p", "a"], "tags": ["embarrassing", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_sunburn_generic",
+      "phase": ["slump", "second_wind"],
+      "weight": 4,
+      "tags": ["funny", "heat"],
+      "roles": { "a": { "where": { "noProp": "burn" } }, "b": { "where": { "noProp": "burn" } } },
+      "narration": [
+        "Everybody is burned somewhere they did not think to check. {a} has a stripe of red straight down the middle of the scalp, and {b} has the tops of both feet done in the exact pattern of a pair of sandal straps."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_nap_curb",
+      "phase": ["slump"],
+      "weight": 6,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} is asleep sitting up on the curb, sunglasses on, a full margarita perfectly level in one hand. Strangers step around {a} like a monument, and {b} takes a photo for the record."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "a monument", "with": ["a"] }],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 10 },
+        { "op": "memory", "text": "{a} fell asleep sitting up on a curb at Cinco de Mayo without spilling a drop", "who": ["a", "b"], "tags": ["funny", "legend", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_water_officer",
+      "phase": ["slump", "second_wind"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "{a} comes back from the store on the corner with a case of water and has become, without anybody voting, the hydration officer. {b} gets the first bottle and has to finish it while {a} watches."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "water. now. i'm not asking twice" }],
+      "effects": [{ "op": "char", "who": "b", "drunk": -6, "energy": 5 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_exam_five",
+      "phase": ["slump", "second_wind"],
+      "weight": 30,
+      "tags": ["tense", "finals"],
+      "when": { "flags": ["exam_watch"], "clock": [960, 1210] },
+      "roles": { "p": { "who": "player" }, "x": { "where": { "hasProp": "exam", "noProp": "ride" } } },
+      "narration": [
+        "{x} is three margaritas past the plan and quizzing strangers in the taco line on standard deviation, holding the flashcards upside down. The alarm called GO HOME YOU IDIOT has either not gone off yet or has, and nobody heard it."
+      ],
+      "choice": {
+        "prompt": "The deal was home by seven.",
+        "options": [
+          {
+            "id": "send",
+            "label": "Call {x} a rideshare home, now",
+            "tone": "responsible",
+            "narration": "You book it and walk {x} to the corner. {x} hugs you through the car window and says you are the only one who cares about {x's} education.",
+            "effects": [
+              { "op": "flag", "set": "exam_gone" },
+              { "op": "flag", "clear": "exam_watch" },
+              { "op": "pair", "a": "p", "b": "x", "trust": 6 },
+              { "op": "memory", "text": "{x} went home from Cinco de Mayo at six to study because you kept a promise", "who": ["p", "x"], "tags": ["warm", "cinco"], "weight": 2 },
+              { "op": "leave", "who": "x" }
+            ]
+          },
+          {
+            "id": "one_more",
+            "label": "One more, then home",
+            "tone": "chaotic",
+            "narration": "One more turns into two. The alarm goes off at seven and {x} silences it without looking.",
+            "effects": [
+              { "op": "flag", "set": "exam_loose" },
+              { "op": "flag", "clear": "exam_watch" },
+              { "op": "char", "who": "x", "drunk": 10 },
+              { "op": "pair", "a": "p", "b": "x", "trust": 1 }
+            ]
+          },
+          {
+            "id": "quiz",
+            "label": "Quiz {x} in the taco line",
+            "tone": "kind",
+            "narration": "You run the flashcards in the taco line. {x} gets nine out of twelve, and the stranger behind you in line gets eleven.",
+            "effects": [{ "op": "pair", "a": "p", "b": "x", "trust": 4 }, { "op": "char", "who": "x", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_exam_loose",
+      "phase": ["second_wind"],
+      "weight": 20,
+      "tags": ["funny", "finals"],
+      "when": { "flags": ["exam_loose"] },
+      "roles": { "x": { "where": { "hasProp": "exam", "noProp": "ride" } }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{x} has a final in thirteen hours and is doing a shot off the back of a flashcard, the one with the formula for variance on it. {a} films it as evidence for the professor."
+      ],
+      "effects": [
+        { "op": "char", "who": "x", "drunk": 8, "mood": "hyped" },
+        { "op": "moment", "caption": "{x} studying (derogatory)", "about": ["x"], "risk": "embarrassing" },
+        { "op": "rumor", "text": "{x} did a tequila shot off a flashcard thirteen hours before a final", "about": ["x"], "valence": -0.2, "juicy": 2 },
+        { "op": "memory", "text": "{x} did a shot off a flashcard the night before a final", "who": ["x", "a"], "tags": ["embarrassing", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_golden_hour",
+      "phase": ["second_wind"],
+      "weight": 6,
+      "tags": ["warm", "wholesome"],
+      "roles": { "a": {}, "b": {}, "c": {} },
+      "narration": [
+        "The sun drops behind the buildings on Orange and the whole plaza goes gold at once: the paper flags, the sweat, the empty cups. {a} climbs halfway up a balcony stair and gets the photo of the night, {b} and {c} mid-laugh, both pink, both holding the same taco."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "cinco de mayo, finals week, no regrets (some regrets)", "with": ["b", "c"] }],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "c", "trust": 3 },
+        { "op": "moment", "caption": "{b} and {c}, golden hour, one taco", "about": ["b", "c"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a} took the golden-hour photo of {b} and {c} sharing one taco on Wall St.", "who": ["a", "b", "c"], "tags": ["warm", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_lost",
+      "phase": ["second_wind"],
+      "weight": 12,
+      "tags": ["crowd", "tense"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The crowd shifts the way crowds do, and the group is just gone. One second {a} is right there, and the next it is a wall of strangers in paper flags and somebody else's sunglasses."
+      ],
+      "choice": {
+        "prompt": "Your phone has one bar and eleven percent battery.",
+        "options": [
+          {
+            "id": "stay",
+            "label": "Stay put by the bank wall, like the plan said",
+            "tone": "responsible",
+            "narration": "There was no plan. You stay by the bank wall anyway, and forty minutes later {a} walks right past you twice before you grab a sleeve.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "char", "who": "p", "energy": -3 }]
+          },
+          {
+            "id": "beacon",
+            "label": "Head for the sombrero",
+            "tone": "loyal",
+            "when": { "flags": ["sombrero_other"], "notFlags": ["sombrero_gone"] },
+            "narration": "You find them the only way anyone could: the sombrero, two feet above the crowd, bobbing toward the taco truck.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "lighthouse",
+            "label": "Hold the sombrero up and wait",
+            "tone": "chill",
+            "when": { "flags": ["sombrero_p"] },
+            "narration": "You hold the sombrero over your head like a lighthouse. In four minutes the whole group has found you, plus two strangers who thought you were their group.",
+            "effects": [{ "op": "world", "partyEnergy": 3 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "adopted",
+            "label": "Get adopted by the wedding party",
+            "tone": "chaotic",
+            "narration": "A wedding party in matching LAST FIESTA shirts takes you in without asking a single question. By the time {a} finds you, you have a shirt, a nickname and an invitation to a wedding in Ocala.",
+            "effects": [
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "moment", "caption": "{p} has a new family and they're getting married saturday", "about": ["p"], "risk": "hype" },
+              { "op": "memory", "text": "you got adopted by a stranger's wedding party at Cinco de Mayo and came back with a shirt and an invitation", "who": ["p", "a"], "tags": ["funny", "legend", "cinco"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_lost_someone",
+      "phase": ["second_wind"],
+      "weight": 8,
+      "tags": ["crowd", "funny"],
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": ["Somewhere between the bull and the bar, {a} goes missing, and the group chat fills up fast."],
+      "chat": [
+        { "thread": "event", "from": "b", "text": "where is {a}" },
+        { "thread": "event", "from": "a", "text": "im by the thing" },
+        { "thread": "event", "from": "b", "text": "what thing" },
+        { "thread": "event", "from": "a", "text": "the thing" }
+      ],
+      "effects": [{ "op": "flag", "set": "lost_one" }, { "op": "queue", "beat": "cinco_de_mayo_found", "in": 1 }]
+    },
+    {
+      "id": "cinco_de_mayo_found",
+      "phase": ["pregame"],
+      "weight": 1,
+      "tags": ["crowd", "funny"],
+      "_note": "Only ever queued by cinco_de_mayo_lost_someone (keeps a and b). Its phase is pregame, when lost_one cannot be set yet, so it is never drawn on its own.",
+      "when": { "flags": ["lost_one"] },
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": {} },
+      "narration": [
+        "{b} finds {a} at the one place nobody thought to check. The thing, it turns out, is the fifteen-foot inflatable cactus outside the bar on the corner, and {a} is sitting under it eating a stranger's elote."
+      ],
+      "effects": [
+        { "op": "flag", "clear": "lost_one" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "memory", "text": "{a} got lost at Cinco de Mayo and said 'by the thing,' and the thing was a fifteen-foot inflatable cactus", "who": ["a", "b"], "tags": ["funny", "legend", "cinco"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_lost_together",
+      "phase": ["second_wind"],
+      "weight": 6,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true, "noProp": "ride" } },
+        "b": { "where": { "single": true, "noProp": "ride" }, "rel": [{ "with": "a", "canRomance": true, "attraction": [40, 100], "attractionBack": [30, 100] }] },
+        "c": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} and {b} went to get waters at the bar across the street an hour ago and have not come back. Then a single photo lands in the chat: two drinks, a paper umbrella in each, and a view down Orange Ave from somewhere a lot higher up than the bar across the street."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "c",
+          "text": "are {a} and {b} on a ROOF",
+          "replies": [
+            { "id": "leave_be", "label": "leave them alone", "tone": "kind", "then": [{ "thread": "crew", "from": "c", "text": "fine. screenshotting it though" }] },
+            { "id": "waters", "label": "tell them to bring us waters", "tone": "chaotic", "then": [{ "thread": "crew", "from": "c", "text": "left on read. it's happening" }] },
+            { "id": "about_time", "label": "about time", "tone": "hype", "then": [{ "thread": "crew", "from": "c", "text": "ABOUT TIME" }] }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8, "trust": 3 },
+        { "op": "status", "a": "a", "b": "b", "set": "talking" },
+        { "op": "rumor", "text": "{a} and {b} disappeared from Cinco de Mayo together and turned up at a rooftop bar on Orange", "about": ["a", "b"], "valence": 0.3, "juicy": 2, "witnesses": ["c"] },
+        { "op": "memory", "text": "{a} and {b} snuck off from Cinco de Mayo to a rooftop bar on Orange", "who": ["a", "b"], "tags": ["romance", "hookup", "cinco"], "weight": 2 },
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_raver_next",
+      "phase": ["second_wind"],
+      "weight": 6,
+      "tags": ["hype"],
+      "roles": { "a": { "where": { "tagsAny": ["raver", "always_out"], "noProp": "ride" } } },
+      "narration": [
+        "{a} gets a text about a warehouse thing off Orange Blossom Trail at ten, reads it twice, and starts saying goodbye to people one at a time like a closing number."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "warehouse thing at ten. last chance to be cool",
+          "replies": [
+            { "id": "finals", "label": "it's finals week you animal", "tone": "honest", "then": [{ "thread": "dm:a", "from": "a", "text": "finals are a social construct" }] },
+            { "id": "pics", "label": "send pics", "tone": "hype", "then": [{ "thread": "dm:a", "from": "a", "text": "no pics. it's that kind of place" }] },
+            { "id": "water", "label": "drink a water first", "tone": "responsible", "then": [{ "thread": "dm:a", "from": "a", "text": "i drank one at four. i'm good for the week" }] }
+          ]
+        }
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "hyped" }, { "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "cinco_de_mayo_sombrero_lost",
+      "phase": ["second_wind"],
+      "weight": 20,
+      "tags": ["crowd", "funny"],
+      "when": { "flags": ["sombrero_other"], "notFlags": ["sombrero_gone"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "sombrero" } } },
+      "narration": [
+        "Somewhere between the bull and the bar, the sombrero comes off {a's} head and disappears into the crowd. Ten minutes later it surfaces fifty feet away, on a stranger in a luchador mask."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at you like you are the one who can fix this.",
+        "options": [
+          {
+            "id": "get",
+            "label": "Go get it back",
+            "tone": "loyal",
+            "narration": "You wade in. It takes five minutes, two apologies and a negotiation conducted entirely in pointing, but the sombrero comes home.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "p", "energy": -3 }]
+          },
+          {
+            "id": "let_go",
+            "label": "Let it go: it was never really ours",
+            "tone": "chill",
+            "narration": "{a} salutes it as it drifts away over the crowd, a mystery to the very end.",
+            "effects": [{ "op": "flag", "set": "sombrero_gone" }, { "op": "char", "who": "a", "mood": "sad" }]
+          },
+          {
+            "id": "trade",
+            "label": "Trade the stranger a taco for it",
+            "tone": "chaotic",
+            "narration": "The stranger considers the taco for a long moment, then the sombrero, then the taco. Deal.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "the mystery sombrero got bought back from a stranger in a luchador mask for one taco", "who": ["p", "a"], "tags": ["funny", "legend", "cinco"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_parking_ticket",
+      "phase": ["second_wind"],
+      "weight": 10,
+      "tags": ["drama", "ride"],
+      "when": { "flags": ["dd_car"] },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7], "notTag": "quiet" } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The parking ticket for the garage on Pine was in {a's} back pocket at three o'clock. It is not in {a's} back pocket now, and {d}, sober for seven hours for these people, takes this personally."
+      ],
+      "chat": [{ "thread": "crew", "from": "d", "text": "who has the parking ticket. i'm asking once" }],
+      "effects": [
+        { "op": "pair", "a": "d", "b": "a", "tension": 5 },
+        { "op": "char", "who": "d", "mood": "annoyed" },
+        { "op": "flag", "set": "ticket_lost" },
+        { "op": "queue", "beat": "cinco_de_mayo_ticket_found", "in": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_ticket_found",
+      "phase": ["pregame"],
+      "weight": 1,
+      "tags": ["funny", "ride"],
+      "_note": "Only ever queued by cinco_de_mayo_parking_ticket (keeps d and a). Its phase is pregame, when the flag ticket_lost cannot be set yet.",
+      "when": { "flags": ["ticket_lost"] },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The parking ticket turns up inside {a's} phone case, where {a} put it at three o'clock 'so it would be safe.' {d} holds it up to the string lights like a winning lottery ticket."
+      ],
+      "effects": [{ "op": "flag", "clear": "ticket_lost" }, { "op": "pair", "a": "d", "b": "a", "tension": -3, "trust": 2 }, { "op": "char", "who": "d", "mood": "happy" }]
+    },
+    {
+      "id": "cinco_de_mayo_home_daylight_drive",
+      "phase": ["ride_home"],
+      "weight": 1,
+      "tags": ["ride", "warm"],
+      "_note": "Queued by the slump's call_it option when the player is the sober driver. Ends the night.",
+      "when": { "flags": ["home_early", "p_driving"], "notFlags": ["home_ride"] },
+      "roles": { "p": { "who": "player", "where": { "hasProp": "ride" } } },
+      "narration": [
+        "The 408 going east is empty at this hour, the sun in the rearview the whole way and a paper flag still stuck in the air vent. At the house, {pet} meets the car in the driveway like it has been gone a year."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }, { "op": "end" }]
+    },
+    {
+      "id": "cinco_de_mayo_home_daylight",
+      "phase": ["ride_home"],
+      "weight": 1,
+      "tags": ["ride", "warm"],
+      "_note": "Queued by the slump's call_it option: the rideshare home in daylight. Ends the night.",
+      "when": { "flags": ["home_early"], "notFlags": ["home_ride"] },
+      "roles": { "p": { "who": "player" } },
+      "narration": [
+        "The rideshare home pulls up in full daylight, and the 408 going east is empty the way it only is when everyone else is still downtown. The house is cool and dark and quiet, and the bed is right there."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }, { "op": "end" }]
+    },
+    {
+      "id": "cinco_de_mayo_home_dd",
+      "phase": ["ride_home"],
+      "weight": 30,
+      "tags": ["ride", "warm"],
+      "when": { "flags": ["dd_car"], "notFlags": ["p_driving", "home_ride"] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "Getting out of the garage on Pine takes forty minutes, bumper to bumper down five levels, every car full of pink people in paper flags. {d}, sober since noon, is the only one awake by the 408, and {a} is asleep against the window with a lime wedge stuck to one cheek.",
+        "{d} drives everyone home under the streetlights, both hands on the wheel, still on lime seltzer. From the back seat {a} announces that {d} is the hero of Cinco de Mayo and falls asleep mid-word."
+      ],
+      "effects": [
+        { "op": "flag", "set": "home_ride" },
+        { "op": "pair", "a": "d", "b": "a", "trust": 4 },
+        { "op": "memory", "text": "{d} stayed sober from noon to dark on Cinco de Mayo and drove everyone home", "who": ["d", "a"], "tags": ["warm", "cinco"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_home_p",
+      "phase": ["ride_home"],
+      "weight": 30,
+      "tags": ["ride", "warm"],
+      "when": { "flags": ["p_driving"], "notFlags": ["home_ride"] },
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride" } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "The garage on Pine takes forty minutes to get out of, and {a} spends all forty in the passenger seat explaining a telenovela invented on the spot. By the 408 it has twins, an amnesia plot and a taco truck."
+      ],
+      "effects": [
+        { "op": "flag", "set": "home_ride" },
+        { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+        { "op": "memory", "text": "you drove everyone home sober from Cinco de Mayo while {a} made up a telenovela in the passenger seat", "who": ["p", "a"], "tags": ["warm", "cinco"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_home_car_stays",
+      "phase": ["ride_home"],
+      "weight": 30,
+      "tags": ["ride"],
+      "_note": "The player said they would drive, then had a drink somewhere (an overlay beat can do it), which took the prop ride away. The car stays downtown.",
+      "when": { "flags": ["p_driving"], "notFlags": ["home_ride"] },
+      "roles": { "p": { "who": "player", "where": { "noProp": "ride" } }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Your car spends the night on the fourth level of the garage on Pine. The rule does not care whose car it is: nobody who has had a drink gets behind a wheel. {a} books the rideshare and promises a ride back for the car in the morning."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "cinco_de_mayo_home_surge",
+      "phase": ["ride_home"],
+      "weight": 30,
+      "tags": ["ride", "tense"],
+      "when": { "notFlags": ["dd_car", "p_driving", "home_ride"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Surge pricing downtown after dark on Cinco de Mayo is triple the ride in. {b} holds up the phone so everyone can see the number, like a doctor showing an X-ray."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }],
+      "choice": {
+        "prompt": "Everyone looks at you to decide how much today was worth.",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Pay it and request it back later",
+            "tone": "kind",
+            "narration": "You pay it. The ride is seventy-four dollars and smells like a pine-tree air freshener fighting for its life, and {a} is asleep before Colonial.",
+            "chat": [{ "thread": "event", "from": "b", "text": "{p} paid the surge. we owe {p} like 12 dollars each. pay {p}" }],
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 3 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "walk",
+            "label": "Walk four blocks east to beat the surge",
+            "tone": "chill",
+            "narration": "Four blocks east, past Lake Eola, the price drops by half. {a} complains for every one of the four blocks and sleeps the whole ride.",
+            "effects": [{ "op": "char", "who": "p", "energy": -5 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          },
+          {
+            "id": "van",
+            "label": "Split a van with the wedding party",
+            "tone": "chaotic",
+            "narration": "You split a six-seat ride with four strangers from the wedding party, who sing the whole way to the 408 and drop you off with a save-the-date.",
+            "effects": [
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "you split a ride home from Cinco de Mayo with a stranger's wedding party and got a save-the-date", "who": ["p", "a", "b"], "tags": ["funny", "cinco"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_home_fallback",
+      "phase": ["ride_home"],
+      "weight": 0.5,
+      "tags": ["ride"],
+      "_note": "When none of the ride beats can be cast. Its text holds for any ride home.",
+      "when": { "notFlags": ["home_ride"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Getting everyone home takes three cars and a headcount in the group chat at every red light, and the only drivers tonight are sober ones. {a} answers the headcount from the wrong car both times."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }]
+    },
+    {
+      "id": "cinco_de_mayo_home_late",
+      "phase": ["garage"],
+      "weight": 50,
+      "tags": ["ride"],
+      "_note": "When the ride home went by without a ride beat (an overlay or a queued beat can take the slot), the first beat back at the house says how everyone got there.",
+      "when": { "notFlags": ["home_ride"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The last car into the driveway brings the headcount to everyone, and the rule held from noon to dark: nobody who drove had a drink. {a} does the headcount anyway, twice, out loud."
+      ],
+      "effects": [{ "op": "flag", "set": "home_ride" }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_opens",
+      "phase": ["garage"],
+      "weight": 5,
+      "tags": ["warm", "garage"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} brings the camp chairs out one at a time like it is a ceremony, and {b} turns the box fan on high and aims it at the circle. The garage door stays half up for a breeze that never comes."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_sombrero",
+      "phase": ["garage"],
+      "weight": 16,
+      "tags": ["legend", "garage"],
+      "when": { "flags": ["sombrero"], "notFlags": ["sombrero_gone"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The sombrero goes up on a nail over the garage fridge, crooked, at the end of its first and last Cinco de Mayo. {a} says it lives here now, and nobody can think of a reason why not."
+      ],
+      "effects": [
+        { "op": "memory", "text": "the sombrero nobody remembers buying ended up on a nail over the garage fridge", "who": ["a", "player"], "tags": ["legend", "house", "cinco"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_garage_sombrero_home",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["warm", "garage"],
+      "when": { "flags": ["sombrero_home"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The sombrero is still on the hook by the garage door where it was left at noon, and {pet} is asleep directly underneath it, as if guarding it was the job all day. {a} puts it on {pet} for exactly one photo and then takes it off, out of respect."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "the only one who didn't go downtown and the only one not sunburned" }],
+      "effects": [
+        { "op": "memory", "text": "{pet} guarded the sombrero by the garage door all through Cinco de Mayo", "who": ["a", "player"], "tags": ["warm", "house", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_garage_bull_shirt",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["funny", "garage"],
+      "when": { "flags": ["bull_done"] },
+      "roles": { "a": { "where": { "hasProp": "bull_shirt" } } },
+      "narration": [
+        "{a} is still in {a.bull_shirt}, on top of the other shirt, and has told the story of the ninth second three times. It gets longer each time, and the bull gets bigger."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cinco_de_mayo_exam_garage",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["warm", "finals", "garage"],
+      "when": { "flags": ["exam_set"], "notFlags": ["exam_gone", "exam_loose"] },
+      "roles": { "x": { "where": { "hasProp": "exam" } }, "a": {} },
+      "narration": [
+        "{x} is in a camp chair under the bare bulb with the flashcards, mouthing formulas and passing the joint along each time without looking up. {a} pulls a chair over and quizzes {x} on the hard ones."
+      ],
+      "effects": [
+        { "op": "char", "who": "x", "mood": "proud" },
+        { "op": "pair", "a": "a", "b": "x", "trust": 3 },
+        { "op": "memory", "text": "{x} studied for a final under the garage light while the circle went around", "who": ["x", "a"], "tags": ["warm", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_exam_garage_loose",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["funny", "finals", "garage"],
+      "when": { "flags": ["exam_loose"] },
+      "roles": { "x": { "where": { "hasProp": "exam" } }, "a": {} },
+      "narration": [
+        "{x} is asleep sitting up in a camp chair, the flashcards fanned out in one hand like a winning poker hand. {a} sets an alarm on {x's} phone for six-thirty, then a second one for six-forty, then tapes a water bottle to the arm of the chair."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "x", "trust": 3 },
+        { "op": "memory", "text": "{a} set two alarms and taped a water bottle to {x's} chair the night before {x's} final", "who": ["x", "a"], "tags": ["warm", "funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_exam_text",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["finals"],
+      "when": { "flags": ["exam_gone"] },
+      "roles": { "x": { "who": "absent", "where": { "hasProp": "exam" } } },
+      "chat": [
+        {
+          "thread": "dm:x",
+          "from": "x",
+          "text": "chapter nine done. how is it",
+          "replies": [
+            { "id": "honest", "label": "everyone's pink and nobody can sit down", "tone": "honest", "then": [{ "thread": "dm:x", "from": "x", "text": "good. i'm thriving. i'm in hell" }] },
+            { "id": "nothing", "label": "you're missing nothing", "tone": "kind", "then": [{ "thread": "dm:x", "from": "x", "text": "liar. send one picture" }] },
+            { "id": "everything", "label": "you're missing everything", "tone": "petty", "then": [{ "thread": "dm:x", "from": "x", "text": "i'm going to fail and it's your fault. and mine" }] }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "player", "b": "x", "trust": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_dog_taco",
+      "phase": ["garage"],
+      "weight": 16,
+      "tags": ["warm", "garage"],
+      "when": { "flags": ["dog_promise"] },
+      "roles": { "a": { "where": { "hasProp": "dog_taco" } } },
+      "narration": [
+        "{a} kept the promise: one plain carne asada taco, no onions, no salsa, carried home in a napkin through six hours of downtown. {pet} eats it in one bite and looks at {a} like that was the down payment."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "happy" },
+        { "op": "memory", "text": "{a} brought {pet} a taco home from Cinco de Mayo, as promised", "who": ["a"], "tags": ["warm", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_garage_aloe",
+      "phase": ["garage"],
+      "weight": 12,
+      "tags": ["warm", "garage"],
+      "_note": "A bonus for the hippie; cinco_de_mayo_garage_burns is the version for anyone.",
+      "roles": { "a": { "where": { "tag": "hippie" } } },
+      "narration": [
+        "{a} snaps a leaf off the aloe plant on the lanai and goes around the garage circle doing everybody's shoulders with it, one at a time, slow and serious, like a blessing."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 2 },
+        { "op": "memory", "text": "{a} went around the garage circle doing everyone's sunburn with a leaf off the aloe plant", "who": ["a", "player"], "tags": ["warm", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_garage_burns",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["funny", "garage"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Nobody in the circle can lean back in a camp chair. {a} presses a cold can to the back of {b's} neck, and {b} makes a sound like a kettle."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_oil",
+      "phase": ["garage"],
+      "weight": 20,
+      "tags": ["funny", "garage"],
+      "when": { "flags": ["oil_hidden"] },
+      "roles": { "a": { "where": { "hasProp": "spared" } } },
+      "narration": [
+        "{a} goes inside for ice and comes back holding the tanning oil, frozen solid, found behind the ice trays where it has been since noon. {a} is the only person in the circle without a burn and has just figured out why."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "amused" },
+        { "op": "pair", "a": "a", "b": "player", "trust": 3 },
+        { "op": "memory", "text": "{a} got through Cinco de Mayo without a burn because you froze the tanning oil", "who": ["a", "player"], "tags": ["funny", "cinco"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "cinco_de_mayo_garage_pass",
+      "phase": ["garage"],
+      "weight": 10,
+      "tags": ["chill", "garage"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} lights a joint, takes the first hit, and passes it left. The only sounds are the box fan and somebody's phone playing something low."
+      ],
+      "choice": {
+        "prompt": "It comes around to you.",
+        "options": [
+          {
+            "id": "hit",
+            "label": "Take a hit and pass it on",
+            "tone": "chill",
+            "narration": "You take a hit and pass it on. The day finally slows down to the speed of the box fan.",
+            "effects": [{ "op": "char", "who": "p", "mood": "chill", "energy": -3 }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "bed",
+            "label": "Call it: it has been a ten-hour day",
+            "tone": "honest",
+            "narration": "You go inside early, the earliest bedtime since high school, and you are asleep before your shoulders touch the sheets.",
+            "effects": [{ "op": "char", "who": "p", "energy": 10 }, { "op": "end" }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it along",
+            "tone": "responsible",
+            "narration": "You pass it to the next chair. Tomorrow is a long day of being sunburned, and you want to be present for it.",
+            "effects": [{ "op": "char", "who": "p", "energy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinco_de_mayo_garage_stoner",
+      "phase": ["garage"],
+      "weight": 5,
+      "tags": ["chill", "garage"],
+      "roles": { "a": { "where": { "tag": "stoner" } } },
+      "narration": [
+        "{a} rolls one with the care of someone assembling a watch, then announces it is the first good decision anyone has made since noon."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_recap",
+      "phase": ["garage"],
+      "weight": 6,
+      "tags": ["funny", "garage"],
+      "recall": { "role": "a", "tags": ["funny", "embarrassing"], "maxAgeDays": 0 },
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{b} brings up, for the third time tonight, that {memory}. It gets a bigger laugh than the first two times."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "cinco_de_mayo_garage_early",
+      "phase": ["garage"],
+      "weight": 3,
+      "tags": ["funny", "garage"],
+      "when": { "clock": [1150, 1380] },
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "It is not even eleven and the circle is already down to murmuring. {a} falls asleep sitting up with a can upright on one knee, and nobody takes the can, because it is load-bearing."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 5 }]
+    }
+  ]
+}

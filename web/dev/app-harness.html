@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight House: phone app harness (dev)</title>
+<link rel="icon" href="data:,">
+<!--
+  Development page for ONE phone app module from web/systems/, against the real director server.
+  Run the server (node server/director-server.mjs --no-open) and open, for example:
+
+    /dev/app-harness.html?app=phone-chat
+
+  Query string:
+    app=<module>     the file web/systems/<module>.mjs, which exports `app` (required)
+    player=<id>      who to play when a new game has to be started (default: the first eligible person)
+    seed=<n>         the seed of that new game (default: the server picks one)
+    fresh=1          always start a new game when the page loads
+    w=340|390|430    screen width (default 390); the screen is 800 high
+    bar=0            no status bar: the app gets the whole 800 px (by default it gets 766 under a 34 px bar)
+    anything else    passed to mount() as ctx.params, e.g. &threadId=house
+
+  The page creates the client, starts a game if none is running, mounts the app in the phone, calls
+  update(view, outputs) on every change, and checks the app's manners (one scoped <style>, no ids,
+  cleans up on destroy, cheap update). Handles for scripts: window.__harness.
+-->
+<style>
+  :root {
+    --kh-bg: #0b0d14; --kh-panel: #141826; --kh-panel-2: #1b2033; --kh-line: #262d45;
+    --kh-text: #e9ecf5; --kh-dim: #8b93ab; --kh-teal: #2de2e6; --kh-pink: #ff3d9a;
+    --kh-amber: #ffb347; --kh-good: #5be38b; --kh-bad: #ff5d5d;
+    color-scheme: dark;
+  }
+  html, body { margin: 0; min-height: 100%; background: #05060a; color: var(--kh-text); font-family: system-ui, sans-serif; font-size: 14px; }
+
+  .hx-page { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center; padding: 24px; min-height: 100vh; box-sizing: border-box;
+    background: radial-gradient(900px 600px at 30% 20%, rgba(45, 226, 230, 0.06), transparent 60%), radial-gradient(800px 600px at 80% 90%, rgba(255, 61, 154, 0.05), transparent 60%); }
+
+  /* The phone */
+  .hx-device { position: relative; flex: 0 0 auto; padding: 12px; border-radius: 52px; background: linear-gradient(150deg, #262b3d, #0d0f17 55%, #1a1e2c);
+    box-shadow: 0 0 0 1px #2b3149, inset 0 0 0 2px #07080c, 0 40px 90px rgba(0, 0, 0, 0.65); }
+  .hx-device::before { content: ''; position: absolute; right: -3px; top: 170px; width: 3px; height: 74px; border-radius: 0 3px 3px 0; background: #1f2433; }
+  .hx-screen { position: relative; width: 390px; height: 800px; border-radius: 40px; overflow: hidden; background: var(--kh-bg); display: flex; flex-direction: column;
+    transition: width 0.25s ease; }
+  .hx-status { flex: 0 0 34px; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0 30px; box-sizing: border-box;
+    font-size: 14px; font-weight: 650; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; user-select: none; position: relative; z-index: 2; }
+  .hx-status[hidden] { display: none; }
+  .hx-island { position: absolute; left: 50%; top: 9px; width: 96px; height: 24px; margin-left: -48px; border-radius: 14px; background: #000; }
+  .hx-glyphs { display: flex; align-items: center; gap: 6px; }
+  .hx-bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+  .hx-bars i { display: block; width: 3px; border-radius: 1px; background: var(--kh-text); }
+  .hx-bars i:nth-child(1) { height: 4px; } .hx-bars i:nth-child(2) { height: 6px; } .hx-bars i:nth-child(3) { height: 8px; } .hx-bars i:nth-child(4) { height: 11px; }
+  .hx-battery { position: relative; width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid rgba(233, 236, 245, 0.55); box-sizing: border-box; padding: 1px; }
+  .hx-battery::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: rgba(233, 236, 245, 0.55); }
+  .hx-battery i { display: block; height: 100%; width: 72%; border-radius: 1.5px; background: var(--kh-text); }
+  .hx-root { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .hx-home { position: absolute; left: 50%; bottom: 7px; width: 128px; height: 5px; margin-left: -64px; border-radius: 3px; background: rgba(233, 236, 245, 0.85); z-index: 3; pointer-events: none; }
+  .hx-toasts { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; pointer-events: none; }
+  .hx-toast { max-width: 82%; padding: 9px 14px; border-radius: 16px; background: rgba(27, 32, 51, 0.96); border: 1px solid var(--kh-line); color: var(--kh-text);
+    font-size: 13px; line-height: 1.35; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); animation: hx-toast-in 0.22s ease-out; overflow-wrap: anywhere; }
+  @keyframes hx-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hx-toast { animation: none; } .hx-screen { transition: none; } }
+
+  /* What the screen says when there is no app to show */
+  .hx-empty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 36px; box-sizing: border-box; text-align: left; }
+  .hx-empty h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .hx-empty p { margin: 0; color: var(--kh-dim); line-height: 1.5; overflow-wrap: anywhere; }
+  .hx-empty code { color: var(--kh-teal); font-size: 13px; }
+  .hx-empty ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .hx-empty a { color: var(--kh-text); text-decoration: none; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px;
+    background: var(--kh-panel); border: 1px solid var(--kh-line); }
+  .hx-empty a:hover, .hx-empty a:focus-visible { border-color: var(--kh-teal); outline: none; }
+  .hx-empty a span { color: var(--kh-dim); }
+
+  /* The side panel */
+  .hx-panel { flex: 0 1 330px; min-width: 280px; display: grid; gap: 12px; }
+  .hx-card { background: var(--kh-panel); border: 1px solid var(--kh-line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+  .hx-card h3 { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--kh-dim); }
+  .hx-app { display: flex; align-items: center; gap: 12px; }
+  .hx-icon { position: relative; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 24px;
+    background: linear-gradient(160deg, var(--kh-panel-2), #10131f); border: 1px solid var(--kh-line); flex: 0 0 auto; }
+  .hx-badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--kh-pink);
+    color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 10px rgba(255, 61, 154, 0.5); }
+  .hx-badge[hidden] { display: none; }
+  .hx-app-name { font-size: 17px; font-weight: 700; }
+  .hx-sub { color: var(--kh-dim); font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+  .hx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hx-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--kh-text); background: var(--kh-panel-2); border: 1px solid var(--kh-line); border-radius: 10px;
+    min-height: 36px; padding: 7px 12px; cursor: pointer; text-align: left; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hx-btn:hover:not(:disabled) { border-color: #3a4366; background: #20263c; }
+  .hx-btn:focus-visible { outline: 2px solid var(--kh-teal); outline-offset: 2px; }
+  .hx-btn:disabled { opacity: 0.45; cursor: default; }
+  .hx-btn.hx-wide { flex: 1 1 100%; }
+  .hx-btn.hx-on { border-color: var(--kh-teal); color: var(--kh-teal); }
+  .hx-seg { display: inline-flex; margin-left: auto; }
+  .hx-seg .hx-btn { border-radius: 0; padding: 7px 10px; margin-left: -1px; }
+  .hx-seg .hx-btn:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+  .hx-seg .hx-btn:last-child { border-radius: 0 10px 10px 0; }
+  .hx-seg .hx-btn.hx-on { position: relative; z-index: 1; }
+  .hx-select { font: inherit; font-size: 13px; color: var(--kh-text); background: var(--kh-panel-2); border: 1px solid var(--kh-line); border-radius: 10px; min-height: 36px; padding: 0 8px; flex: 1 1 auto; }
+  .hx-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; }
+  .hx-checks li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; line-height: 1.4; overflow-wrap: anywhere; }
+  .hx-checks li::before { content: '✓'; color: var(--kh-good); font-weight: 700; }
+  .hx-checks li.hx-fail::before { content: '✗'; color: var(--kh-bad); }
+  .hx-checks li.hx-warn::before { content: '!'; color: var(--kh-amber); text-align: center; }
+  .hx-log { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 12px; color: var(--kh-dim); max-height: 190px; overflow: auto; }
+  .hx-log li { overflow-wrap: anywhere; line-height: 1.4; }
+  .hx-log li.hx-err { color: var(--kh-bad); }
+  .hx-log b { color: var(--kh-text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="hx-page">
+  <div class="hx-device">
+    <div class="hx-screen" data-hx="screen">
+      <div class="hx-status">
+        <span data-hx="clock">--:--</span>
+        <span class="hx-island" aria-hidden="true"></span>
+        <span class="hx-glyphs" aria-hidden="true"><span class="hx-bars"><i></i><i></i><i></i><i></i></span><span class="hx-battery"><i></i></span></span>
+      </div>
+      <div class="hx-root" data-hx="root"></div>
+      <div class="hx-toasts" data-hx="toasts" aria-live="polite"></div>
+      <div class="hx-home" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="hx-panel">
+    <section class="hx-card">
+      <div class="hx-app">
+        <div class="hx-icon"><span data-hx="icon">📱</span><span class="hx-badge" data-hx="badge" hidden>0</span></div>
+        <div>
+          <div class="hx-app-name" data-hx="title">Loading…</div>
+          <div class="hx-sub" data-hx="module"></div>
+        </div>
+      </div>
+      <div class="hx-row">
+        <button class="hx-btn" type="button" data-act="back" title="Calls back() on the app; false means the phone would go home">Back</button>
+        <button class="hx-btn" type="button" data-act="remount" title="destroy() then mount() again, and check the clean-up">Remount</button>
+        <span class="hx-seg" role="group" aria-label="Screen width">
+          <button class="hx-btn" type="button" data-width="340">340</button><button class="hx-btn" type="button" data-width="390">390</button><button class="hx-btn" type="button" data-width="430">430</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="hx-card">
+      <h3>Game</h3>
+      <div class="hx-sub" data-hx="game">Connecting to the director server…</div>
+      <div class="hx-row">
+        <button class="hx-btn hx-wide" type="button" data-act="offer">Start tonight's first offer</button>
+        <button class="hx-btn" type="button" data-act="advance">Advance</button>
+        <button class="hx-btn" type="button" data-act="choose">Choose first option</button>
+        <button class="hx-btn" type="button" data-act="end">End night</button>
+        <button class="hx-btn" type="button" data-act="passTime">Pass time</button>
+        <button class="hx-btn" type="button" data-act="nextDay">Next day</button>
+        <button class="hx-btn" type="button" data-act="partySend">Send a party plan</button>
+        <button class="hx-btn" type="button" data-act="partyStart">Start the party</button>
+        <button class="hx-btn" type="button" data-act="partyCancel">Cancel it</button>
+        <button class="hx-btn" type="button" data-act="undo">Undo</button>
+      </div>
+      <div class="hx-row">
+        <select class="hx-select" data-hx="player" aria-label="Who to play"></select>
+        <button class="hx-btn" type="button" data-act="newGame">New game</button>
+      </div>
+    </section>
+
+    <section class="hx-card">
+      <h3>Checks</h3>
+      <ul class="hx-checks" data-hx="checks"><li class="hx-warn">Nothing mounted yet.</li></ul>
+    </section>
+
+    <section class="hx-card">
+      <h3>Changes</h3>
+      <ul class="hx-log" data-hx="log"></ul>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+  import { createClient } from '../systems/director-client.mjs';
+
+  const $ = (name) => document.querySelector(`[data-hx="${name}"]`);
+  const q = new URLSearchParams(location.search);
+  const RESERVED = new Set(['app', 'player', 'seed', 'fresh', 'w', 'bar']);
+  const MODULE_NAME = /^[a-z0-9][a-z0-9_-]*$/i;
+  // The phone's apps by id, so openApp() can switch between them here as the shell would.
+  const PHONE_APPS = [
+    { id: 'chat', module: 'phone-chat' },
+    { id: 'feed', module: 'phone-feed' },
+    { id: 'invites', module: 'party-invites' },
+    { id: 'people', module: 'phone-people' },
+  ];
+
+  const client = createClient();
+  const harness = { client, app: null, handle: null, module: q.get('app') ?? '', params: paramsFromQuery(), checks: [], updates: { last: 0, max: 0, count: 0 } };
+  window.__harness = harness;
+  let available = null; // module names in web/systems, from the server
+
+  function paramsFromQuery() {
+    const params = {};
+    for (const [key, value] of q) if (!RESERVED.has(key)) params[key] = value;
+    return params;
+  }
+
+  // ---- small helpers (text only: nothing from the server or the app goes in as HTML) ------------
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function toast(text) {
+    const box = $('toasts');
+    const node = el('div', 'hx-toast', String(text));
+    box.append(node);
+    while (box.children.length > 3) box.firstElementChild.remove();
+    setTimeout(() => node.remove(), 2800);
+  }
+
+  function log(text, { error = false, strong } = {}) {
+    const list = $('log');
+    const item = el('li', error ? 'hx-err' : '');
+    if (strong) item.append(el('b', '', strong), document.createTextNode(' '));
+    item.append(document.createTextNode(text));
+    list.prepend(item);
+    while (list.children.length > 40) list.lastElementChild.remove();
+  }
+
+  function summarise(outputs) {
+    if (!outputs?.length) return 'no outputs';
+    const counts = new Map();
+    for (const o of outputs) counts.set(o.type, (counts.get(o.type) ?? 0) + 1);
+    return `${outputs.length} output${outputs.length === 1 ? '' : 's'}: ${[...counts].map(([t, n]) => (n > 1 ? `${t} ×${n}` : t)).join(', ')}`;
+  }
+
+  // ---- the screen -------------------------------------------------------------------------------
+
+  function setWidth(width) {
+    const w = [340, 390, 430].includes(width) ? width : 390;
+    $('screen').style.width = `${w}px`;
+    for (const b of document.querySelectorAll('[data-width]')) b.classList.toggle('hx-on', Number(b.dataset.width) === w);
+    const url = new URL(location.href);
+    if (w === 390) url.searchParams.delete('w'); else url.searchParams.set('w', String(w));
+    history.replaceState(null, '', url);
+    setTimeout(runChecks, 300);
+  }
+
+  function showEmpty(title, lines, links = []) {
+    const root = $('root');
+    root.replaceChildren();
+    const box = el('div', 'hx-empty');
+    box.append(el('h2', '', title));
+    for (const line of lines) {
+      const p = el('p');
+      for (const part of [].concat(line)) p.append(typeof part === 'string' ? document.createTextNode(part) : el('code', '', part.code));
+      box.append(p);
+    }
+    if (links.length) {
+      const list = el('ul');
+      for (const link of links) {
+        const a = el('a');
+        a.href = link.href;
+        a.append(el('strong', '', link.label), el('span', '', link.note));
+        const item = el('li');
+        item.append(a);
+        list.append(item);
+      }
+      box.append(list);
+    }
+    root.append(box);
+  }
+
+  function moduleLinks() {
+    const names = new Set([...PHONE_APPS.map((a) => a.module), ...(available ?? []).filter((n) => n.startsWith('phone-'))]);
+    return [...names].map((name) => ({
+      href: `?app=${encodeURIComponent(name)}`,
+      label: name,
+      note: available ? (available.includes(name) ? 'ready' : 'not written yet') : '',
+    }));
+  }
+
+  function renderStatus(view) {
+    $('clock').textContent = view?.date?.time?.replace(/\s?(AM|PM)$/, '') ?? '--:--';
+  }
+
+  function renderGame(view) {
+    const box = $('game');
+    const btn = (act) => document.querySelector(`[data-act="${act}"]`);
+    if (!view) {
+      box.textContent = client.notice?.message ?? 'No game is running.';
+      for (const b of document.querySelectorAll('[data-act]')) if (!['newGame', 'back', 'remount'].includes(b.dataset.act)) b.disabled = true;
+      return;
+    }
+    const sc = view.scenario;
+    const lines = [
+      `Playing ${view.player.name} · ${view.date.label} · ${view.date.time}${view.date.special ? ` · ${view.date.special}` : ''}`,
+      sc ? `${sc.title}: ${sc.phase?.label ?? ''} · beat ${sc.beat} of ${sc.beatsTotal}${sc.choice ? ' · a choice is waiting' : ''}` : (view.tonight.length ? `Tonight: ${view.tonight.map((o) => o.title).join(', ')}` : 'Nothing on tonight.'),
+      view.party ? `Party plan: ${view.party.plan.scenarioId} on ${view.party.plan.date} (${view.party.status})` : null,
+    ].filter(Boolean);
+    box.replaceChildren(...lines.flatMap((line, i) => (i ? [el('br'), document.createTextNode(line)] : [document.createTextNode(line)])));
+
+    const offer = btn('offer');
+    offer.disabled = Boolean(sc);
+    offer.textContent = sc ? 'A night is running' : view.tonight.length ? `Start tonight: ${view.tonight[0].title}` : 'Skip ahead to the next night out';
+    btn('advance').disabled = !sc;
+    btn('end').disabled = !sc;
+    const choose = btn('choose');
+    choose.disabled = !sc?.choice;
+    choose.textContent = sc?.choice ? `Choose: ${sc.choice.options[0]?.label ?? 'first option'}` : 'Choose first option';
+    btn('passTime').disabled = Boolean(sc);
+    btn('nextDay').disabled = Boolean(sc);
+    btn('partySend').disabled = Boolean(view.party && view.party.status !== 'refused');
+    btn('partyStart').disabled = !view.party || view.party.status === 'refused' || Boolean(sc) || view.party.plan.date !== view.date.iso;
+    btn('partyCancel').disabled = !view.party;
+    btn('undo').disabled = false;
+  }
+
+  function renderApp() {
+    const app = harness.app;
+    $('title').textContent = app ? app.title ?? app.id : harness.module || 'No app';
+    $('icon').textContent = app?.icon ?? '📱';
+    $('module').textContent = harness.module ? `web/systems/${harness.module}.mjs${app ? ` · id "${app.id}"` : ''}` : 'add ?app=<module> to the address';
+    renderBadge();
+  }
+
+  function renderBadge() {
+    const badge = $('badge');
+    let n = 0;
+    if (harness.app && typeof harness.app.badge === 'function' && client.view) {
+      try {
+        n = Number(harness.app.badge(client.view)) || 0;
+        harness.badgeError = null;
+      } catch (error) {
+        harness.badgeError = error;
+        console.error('badge(view) threw', error);
+      }
+    }
+    badge.hidden = n <= 0;
+    badge.textContent = n > 99 ? '99+' : String(n);
+  }
+
+  // ---- the app's manners ------------------------------------------------------------------------
+
+  function selectorParts(text) {
+    const parts = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '(' || c === '[') depth++;
+      else if (c === ')' || c === ']') depth--;
+      else if (c === ',' && depth === 0) {
+        parts.push(text.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    parts.push(text.slice(start).trim());
+    return parts.filter(Boolean);
+  }
+
+  function styleProblems(sheet, id) {
+    const scope = `.kh-${id}`;
+    const scoped = (sel) => sel.startsWith(scope) && !/[\w-]/.test(sel.charAt(scope.length));
+    const bad = [];
+    const keyframes = [];
+    const walk = (rules) => {
+      for (const rule of rules) {
+        if (rule instanceof CSSStyleRule) {
+          for (const sel of selectorParts(rule.selectorText)) if (!scoped(sel)) bad.push(sel);
+        } else if (rule instanceof CSSKeyframesRule) {
+          if (!rule.name.startsWith(`kh-${id}`)) keyframes.push(rule.name);
+        } else if (rule instanceof CSSImportRule || rule instanceof CSSFontFaceRule) {
+          bad.push(rule.cssText.slice(0, 40));
+        } else if (rule.cssRules) {
+          walk(rule.cssRules);
+        }
+      }
+    };
+    try {
+      walk(sheet.cssRules);
+    } catch {
+      /* not readable */
+    }
+    return { bad, keyframes };
+  }
+
+  function runChecks() {
+    const { app, handle } = harness;
+    if (!app || !handle) return;
+    const checks = [];
+    const add = (ok, text, warn = false) => checks.push({ state: ok ? 'ok' : warn ? 'warn' : 'fail', text });
+    const root = $('root');
+    const added = [...document.querySelectorAll('style')].filter((s) => !harness.baselineStyles.has(s));
+    add(added.length === 1, added.length === 1 ? 'One <style> element' : `${added.length} <style> elements were added (want exactly one)`);
+    for (const style of added) {
+      const { bad, keyframes } = styleProblems(style.sheet, app.id);
+      add(!bad.length, bad.length ? `${bad.length} selector${bad.length === 1 ? '' : 's'} not under .kh-${app.id}: ${bad.slice(0, 3).join(' | ')}` : `Every selector is under .kh-${app.id}`);
+      if (keyframes.length) add(false, `@keyframes without the kh-${app.id} prefix (names are global): ${keyframes.slice(0, 3).join(', ')}`, true);
+    }
+    add(root.classList.contains(`kh-${app.id}`) || Boolean(root.querySelector(`.kh-${app.id}`)), `An element carries .kh-${app.id}`);
+    const withIds = root.querySelectorAll('[id]').length;
+    add(withIds === 0, withIds ? `${withIds} element${withIds === 1 ? ' has an id' : 's have ids'} (use none)` : 'No element ids');
+    const wide = root.scrollWidth > root.clientWidth + 1;
+    add(!wide, wide ? `Wider than the screen: ${root.scrollWidth}px in ${root.clientWidth}px` : `Fits ${root.clientWidth}px without sideways scrolling`);
+    const u = harness.updates;
+    if (u.count) add(u.max < 16, `update(): last ${u.last.toFixed(1)} ms, slowest ${u.max.toFixed(1)} ms over ${u.count} call${u.count === 1 ? '' : 's'}`, true);
+    if (harness.updateError) add(false, `update() threw: ${harness.updateError.message}`);
+    if (harness.badgeError) add(false, `badge(view) threw: ${harness.badgeError.message}`);
+    if (harness.cleanup) add(harness.cleanup.ok, harness.cleanup.text);
+    harness.checks = checks;
+    const list = $('checks');
+    list.replaceChildren(...checks.map((c) => el('li', c.state === 'fail' ? 'hx-fail' : c.state === 'warn' ? 'hx-warn' : '', c.text)));
+  }
+
+  // ---- mounting ---------------------------------------------------------------------------------
+
+  function appProblems(app) {
+    if (!app || typeof app !== 'object') return ['the module has no `export const app = { ... }`'];
+    const problems = [];
+    if (typeof app.id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(app.id)) problems.push('app.id must be a short lowercase string such as "chat"');
+    if (typeof app.title !== 'string') problems.push('app.title must be a string');
+    if (typeof app.icon !== 'string') problems.push('app.icon must be a string (an emoji)');
+    if (typeof app.badge !== 'function') problems.push('app.badge(view) must be a function');
+    if (typeof app.mount !== 'function') problems.push('app.mount(root, ctx) must be a function');
+    return problems;
+  }
+
+  function unmount() {
+    const { handle } = harness;
+    if (!handle) return null;
+    const root = $('root');
+    let threw = null;
+    try {
+      handle.destroy?.();
+    } catch (error) {
+      threw = error;
+      console.error('destroy() threw', error);
+    }
+    const leftStyles = [...document.querySelectorAll('style')].filter((s) => !harness.baselineStyles.has(s)).length;
+    const leftNodes = root.childNodes.length;
+    const leftClass = root.className !== 'hx-root';
+    harness.handle = null;
+    const ok = !threw && !leftStyles && !leftNodes && !leftClass;
+    const text = ok ? 'destroy() removed everything'
+      : threw ? `destroy() threw: ${threw.message}`
+        : `destroy() left ${[leftNodes && `${leftNodes} node(s) in the root`, leftStyles && `${leftStyles} <style>`, leftClass && 'classes on the root'].filter(Boolean).join(', ')}`;
+    // Clean up after the app so the next mount starts from nothing.
+    root.replaceChildren();
+    root.className = 'hx-root';
+    root.removeAttribute('style');
+    for (const s of document.querySelectorAll('style')) if (!harness.baselineStyles.has(s)) s.remove();
+    return { ok, text };
+  }
+
+  function mount() {
+    const { app } = harness;
+    const root = $('root');
+    root.replaceChildren();
+    harness.baselineStyles = new Set(document.querySelectorAll('style'));
+    harness.updates = { last: 0, max: 0, count: 0 };
+    harness.updateError = null;
+    const ctx = {
+      client,
+      getView: () => client.view,
+      openApp,
+      toast,
+      params: { ...harness.params },
+    };
+    try {
+      const t0 = performance.now();
+      harness.handle = app.mount(root, ctx);
+      log(`mount() took ${(performance.now() - t0).toFixed(1)} ms`, { strong: app.id });
+    } catch (error) {
+      console.error('mount() threw', error);
+      showEmpty('mount() threw', [String(error?.message ?? error)]);
+      harness.handle = null;
+      return;
+    }
+    if (!harness.handle || typeof harness.handle.update !== 'function') {
+      showEmpty('mount() returned no handle', ['mount(root, ctx) must return { update(view, outputs), destroy(), back() }.']);
+      harness.handle = null;
+      return;
+    }
+    renderApp();
+    requestAnimationFrame(() => requestAnimationFrame(runChecks));
+  }
+
+  function remount() {
+    if (!harness.app) return;
+    harness.cleanup = unmount();
+    mount();
+  }
+
+  async function loadModule(name) {
+    harness.module = name;
+    harness.app = null;
+    renderApp();
+    if (!name) {
+      showEmpty('Pick an app', [['Add ', { code: '?app=<module>' }, ' to the address: the file web/systems/<module>.mjs that exports app.']], moduleLinks());
+      return;
+    }
+    if (!MODULE_NAME.test(name)) {
+      showEmpty('Not a module name', [[{ code: name }, ' is not a module name. Use letters, digits, "-" and "_", without ".mjs".']], moduleLinks());
+      return;
+    }
+    if (available && !available.includes(name)) {
+      showEmpty('Not written yet', [['There is no ', { code: `web/systems/${name}.mjs` }, ' yet. Create it, export app from it, and reload this page.']], moduleLinks());
+      log(`web/systems/${name}.mjs does not exist yet`, { strong: name });
+      return;
+    }
+    let mod;
+    try {
+      mod = await import(`../systems/${name}.mjs`);
+    } catch (error) {
+      console.error(error);
+      showEmpty('The module did not load', [[{ code: `web/systems/${name}.mjs` }, ' failed to load:'], String(error?.message ?? error), 'The browser console has the details.']);
+      return;
+    }
+    const problems = appProblems(mod.app);
+    if (problems.length) {
+      showEmpty('Not an app yet', problems);
+      return;
+    }
+    harness.app = mod.app;
+    renderApp();
+    mount();
+  }
+
+  async function openApp(id, params = {}) {
+    if (harness.app && id === harness.app.id) {
+      harness.params = { ...params };
+      log(`openApp("${id}") with ${Object.keys(params).length ? Object.entries(params).map(([k, v]) => `${k}=${v}`).join(', ') : 'no params'}`);
+      remount();
+      return;
+    }
+    const target = PHONE_APPS.find((a) => a.id === id);
+    if (!target) {
+      toast(`There is no "${id}" app on this phone.`);
+      return;
+    }
+    harness.cleanup = unmount();
+    harness.params = { ...params };
+    const url = new URL(location.href);
+    url.searchParams.set('app', target.module);
+    history.replaceState(null, '', url);
+    log(`openApp("${id}") switched to ${target.module}`);
+    await loadModule(target.module);
+  }
+
+  // ---- the game buttons -------------------------------------------------------------------------
+
+  const describe = (error) => (error?.code ? `${error.code}: ${error.message}` : String(error?.message ?? error));
+
+  async function act(name, work) {
+    try {
+      const answer = await work();
+      if (answer?.outputs) log(summarise(answer.outputs), { strong: name });
+      return answer;
+    } catch (error) {
+      log(describe(error), { error: true, strong: name });
+      toast(error?.message ?? String(error));
+      return null;
+    }
+  }
+
+  async function startFirstOffer() {
+    let view = client.view;
+    for (let i = 0; view && !view.scenario && !view.tonight.length && i < 21; i++) {
+      const answer = await act('next day', () => client.nextDay());
+      if (!answer) return;
+      view = answer.view;
+    }
+    if (!view?.tonight.length) {
+      toast('No night out turned up in three weeks.');
+      return;
+    }
+    await act(`start ${view.tonight[0].scenarioId}`, () => client.start(view.tonight[0].scenarioId));
+  }
+
+  async function sendPartyPlan() {
+    const view = client.view;
+    if (!view) return;
+    let hosted = null;
+    try {
+      hosted = (await client.scenarios()).scenarios.find((s) => s.hosted)?.id ?? null;
+    } catch { /* older server */ }
+    if (!hosted) {
+      toast('No hosted night in the content to plan.');
+      return;
+    }
+    const invited = view.cast.filter((c) => !c.isPet && !c.isPlayer).slice(0, 12).map((c) => c.id);
+    const plan = { scenarioId: hosted, date: view.date.iso, invited, openness: 'plus_ones', extras: ['beer_pong', 'dj'], supplies: 'chip_in', neighborsWarned: true };
+    await act('party send', () => client.party.send(plan));
+  }
+
+  const actions = {
+    offer: startFirstOffer,
+    advance: () => act('advance', () => client.advance()),
+    choose: () => {
+      const option = client.view?.scenario?.choice?.options?.[0];
+      return option ? act('choose', () => client.choose(option.id)) : null;
+    },
+    end: () => act('end', () => client.end()),
+    passTime: () => act('pass time', () => client.passTime()),
+    nextDay: () => act('next day', () => client.nextDay()),
+    partySend: sendPartyPlan,
+    partyStart: () => act('party start', () => client.party.start()),
+    partyCancel: () => act('party cancel', () => client.party.cancel()),
+    undo: () => act('undo', () => client.undo()),
+    newGame: () => act('new game', () => client.newGame({ playerId: $('player').value || undefined })),
+    back: () => {
+      if (!harness.handle) return;
+      let handled;
+      try {
+        handled = harness.handle.back?.();
+      } catch (error) {
+        console.error('back() threw', error);
+        log(`back() threw: ${error.message}`, { error: true });
+        return;
+      }
+      if (typeof handled !== 'boolean') log(`back() returned ${String(handled)}, not true or false`, { error: true });
+      else if (!handled) toast('back() said false: the phone would go home now.');
+    },
+    remount,
+  };
+
+  let busy = false;
+  for (const button of document.querySelectorAll('[data-act]')) {
+    button.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        await actions[button.dataset.act]?.();
+      } finally {
+        busy = false;
+      }
+    });
+  }
+  for (const button of document.querySelectorAll('[data-width]')) button.addEventListener('click', () => setWidth(Number(button.dataset.width)));
+
+  // ---- start ------------------------------------------------------------------------------------
+
+  function onChange(view, outputs) {
+    renderStatus(view);
+    renderGame(view);
+    if (harness.handle && view) {
+      try {
+        const t0 = performance.now();
+        harness.handle.update(view, outputs);
+        const ms = performance.now() - t0;
+        harness.updates = { last: ms, max: Math.max(harness.updates.max, ms), count: harness.updates.count + 1 };
+        harness.updateError = null;
+      } catch (error) {
+        harness.updateError = error;
+        console.error('update() threw', error);
+      }
+    }
+    renderBadge();
+    runChecks();
+  }
+
+  async function boot() {
+    setWidth(Number(q.get('w')) || 390);
+    if (q.get('bar') === '0') document.querySelector('.hx-status').hidden = true;
+    try {
+      await client.init();
+    } catch (error) {
+      showEmpty('No director server', [['This page needs the director server. From the repo root run ', { code: 'node server/director-server.mjs --no-open' }, ' and open this page from the address it prints.'], describe(error)]);
+      $('game').textContent = 'Not connected.';
+      return;
+    }
+    const select = $('player');
+    const eligible = client.cast.characters.filter((c) => c.eligible);
+    select.replaceChildren(...eligible.map((c) => {
+      const option = el('option', '', c.displayName);
+      option.value = c.id;
+      return option;
+    }));
+    const wanted = q.get('player');
+    if (wanted && eligible.some((c) => c.id === wanted)) select.value = wanted;
+    if (client.view) select.value = client.view.player.id;
+
+    if (!client.started || q.get('fresh') === '1') {
+      const playerId = wanted && eligible.some((c) => c.id === wanted) ? wanted : eligible[0]?.id;
+      const seed = q.has('seed') && Number.isInteger(Number(q.get('seed'))) ? Number(q.get('seed')) : undefined;
+      if (client.notice) log(client.notice.message, { strong: 'notice' });
+      const answer = await act('new game', () => client.newGame({ playerId, seed }));
+      if (!answer) {
+        showEmpty('Could not start a game', ['The director server refused a new game. The changes list says why.']);
+        return;
+      }
+    }
+    client.subscribe(onChange);
+    renderStatus(client.view);
+    renderGame(client.view);
+    try {
+      available = (await (await fetch('/api/dev/systems', { cache: 'no-store' })).json()).modules ?? null;
+    } catch {
+      available = null;
+    }
+    await loadModule(harness.module);
+  }
+
+  boot();
+</script>
+</body>
+</html>

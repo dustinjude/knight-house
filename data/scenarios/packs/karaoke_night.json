@@ -1,0 +1,3931 @@
+{
+  "_notes": [
+    "Wednesday karaoke at the dive bar by campus, the ride home, and the garage. Song choice dread, the sign-up clipboard, duets, the crowd, the one who turns out to be secretly good and the one who should not have gone up.",
+    "Chains: the player's song (prop song on the player, set at the clipboard, paid off when the KJ calls it), the watcher who gets signed up anyway (flag p_watching), the regular in the denim vest (flags vest_dare and vest_friend), the secret voice (prop voice, paid off by the encore or the duet), the patio nerves (prop nerves, paid off by a small brave song), and anyone holding a song (prop song, called up by kn_npc_up).",
+    "Ground rule 5: the ride is settled at the first beat while everyone is sober. A sober driver gets the prop ride (drunk 0-7, never the shot maker) or it is rideshares (flag rideshare). Every role that drinks or is picked by drunk asks noProp ride. The home phase opens with exactly one beat that sets home_ride, and every other home beat waits for that flag.",
+    "Strangers (the KJ, the regular in the denim vest, the birthday table, the bartender) are scenery: never cast, never named. No real song titles or artists: every song is described."
+  ],
+  "id": "karaoke_night",
+  "title": "Karaoke night",
+  "kind": "bar",
+  "venue": "campus_dive",
+  "chatName": "karaoke 🎤",
+  "offer": {
+    "tags": [
+      "karaoke_night"
+    ],
+    "weight": 2,
+    "blurbs": [
+      "The sign-up clipboard at {venue} goes out at nine. Everyone says they are only there to watch. Everyone says that.",
+      "Wednesday is karaoke at {venue}: two-dollar wells, a laminated song binder, and a microphone that has seen things.",
+      "Somebody in the group chat said 'no singing tonight, just drinks'. That person is going to sing twice.",
+      "Karaoke at {venue}. The KJ has the same fog machine, the same binder and the same opinion about key changes as last week."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [
+      6,
+      12
+    ],
+    "crossGroup": 0.35,
+    "pet": false
+  },
+  "start": 1260,
+  "energyStart": 35,
+  "phases": [
+    {
+      "id": "sign_up",
+      "label": "Sign-up sheet",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The dive bar by campus smells like fryer oil and spilled well tequila, and the sign-up clipboard is already on its second page.",
+        "Nine-thirty on a Wednesday. The KJ is testing the mic with a long 'check, check, CHECK', and the fog machine coughs once, like it is warming up too."
+      ]
+    },
+    {
+      "id": "rotation",
+      "label": "The rotation",
+      "beats": [
+        6,
+        7
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The rotation is in full swing: a stranger doing a country song like it owes them money, then a birthday table shrieking through a chorus, then the KJ's own warm-up number, which nobody asked for.",
+        "Every song gets the same welcome: a few cheers, one whistle from the pool table, and the KJ reading the next name off the clipboard before the last note is over."
+      ]
+    },
+    {
+      "id": "closing",
+      "label": "Last songs",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Last call is coming, and the KJ has started sneaking the table's names to the top of the list, which is how you know the KJ likes this table.",
+        "The lights come up one notch. The binder is soaked. The bar has reached the part of the night where every song is a group song."
+      ]
+    },
+    {
+      "id": "last_song",
+      "label": "Last call",
+      "beats": [
+        2,
+        2
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The bartender flicks the lights twice. That is last call at the dive bar, and the KJ has exactly one slot left.",
+        "Last call. The pool table is covered, the birthday table is paying, and the KJ is scrolling for the closing song."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Back at the house",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "venue": "knight_house",
+      "narration": [
+        "The dive bar lot empties out onto Alafaya, and the night ends where it always does: the house, the garage door half up, and nobody's voice working right.",
+        "Back to the house. It is a Wednesday, it is almost two, and the garage is still the best room in the building."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "kn_intro",
+    "_note": "Queues the ride (one of the two plays, in that order) and the clipboard, which comes to the player as the second beat.",
+    "narration": [
+      "Wednesday night, two-dollar wells, and a laminated binder with nine hundred songs in it. Tonight is karaoke at {venue}.",
+      "The neon sign at {venue} is missing two letters and the parking lot is half full by nine. Inside, the KJ is unrolling a cable across the stage like a crime scene tape."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "kn_ride_driver",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "kn_ride_rideshare",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "kn_sheet_player",
+        "in": 2
+      },
+      {
+        "op": "world",
+        "partyEnergy": 4
+      }
+    ]
+  },
+  "outro": {
+    "id": "kn_outro",
+    "_note": "Not played when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The garage door comes down a little after two. Somewhere inside the house, somebody is still humming the closing song through a wall, off-key and very sure of it.",
+      "The house goes quiet in stages: the box fan, the last voice in the garage, a door upstairs. Tomorrow, everybody who sang will be hoarse and nobody will regret it."
+    ]
+  },
+  "beats": [
+    {
+      "id": "kn_ride_driver",
+      "phase": [
+        "sign_up"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro as the first beat, when nobody has had a drink. The chance leaves room for rideshare nights.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ],
+        "chance": 0.6
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d} has the keys tonight and says so in the parking lot: club soda only, four seats, and nobody sings in the car on the way home. {a} is already negotiating the singing part.",
+        "{d} is driving, which {d} announces by holding up a club soda with a lime in it like a trophy. {a} calls shotgun for a ride home that is five hours away."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm driving tonight. four seats. puke in my car and you're walking home down alafaya"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "dd_car"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_ride_rideshare",
+      "phase": [
+        "sign_up"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Queued by the intro right after the driver beat: plays when the driver beat did not.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Nobody wanted the keys tonight, so it is rideshares both ways. {a} splits the fare to the dive bar in the parking lot and makes everyone swear to split the one home too.",
+        "Two rideshares pull into the dive bar lot one after the other. Nobody is driving tonight, which {a} says out loud like a toast."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "nobody's driving tonight. rideshares home. i'm holding all of you to that"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rideshare"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        }
+      ]
+    },
+    {
+      "id": "kn_sheet_player",
+      "phase": [
+        "sign_up"
+      ],
+      "weight": 5,
+      "tags": [
+        "karaoke"
+      ],
+      "_note": "Queued by the intro as the second beat. The song is a prop on the player, so kn_player_up can name it when the KJ calls it.",
+      "when": {
+        "notFlags": [
+          "sheet_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The sign-up clipboard comes down the table with a pen tied on by a shoelace. {a} has already written a name on it and slides it across, pen first.",
+        "The clipboard has a coffee ring on page one and a waitlist on page two. {a} drops it on the table and taps the next empty line twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "sheet_done"
+        }
+      ],
+      "choice": {
+        "prompt": "{a}: 'pick a song or i'm picking one for you.'",
+        "options": [
+          {
+            "id": "ballad",
+            "label": "Write down a power ballad nobody here has the range for",
+            "tone": "hype",
+            "narration": "You write it down in capital letters. {a} reads it upside down and says 'oh no' with real respect.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "song",
+                "value": "a power ballad nobody in the building has the range for"
+              },
+              {
+                "op": "flag",
+                "set": "p_signed"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_player_up",
+                "in": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "duet",
+            "label": "Put down a duet: you and {a}",
+            "tone": "loyal",
+            "narration": "You write both names on one line. {a} adds 'FEAT.' in front of their own name, then crosses it out and moves it in front of yours.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "song",
+                "value": "a nineties duet with a spoken-word bridge"
+              },
+              {
+                "op": "flag",
+                "set": "p_signed"
+              },
+              {
+                "op": "flag",
+                "set": "p_duet"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_player_up",
+                "in": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              }
+            ]
+          },
+          {
+            "id": "verse",
+            "label": "Sign up for the fast verse you've been rehearsing in the car",
+            "tone": "chaotic",
+            "narration": "You sign up for the verse. You have run it in the car every day for a month and have never once landed the middle part. {a} starts doing breathing exercises for you.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "song",
+                "value": "a rap verse whose middle part is mostly breathing"
+              },
+              {
+                "op": "flag",
+                "set": "p_signed"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_player_up",
+                "in": 5
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "watch",
+            "label": "Pass. You're here to watch.",
+            "tone": "deflect",
+            "narration": "You hand the clipboard back. {a} takes it, writes something very small at the bottom of page two, and refuses to say what.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_watching"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_called_anyway",
+                "in": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_player_up",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 2,
+      "tags": [
+        "karaoke",
+        "peak"
+      ],
+      "_note": "Queued five beats after the clipboard (or sooner, if the player tipped the KJ). Keeps the same {a} as the clipboard while that person is still here, so a duet partner is the duet partner.",
+      "when": {
+        "flags": [
+          "p_signed"
+        ],
+        "notFlags": [
+          "p_sang"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "hasProp": "song"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The KJ squints at the clipboard and reads your name into the mic like a question. It is time for {p.song}. The fog machine fires on cue, which feels personal.",
+        "Your name comes up on the little TV over the stage, misspelled. Up next: {p.song}. The table starts chanting before the first word."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{player} is UP. everybody shut up. phones out"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "p_sang"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ],
+      "choice": {
+        "prompt": "The first line scrolls across the screen. {a} is already filming.",
+        "options": [
+          {
+            "id": "commit",
+            "label": "Commit completely: eyes closed, knees bent, the big note",
+            "tone": "hype",
+            "narration": "You go for the big note and, against all reason, land most of it. The bar comes off its stools. {a} screams so loud the video is ruined.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} went for the big note at karaoke and the whole bar went with it",
+                "about": [
+                  "p"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "memory",
+                "text": "you went for the big note at the dive bar and the whole bar sang it back",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "legend",
+                  "karaoke"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "hyped",
+                "energy": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 8,
+                "campusRep": 1
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "bit",
+            "label": "Tank it on purpose and turn it into a bit",
+            "tone": "chaotic",
+            "narration": "You sing the whole thing an octave too low with the face of a substitute teacher on the last day before break. The KJ laughs into the live mic. The birthday table asks for an encore.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} turned karaoke night into a stand-up set",
+                "about": [
+                  "p"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you sang so badly on purpose at karaoke that the KJ laughed into the mic",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "karaoke"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "handoff",
+            "label": "Hand {a} the mic halfway through",
+            "tone": "kind",
+            "narration": "You make it through the first verse and push the mic at {a} for the chorus. {a} takes it like a relay baton and finishes the song standing on the stage step.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "proud"
+              },
+              {
+                "op": "memory",
+                "text": "{a} took the mic halfway through your karaoke song and finished it standing on the stage step",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "warm",
+                  "karaoke"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "choreo",
+            "label": "Do the duet properly, choreography and all",
+            "tone": "loyal",
+            "when": {
+              "flags": [
+                "p_duet"
+              ]
+            },
+            "narration": "You and {a} do the duet like it is a wedding: a spin on the bridge, a point at the crowd on the key change. Somebody at the bar yells 'again!' and means it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "moment",
+                "caption": "{player} and {a} did choreography. at a dive bar. on a wednesday",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} did a karaoke duet at the dive bar with full choreography",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "warm",
+                  "karaoke"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_called_anyway",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 1,
+      "tags": [
+        "karaoke",
+        "funny"
+      ],
+      "_note": "Queued when the player passed on the clipboard. Keeps the same {a} who wrote the tiny name.",
+      "when": {
+        "flags": [
+          "p_watching"
+        ],
+        "notFlags": [
+          "p_sang"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The KJ reads a name off the very bottom of page two, squints, and says it again into the mic. It is yours, in tiny letters. {a} is studying the ceiling with great interest.",
+        "Your name comes up on the stage TV next to a song nobody agreed to. {a} starts a slow clap, and the whole bar picks it up."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "p_sang"
+        }
+      ],
+      "choice": {
+        "prompt": "The whole bar has turned around in its seats. The KJ holds the mic out.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Walk up and sing whatever it is",
+            "tone": "hype",
+            "narration": "You find out what you are singing at the same time the bar does: an eighties slow-dance song with a saxophone solo you have to hum. You hum it with your whole chest.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} got signed up for karaoke as a prank and hummed an entire sax solo",
+                "about": [
+                  "p"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "{a} signed you up for karaoke in tiny letters and you hummed a whole sax solo anyway",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "legend",
+                  "funny",
+                  "karaoke"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              }
+            ]
+          },
+          {
+            "id": "drag",
+            "label": "Go up, but drag {a} with you",
+            "tone": "chaotic",
+            "narration": "You take one mic and hold the other out to {a} until the bar starts chanting. {a} comes up. Justice is served in two-part harmony.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "amused"
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} got stuck singing the song {a} signed you up for as a prank",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "karaoke"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              }
+            ]
+          },
+          {
+            "id": "refuse",
+            "label": "Stay in your seat and take the boos",
+            "tone": "deflect",
+            "narration": "You shake your head. The bar boos, warmly and for a long time. {a} goes up instead and sings it out of guilt, badly.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "salty"
+              },
+              {
+                "op": "world",
+                "partyEnergy": -3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_last_time",
+      "phase": [
+        "sign_up"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "recall"
+      ],
+      "cooldownDays": 13,
+      "_note": "Pays off a karaoke memory from an earlier week. A memory reads after that, so it stays in narration.",
+      "recall": {
+        "tags": [
+          "karaoke"
+        ],
+        "minAgeDays": 5
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Before the first song, {a} brings up last time at the dive bar as a warning to everyone: the night that {memory}. The table agrees it cannot be topped. The table is going to try.",
+        "{a} is telling {b} about an old karaoke night like it is folklore: the night that {memory}. {b} has heard it four times and asks for it a fifth."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "kn_shots_tray",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 6,
+      "tags": [
+        "hype"
+      ],
+      "_note": "The shot maker's round. kn_shots_wells is the fallback when nobody tagged shot_maker came.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "p": {
+          "who": "player"
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} comes back from the bar with a tray of something green in plastic shot cups and sets it down without a word. Liquid courage. Nobody has to be told what it is for.",
+        "{s} disappears for ten minutes and comes back with six shots and a bartender who now knows {s} by name. The tray lands in the middle of the table like a dare."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "mood": "proud"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        }
+      ],
+      "choice": {
+        "prompt": "One of the cups ends up in front of you.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it",
+            "tone": "hype",
+            "narration": "You take it. It tastes like lime and a decision. {s} nods once, which from {s} is a standing ovation.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 10,
+                "mood": "hyped"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "s",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "round_two",
+            "label": "Take it and buy round two",
+            "tone": "chaotic",
+            "narration": "You take it and slap a twenty on the bar for another tray. The table makes a noise that gets the KJ to look over and lower the music.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 16,
+                "mood": "hyped"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "s",
+                "trust": 4
+              },
+              {
+                "op": "memory",
+                "text": "you bought a second tray of green shots at the dive bar on a Wednesday",
+                "who": [
+                  "p",
+                  "s"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Slide it to {b} and get a water",
+            "tone": "responsible",
+            "narration": "You slide your cup to {b} and order a water with a lime in it, which looks the same from across the room. Nobody can tell. {s} can tell.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_shots_wells",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 3,
+      "tags": [
+        "hype"
+      ],
+      "cooldownDays": 13,
+      "_note": "Fallback for kn_shots_tray: no tag needed.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} comes back from the bar with a fistful of two-dollar wells and the limes to go with them. 'For courage,' {a} says. The limes are doing most of the work.",
+        "Wednesday wells are two dollars, and {a} has done the maths: a round for the table costs less than a sandwich. Nobody argues with the maths."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} just bought the whole table wells. we're singing now whether we like it or not"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_binder_dread",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 5,
+      "max": 2,
+      "tags": [
+        "funny",
+        "karaoke"
+      ],
+      "_note": "Song choice anxiety. Hands {a} a song (prop song) that kn_npc_up can call later.",
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "song"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has had the laminated song binder open for twenty minutes, flipping between the same three pages, asking everyone at the table whether a key change is 'a lot'. Finally it goes on the clipboard: {a.song}.",
+        "{a} reads the song binder like a menu in a foreign country, mouthing lyrics, putting it down, picking it back up. {b} starts a timer. With nine seconds left, {a} commits to {a.song}."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "song",
+          "oneOf": [
+            "a power ballad with a key change nobody survives",
+            "a country breakup song, sung with total sincerity",
+            "a nineties duet, both parts, alone",
+            "the emo anthem from eighth grade, every word, no irony",
+            "a slow jam that clears the room in four bars",
+            "a pop-punk song about a summer that never happened"
+          ]
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_npc_up",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 5,
+      "max": 1,
+      "tags": [
+        "karaoke"
+      ],
+      "cooldownDays": 13,
+      "_note": "Anyone holding a song (from the binder, or a prank sign-up) gets called. The prop sang keeps the same person from being called twice.",
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "song",
+            "noProp": "sang"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The KJ calls {a} up for {a.song}. {a} grips the mic stand with both hands for the first verse, lets go for the second, and by the end is pointing at strangers.",
+        "{a} is up: {a.song}. It is not good. It is not supposed to be good. The table sings every word louder than {a} does, which is the whole point."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} up there going through it. we love you. nobody else does but we do"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "sang",
+          "value": "yes"
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "memory",
+          "text": "{a} got up at the dive bar for {a.song}",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "karaoke"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_secret_voice",
+      "phase": [
+        "rotation"
+      ],
+      "weight": 4,
+      "tags": [
+        "karaoke",
+        "warm",
+        "legend"
+      ],
+      "cooldownDays": 27,
+      "_note": "The one who is secretly good, leaning on the quiet ones. kn_secret_voice_any is the fallback with no tag.",
+      "when": {
+        "notFlags": [
+          "secret_voice"
+        ]
+      },
+      "roles": {
+        "g": {
+          "where": {
+            "tagsAny": [
+              "quiet",
+              "shy",
+              "laid_back"
+            ],
+            "noProp": "sang"
+          }
+        },
+        "p": {
+          "who": "player"
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{g} gets up for a slow song nobody knew was on the list and opens with a note so clean the bartender turns off the blender. The table goes silent. Then it goes feral.",
+        "Nobody saw {g} sign up. The KJ calls the name, {g} walks up with both hands in pockets, and then {g} sings, really sings, and the dive bar goes quiet in a way it never does on a Wednesday."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "excuse me??? {g}??? since WHEN"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "secret_voice"
+        },
+        {
+          "op": "prop",
+          "who": "g",
+          "key": "voice",
+          "value": "a voice nobody knew about"
+        },
+        {
+          "op": "prop",
+          "who": "g",
+          "key": "sang",
+          "value": "yes"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "rumor",
+          "text": "{g} can actually sing, like really sing",
+          "about": [
+            "g"
+          ],
+          "valence": 0.6,
+          "juicy": 1,
+          "witnesses": [
+            "w",
+            "p"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{g} turned out to be secretly incredible at karaoke",
+          "who": [
+            "g",
+            "w",
+            "p"
+          ],
+          "tags": [
+            "legend",
+            "warm",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{g} has been hiding this voice from us for years",
+          "about": [
+            "g"
+          ],
+          "risk": "wholesome"
+        }
+      ],
+      "choice": {
+        "prompt": "{g} sits back down, red to the ears, and looks at you first.",
+        "options": [
+          {
+            "id": "chant",
+            "label": "Stand on the booth and start a chant",
+            "tone": "hype",
+            "narration": "You stand on the booth seat and chant the name until the pool table joins in. {g} hides behind a menu and is very obviously thrilled.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "char",
+                "who": "g",
+                "mood": "amused"
+              }
+            ]
+          },
+          {
+            "id": "quiet",
+            "label": "Lean over and say it was the best thing all night",
+            "tone": "kind",
+            "narration": "You lean over and say it quietly: best thing tonight, not close. {g} says 'shut up' and doesn't stop smiling for a song and a half.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "g",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "demand_duet",
+            "label": "Demand a duet before last call",
+            "tone": "chaotic",
+            "narration": "You tell {g} the two of you are doing a duet before last call, and you are not asking. {g} says absolutely not, then asks what song.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 3
+              },
+              {
+                "op": "flag",
+                "set": "p_secret_duet"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_secret_duet",
+                "in": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_secret_voice_any",
+      "phase": [
+        "rotation"
+      ],
+      "weight": 2,
+      "tags": [
+        "karaoke",
+        "warm",
+        "legend"
+      ],
+      "cooldownDays": 27,
+      "_note": "Fallback for kn_secret_voice: whoever talks least turns out to sing best.",
+      "when": {
+        "notFlags": [
+          "secret_voice"
+        ]
+      },
+      "roles": {
+        "g": {
+          "where": {
+            "noProp": "sang"
+          },
+          "pick": {
+            "by": "trait.chatty",
+            "order": "min"
+          }
+        },
+        "p": {
+          "who": "player"
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{g}, who has said maybe nine words tonight, gets up for a slow song and takes it apart. Clean, low, not one crack. Over at the pool table, somebody stops mid-shot.",
+        "{g} is called up for a song nobody at the table has heard of, and three lines in, the whole bar has turned toward the stage. {g} does not look up from the lyric screen once."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "why did nobody tell me {g} can SING"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "secret_voice"
+        },
+        {
+          "op": "prop",
+          "who": "g",
+          "key": "voice",
+          "value": "a voice nobody knew about"
+        },
+        {
+          "op": "prop",
+          "who": "g",
+          "key": "sang",
+          "value": "yes"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "rumor",
+          "text": "{g} can actually sing, like really sing",
+          "about": [
+            "g"
+          ],
+          "valence": 0.6,
+          "juicy": 1,
+          "witnesses": [
+            "w",
+            "p"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{g} turned out to be secretly incredible at karaoke",
+          "who": [
+            "g",
+            "w",
+            "p"
+          ],
+          "tags": [
+            "legend",
+            "warm",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{g} said nine words all night and then did THAT",
+          "about": [
+            "g"
+          ],
+          "risk": "wholesome"
+        }
+      ],
+      "choice": {
+        "prompt": "{g} sits back down like nothing happened and reaches for a fry.",
+        "options": [
+          {
+            "id": "ask",
+            "label": "Ask where that came from",
+            "tone": "honest",
+            "narration": "You ask. {g} shrugs: church choir until fifteen, then never again until tonight. It is the most {g} has said all semester.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "g",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "chant",
+            "label": "Start a chant for an encore",
+            "tone": "hype",
+            "narration": "You start the encore chant. It catches. {g} puts both hands over both eyes and laughs into them.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "demand_duet",
+            "label": "Demand a duet before last call",
+            "tone": "chaotic",
+            "narration": "You tell {g} there is a duet happening before last call. {g} says no three times, then writes both names on the clipboard.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "g",
+                "trust": 3
+              },
+              {
+                "op": "flag",
+                "set": "p_secret_duet"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_secret_duet",
+                "in": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_secret_duet",
+      "phase": [
+        "closing"
+      ],
+      "weight": 12,
+      "tags": [
+        "karaoke",
+        "warm"
+      ],
+      "_note": "Queued by the demand-a-duet option. Also drawn in the closing phase if the queue missed it.",
+      "when": {
+        "flags": [
+          "p_secret_duet"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "g": {
+          "where": {
+            "hasProp": "voice"
+          }
+        }
+      },
+      "narration": [
+        "The duet happens. {g} takes the hard part without asking and leaves the easy part for you, which is generous and also a little insulting. The bar does not care who is carrying whom. The bar is on its feet.",
+        "The KJ calls both names. {g} hands over the second mic and nods at the screen: easy part's yours. By the last chorus the whole dive bar is doing the harmony."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "clear": "p_secret_duet"
+        },
+        {
+          "op": "flag",
+          "set": "duet_done"
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "g",
+          "trust": 5
+        },
+        {
+          "op": "memory",
+          "text": "you sang a duet with {g} at karaoke and {g} carried you the whole way",
+          "who": [
+            "p",
+            "g"
+          ],
+          "tags": [
+            "warm",
+            "karaoke",
+            "legend"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{player} and {g}, karaoke duet. one of us can sing",
+          "about": [
+            "p",
+            "g"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "kn_encore",
+      "phase": [
+        "closing"
+      ],
+      "weight": 8,
+      "tags": [
+        "karaoke",
+        "warm"
+      ],
+      "cooldownDays": 20,
+      "_note": "Payoff for the secret voice when the player did not ask for the duet.",
+      "when": {
+        "flags": [
+          "secret_voice"
+        ],
+        "notFlags": [
+          "p_secret_duet",
+          "duet_done"
+        ]
+      },
+      "roles": {
+        "g": {
+          "where": {
+            "hasProp": "voice"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The KJ, who has seen everything, asks for {g} by name for the second-to-last slot. {g} walks up to a standing ovation from people who were strangers two hours ago.",
+        "Word has gotten around the dive bar. When {g} is called back up, the pool table stops, the birthday table stands, and the bartender turns the blender off without being asked."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{g} got an ENCORE. at a DIVE BAR. on a WEDNESDAY"
+        }
+      ],
+      "effects": [
+        {
+          "op": "memory",
+          "text": "{g} got called back up for an encore at the dive bar by a KJ who never does encores",
+          "who": [
+            "g",
+            "a"
+          ],
+          "tags": [
+            "legend",
+            "warm",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "char",
+          "who": "g",
+          "mood": "proud"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "kn_drunk_belter",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 3,
+      "tags": [
+        "chaos",
+        "karaoke",
+        "embarrassing"
+      ],
+      "cooldownDays": 13,
+      "_note": "The one who should not have gone up: whoever is drunkest, never the sober driver.",
+      "roles": {
+        "x": {
+          "where": {
+            "noProp": "ride",
+            "drunk": [
+              20,
+              100
+            ]
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "p": {
+          "who": "player"
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{x} is up for a song that needs breath control, after a night that has had none. {x} sings the first verse twice, the second verse not at all, and bows during the guitar solo.",
+        "{x} has signed up for the hardest song in the binder, four drinks too late. The first note goes up and does not come back down. The KJ quietly turns the backing vocals up to help."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "{x} is fighting for their life up there"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "x",
+          "mood": "hyped"
+        },
+        {
+          "op": "world",
+          "drama": 1
+        }
+      ],
+      "choice": {
+        "prompt": "{x} is losing a war with the second verse and looking at the table for help.",
+        "options": [
+          {
+            "id": "rescue",
+            "label": "Grab the second mic and save the chorus",
+            "tone": "loyal",
+            "narration": "You grab the spare mic off the stand and come in on the chorus like backup arriving. {x} throws an arm around you and stops trying to hit the notes, which helps everyone.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 6
+              },
+              {
+                "op": "memory",
+                "text": "you grabbed the second mic and saved {x} from the second verse at karaoke",
+                "who": [
+                  "p",
+                  "x"
+                ],
+                "tags": [
+                  "warm",
+                  "karaoke"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film all of it for the group chat",
+            "tone": "petty",
+            "narration": "You film the whole thing, landscape, with zoom. It will be in the group chat before {x} is off the stage step.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{x} vs the second verse. the second verse won",
+                "about": [
+                  "x"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "rumor",
+                "text": "{x} got so drunk at karaoke that the KJ turned the backing vocals up to drown {x} out",
+                "about": [
+                  "x"
+                ],
+                "valence": -0.3,
+                "juicy": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "tension": 4
+              }
+            ]
+          },
+          {
+            "id": "cheer",
+            "label": "Cheer like it's the best thing you've ever heard",
+            "tone": "kind",
+            "narration": "You cheer like it is a stadium show. The table catches on and cheers too. {x} takes a second bow, then a third, and nearly falls off the step on the fourth.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "memory",
+                "text": "{x} butchered a song at the dive bar and the whole table cheered like it was a stadium show",
+                "who": [
+                  "x",
+                  "w",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "karaoke"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_duet_spark",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 2,
+      "tags": [
+        "romance",
+        "karaoke"
+      ],
+      "cooldownDays": 20,
+      "_note": "canRomance guards the pairing: not family, not a protected couple, neither dating someone else. The prop duet lets the home phase find the two of them again (kn_home_lanai).",
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} sign up for a duet as a joke and then do not sing it as a joke. By the second chorus they are sharing one mic, and the table has stopped heckling to watch.",
+        "The duet {a} and {b} picked is a cheesy one, and they commit: hands on shoulders through the bridge, foreheads nearly touching on the last note. The table goes 'ohhh' as one organism."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "are we seeing what i'm seeing. {a} and {b}. one mic",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "seeing it. saying nothing",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "w",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "respect. i'm saying something to everyone though"
+                }
+              ]
+            },
+            {
+              "id": "called_it",
+              "label": "i've been calling this for months",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "you have not. but sure. you called it"
+                }
+              ]
+            },
+            {
+              "id": "cute",
+              "label": "let them have it, that was actually cute",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "ok it was. i hate that it was"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "duet",
+          "value": "one mic"
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "duet",
+          "value": "one mic"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 7,
+          "attractionBack": 7
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} sang a love duet at the dive bar into one mic",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} sang a duet at karaoke into one mic and forgot the bar was watching",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_duet_couple",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 9,
+      "tags": [
+        "warm",
+        "karaoke"
+      ],
+      "cooldownDays": 27,
+      "_note": "The couple who live together, doing their bit. A bonus beat: the night is full without it.",
+      "roles": {
+        "a": {
+          "where": {
+            "protected": true
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} do the duet they apparently do at every karaoke night, with choreography that was clearly rehearsed in a kitchen. It is corny. The table is screaming.",
+        "{a} and {b} get called up together and do not even look at the lyric screen. They have done this song in this bar so many times the KJ mouths along."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "{a} and {b} doing the bit again. i've seen it 40 times. crying anyway"
+        }
+      ],
+      "feed": [
+        {
+          "from": "w",
+          "kind": "story",
+          "caption": "annual {a} and {b} duet. ok fine it's cute",
+          "with": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "happy"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "happy"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "kn_friend_duet",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "karaoke"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} and {b} split a nineties duet down the middle and argue about who gets the high part during the actual song, into the actual mics, in front of the actual bar.",
+        "{a} and {b} do a duet where both of them want the same half. They settle it by singing all of it at the same time, at each other, louder and louder."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{b} stole my part. on stage. in front of god and the bartender"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2,
+          "tension": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} fought over the high part of a duet on the karaoke stage, live",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "karaoke"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_vest_regular",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "karaoke"
+      ],
+      "cooldownDays": 27,
+      "_note": "The regular in the denim vest is a stranger and is never cast. Two of the options start chains: the dare (kn_vest_war) and the beer (kn_vest_dedication).",
+      "when": {
+        "notFlags": [
+          "vest_seen"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The regular in the denim vest gets up, sings the same song as every Wednesday, and gets the same standing ovation. {a} asks the bartender what the song is. 'The vest's song,' the bartender says. 'Nobody else sings it. Ever.'",
+        "A regular in a denim vest covered in pins sings one slow song, perfectly, the way it has been sung here every Wednesday for years. The bar treats it like church. {a} leans over: 'who is that?'"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "vest_seen"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} has the clipboard and a terrible idea.",
+        "options": [
+          {
+            "id": "dare",
+            "label": "Dare {a} to sign up for the vest's song",
+            "tone": "chaotic",
+            "narration": "You dare {a}, and {a} writes it down before you finish the sentence. The bartender sees and makes the sign of the cross.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "vest_dare"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_vest_war",
+                "in": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          },
+          {
+            "id": "beer",
+            "label": "Send the vest a beer",
+            "tone": "kind",
+            "narration": "You send a beer down the bar with a nod. The vest raises it toward the table without turning around, like someone who has done this before.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "vest_friend"
+              },
+              {
+                "op": "world",
+                "campusRep": 1
+              }
+            ]
+          },
+          {
+            "id": "sacred",
+            "label": "Take the clipboard away. Some things are sacred.",
+            "tone": "responsible",
+            "narration": "You take the clipboard off {a} and explain that some things are sacred. {a} calls you no fun. {a} also does not argue.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_vest_war",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 1,
+      "tags": [
+        "funny",
+        "karaoke",
+        "legend"
+      ],
+      "_note": "Queued by the dare. Keeps the same {a} while that person is still here.",
+      "when": {
+        "flags": [
+          "vest_dare"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {},
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "The KJ calls {a} up for the vest's song. The whole bar turns to look at the vest, who sets a beer down very slowly. Then, halfway through the first verse, the vest walks up, takes the second mic, and sings harmony.",
+        "{a} gets up for the vest's song. The room goes so quiet the ice machine is loud. The vest listens to the whole first verse, nods once, and starts clapping on the off-beat. The bar follows."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "clear": "vest_dare"
+        },
+        {
+          "op": "memory",
+          "text": "{a} sang the regular's song at the dive bar and the regular in the denim vest approved",
+          "who": [
+            "a",
+            "b",
+            "p"
+          ],
+          "tags": [
+            "legend",
+            "funny",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} took the vest's song. the vest approved. history",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        }
+      ]
+    },
+    {
+      "id": "kn_vest_dedication",
+      "phase": [
+        "closing"
+      ],
+      "weight": 12,
+      "tags": [
+        "warm",
+        "karaoke"
+      ],
+      "when": {
+        "flags": [
+          "vest_friend"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {}
+      },
+      "narration": [
+        "The vest gets up for one last song and dedicates it, into the mic, 'to the table that bought me a beer'. Then points straight at you. {a} grabs your arm like it is an awards show.",
+        "Before the last round of songs, the vest stops by the table, sets down a coaster with a pin stuck through it, and walks off without a word. {a} says that is the highest honor this bar gives."
+      ],
+      "effects": [
+        {
+          "op": "memory",
+          "text": "the karaoke regular in the denim vest dedicated a song to you at the dive bar",
+          "who": [
+            "p",
+            "a"
+          ],
+          "tags": [
+            "warm",
+            "legend",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{player} got a dedication from the denim vest. we have peaked",
+          "about": [
+            "p"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_birthday_table",
+      "phase": [
+        "rotation"
+      ],
+      "weight": 4,
+      "tags": [
+        "chaos",
+        "karaoke"
+      ],
+      "cooldownDays": 20,
+      "_note": "The crowd. The tip option only shows while the player's song is still waiting.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "A birthday table of eleven in matching sashes has signed up nine times between them, and the KJ is reading their names off in a voice that is starting to crack.",
+        "The birthday table by the pool table has a tiara, a sash that says 'BIRTHDAY BITCH', and nine songs on the clipboard. The rest of the bar has started to organize."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "birthday table has 9 songs on the list. we have 2. this is war"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 3,
+          "drama": 2
+        }
+      ],
+      "choice": {
+        "prompt": "{a}: 'we either join them or we beat them.'",
+        "options": [
+          {
+            "id": "crash",
+            "label": "Crash the birthday table's group number",
+            "tone": "hype",
+            "narration": "You and {a} join the birthday table's group number in the back row. By the end the birthday is hugging you both and calling you by the wrong names.",
+            "effects": [
+              {
+                "op": "memory",
+                "text": "you crashed a stranger's birthday song at karaoke and got hugged by the whole table",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "karaoke"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "moment",
+                "caption": "{player} is now a member of a stranger's birthday party",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "tip",
+            "label": "Fold a five into the KJ's tip jar",
+            "tone": "chaotic",
+            "when": {
+              "flags": [
+                "p_signed"
+              ],
+              "notFlags": [
+                "p_sang"
+              ]
+            },
+            "narration": "You fold a five into the KJ's tip jar and keep eye contact the whole time. Your name moves up four lines. The birthday table saw.",
+            "effects": [
+              {
+                "op": "queue",
+                "beat": "kn_player_up",
+                "in": 1
+              },
+              {
+                "op": "world",
+                "drama": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "let_it_go",
+            "label": "Let them have their night",
+            "tone": "chill",
+            "narration": "You let it go. It is somebody's birthday, and the birthday is crying happy tears into a microphone. {a} grumbles, then claps along.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "drama": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_prank_signup",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "chaos"
+      ],
+      "cooldownDays": 20,
+      "_note": "The immature one signs other people up. kn_prank_signup_any is the fallback. Either way {v} ends up holding a song for kn_npc_up.",
+      "when": {
+        "notFlags": [
+          "pranked"
+        ]
+      },
+      "roles": {
+        "i": {
+          "where": {
+            "tag": "immature"
+          }
+        },
+        "v": {
+          "where": {
+            "notTag": "immature",
+            "noProp": "sang"
+          }
+        }
+      },
+      "narration": [
+        "{i} has been quietly writing other people's names on the clipboard all night. {v} finds out when the KJ reads the next three songs off the list, and one of them is {v.song}.",
+        "{v} goes to add a name to the clipboard and finds one already there, in {i}'s handwriting, next to {v.song}. {i} is looking at the TVs like an innocent person."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "v",
+          "text": "who signed me up. i'm not mad. i just want to talk"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "pranked"
+        },
+        {
+          "op": "prop",
+          "who": "v",
+          "key": "song",
+          "value": "a cartoon theme song somebody else picked"
+        },
+        {
+          "op": "pair",
+          "a": "i",
+          "b": "v",
+          "tension": 3,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "kn_prank_signup_any",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny",
+        "chaos"
+      ],
+      "cooldownDays": 20,
+      "_note": "Fallback for kn_prank_signup, with no tag.",
+      "when": {
+        "notFlags": [
+          "pranked"
+        ]
+      },
+      "roles": {
+        "i": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "v": {
+          "where": {
+            "noProp": "sang"
+          }
+        }
+      },
+      "narration": [
+        "{i} gets hold of the clipboard for thirty unsupervised seconds. {v} finds out what happened when the KJ reads the list: {v.song}, starring {v}.",
+        "The clipboard comes back from {i} with one extra line on it. {v} reads it and goes pale: {v.song}."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "v",
+          "text": "{i} touched the clipboard. i'm on it now. i'm going to be on the news"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "pranked"
+        },
+        {
+          "op": "prop",
+          "who": "v",
+          "key": "song",
+          "value": "a cartoon theme song somebody else picked"
+        },
+        {
+          "op": "pair",
+          "a": "i",
+          "b": "v",
+          "tension": 3,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "kn_key_change",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 3,
+      "tags": [
+        "music"
+      ],
+      "cooldownDays": 13,
+      "_note": "A bonus for the music heads. The night is full without it.",
+      "roles": {
+        "m": {
+          "where": {
+            "tagsAny": [
+              "music_head",
+              "concert_goer"
+            ]
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{m} explains every key change to the table in real time, one hand going up a step each time, and is right every single time, which is the annoying part.",
+        "{m} has opinions about the KJ's backing tracks: the tempo is off, the mix is muddy, the reverb is a cry for help. {a} tells {m} to go up and fix it, then."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{m} just called the key change four bars early. who raised this person"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "m",
+          "b": "a",
+          "trust": 1
+        },
+        {
+          "op": "char",
+          "who": "m",
+          "mood": "proud"
+        }
+      ]
+    },
+    {
+      "id": "kn_fog",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The fog machine goes off at full power during a slow song for no reason, and for a whole minute the stage is just a voice inside a cloud. When it clears, {a} is standing at the front holding a stranger's drink.",
+        "The KJ hits the fog machine on a key change and the whole front of the bar disappears. {a} uses the cover to steal a handful of {b}'s fries."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} used the fog machine as cover to steal my fries. i saw. i always see"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 1,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_patio_nerves",
+      "phase": [
+        "sign_up",
+        "rotation"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 20,
+      "_note": "Early setup: telling {a} you will be in the front row gives {a} the prop nerves, and kn_patio_payoff calls {a} up later.",
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "sang"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "Out on the side patio, under a bug light, {a} admits something between hits of a vape: no singing in front of people since a middle school talent show that went very, very badly.",
+        "{a} is on the side patio by the ice machine, not going back in yet. It comes out sideways: {a} wants to sing tonight and is scared stiff of it."
+      ],
+      "choice": {
+        "prompt": "{a} is picking at the label on a bottle and not looking at you.",
+        "options": [
+          {
+            "id": "front_row",
+            "label": "Promise to be in the front row",
+            "tone": "kind",
+            "narration": "You promise the front row, loudest one there. {a} goes back inside and writes a name on the clipboard before the nerve wears off.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "a",
+                "key": "nerves",
+                "value": "a front-row promise"
+              },
+              {
+                "op": "queue",
+                "beat": "kn_patio_payoff",
+                "in": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              }
+            ]
+          },
+          {
+            "id": "together",
+            "label": "Go up together, right now",
+            "tone": "loyal",
+            "narration": "You take {a} straight back inside and up to the stage, two mics, one easy song. Halfway through, {a} stops needing you, so you step back and let {a} have the last chorus alone.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "a",
+                "key": "sang",
+                "value": "yes"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 7
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "proud"
+              },
+              {
+                "op": "memory",
+                "text": "you went up to the karaoke stage with {a} and let {a} take the last chorus alone",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "karaoke"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "no_pressure",
+            "label": "Tell {a} nobody has to sing anything",
+            "tone": "chill",
+            "narration": "You say nobody has to sing anything, ever. {a} laughs, relieved, and stays out on the patio two more songs, talking about everything except karaoke.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "chill"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_patio_payoff",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 1,
+      "tags": [
+        "warm",
+        "karaoke"
+      ],
+      "_note": "Queued by the front-row promise.",
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "nerves",
+            "noProp": "sang"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "{a} gets called up, walks to the stage like it is a dentist's chair, and sings one small, careful song from start to finish. It is not loud. It is good. {a} looks at the front row the whole time.",
+        "The KJ reads {a}'s name. {a} goes up shaking, holds the mic too close, and gets through every word. The front row is the loudest it has been all night."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "sang",
+          "value": "yes"
+        },
+        {
+          "op": "memory",
+          "text": "{a} sang at karaoke for the first time since middle school",
+          "who": [
+            "a",
+            "p"
+          ],
+          "tags": [
+            "warm",
+            "legend",
+            "karaoke"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 4
+        },
+        {
+          "op": "moment",
+          "caption": "{a} sang tonight. first time since middle school. so proud",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "kn_early_exit",
+      "phase": [
+        "rotation"
+      ],
+      "weight": 2,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "x": {
+          "where": {
+            "noProp": "ride",
+            "energy": [
+              0,
+              60
+            ]
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{x} taps out before midnight: early shift tomorrow, rideshare outside. {x} hugs the whole table on the way out, which takes longer than the song that is playing.",
+        "{x} has a lab at eight and leaves halfway through somebody's ballad, waving from the door. {a} dedicates the next chorus to the empty chair."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "x",
+          "text": "rideshare's here. sing one for me. not the ballad"
+        }
+      ],
+      "effects": [
+        {
+          "op": "leave",
+          "who": "x"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "x",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_eight_am",
+      "phase": [
+        "last_song"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "flags": [
+          "closer"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} has an eight a.m. and has known about it all night. At last call {a} does the maths out loud: five hours of sleep, minus the drive, minus the shower, minus the part where {a} lies awake replaying the high note.",
+        "{a} sets an alarm at the bar, then a second one, then a third labeled 'SANG TWICE. STILL GET UP.'"
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "if i'm not in class at 8 tell my professor i died doing what i loved"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        }
+      ]
+    },
+    {
+      "id": "kn_closing_anthem",
+      "phase": [
+        "last_song"
+      ],
+      "weight": 30,
+      "tags": [
+        "peak",
+        "karaoke",
+        "hype"
+      ],
+      "_note": "The peak of the night: the song every bar ends on, never named. It has the last-call phase nearly to itself; the tab and the alarm wait for the flag closer.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Last call. The KJ saves the final slot for a big eighties anthem with a piano intro that every bar on earth knows, and the whole dive bar gets up: the birthday table, the pool table, the vest, everyone.",
+        "The KJ announces the closing song, and nobody needs the binder. One piano chord, and forty strangers and a table of friends are singing the same words badly at the same time."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "closer"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 10
+        }
+      ],
+      "choice": {
+        "prompt": "{a} is already standing on the booth seat with a hand out to you.",
+        "options": [
+          {
+            "id": "booth",
+            "label": "Get up on the booth with {a}",
+            "tone": "hype",
+            "narration": "You climb up next to {a}. The booth creaks. The two of you sing the last chorus at the ceiling fan with your arms out like a movie poster.",
+            "effects": [
+              {
+                "op": "memory",
+                "text": "you and {a} stood on a booth at the dive bar for the closing song",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "legend",
+                  "karaoke"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "moment",
+                "caption": "closing song at the dive bar. a booth is a stage if you believe",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -4
+              }
+            ]
+          },
+          {
+            "id": "film_room",
+            "label": "Turn the camera around and film the room",
+            "tone": "kind",
+            "narration": "You film the room instead: the birthday table in sashes, the vest with eyes closed, {b} singing into a beer bottle. It is the best video on your phone.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "the whole dive bar, one song, last call on a wednesday",
+                "about": [
+                  "a",
+                  "b"
+                ],
+                "risk": "wholesome"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "arm",
+            "label": "Throw an arm around {b} and sing it at the ceiling",
+            "tone": "loyal",
+            "narration": "You throw an arm around {b}, {b} throws one back, and the two of you sway completely off the beat for four minutes and do not care.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 5
+              },
+              {
+                "op": "memory",
+                "text": "you and {b} sang the closing song at the dive bar arm in arm",
+                "who": [
+                  "p",
+                  "b"
+                ],
+                "tags": [
+                  "warm",
+                  "karaoke"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_last_call_tab",
+      "phase": [
+        "last_song"
+      ],
+      "weight": 3,
+      "tags": [
+        "money",
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "flags": [
+          "closer"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The bartender slides {a} a tab that is genuinely a foot long. Almost all of it is two-dollar wells, which means {a} had a lot of two-dollar wells. {b} reads it over a shoulder and whistles.",
+        "{a} closes out and the receipt keeps printing. {b} holds the end of it up like a scroll and reads the highlights to the table."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} ran up a tab in two dollar increments. that's commitment"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "annoyed"
+        },
+        {
+          "op": "memory",
+          "text": "{a} ran up a foot-long bar tab in two-dollar wells on a Wednesday",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_driver_called_away",
+      "phase": [
+        "rotation",
+        "closing"
+      ],
+      "weight": 2,
+      "tags": [
+        "drama",
+        "ride"
+      ],
+      "cooldownDays": 27,
+      "_note": "The sober driver has to leave early, sober, with the car. The ride home becomes rideshares (the driver-gone opener in the home phase), and the driver keeps the prop ride so that beat can find them as absent.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "chance": 0.5
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d} checks the phone between songs, goes very still, and pulls {a} aside: a friend from work is stuck at a gas station on 50 with a dead battery and nobody else to call. {d} leaves stone sober, with the car, before the next chorus."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i have to go jump a car on 50. i'm so sorry. rideshares home, send me the receipt and i'll cover half"
+        }
+      ],
+      "effects": [
+        {
+          "op": "leave",
+          "who": "d"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_home_dd",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "One of the beats that open the home phase by setting home_ride.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{d} drives everyone home down Alafaya with a club soda in the cupholder while the back seat runs the whole setlist again. {d} banned singing in the car. {d} is singing in the car.",
+        "{d}, stone sober and out of patience, pulls into the driveway and counts heads twice. {a} gets out still singing the closing song and keeps singing it all the way to the garage."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober for karaoke night and drove everyone home while the back seat sang the setlist",
+          "who": [
+            "d",
+            "a"
+          ],
+          "tags": [
+            "warm"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_home_rideshare",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rideshare driver asks 'karaoke?' before anyone says a word, because everyone getting in is hoarse. {a} answers by singing the closing song again from the front seat, all the way to the driveway.",
+        "Two rideshares back to the house, eight minutes each. In one of them, {a} has talked the driver into a duet."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_home_driver_gone",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The sober driver left early (a romance overlay can walk them out): rideshares instead.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "x": {
+          "who": "absent",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The sober driver, {x}, already left with the car. Nobody is mad, exactly. It just means rideshares home, and {a} doing the splitting on the curb."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "x",
+          "text": "i'm so sorry i bailed. get a rideshare and send me the receipt, i'll cover half"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "flag",
+          "set": "rideshare"
+        }
+      ]
+    },
+    {
+      "id": "kn_home_fallback",
+      "phase": [
+        "home"
+      ],
+      "weight": 0.1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Only plays when no other ride-home opener can be cast. Says only what holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The ride home gets sorted in the dive bar lot the usual way: loudly, and by the one rule nobody breaks. Whoever is behind the wheel has not had a drink. {a} counts heads twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "kn_home_hoarse",
+      "phase": [
+        "home"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "sang"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a}'s voice is gone. {a} communicates the rest of the night in hand signals and one croak that might be 'water'. {b} brings water, then a second water, then cough drops from the kitchen junk drawer.",
+        "{a} tries to say goodnight and produces a sound like a door hinge. {b} laughs so hard the garage fridge rattles."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "lost my voice. typing only. worth it"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "tired"
+        }
+      ]
+    },
+    {
+      "id": "kn_home_lanai",
+      "phase": [
+        "home"
+      ],
+      "weight": 4,
+      "tags": [
+        "romance",
+        "late"
+      ],
+      "cooldownDays": 20,
+      "_note": "Payoff for the one-mic duet. canRomance guards the pairing; the chat only speculates.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "duet",
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "duet",
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} never make it to the garage circle. The lanai light is off, the sliding door is shut, and every so often somebody out there laughs very quietly. Nobody goes to check. Everybody has a theory.",
+        "Somewhere between the driveway and the garage, {a} and {b} vanish. {w} reports the lanai door shut, two pairs of shoes by the pool, and no further information."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "{a} and {b} have been 'getting air' on the lanai for 40 minutes. the light is OFF",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "none of our business",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "w",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "it's literally my business. i'm in this group chat"
+                }
+              ]
+            },
+            {
+              "id": "called",
+              "label": "called it at the first chorus",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "you did. i hate that you did"
+                }
+              ]
+            },
+            {
+              "id": "good",
+              "label": "good for them honestly",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "good for them. bad for whoever sits on that lanai couch tomorrow"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 8,
+          "attractionBack": 8
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} disappeared onto the lanai with the light off after karaoke",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.1,
+          "juicy": 3,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} disappeared onto the lanai after karaoke night with the light off",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance",
+            "hookup"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_garage_circle",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The garage door goes half up and the camp chairs come out. A joint goes around, and {a} is still humming the closing song under the box fan.",
+        "The garage circle tonight is small and hoarse. {a} rolls, {b} rates every performance of the night out of ten, and nobody scores higher than a six."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        }
+      ]
+    },
+    {
+      "id": "kn_garage_replay",
+      "phase": [
+        "home"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "cooldownDays": 13,
+      "_note": "Replays a memory made tonight (0 days old) at the dive bar.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "recall": {
+        "role": "a",
+        "tags": [
+          "karaoke"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} props a phone against a beer can in the middle of the garage circle and plays tonight's best clip on a loop: the one where {memory}. It gets funnier every time.",
+        "The garage votes on the moment of the night, and it isn't close: the one where {memory}. {a} plays the video back four times to confirm."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "we've watched it 14 times. play it again"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "kn_garage_awards",
+      "phase": [
+        "home"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {},
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "{a} holds an awards ceremony in the garage with a lighter for a microphone: best vocal, worst song choice, most likely to get banned from the dive bar. The last one goes to you.",
+        "The garage circle hands out the karaoke awards, judged by {a}, and the big one, 'least sorry', is announced with a drumroll on the beer pong table. It goes to you."
+      ],
+      "choice": {
+        "prompt": "{a} holds out the lighter like a trophy.",
+        "options": [
+          {
+            "id": "speech",
+            "label": "Give a full acceptance speech",
+            "tone": "hype",
+            "narration": "You thank the KJ, the fog machine and the bartender who never once cut you off. The garage gives you a standing ovation from camp chairs.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "recount",
+            "label": "Demand a recount",
+            "tone": "petty",
+            "narration": "You demand a recount. {a} counts again, out loud, and somehow you win by more.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "give_away",
+            "label": "Hand the award to {b}",
+            "tone": "kind",
+            "narration": "You hand the lighter to {b} and say {b} earned it. {b} accepts on behalf of everyone who sang tonight, which is everyone.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn_garage_post",
+      "phase": [
+        "home"
+      ],
+      "weight": 3,
+      "tags": [
+        "post"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} posts the night: a blurry photo of the stage TV, one of the clipboard, one of the table mid-scream. The caption takes twenty minutes and three drafts."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "post",
+          "caption": "wednesday karaoke recap: nobody can sing. everybody did",
+          "tags": [
+            "karaoke"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "campusRep": 1
+        }
+      ]
+    },
+    {
+      "id": "kn_house_chat",
+      "phase": [
+        "home"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "house"
+      ],
+      "cooldownDays": 20,
+      "_note": "A resident who stayed home texts the house chat. Only played for a player who lives at the house.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "r": {
+          "who": "absent",
+          "where": {
+            "resident": true
+          }
+        }
+      },
+      "narration": [
+        "A text lands in the house chat from somewhere upstairs."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "r",
+          "text": "whoever is singing in the garage at 2am. i love you. stop",
+          "replies": [
+            {
+              "id": "sorry",
+              "label": "sorry!! going quiet now",
+              "tone": "responsible",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "r",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "thank you. also who was the one doing the high note. respect"
+                }
+              ]
+            },
+            {
+              "id": "join",
+              "label": "come down and sing with us",
+              "tone": "hype",
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "absolutely not. ok maybe one song. no"
+                }
+              ]
+            },
+            {
+              "id": "blame",
+              "label": "that's not us that's the neighbors",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "r",
+                  "tension": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "the neighbors don't know the words to that song. you do"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

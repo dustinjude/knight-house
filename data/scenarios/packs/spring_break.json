@@ -1,0 +1,6842 @@
+{
+  "id": "spring_break",
+  "title": "Spring break",
+  "kind": "spring_break",
+  "venue": "cocoa_beach_house",
+  "_note": "Five nights at a rental in Cocoa Beach, played as one long night out: each phase moves the clock with at, and every new day is a real morning (drunk back to 0). Chains: the room draft and the bunk room (props mattress and bunk), the receipt (prop receipt), the house rules (rules_posted, rule_broken, chore_wheel), the neighbors (neighbors_met, neighbor_note, neighbors_friendly), the launch that scrubs and then goes (launch_scrubbed), the pong table (table_pong) and the deposit, and the drive home (ride: dry_pledge on the river, or the keys at checkout, or rideshares). houseHeat and mess are the Knight house's and stay untouched here.",
+  "offer": {
+    "tags": [
+      "spring_break"
+    ],
+    "weight": 4,
+    "blurbs": [
+      "The rental in Cocoa Beach has a lockbox code, a hot tub and five nights on it. Somebody already made the group chat.",
+      "Spring break at {venue}. Four bedrooms, one bunk room, an air mattress and more people than that.",
+      "A pastel house on stilts three blocks off A1A, five nights, a security deposit and a whiteboard on the fridge."
+    ]
+  },
+  "hosted": false,
+  "chatName": "cocoa week 🏝️",
+  "cast": {
+    "base": "main_crew",
+    "size": [
+      8,
+      14
+    ],
+    "crossGroup": 0.3,
+    "pet": false
+  },
+  "start": 900,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "arrival",
+      "label": "Arrival",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Arrival. The last guests left the thermostat on eighty-one, and the first thing anyone does is find it.",
+        "The stairs up from the driveway are steep and outdoor and there are a great many coolers. Every trip up them is a negotiation."
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "Grocery run",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 25,
+      "at": {
+        "minutes": 1050
+      },
+      "narration": [
+        "The grocery run, on foot, six blocks down A1A, because nobody is moving a car out of that driveway again today.",
+        "Grocery run. The cart has one wheel that wants to go to the beach, and the list is a group chat with forty unread messages."
+      ]
+    },
+    {
+      "id": "first_night",
+      "label": "Night one",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "minutes": 1260
+      },
+      "narration": [
+        "Night one. Somebody finds the outdoor speaker, somebody finds the hot tub switch, and the week starts sounding like a week.",
+        "The sun goes down behind the house, over the river side of the island, and the ocean out front turns the color of a parking lot."
+      ]
+    },
+    {
+      "id": "beach_day",
+      "label": "Beach day",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 35,
+      "at": {
+        "dayOffset": 1,
+        "minutes": 630
+      },
+      "narration": [
+        "Day two, on the sand by ten-thirty. The crew stakes out forty feet of beach below the dune crossover with towels, two coolers and a pop-up canopy.",
+        "Beach day. The water is colder in March than anybody warned anybody, and the sun is exactly as strong as everybody was warned."
+      ]
+    },
+    {
+      "id": "pier",
+      "label": "The pier",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "dayOffset": 1,
+        "minutes": 1080
+      },
+      "venue": "cocoa_beach_pier",
+      "narration": [
+        "Sunset at {venue}. The sun goes down somewhere behind the town, and the sky over the ocean goes pink in its absence.",
+        "Evening at {venue}: a pelican on every post, a band nobody hired, and the whole crew sunburned in different shapes."
+      ]
+    },
+    {
+      "id": "morning_after",
+      "label": "Day three",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "dayOffset": 2,
+        "minutes": 660
+      },
+      "venue": "cocoa_beach_house",
+      "narration": [
+        "Day three, eleven in the morning. The kitchen smells like sunscreen and a frozen pizza somebody started at two and abandoned.",
+        "Morning, technically. Most of the house is horizontal, and the coffee maker makes four cups at a time for a house that needs forty."
+      ]
+    },
+    {
+      "id": "night_out",
+      "label": "Night out",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "dayOffset": 2,
+        "minutes": 1290
+      },
+      "venue": "cocoa_beach_strip",
+      "narration": [
+        "Night out. Two rideshares to {venue}, because nobody is driving tonight and everybody has said so out loud.",
+        "{venue}: every bar has a cover, every cover has a band, and every band knows the same eleven songs."
+      ]
+    },
+    {
+      "id": "storm",
+      "label": "Storm day",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "dayOffset": 3,
+        "minutes": 840
+      },
+      "venue": "cocoa_beach_house",
+      "narration": [
+        "Day four. The four o'clock storm shows up at two, parks over the island and does not leave. Lightning closes the beach, and the whole house is stuck inside together.",
+        "Day four, and the sky over the ocean is the color of a bruise. Lightning every forty seconds. Nobody is going anywhere."
+      ]
+    },
+    {
+      "id": "water_day",
+      "label": "On the river",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 40,
+      "at": {
+        "dayOffset": 4,
+        "minutes": 570
+      },
+      "narration": [
+        "Day five. Kayaks and a guided pontoon on the Banana River, five minutes across the island, where the water is flat and warm and full of things that are not people.",
+        "The last full day. The outfitter at the launch hands out paddles and a laminated card about manatees, and the river side of the island is glass."
+      ]
+    },
+    {
+      "id": "last_night",
+      "label": "Last night",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 40,
+      "at": {
+        "dayOffset": 4,
+        "minutes": 1260
+      },
+      "narration": [
+        "The last night. Everyone is out on the deck, sunburned in different shapes, and nobody wants to be the first one to say it is the last night.",
+        "Last night at {venue}. The citronella candle is doing nothing, and for once the ocean is louder than the speaker."
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 30,
+      "at": {
+        "dayOffset": 5,
+        "minutes": 570
+      },
+      "narration": [
+        "Checkout day. The rental company's email says out by eleven, trash in the bins, dishwasher running, and lists a fee for everything else.",
+        "The last morning. The house looks like a week happened to it, because one did."
+      ]
+    },
+    {
+      "id": "drive_home",
+      "label": "The drive home",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 25,
+      "at": {
+        "dayOffset": 5,
+        "minutes": 720
+      },
+      "venue": "sr_528",
+      "narration": [
+        "SR-528 west, the long flat stretch back to Orlando: the causeway, the toll plaza, the airport, the same billboards in reverse.",
+        "The drive home. The Beachline is flat and straight and bright, and most of the car is asleep before the first toll."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "sb_intro",
+    "_note": "Queues the room draft and the bunk room as the first two beats of the week. A queued beat that cannot be cast is dropped, and the draw takes over.",
+    "narration": [
+      "The rental is a pastel box on stilts three blocks off A1A, with a dune crossover out back and a lockbox code somebody screenshotted in January. Five nights at {venue}.",
+      "The cars pull into a gravel driveway built for two. The listing said sleeps ten, which turns out to be a number, not a promise."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "sb_room_draft",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "sb_bunk_assign",
+        "in": 2
+      },
+      {
+        "op": "world",
+        "partyEnergy": 5
+      }
+    ]
+  },
+  "outro": {
+    "id": "sb_outro",
+    "narration": [
+      "The causeway drops everyone back onto the mainland, and the week goes with it. The sand will be coming out of bags and shoes and pockets until May.",
+      "Orlando arrives the way it always does, all at once and eighty-five degrees. A checkout survey from the rental company buzzes in, and nobody opens it."
+    ],
+    "effects": [
+      {
+        "op": "world",
+        "drama": -3
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "sb_room_draft",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 6,
+      "tags": [
+        "rooms",
+        "funny"
+      ],
+      "_note": "Queued by the intro, so the week always opens on the draft. The air mattress prop goes to whoever loses it; sb_mattress_flat and sb_mattress_box find that person again with hasProp. The player's own bed is a flag, because a player prop is only for choices and labels.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "m": {
+          "where": {
+            "noProp": "mattress"
+          }
+        }
+      },
+      "narration": [
+        "Four bedrooms, a bunk room, a couch and an air mattress still in its box, for more people than that. {a} wants a fair draft. Everybody else wants the room with the ocean in the window.",
+        "The bags pile up in the kitchen while {a} counts beds on one hand and people on both. The math has a deflatable answer, and {m} is already looking at it."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "room draft in the kitchen in 5. no claiming. i see you sneaking up the stairs with a bag"
+        }
+      ],
+      "choice": {
+        "prompt": "Everybody is standing around the kitchen island holding bags. {m} is eyeing the box that says DELUXE AIR MATTRESS.",
+        "options": [
+          {
+            "id": "mattress_self",
+            "label": "Take the air mattress so nobody has to lose it",
+            "tone": "kind",
+            "narration": "You pick up the air mattress box like a trophy. {a} looks at you like you just made the whole week easier, which you did.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_mattress"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "m",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "ocean_room",
+            "label": "Throw your bag on the ocean-view bed before the draft starts",
+            "tone": "petty",
+            "narration": "Your bag lands on the bed by the window before {a} finishes saying draft. {m} ends up with the air mattress and a long look in your direction.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_ocean_room"
+              },
+              {
+                "op": "prop",
+                "who": "m",
+                "key": "mattress",
+                "value": "the air mattress"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "m",
+                "tension": 6
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "rps",
+            "label": "Rock-paper-scissors for every bed, single elimination",
+            "tone": "chaotic",
+            "narration": "The house plays rock-paper-scissors in the kitchen for half an hour. {m} throws rock six times in a row, loses to paper six times in a row, and gets the air mattress.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "m",
+                "key": "mattress",
+                "value": "the air mattress"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "m",
+                "trust": 2
+              },
+              {
+                "op": "memory",
+                "text": "{m} threw rock six times in a row in the room draft and lost the air mattress to paper",
+                "who": [
+                  "m"
+                ],
+                "tags": [
+                  "sb_week",
+                  "embarrassing"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_bunk_assign",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 7,
+      "tags": [
+        "romance",
+        "rooms"
+      ],
+      "_note": "Queued by the intro as the second beat. The crush with nowhere to hide. The same prop key on exactly two people, so every later bunk beat recasts this pair with hasProp. b is the one with the crush. canRomance guards the pair; the witness texts the player, not the event thread both of them are in.",
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                25,
+                100
+              ],
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The bunk room has two sets of bunks and one window unit that rattles like a lawnmower. {b} ends up on the bottom bunk three feet across from {a}, and unpacks the same bag twice.",
+        "By the luck of the draft, {a} and {b} share the bunk room: two bottom bunks, one window, three feet of floor and five nights. {b} takes a long time choosing which way the pillow should face."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "the bunk room is a sitcom and i think i'm the only one watching",
+          "replies": [
+            {
+              "id": "who",
+              "label": "who's in the bunk room",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "look who's across from who and tell me that's not a premise"
+                }
+              ]
+            },
+            {
+              "id": "leave_it",
+              "label": "leave them alone, it's day one",
+              "tone": "loyal",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. but i'm keeping notes"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "bunk",
+          "value": "the bottom bunk by the window"
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "bunk",
+          "value": "the bottom bunk by the door"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "a",
+          "attraction": 4
+        },
+        {
+          "op": "flag",
+          "set": "bunk_pair"
+        }
+      ]
+    },
+    {
+      "id": "sb_house_rules",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 12,
+      "tags": [
+        "rules"
+      ],
+      "_note": "Every option posts the rules (flag rules_posted). sb_rule_sand kills rule one on day three, sb_dishes_fight is rule two on day four, and checkout reads what is left.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} has found the whiteboard on the fridge and written HOUSE RULES at the top: sand stays outside, you use it you wash it, no strangers in the hot tub. {b} is already reading it out loud in a voice.",
+        "There is a whiteboard on the fridge, and {a} has filled it: SAND STAYS OUTSIDE. YOU USE IT, YOU WASH IT. NO STRANGERS IN THE HOT TUB. {b} gives it a slow clap."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "rules are on the fridge. they are not suggestions. the deposit is 500 dollars and it comes out of whoever"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} holds the marker out to you to sign under the rules.",
+        "options": [
+          {
+            "id": "sign",
+            "label": "Sign it under {a's} name",
+            "tone": "responsible",
+            "narration": "You sign it. {a} caps the marker with real satisfaction. {b} signs too, with a fake name.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rules_posted"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 3
+              }
+            ]
+          },
+          {
+            "id": "rule_four",
+            "label": "Add rule four: rules end at midnight",
+            "tone": "chaotic",
+            "narration": "You write rule four underneath in bigger letters. {b} cheers. {a} looks at the whiteboard like it has been vandalized, which it has.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rules_posted"
+              },
+              {
+                "op": "flag",
+                "set": "rules_mocked"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              }
+            ]
+          },
+          {
+            "id": "enforce",
+            "label": "Ask who exactly is enforcing this",
+            "tone": "honest",
+            "narration": "You ask who enforces it. {a} says everyone. {b} says nobody. Both of them are going to turn out to be right.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rules_posted"
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_balcony_first_look",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} gets the slider open and the whole house hears the ocean at once. {b} walks out onto the balcony, says nothing, and stays at the rail for a full minute, which for this group is a record.",
+        "The balcony looks straight out over the dunes at a flat, bright, enormous ocean. {a} and {b} lean on the rail and do not say anything clever about it."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "story",
+          "caption": "we live here now",
+          "tags": [
+            "beach"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "moment",
+          "caption": "the first look at the ocean from the balcony",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "sb_listing_lied",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The listing said ocean view. The ocean is visible from one corner of the balcony if {a} leans out over the rail and somebody holds onto a belt loop.",
+        "The listing photos were taken with a wide lens and a lot of hope. {a} walks the rooms comparing them against the pictures, out loud, like a building inspector with a grudge."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "listing said steps to the beach. it is 140 steps. i counted. i'm leaving a review"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_cooler_stairs",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "tense"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Everything has to go up two flights of outdoor stairs. {a} and {b} carry the big cooler between them and argue the whole way about who is actually lifting."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "i carried 80 percent of that cooler and i want it in the minutes"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 3,
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -8
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "energy": -8
+        }
+      ]
+    },
+    {
+      "id": "sb_first_swim",
+      "phase": [
+        "arrival"
+      ],
+      "weight": 3,
+      "tags": [
+        "outdoors",
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "adventurer",
+              "outdoorsy",
+              "free_spirit",
+              "down_for_anything",
+              "high_energy"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Before the cars are unpacked {a} is down the dune crossover and into the ocean in the shorts from the drive. {b} carries {a's} bag up the stairs, muttering the whole way.",
+        "{a} has been in the house for six minutes and in the ocean for four. The water is sixty-eight degrees. {b} watches from the dune crossover and refuses on behalf of everyone."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_receipt",
+      "phase": [
+        "groceries"
+      ],
+      "weight": 12,
+      "tags": [
+        "money",
+        "receipt",
+        "tense"
+      ],
+      "_note": "The receipt prop sticks to whoever paid: sb_payment_request chases it on day three and sb_receipt_settled closes it at checkout.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "The receipt is as long as {a's} arm. {a} pays on one card to keep the line moving, then reads the total out loud in the parking lot: {a.receipt}.",
+        "{a} puts the whole grocery run on one card and holds the receipt up in the parking lot like a fish. {a.receipt}. {b} put most of what is on it in the cart."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{a.receipt}. i'm sending requests tonight. the three bags of limes were not my idea"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "receipt",
+          "oneOf": [
+            "$412.86",
+            "$388.19",
+            "$441.07",
+            "$397.52"
+          ]
+        },
+        {
+          "op": "flag",
+          "set": "receipt_open"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} is doing math on the back of the receipt. {b} put the steaks in the cart.",
+        "options": [
+          {
+            "id": "even",
+            "label": "Split it evenly, nobody itemizes on vacation",
+            "tone": "chill",
+            "narration": "You say even split. {a} nods, relieved. {b} nods, relieved for a different reason.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "split_even"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 3
+              }
+            ]
+          },
+          {
+            "id": "itemize",
+            "label": "Itemize it. Some people bought steaks.",
+            "tone": "honest",
+            "narration": "You say itemize. {b} defends the steaks for four blocks of the walk home.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "split_itemized"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          },
+          {
+            "id": "cover",
+            "label": "Pay {a} your share on the spot, plus extra for the ice",
+            "tone": "kind",
+            "narration": "You pay {a} back right there in the parking lot, with extra. {a} looks at you like you might be the only adult on this trip.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_paid"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 7
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "proud"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_cart_contents",
+      "phase": [
+        "groceries"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The final cart: two cases of seltzer, three bags of limes, eleven frozen pizzas, a family-size tub of sunscreen and one head of lettuce {b} insisted on. Nobody is going to eat the lettuce."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "who put lettuce in the cart. this is spring break not a cleanse"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 1
+        },
+        {
+          "op": "memory",
+          "text": "{b} bought a head of lettuce for spring break and defended it all week",
+          "who": [
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_ice_forgotten",
+      "phase": [
+        "groceries"
+      ],
+      "weight": 3,
+      "tags": [
+        "tense"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Back at the house the coolers are full of drinks and nothing else. Nobody bought ice. {a} and {b} walk back to the store for it in the heat and carry the argument both ways."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "we forgot the ice. the one thing. the only thing"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "energy": -6
+        }
+      ]
+    },
+    {
+      "id": "sb_sauce_person",
+      "phase": [
+        "groceries"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has put nine different hot sauces in the cart and no food to put them on. The defense, delivered at checkout, is that a rental kitchen is a blank canvas."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "the sauces are an investment in the week. you will thank me on wednesday"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_liquor_store",
+      "phase": [
+        "groceries"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The liquor store next to the grocery store has a hand-lettered sign: SPRING BREAKERS, WE CARD EVERY TIME. The clerk cards {a}, then {b}, then looks at the cart like it should have ID too."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "we got everything. the clerk carded me twice. i look forty in this hat"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_first_shots",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 9,
+      "tags": [
+        "shots",
+        "hype"
+      ],
+      "when": {
+        "notFlags": [
+          "first_shots"
+        ]
+      },
+      "_note": "Somebody always pours the first round: the shot maker if one came, otherwise sb_first_shots_improvised. The flag keeps it to one.",
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} lines up glasses along the balcony rail, one per person, and pours without asking anyone's opinion. The first toast of the week goes to the house, which has no idea yet."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "s",
+          "text": "balcony. one each. don't want one, i'll find you a seltzer"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "first_shots"
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "moment",
+          "caption": "the first round lined up on the balcony rail",
+          "about": [
+            "s",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_first_shots_improvised",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 7,
+      "tags": [
+        "shots",
+        "funny"
+      ],
+      "when": {
+        "notFlags": [
+          "first_shots"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "notTag": "shot_maker",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "The rental has no shot glasses, so {s} pours the first round into the little plastic cups from the medicine cabinet. {b} gets the one with dosage lines on it and is told to aim for the second line."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "s",
+          "text": "medicine cup shots on the balcony. it's medicinal now"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "first_shots"
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "sb_hot_tub_capacity",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 4,
+      "tags": [
+        "romance",
+        "chaos",
+        "postable"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          }
+        },
+        "c": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "b",
+              "canRomance": true,
+              "attraction": [
+                30,
+                100
+              ],
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:b",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "The lid of the hot tub says SEATS 6. There are nine people in it. {c} ends up wedged shoulder to shoulder with {b} and suddenly has nothing to say about anything."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "hot tub fits nine if nobody breathes"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "c",
+          "b": "b",
+          "attraction": 5
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "moment",
+          "caption": "nine people in a hot tub for six",
+          "about": [
+            "a",
+            "c"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_ghost_crabs",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "warm"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} and {b} go down to the waterline in the dark and find the beach is moving: ghost crabs, hundreds of them, sideways and fast. {b} screams exactly once and will deny it all week."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "memory",
+          "text": "{b} screamed at a ghost crab on the first night and denied it all week",
+          "who": [
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "embarrassing"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "rumor",
+          "text": "{b} screamed at a ghost crab on the beach",
+          "about": [
+            "b"
+          ],
+          "valence": -0.1,
+          "juicy": 1,
+          "witnesses": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb_neighbor_balcony",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 5,
+      "tags": [
+        "neighbors",
+        "funny"
+      ],
+      "_note": "The neighbors are strangers, never cast. This sets neighbors_met; sb_neighbor_note answers it on day three and sb_turtle_lights brings them back on the last night.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The next balcony over, close enough to pass a drink across, holds a retired couple in matching visors with one pair of binoculars between them. {a} waves. They do not wave back. One of them writes something down."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "the neighbors are taking notes. on paper. with a pen"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "neighbors_met"
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_bunk_bedtime",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "bunk"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bunk"
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "bunk"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                20,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "Lights out in the bunk room. {a} says goodnight to the ceiling. {b} says it back, then lies awake for an hour listening to the window unit and the person three feet away."
+      ],
+      "chat": [
+        {
+          "thread": "dm:b",
+          "from": "b",
+          "text": "can't sleep. the bunk room is very small. that's all. that's the whole text",
+          "replies": [
+            {
+              "id": "who",
+              "label": "is it the room or who's in it",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "b",
+                  "trust": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:b",
+                  "from": "b",
+                  "text": "i'm turning my phone off"
+                }
+              ]
+            },
+            {
+              "id": "sleep",
+              "label": "go to sleep, it's day one",
+              "tone": "chill",
+              "then": [
+                {
+                  "thread": "dm:b",
+                  "from": "b",
+                  "text": "rude. correct, but rude"
+                }
+              ]
+            },
+            {
+              "id": "swap",
+              "label": "want to swap rooms with me",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "b",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:b",
+                  "from": "b",
+                  "text": "absolutely not. i mean. no thank you"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "a",
+          "attraction": 4
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "anxious"
+        }
+      ]
+    },
+    {
+      "id": "sb_launch_window",
+      "phase": [
+        "first_night"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "launch"
+      ],
+      "_note": "Scrubs, and sets launch_scrubbed: sb_launch_goes pays it off on the last night.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has found a launch on the schedule, a rocket off the Cape a little before one. Half the house is on the balcony staring north at the right minute, and at the last minute it scrubs. {b} takes it personally."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "launch off the cape tonight. balcony. this is not optional"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "launch_scrubbed"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "sb_canopy",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The pop-up canopy comes with instructions in four languages and none of them help. {a} and {b} get it standing after forty minutes, just as everybody else has moved into the water."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "canopy is up. where did everyone go. hello"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -5
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "energy": -5
+        }
+      ]
+    },
+    {
+      "id": "sb_sandbar",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "At low tide there is a sandbar a hundred feet out, and the whole crew ends up standing on it knee-deep with drinks held above the water like a protest. {a} says it is the best spot on the coast, and {b} agrees, which never happens."
+      ],
+      "feed": [
+        {
+          "from": "b",
+          "kind": "post",
+          "caption": "sandbar summit",
+          "tags": [
+            "beach"
+          ],
+          "with": [
+            "a"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "the whole crew standing on the sandbar",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_surf_lesson",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "outdoors",
+        "postable"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "adventurer",
+              "outdoorsy",
+              "climber",
+              "high_energy",
+              "down_for_anything"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} rents a soft-top board from the shop on A1A and paddles out with total confidence. Two hours later {a} has stood up once, for about a second, and {b} has it on video from the angle that matters."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} standing up on a surfboard for exactly one second",
+          "about": [
+            "a"
+          ],
+          "risk": "embarrassing"
+        },
+        {
+          "op": "memory",
+          "text": "{a} stood up on a surfboard for one second in two hours and called it surfing",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "embarrassing"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_glass_bottle",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 3,
+      "tags": [
+        "tense",
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "A lifeguard on an ATV rolls up and points at the one glass bottle in the cooler: no glass on the beach. {a} pours it into an empty water bottle right in front of the lifeguard, which is not the lesson."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "we almost got kicked off the beach by a teenager on an atv"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "salty"
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_bunk_water",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "bunk",
+        "rumor"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bunk"
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "bunk"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                25,
+                100
+              ]
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Out past the break, {a} and {b} have drifted away from everybody and are floating a little too close to be talking about the water. {w} watches from the towels and narrates it to anyone in range."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "are we seeing what i'm seeing out there",
+          "replies": [
+            {
+              "id": "leave",
+              "label": "leave them alone",
+              "tone": "loyal",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. still watching"
+                }
+              ]
+            },
+            {
+              "id": "bunk",
+              "label": "since the bunk room. obviously",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "since the BUNK ROOM?"
+                }
+              ]
+            },
+            {
+              "id": "cute",
+              "label": "good for them honestly",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "ugh. fine. it's cute"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "a",
+          "attraction": 5
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 4
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} spent an hour floating together way out past everybody",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb_space_walk",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 5,
+      "tags": [
+        "space",
+        "warm"
+      ],
+      "_note": "Who needs space: the least social person in a full house, a day in.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trait.social",
+            "order": "min"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has been around people every minute for a full day in a full house. Around noon {a} gets up from the towels without a word and walks south along the waterline, alone."
+      ],
+      "choice": {
+        "prompt": "{b} nudges you: should somebody go after {a}?",
+        "options": [
+          {
+            "id": "follow",
+            "label": "Catch up and walk with {a}, quietly",
+            "tone": "kind",
+            "narration": "You catch up and walk next to {a} for a mile without saying much. On the way back {a} talks more than all of yesterday.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "chill"
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -6
+              }
+            ]
+          },
+          {
+            "id": "space",
+            "label": "Let {a} go. It is an hour, not a crisis.",
+            "tone": "chill",
+            "narration": "You tell {b} to leave it. {a} comes back an hour later with a shell and a better face. {b} thinks you are cold about it.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "happy"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "text",
+            "label": "Text {a} that the towel is safe with you",
+            "tone": "responsible",
+            "chat": [
+              {
+                "thread": "dm:a",
+                "from": "a",
+                "text": "thank you. back in an hour. don't let anyone near my towel"
+              }
+            ],
+            "narration": "You send one text and put your bag on {a's} towel. {b} goes after {a} anyway, and you end up guarding two towels.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_speaker_family",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "music",
+        "tense"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "tagsAny": [
+              "music_head",
+              "hip_hop",
+              "raver",
+              "concert_goer",
+              "high_energy"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} brought the big speaker down to the sand. The family under the next umbrella brought a toddler, who was asleep. {b} is the one who has to make eye contact with the parents."
+      ],
+      "choice": {
+        "prompt": "The parents are looking past {b}, straight at you.",
+        "options": [
+          {
+            "id": "down",
+            "label": "Turn it down to a whisper",
+            "tone": "responsible",
+            "narration": "You turn it down to a level only the gulls can hear. {a} looks wounded. The parents nod once.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": -4
+              }
+            ]
+          },
+          {
+            "id": "move",
+            "label": "Move the whole camp fifty feet north",
+            "tone": "chill",
+            "narration": "You pick up the cooler and start walking north. The crew follows, grumbling, canopy and all.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": -2
+              }
+            ]
+          },
+          {
+            "id": "loud",
+            "label": "Leave it. It is spring break.",
+            "tone": "chaotic",
+            "narration": "You leave it up. The toddler wakes up. The family packs up and goes, and looks back at your towels the whole way to the dune crossover.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": 4,
+                "campusRep": -3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_football_strangers",
+      "phase": [
+        "beach_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "sports",
+        "postable",
+        "neighbors"
+      ],
+      "_note": "Sets rival_house: the house two doors down turns up again at the bars (sb_strip_rival_house). Not tag-gated, so the chain runs with any cast.",
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "A football game with the house two doors down, a dozen strangers from a school in Michigan, starts at the waterline and gets serious fast. {a} is playing like there are scouts in the dunes. {b} has been put at center against everyone's advice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_house"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} diving for a football into a wave",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_pier_round",
+      "phase": [
+        "pier"
+      ],
+      "weight": 6,
+      "tags": [
+        "drinks",
+        "money"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The bar at {venue} sells a frozen drink called a Hurricane Warning in a souvenir cup shaped like a lighthouse. {a} orders one before anyone checks the price, and then wants a round."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 8
+        }
+      ],
+      "choice": {
+        "prompt": "{a} is holding up fingers at the bartender and counting heads. You are one of the heads.",
+        "options": [
+          {
+            "id": "buy",
+            "label": "Buy the round yourself",
+            "tone": "hype",
+            "narration": "You put the round on your card. {a} toasts you by name, loudly, twice. The card will also remember this.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 8
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              }
+            ]
+          },
+          {
+            "id": "one",
+            "label": "One drink, then water",
+            "tone": "chill",
+            "narration": "You take one and nurse it all the way to the end of the pier. {a} calls you a lifeguard, and not as a compliment.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 8
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "phones",
+            "label": "Skip it and hold everybody's phones",
+            "tone": "responsible",
+            "narration": "You end up holding six phones and a lighthouse cup. One of the phones rings the entire time.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_pier_stingray",
+      "phase": [
+        "pier"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "An old regular fishing off the rail hooks a stingray the size of a car door, and {a} is suddenly part of the effort, holding the net and shouting advice nobody asked for. {b} films it from a safe distance."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} helping a stranger land a stingray off the pier",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "memory",
+          "text": "{a} helped a stranger land a stingray off the pier and talked about it for the rest of the week",
+          "who": [
+            "a"
+          ],
+          "tags": [
+            "sb_week",
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_pier_pelican",
+      "phase": [
+        "pier"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "postable"
+      ],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "A pelican lands on the rail next to {a} and stares at {a's} fries with prehistoric patience. {a} offers one. That turns out to be a commitment."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "amused"
+        },
+        {
+          "op": "moment",
+          "caption": "{a} being followed down the pier by a pelican",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_pier_rail",
+      "phase": [
+        "pier"
+      ],
+      "weight": 4,
+      "tags": [
+        "romance"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                35,
+                100
+              ],
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{b} has walked out to the end of the pier next to {a} three times now, each time for a reason that is not the reason. The fourth time {b} stops pretending and just stays.",
+        "At the end of the pier {a} and {b} lean on the rail with the wind in their faces while the sky goes pink over the water. {b} is not looking at the water."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "story",
+          "caption": "end of the pier",
+          "tags": [
+            "beach"
+          ],
+          "with": [
+            "b"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "a",
+          "attraction": 5
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_pier_band",
+      "phase": [
+        "pier"
+      ],
+      "weight": 3,
+      "tags": [
+        "music",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The band on the pier deck is three retirees in matching shirts playing covers to the crew and a seagull. {a} requests a song by humming it. They play it anyway, and {b} dances like it is a wedding."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{b} dancing to the pier band like it is a wedding",
+          "about": [
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_mattress_flat",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "rooms"
+      ],
+      "roles": {
+        "m": {
+          "where": {
+            "hasProp": "mattress"
+          }
+        }
+      },
+      "narration": [
+        "The air mattress has a slow leak. By four in the morning {m} was sleeping on the tile in a sad vinyl taco, and at eleven {m} is still lying in it out of principle."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "m",
+          "text": "the air mattress died in the night. i want everyone to know i lived"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "m",
+          "mood": "salty"
+        },
+        {
+          "op": "memory",
+          "text": "{m} woke up on the tile inside a deflated air mattress",
+          "who": [
+            "m"
+          ],
+          "tags": [
+            "sb_week",
+            "embarrassing"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "moment",
+          "caption": "{m} asleep inside a flat air mattress",
+          "about": [
+            "m"
+          ],
+          "risk": "embarrassing"
+        }
+      ]
+    },
+    {
+      "id": "sb_mattress_flat_you",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "rooms"
+      ],
+      "when": {
+        "flags": [
+          "p_mattress"
+        ]
+      },
+      "_note": "The player took the air mattress in the draft. No player role: the beat only describes the mattress, and the DM asks.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The air mattress in the living room has a slow leak, and it finished leaking around four. By eleven it is a vinyl puddle on the tile, and {a} steps over the whole situation on the way to the coffee."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "you good down there? blink twice",
+          "replies": [
+            {
+              "id": "fine",
+              "label": "this is fine. the floor is cool",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "you're a hero. a flat hero"
+                }
+              ]
+            },
+            {
+              "id": "bed",
+              "label": "i would trade a kidney for a real bed",
+              "tone": "honest",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "couch is yours tonight. don't tell the others"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_rule_sand",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 6,
+      "tags": [
+        "rules",
+        "tense"
+      ],
+      "when": {
+        "flags": [
+          "rules_posted"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Rule one, sand stays outside, dies on the morning of day three. There is sand in the sheets, sand in the coffee maker and a whole beach in the shower drain, and {b} walks in with a fresh layer while {a} is still sweeping."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "who is bringing the beach inside. i have swept twice. there is a rule. it's on the fridge"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rule_broken"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 4
+        },
+        {
+          "op": "world",
+          "drama": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_rule_sand_unposted",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 5,
+      "tags": [
+        "rules",
+        "tense"
+      ],
+      "when": {
+        "notFlags": [
+          "rules_posted"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Nobody set any rules, so by day three there is sand in the sheets, sand in the coffee maker and a damp towel ecosystem in the hallway. {a} proposes rules now. {b} says it is far too late for rules."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "we need rules. i found sand in the butter"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rule_broken"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_payment_request",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 9,
+      "tags": [
+        "money",
+        "receipt",
+        "tense"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "hasProp": "receipt"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.petty",
+            "order": "min"
+          }
+        }
+      },
+      "narration": [
+        "{a} sends the grocery requests over breakfast. The total was {a.receipt}, and by lunch most of the house has paid and {b} has reacted to the request with a thumbs-up and nothing else."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "grocery requests are out. most of you are angels. one of you gave me a thumbs up"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} looks at you across the kitchen island like a lawyer looking at a witness.",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Pay right there at the counter",
+            "tone": "responsible",
+            "when": {
+              "notFlags": [
+                "p_paid"
+              ]
+            },
+            "narration": "You pay at the counter. {a} reads the notification out loud like a verdict.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              }
+            ]
+          },
+          {
+            "id": "call_out",
+            "label": "Screenshot {b's} thumbs-up into the group chat",
+            "tone": "petty",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "b",
+                "text": "a thumbs up IS a response. paid. happy?"
+              }
+            ],
+            "narration": "You post the screenshot with the thumbs-up circled in red. {b} pays in four minutes and does not speak to you until the afternoon.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 7
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "drama": 4
+              },
+              {
+                "op": "rumor",
+                "text": "{b} tried to skip out on the grocery split at the beach house",
+                "about": [
+                  "b"
+                ],
+                "valence": -0.3,
+                "juicy": 1
+              }
+            ]
+          },
+          {
+            "id": "cover",
+            "label": "Quietly cover {b's} share",
+            "tone": "kind",
+            "narration": "You send {a} the money for {b's} share and tell nobody. {a} works it out anyway and looks at you differently for the rest of the day.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_covered"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_neighbor_note",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 5,
+      "tags": [
+        "neighbors",
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "neighbors_met"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "There is a note taped to the front door in tidy block capitals: QUIET HOURS BEGIN AT 10 PM, PER THE HOA. HAPPY TO DISCUSS. It is signed by the binoculars next door. {a} wants to discuss. {b} wants to frame it."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "we got a note. an actual paper note. taped to the door"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "neighbor_note"
+        },
+        {
+          "op": "world",
+          "drama": 3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_rental_text",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 4,
+      "tags": [
+        "neighbors",
+        "deposit",
+        "tense"
+      ],
+      "when": {
+        "notFlags": [
+          "neighbors_met"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a}, whose name is on the booking, gets a text from the rental company at eight in the morning about a noise report from a neighbor. Nobody on this trip has seen a neighbor."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "the rental company texted me about noise. there is a 500 dollar deposit on my card. i am begging you"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "neighbor_note"
+        },
+        {
+          "op": "world",
+          "drama": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        }
+      ]
+    },
+    {
+      "id": "sb_shower_queue",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "tense"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "One water heater, one house full of people with salt in their hair. {a} takes the first shower and all of the hot water. {b} uses the outdoor shower instead and comes back in shivering and smug."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "whoever took a 25 minute shower, i know who you are and i know what you did"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_hangover_cook",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} is making eggs for the whole house in the rental's one decent pan, in batches, without being asked. {b} sits at the island in sunglasses, indoors, and eats whatever lands on the plate with real gratitude."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 5
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_yesterday_recap",
+      "phase": [
+        "morning_after"
+      ],
+      "weight": 4,
+      "tags": [
+        "recall",
+        "funny"
+      ],
+      "_note": "Any memory of the trip from yesterday, whoever it is about: the house reconstructs it together.",
+      "recall": {
+        "tags": [
+          "sb_week"
+        ],
+        "maxAgeDays": 1
+      },
+      "narration": [
+        "Over cold pizza the house reconstructs yesterday from photos and partial testimony, and the consensus is that {memory}. Nobody involved attempts a defense."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_tattoo",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 5,
+      "tags": [
+        "chaos",
+        "postable",
+        "tense"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Between bars {a} stops dead outside a tattoo shop with a WALK-INS WELCOME sign and announces a plan involving a dolphin and the word COCOA in script."
+      ],
+      "choice": {
+        "prompt": "{a} is holding the door open and looking at you for a second opinion. {b} is looking at you for a first one.",
+        "options": [
+          {
+            "id": "in",
+            "label": "Go in with {a} and help pick the font",
+            "tone": "hype",
+            "narration": "You go in with {a}. The artist takes one look, asks how many drinks, and tells you both to come back sober tomorrow. {a} counts it as a partial victory.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "flag",
+                "set": "tattoo_attempt"
+              },
+              {
+                "op": "memory",
+                "text": "{a} tried to get a dolphin tattoo at midnight in Cocoa Beach and got turned away for being drunk",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "sb_week",
+                  "embarrassing"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "steer",
+            "label": "Take {a} by the elbow and keep walking",
+            "tone": "responsible",
+            "narration": "You steer {a} past the door and down the block. {a} mourns the dolphin for two whole bars.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "pen",
+            "label": "Borrow a pen and draw the dolphin yourself",
+            "tone": "chaotic",
+            "narration": "You borrow a pen from the bouncer and draw the dolphin on {a's} forearm. It looks like a sad boot. {a} loves it and shows it to strangers all night.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              },
+              {
+                "op": "moment",
+                "caption": "{a} and a ballpoint dolphin that looks like a boot",
+                "about": [
+                  "a"
+                ],
+                "risk": "embarrassing"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_strip_cover_band",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 4,
+      "tags": [
+        "music",
+        "hype",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The cover band on the patio plays the song every bar on the coast plays at midnight, and the whole patio yells the chorus at the ocean. {a} gets up on a chair for it. {b} holds the chair."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "the whole patio yelling the chorus at the ocean",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "sb_strip_tournament",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 4,
+      "tags": [
+        "sports",
+        "hype"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "sports_fan",
+              "always_out",
+              "high_energy"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Every TV in the bar has the tournament on, and {a} has money on a twelve seed nobody else has heard of. When it hits a buzzer three, {a} hugs a stranger, {b} and the bartender, in that order."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        }
+      ]
+    },
+    {
+      "id": "sb_strip_dance",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 4,
+      "tags": [
+        "music",
+        "hype",
+        "postable"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "raver",
+              "music_head",
+              "hip_hop",
+              "concert_goer",
+              "high_energy"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The back bar has a DJ playing to nine people, and {a} treats it like a festival main stage. By the third song {b} has been pulled in, and by the fifth the nine people are thirty."
+      ],
+      "_note": "Nine people becoming thirty is a crowd surge: it raises the ripple, and sb_surge_crowd answers it.",
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 9
+        },
+        {
+          "op": "moment",
+          "caption": "{a} turning a back-bar DJ into a festival",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "ripple",
+          "tag": "Event.CrowdSurge"
+        }
+      ]
+    },
+    {
+      "id": "sb_strip_rival_house",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 6,
+      "tags": [
+        "neighbors",
+        "drinks",
+        "chaos",
+        "tense"
+      ],
+      "when": {
+        "flags": [
+          "rival_house"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The house from two doors down, the football people from the beach, are at the same bar and recognize the crew instantly. Someone from their side challenges {a} to a shot race, and {b} is named the judge, which is a mistake."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "michigan house wants a rematch. this time it's shots. this time it's personal"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 10
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6,
+          "drama": 3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "memory",
+          "text": "{a} got into a shot race with the Michigan house at a bar on A1A",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_strip_bathroom_line",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                0,
+                60
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "In the bathroom line {a} and {b}, who have never once been alone together, become best friends in eleven minutes over a shared hatred of the hand dryer."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 7
+        }
+      ]
+    },
+    {
+      "id": "sb_strip_taco_window",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "food"
+      ],
+      "when": {
+        "clock": [
+          1340,
+          1500
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "At the taco window after last call, {a} orders for the whole crew from memory and gets every order right except {b's}, which {b} will bring up for the rest of the week."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "tacos at the window. i ordered for everyone. you're welcome. no refunds"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2,
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_walk_home",
+      "phase": [
+        "night_out"
+      ],
+      "weight": 9,
+      "tags": [
+        "late",
+        "warm"
+      ],
+      "when": {
+        "clock": [
+          1370,
+          1500
+        ]
+      },
+      "_note": "Nobody drives tonight: it is a rideshare or two miles of sand.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trust:a",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Last call. The rideshare wait is forty minutes with surge pricing, and {a}, the drunkest person on A1A, proposes walking home on the beach, barefoot, in the dark."
+      ],
+      "choice": {
+        "prompt": "{b} looks at you. It is two miles of sand.",
+        "options": [
+          {
+            "id": "walk",
+            "label": "Walk it on the beach, everybody together",
+            "tone": "chaotic",
+            "narration": "You take your shoes off and walk the two miles home along the waterline, {a} zigzagging ahead toward every ghost crab. It takes an hour. It is the best hour of the trip.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -10
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "the whole crew walked two miles home on the beach in the dark after the bars on A1A",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "sb_week",
+                  "warm"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "wait",
+            "label": "Wait for the rideshare and put {a} in the middle seat",
+            "tone": "responsible",
+            "narration": "You wait out the forty minutes on the curb with {a's} head on your shoulder and pay the surge. {a} is asleep before the car finds the house.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "tired"
+              }
+            ]
+          },
+          {
+            "id": "split",
+            "label": "Let {b} walk {a} home and take the car yourself",
+            "tone": "chill",
+            "narration": "You split up: {b} walks {a} home on the sand and you take the rideshare. {b} texts you a photo from the dune crossover that is just darkness and one ghost crab.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 2
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "trust": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_storm_rolls_in",
+      "phase": [
+        "storm"
+      ],
+      "weight": 5,
+      "tags": [
+        "storm"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The first crack of thunder rattles every slider in the house at once. {a} and {b} drag the balcony chairs inside just as the rain goes sideways."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "lightning within two miles. we live indoors now"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": -4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_storm_cards",
+      "phase": [
+        "storm"
+      ],
+      "weight": 7,
+      "tags": [
+        "drinks",
+        "game",
+        "storm"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "c": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} finds a deck of cards in a kitchen drawer, missing the seven of clubs, and announces a drinking game with a cup in the middle of the table that somebody will eventually have to drink. {b} and {c} are in before the rules are finished."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 8
+        }
+      ],
+      "choice": {
+        "prompt": "{a} deals you in without asking. The cup in the middle is already a third full.",
+        "options": [
+          {
+            "id": "in",
+            "label": "Play, and pour heavy when it is your card",
+            "tone": "hype",
+            "narration": "You play every round and pour like it is your job. The last king comes up in front of {b}, and the whole table counts down.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 12
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 12
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 8
+              },
+              {
+                "op": "memory",
+                "text": "{b} drew the last king during the storm and drank the cup in the middle",
+                "who": [
+                  "b"
+                ],
+                "tags": [
+                  "sb_week",
+                  "embarrassing"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "moment",
+                "caption": "{b} drinking the cup in the middle",
+                "about": [
+                  "b"
+                ],
+                "risk": "embarrassing"
+              }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Play with water in your cup",
+            "tone": "responsible",
+            "narration": "You play with water and nobody notices for an hour. When {c} notices, it becomes the only topic.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "tension": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "court",
+            "label": "Contest every rule {a} makes up",
+            "tone": "petty",
+            "narration": "You contest every rule {a} invents. By the third round the game is mostly a court case, {c} is the judge, and the judge is drinking.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 5
+              },
+              {
+                "op": "char",
+                "who": "c",
+                "drunk": 8
+              },
+              {
+                "op": "world",
+                "drama": 3,
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_storm_pong",
+      "phase": [
+        "storm"
+      ],
+      "weight": 7,
+      "tags": [
+        "game",
+        "hype",
+        "storm"
+      ],
+      "_note": "The beer pong mini on the rental's glass kitchen table. The with list is the partner first, then the two opponents. table_pong feeds sb_deposit_table at checkout; table_towels does not.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "mate": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        },
+        "o1": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "o2": {
+          "rel": [
+            {
+              "with": "o1",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{o1} clears the rental's glass kitchen table, racks the cups and declares a beer pong league. {o2} is already stretching. There is a sticker on the glass that says DO NOT PLACE HEAVY OBJECTS ON SURFACE, which nobody reads."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "o1",
+          "text": "kitchen table is a pong table now. storm rules. bring a partner"
+        }
+      ],
+      "choice": {
+        "prompt": "{mate} has a ball in each hand and one eyebrow up.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Take next game with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the far end of the kitchen table. {o2} bounces a ball off the glass to test it, and every head in the house turns.",
+            "effects": [
+              {
+                "op": "mini",
+                "game": "beer_pong",
+                "with": [
+                  "mate",
+                  "o1",
+                  "o2"
+                ]
+              },
+              {
+                "op": "flag",
+                "set": "table_pong"
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 8
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "mate",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 7
+              }
+            ]
+          },
+          {
+            "id": "towels",
+            "label": "Lay beach towels on the glass first, then play",
+            "tone": "responsible",
+            "narration": "You lay two beach towels down the length of the glass before anyone throws. {o1} calls it the slowest table in Florida, and then plays on it anyway.",
+            "effects": [
+              {
+                "op": "mini",
+                "game": "beer_pong",
+                "with": [
+                  "mate",
+                  "o1",
+                  "o2"
+                ]
+              },
+              {
+                "op": "flag",
+                "set": "table_towels"
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 8
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o1",
+                "tension": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "mate",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "bet",
+            "label": "Bet {mate} the dishes on the outcome instead",
+            "tone": "chaotic",
+            "narration": "You bet {mate} the dishes on {o1} and {o2}. They lose by six cups. The sink is now your problem.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_dishes_bet"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "mate",
+                "trust": 2
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_dishes_fight",
+      "phase": [
+        "storm"
+      ],
+      "weight": 9,
+      "tags": [
+        "rules",
+        "tense",
+        "storm"
+      ],
+      "_note": "Day four, the dishes. Rule two from sb_house_rules, if it was ever posted; the argument happens either way.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.chill",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Day four, and the sink has reached a structural level: the egg pan, a blender with something purple dried in it and every cup in the house. {a} stands in front of it and asks the whole house, calmly, whose blender that is. It is {b's} blender."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "i have done the dishes three times. three. i am not the staff"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} turns to you, the nearest witness. {b} is pretending to be asleep on the couch.",
+        "options": [
+          {
+            "id": "back_a",
+            "label": "Back {a}: whoever cooks does not clean",
+            "tone": "loyal",
+            "narration": "You back {a}. {b} gets up off the couch slowly and washes the blender like it is a hostage situation.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 6
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 4
+              },
+              {
+                "op": "world",
+                "drama": 3
+              }
+            ]
+          },
+          {
+            "id": "wheel",
+            "label": "Draw a chore wheel on a paper plate",
+            "tone": "responsible",
+            "narration": "You draw a chore wheel on a paper plate and stick it to the fridge under whatever is left of the rules. Everyone hates it. It works for a day and a half.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "chore_wheel"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "do_them",
+            "label": "Do them yourself and end the conversation",
+            "tone": "kind",
+            "narration": "You roll up your sleeves and do every dish in the sink. {a} dries. {b} wakes up just in time to put away one cup.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -10
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 3
+              }
+            ]
+          },
+          {
+            "id": "vacation",
+            "label": "Say it is vacation and the dishes can wait",
+            "tone": "chill",
+            "narration": "You say it is vacation. {b} sits up and agrees with enormous energy. {a} stops speaking to you for the length of a whole storm.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 7
+              },
+              {
+                "op": "world",
+                "drama": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_storm_power",
+      "phase": [
+        "storm"
+      ],
+      "weight": 4,
+      "tags": [
+        "storm",
+        "chaos"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "A transformer somewhere on A1A goes with a flash and a bang, and the whole house drops into dark, humming silence. {a} starts a ghost story immediately. {b} restarts it, correctly."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2,
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_storm_couple_fight",
+      "phase": [
+        "storm"
+      ],
+      "weight": 4,
+      "tags": [
+        "romance",
+        "tense",
+        "storm",
+        "rumor"
+      ],
+      "_note": "A couple, never the protected one. Four days in one house finds whatever they were not talking about.",
+      "roles": {
+        "a": {
+          "where": {
+            "protected": false
+          }
+        },
+        "b": {
+          "where": {
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "talking",
+                "dating"
+              ]
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Four days in a house with one good bathroom finds the thing {a} and {b} had been not talking about. They take it to the laundry room, the only room with a door that locks, and everyone can hear the tone, if not the words."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "they're fighting in the laundry room. we can all hear it. somebody do something",
+          "replies": [
+            {
+              "id": "leave",
+              "label": "leave them alone. it's their thing",
+              "tone": "loyal",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. turning the music up for them"
+                }
+              ]
+            },
+            {
+              "id": "what",
+              "label": "what are they saying",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "something about the dishes but it is NOT about the dishes"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 8
+        },
+        {
+          "op": "world",
+          "drama": 6
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} had a fight in the laundry room of the beach house during the storm",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": -0.4,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sb_storm_checkers",
+      "phase": [
+        "storm"
+      ],
+      "weight": 3,
+      "tags": [
+        "game",
+        "funny",
+        "storm"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "gamer",
+              "film_buff",
+              "immature",
+              "high_energy"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Hour three of the storm. {a} has sorted the rental's board games by how many pieces are missing and is now running a tournament of the only complete one, which is checkers. {b} is losing at checkers with real emotion."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2,
+          "tension": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_storm_balcony_smoke",
+      "phase": [
+        "storm"
+      ],
+      "weight": 3,
+      "tags": [
+        "stoner",
+        "warm",
+        "storm"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "stoner",
+              "hippie",
+              "laid_back",
+              "free_spirit"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} is in the covered corner of the balcony with a joint, watching the lightning walk across the water like it is a show {a} bought tickets for. {b} joins, and for twenty minutes neither of them says anything, which is the most anyone has relaxed all week."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "chill"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "drama": -3
+        }
+      ]
+    },
+    {
+      "id": "sb_storm_couch",
+      "phase": [
+        "storm"
+      ],
+      "weight": 4,
+      "tags": [
+        "romance",
+        "storm"
+      ],
+      "_note": "The player and someone with a real crush on them, under one blanket. canRomance guards it; the status only moves inside an option.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "c": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "p",
+              "canRomance": true,
+              "attraction": [
+                40,
+                100
+              ],
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Two hours into the storm the couch has turned into a pile of people under one blanket, and {c} has ended up next to you with a knee against yours and no plans to move it."
+      ],
+      "choice": {
+        "prompt": "{c} says, quietly, that this is the best part of the trip so far.",
+        "options": [
+          {
+            "id": "company",
+            "label": "Say it is the company",
+            "tone": "flirty",
+            "narration": "You say it is the company. {c} looks at you for a long second and leaves the knee exactly where it is.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "attraction": 8,
+                "attractionBack": 6
+              },
+              {
+                "op": "status",
+                "a": "p",
+                "b": "c",
+                "set": "talking"
+              }
+            ]
+          },
+          {
+            "id": "candle",
+            "label": "Say it is the candle",
+            "tone": "deflect",
+            "narration": "You say it is the candle, which smells like a beach a marketing team imagined. {c} laughs, and the knee goes back where it came from.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "c",
+                "b": "p",
+                "attraction": -3
+              }
+            ]
+          },
+          {
+            "id": "pile",
+            "label": "Lift the blanket and pull {c} into the pile properly",
+            "tone": "kind",
+            "narration": "You lift the blanket and the whole pile shifts to fit {c} in. It is warm and stupid and nobody is talking about it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_dog_photo",
+      "phase": [
+        "storm",
+        "morning_after"
+      ],
+      "weight": 2,
+      "tags": [
+        "warm",
+        "home"
+      ],
+      "_note": "The pet stays home on this trip, so this is not tagged pet: whoever stayed behind sends the photo.",
+      "roles": {
+        "s": {
+          "who": "absent",
+          "where": {
+            "resident": true
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "dm:s",
+          "from": "s",
+          "text": "update from home: {pet} has been lying by the front door since you all left. i'm not saying come home. {pet} is saying it",
+          "replies": [
+            {
+              "id": "miss",
+              "label": "tell {pet} we miss them",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "s",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:s",
+                  "from": "s",
+                  "text": "i'm not telling a dog that. ok i told the dog. tail went"
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "label": "more photos. that's an order",
+              "tone": "hype",
+              "then": [
+                {
+                  "thread": "dm:s",
+                  "from": "s",
+                  "text": "one more. ok three more"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "player",
+          "b": "s",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_dry_pledge",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "clock": [
+          600,
+          620
+        ],
+        "notFlags": [
+          "driver_named"
+        ]
+      },
+      "_note": "Ground rule 5. The first beat of a new day, so everyone is still sober: whoever takes ride here stays dry (the engine keeps them off the room's drinking, and every beat that hands out a drink asks noProp ride) and drives home after checkout. The pontoon has a hired guide at the wheel.",
+      "roles": {
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "At the kayak launch {d} makes an announcement: no drinking today or tonight, so somebody on this trip is fit to drive everyone home tomorrow. {b} salutes, slowly, with a paddle."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm dry til orlando. i'm driving us home tomorrow. respect the driver"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the driver home"
+        },
+        {
+          "op": "flag",
+          "set": "driver_named"
+        },
+        {
+          "op": "flag",
+          "set": "dry_pledge"
+        },
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_tandem_bunk",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "bunk",
+        "postable"
+      ],
+      "when": {
+        "notFlags": [
+          "tandem"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bunk"
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "bunk"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                0,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "There is one tandem kayak left, and the last two people at the launch are {a} and {b}, because of course they are. A tandem takes rhythm and communication, and they go in a slow circle for ten minutes, laughing too hard to fix it."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "tandem"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 5,
+          "attractionBack": 5,
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "{a} and {b} paddling a tandem kayak in a perfect circle",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "sb_tandem_any",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "postable"
+      ],
+      "when": {
+        "notFlags": [
+          "tandem"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "There is one tandem kayak left, and {a} and {b} get it. They go in a slow circle for ten minutes, each completely sure the other one is steering."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "tandem"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3,
+          "tension": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} and {b} paddling a tandem kayak in a circle",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "embarrassing"
+        }
+      ]
+    },
+    {
+      "id": "sb_manatee",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 5,
+      "tags": [
+        "warm",
+        "postable"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "A manatee surfaces six feet from {a's} kayak, breathes out once like an old dog sighing, and sinks again. {a} goes completely silent. {b} paddles over and says it was a rock, and is wrong."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "happy"
+        },
+        {
+          "op": "moment",
+          "caption": "the manatee next to {a's} kayak",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "memory",
+          "text": "{a} saw a manatee from a kayak on the Banana River and went quiet for ten minutes",
+          "who": [
+            "a"
+          ],
+          "tags": [
+            "sb_week",
+            "warm"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_kayak_flip",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "postable"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} stands up in a kayak to take a photo, the one thing the laminated card said not to do. The river is two feet deep. {a} sits in it, soaked, with the phone held high and dry above the water like a torch."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} sitting in two feet of river holding a phone up like a torch",
+          "about": [
+            "a"
+          ],
+          "risk": "embarrassing"
+        },
+        {
+          "op": "memory",
+          "text": "{a} flipped a kayak in two feet of water trying to take a photo",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "embarrassing"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_dolphins",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Three dolphins come up alongside the pontoon, close enough to hear them breathe, and the guide cuts the motor. {a} cries a little and blames the sunscreen. {b} pretends not to see, which is a kindness."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "sb_mangrove",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 5,
+      "tags": [
+        "outdoors"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tagsAny": [
+              "adventurer",
+              "outdoorsy",
+              "traveler",
+              "cyclist",
+              "climber"
+            ]
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} leads the paddlers off the main channel into a mangrove tunnel, branches closing overhead, water the color of tea. {b} follows and loses a hat to a branch, and the hat stays there, part of the tunnel now."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_pontoon_jump",
+      "phase": [
+        "water_day"
+      ],
+      "weight": 5,
+      "tags": [
+        "chaos",
+        "hype"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The guide anchors the pontoon off a spoil island and says swimming is fine here. {a} is on the rail before the anchor settles, counting down for a group jump."
+      ],
+      "choice": {
+        "prompt": "{a} is at two. {b} is looking at the water, which is brown and full of things.",
+        "options": [
+          {
+            "id": "jump",
+            "label": "Jump with {a} on one",
+            "tone": "hype",
+            "narration": "You jump on one. {a} jumps on zero. The water is warmer than the ocean and smells like a bait shop, and the boat cheers anyway.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "moment",
+                "caption": "the group jump off the pontoon",
+                "about": [
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "push",
+            "label": "Push {b} in first",
+            "tone": "chaotic",
+            "narration": "You push {b} in first, gently, mostly. {b} surfaces swearing and spends the next hour plotting.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "stay",
+            "label": "Stay on the boat with {b} and the snacks",
+            "tone": "chill",
+            "narration": "You stay on deck with {b} and the snack bag and score the jumps out of ten. {a} gets a four and contests it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_deck_circle",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 7,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The deck chairs end up in a rough circle facing the dark where the ocean is. {a} brings out the last of everything in the fridge and sets it in the middle like an offering, and {b} turns the music down until the waves come through."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "deck_circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3,
+          "drama": -3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "chill"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        }
+      ]
+    },
+    {
+      "id": "sb_turtle_lights",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 5,
+      "tags": [
+        "neighbors",
+        "tense"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} flips on every deck light for the last night, string lights included. Within a minute the neighbor is at the rail: it is the start of turtle season, a leatherback nested two houses down last night, and nothing nests in front of a deck lit like a parking lot."
+      ],
+      "choice": {
+        "prompt": "The neighbor is looking at you, since you are standing closest to the switch.",
+        "options": [
+          {
+            "id": "off",
+            "label": "Kill the lights and apologize over the rail",
+            "tone": "kind",
+            "narration": "You kill every light on the deck and apologize over the rail. The neighbor says thank you and, for the first time all week, waves.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "neighbors_friendly"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": -3,
+                "drama": -2
+              }
+            ]
+          },
+          {
+            "id": "red",
+            "label": "Get everyone to switch their phone lights to red",
+            "tone": "responsible",
+            "narration": "You get the whole deck to switch phone lights to red and set them along the rail. It looks like a submarine. The neighbor gives it a thumbs-up.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "neighbors_friendly"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "argue",
+            "label": "Point out that it is a rental and the last night",
+            "tone": "petty",
+            "narration": "You point out that it is the last night. The neighbor points out that the turtle has been coming here for a hundred million years. {a} turns the lights off without being asked, which somehow makes it worse for you.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "neighbor_complaint"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 3
+              },
+              {
+                "op": "world",
+                "drama": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_launch_goes",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 10,
+      "tags": [
+        "warm",
+        "launch",
+        "postable"
+      ],
+      "when": {
+        "flags": [
+          "launch_scrubbed"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The launch that scrubbed on the first night is back on the schedule. Around midnight the sky to the north goes orange, then white, and a line of fire climbs straight up out of the Cape, and nobody on the deck says a word until the sound arrives, late, like thunder that waited."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 6,
+          "drama": -3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "the launch from the deck on the last night",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "memory",
+          "text": "the whole crew watched a rocket go up from the beach house deck on the last night of spring break",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "warm"
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_deck_truth",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 7,
+      "tags": [
+        "tense",
+        "drama"
+      ],
+      "_note": "Things get said: the pair with the most tension in the room, after four days of dishes and receipts.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "tension": [
+                10,
+                100
+              ]
+            }
+          ],
+          "pick": {
+            "by": "tension:a",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Somewhere into the last bottle, {a} says the thing that has been sitting in the house since the dishes: that {b} has treated this week like a hotel and everybody else like the staff. The deck goes quiet enough to hear the waves."
+      ],
+      "choice": {
+        "prompt": "{b} looks at you. So does {a}.",
+        "options": [
+          {
+            "id": "honest",
+            "label": "Say {a} is not wrong",
+            "tone": "honest",
+            "narration": "You say it, gently, but you say it. {b} goes inside, and a while later comes back out with a trash bag and starts on the kitchen without a word.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 3
+              },
+              {
+                "op": "world",
+                "drama": 4
+              }
+            ]
+          },
+          {
+            "id": "defend",
+            "label": "Defend {b}: it is the last night, not a trial",
+            "tone": "loyal",
+            "narration": "You tell {a} to let it go for one more night. {a} does, with a face. {b} squeezes your shoulder on the way past.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 6
+              }
+            ]
+          },
+          {
+            "id": "toast",
+            "label": "Raise a cup and turn it into a toast to the week",
+            "tone": "deflect",
+            "narration": "You raise your cup to the week, the house and the sandbar, and the deck takes the exit you built. It is not over between them, but it is over for tonight.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 8
+              },
+              {
+                "op": "world",
+                "drama": -4,
+                "partyEnergy": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "let",
+            "label": "Let them have it out",
+            "tone": "chill",
+            "narration": "You stay out of it. {a} and {b} have it out at the rail in low voices for twenty minutes and come back with the same faces and fewer words.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": -6,
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_deck_confession",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 7,
+      "tags": [
+        "romance",
+        "bunk",
+        "rumor"
+      ],
+      "_note": "Pays off the bunk room. The status only moves forward: the pair must still be none or crush.",
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bunk"
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "bunk"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                40,
+                100
+              ],
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ]
+        },
+        "w": {}
+      },
+      "narration": [
+        "{b} walks {a} down the dune crossover to look at the water and comes back twenty minutes later with the face of someone who finally said it out loud. {a} comes back a minute after, smiling at nothing."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 8,
+          "attractionBack": 6
+        },
+        {
+          "op": "status",
+          "a": "a",
+          "b": "b",
+          "set": "talking"
+        },
+        {
+          "op": "flag",
+          "set": "bunk_said"
+        },
+        {
+          "op": "rumor",
+          "text": "{b} told {a} how {b} feels, on the dune crossover on the last night of spring break",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.3,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{b} finally told {a} the truth on the dune crossover on the last night of spring break",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance",
+            "sb_week"
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_last_night_hookup",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 5,
+      "tags": [
+        "romance",
+        "rumor",
+        "hookup"
+      ],
+      "_note": "Hookup talk, never description. canRomance on the pair; the memory is tagged hookup so checkout can roast it the next morning.",
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                50,
+                100
+              ],
+              "attractionBack": [
+                40,
+                100
+              ],
+              "status": [
+                "none",
+                "crush",
+                "talking"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "After midnight {a} and {b} both go inside for more ice and neither of them comes back. The bunk room door is shut. The outdoor shower is running. {w} counts heads twice and then stops counting."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "we are out of ice and the two people who went to get ice have been gone forty minutes",
+          "replies": [
+            {
+              "id": "nothing",
+              "label": "i saw nothing",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "w",
+                  "trust": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "nobody saw anything. the outdoor shower is still running though"
+                }
+              ]
+            },
+            {
+              "id": "shower",
+              "label": "the outdoor shower has been on for a while",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "THAT'S WHAT I'M SAYING"
+                }
+              ]
+            },
+            {
+              "id": "good",
+              "label": "good for them, it's the last night",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "spring break is a wild time to start something. respect"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 6,
+          "attractionBack": 6
+        },
+        {
+          "op": "status",
+          "a": "a",
+          "b": "b",
+          "set": "talking"
+        },
+        {
+          "op": "flag",
+          "set": "hookup"
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} went inside for ice on the last night of spring break and never came back out",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.1,
+          "juicy": 3,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} went inside for ice on the last night of spring break and never came back out",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "hookup",
+            "romance",
+            "sb_week"
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_couple_master",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 5,
+      "tags": [
+        "warm",
+        "romance",
+        "couple"
+      ],
+      "_note": "Any couple, the protected one included, and only warm: the protected couple is never in a tense beat in this pack.",
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "talking",
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} and {b} have been a matched set all week: one towel, one lounge chair, one bottle of sunscreen with a system. On the last night they come out to the deck with two pans of brownies as an apology for all of it, and the house accepts."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "happy"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "happy"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "sb_week_vote",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 5,
+      "tags": [
+        "recall",
+        "funny"
+      ],
+      "roles": {
+        "a": {}
+      },
+      "recall": {
+        "role": "a",
+        "tags": [
+          "sb_week"
+        ],
+        "maxAgeDays": 4
+      },
+      "narration": [
+        "The deck holds a vote for the moment of the week, and it is not close: the winner, by acclamation, is that {memory}. {a} gives a speech. It is long."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "sb_quiet_steps",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "space"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.social",
+            "order": "min"
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                45,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "Around midnight {a} slips off the deck and sits alone on the dune crossover steps with a phone face down. {b} brings a hoodie down, drops it on the step and goes back up without a word, and {a} puts it on."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 6
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "chill"
+        }
+      ]
+    },
+    {
+      "id": "sb_last_night_dm",
+      "phase": [
+        "last_night"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {
+          "rel": [
+            {
+              "with": "player",
+              "trust": [
+                50,
+                100
+              ]
+            }
+          ],
+          "pick": {
+            "by": "trust:player",
+            "order": "max"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "three drinks in so i'm just going to say it. this week is the first time all semester i didn't feel behind on everything. thank you for making me come",
+          "replies": [
+            {
+              "id": "stuck",
+              "label": "you're stuck with us now",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 4
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "good. same house next year"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "label": "you're drunk, drink a water",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "i am drunk AND right"
+                }
+              ]
+            },
+            {
+              "id": "same",
+              "label": "honestly same",
+              "tone": "honest",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 5
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "ok we are not crying on a deck. we are not. going back out"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "sb_checkout_keys",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 60,
+      "tags": [
+        "ride",
+        "checkout",
+        "tense"
+      ],
+      "when": {
+        "notFlags": [
+          "driver_named",
+          "player_drives",
+          "rideshare_home"
+        ]
+      },
+      "_note": "Ground rule 5. If nobody pledged on the river, the driver home is settled here, from people who are still sober this morning (drunk 0-7), or by the player, or it is a rideshare.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "min"
+          }
+        }
+      },
+      "narration": [
+        "The car keys are on the kitchen island next to a pile of sunglasses nobody owns. {a} holds them up: whoever drank least last night drives everyone home. {d} is the only one drinking water by choice."
+      ],
+      "choice": {
+        "prompt": "{a} holds the keys out over the island, between you and {d}.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the keys yourself",
+            "tone": "responsible",
+            "narration": "You take the keys. {a} cheers like you won something. {d} looks deeply relieved and goes to claim the front seat.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "ride",
+                "value": "the driver home"
+              },
+              {
+                "op": "flag",
+                "set": "player_drives"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "give",
+            "label": "Hand them to {d}",
+            "tone": "loyal",
+            "narration": "You hand the keys to {d}, who pockets them, fills a water bottle and starts deciding who sits where.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "d",
+                "key": "ride",
+                "value": "the driver home"
+              },
+              {
+                "op": "flag",
+                "set": "driver_named"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Price two rideshares and leave the car for a sober pickup tomorrow",
+            "tone": "honest",
+            "narration": "You price two rideshares back to Orlando and the kitchen gasps at the number. Somebody will have to come back for the car, and that somebody is going to be annoyed about it.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rideshare_home"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 4
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_checkout_keys_nobody",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride",
+        "checkout",
+        "tense"
+      ],
+      "when": {
+        "notFlags": [
+          "driver_named",
+          "player_drives",
+          "rideshare_home"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The car keys are on the kitchen island next to a pile of sunglasses nobody owns. {a} holds them up and asks who is fit to drive, and the kitchen becomes very interested in its own feet."
+      ],
+      "choice": {
+        "prompt": "{a} is still holding the keys up, and the kitchen is still looking at its feet.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the keys yourself",
+            "tone": "responsible",
+            "narration": "You take the keys. {a} cheers like you won something, and the room starts breathing again.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "ride",
+                "value": "the driver home"
+              },
+              {
+                "op": "flag",
+                "set": "player_drives"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Price two rideshares and leave the car for a sober pickup tomorrow",
+            "tone": "honest",
+            "narration": "You price two rideshares back to Orlando and the kitchen gasps at the number. Somebody will have to come back for the car, and that somebody is going to be annoyed about it.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rideshare_home"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 4
+              },
+              {
+                "op": "world",
+                "drama": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_dry_keys",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 8,
+      "tags": [
+        "ride",
+        "warm",
+        "checkout"
+      ],
+      "when": {
+        "flags": [
+          "dry_pledge"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d} has been dry since the kayak launch and is the only person in the house who looks well. The keys are already on one finger, next to a seating chart drawn on a napkin."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "car leaves at 11:15. if you are not in it you live here now"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "d",
+          "mood": "proud"
+        }
+      ]
+    },
+    {
+      "id": "sb_deposit",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 12,
+      "tags": [
+        "deposit",
+        "tense",
+        "checkout"
+      ],
+      "when": {
+        "notFlags": [
+          "table_pong",
+          "deposit_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a}, whose card is holding the five-hundred-dollar deposit, walks the house with the checkout list like an inspector. Two bent blind slats, sand in the washing machine, and a hot tub cover that no longer closes."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "deposit_done"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} turns to the house with the list: who is paying for what?",
+        "options": [
+          {
+            "id": "split",
+            "label": "Split any damage evenly, no investigation",
+            "tone": "loyal",
+            "narration": "You say even split, no questions. {a} exhales for the first time in five days. {b} says nothing, very loudly.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "names",
+            "label": "Name names, starting with {b}",
+            "tone": "petty",
+            "narration": "You name names. {b} names you right back, and suddenly there is a deposition in the kitchen.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 7
+              },
+              {
+                "op": "world",
+                "drama": 5
+              },
+              {
+                "op": "rumor",
+                "text": "{b} broke the blinds at the beach house and tried to hide it",
+                "about": [
+                  "b"
+                ],
+                "valence": -0.3,
+                "juicy": 1
+              }
+            ]
+          },
+          {
+            "id": "hair_tie",
+            "label": "Fix the blind with a hair tie and hope",
+            "tone": "chaotic",
+            "narration": "You fix the blind with a hair tie and a prayer. From the driveway it looks fine. From inside it looks like a hair tie.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "deposit_gamble"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "anxious"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_deposit_table",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 25,
+      "tags": [
+        "deposit",
+        "tense",
+        "checkout"
+      ],
+      "when": {
+        "flags": [
+          "table_pong"
+        ],
+        "notFlags": [
+          "deposit_done"
+        ]
+      },
+      "_note": "The storm day pong game on bare glass comes back as a ring the exact shape of a rack.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a}, whose card is holding the five-hundred-dollar deposit, walks the house with the checkout list like an inspector, and stops at the kitchen table. There is a cloudy ring on the glass in the exact shape of a beer pong rack."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "deposit_done"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} is pointing at the glass and looking at the house, then at you.",
+        "options": [
+          {
+            "id": "split",
+            "label": "Split any damage evenly, no investigation",
+            "tone": "loyal",
+            "narration": "You say even split, no questions. {a} exhales for the first time in five days. {b} says nothing, very loudly.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "names",
+            "label": "Name names, starting with {b}",
+            "tone": "petty",
+            "narration": "You name names. {b} names you right back, and suddenly there is a deposition in the kitchen.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 7
+              },
+              {
+                "op": "world",
+                "drama": 5
+              },
+              {
+                "op": "rumor",
+                "text": "{b} left a beer pong ring on the glass table at the beach house and tried to hide it",
+                "about": [
+                  "b"
+                ],
+                "valence": -0.3,
+                "juicy": 1
+              }
+            ]
+          },
+          {
+            "id": "vinegar",
+            "label": "Scrub the ring off the glass with vinegar from the pantry",
+            "tone": "responsible",
+            "narration": "You find a bottle of vinegar behind the hot sauces and go at the glass with a dish towel. The ring fades to a ghost of a ring. {a} decides to call that clean.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -8
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_cleanup",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 5,
+      "tags": [
+        "tense",
+        "checkout"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "pick": {
+            "by": "trait.chill",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Clean-up goes the way it always goes: {a} does the kitchen, both bathrooms and the hot tub filter, and {b} carries one bag of trash down the stairs and is not seen again for forty minutes."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "if you are reading this and not cleaning, you are the problem"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 4
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -10
+        }
+      ]
+    },
+    {
+      "id": "sb_receipt_settled",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 6,
+      "tags": [
+        "money",
+        "receipt",
+        "checkout"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "receipt"
+          }
+        }
+      },
+      "narration": [
+        "{a} does the final grocery math on the back of the checkout list: {a.receipt} out, all of it back except one share, which is being paid in the form of a promise."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "everyone is square except one person who knows who they are. you have until the toll plaza"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "salty"
+        },
+        {
+          "op": "world",
+          "drama": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_hookup_morning",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 30,
+      "tags": [
+        "romance",
+        "recall",
+        "checkout"
+      ],
+      "_note": "Any hookup memory from last night (this pack's, or one the romance overlay made). The roast is talk, never detail.",
+      "roles": {
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "recall": {
+        "tags": [
+          "hookup"
+        ],
+        "maxAgeDays": 1
+      },
+      "narration": [
+        "Checkout morning, and the house has silently agreed not to bring up that {memory}. {w} lasts until the coffee is ready."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "so are we talking about last night or are we all being adults about it"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_lost_and_found",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "checkout"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The final sweep turns up one flip-flop, a phone charger nobody will claim, half a bag of limes and {b's} retainer in the hot tub filter. {a} holds it up with a paper towel and does not say a word."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "memory",
+          "text": "{b's} retainer turned up in the hot tub filter on checkout day",
+          "who": [
+            "b"
+          ],
+          "tags": [
+            "sb_week",
+            "embarrassing"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_mattress_box",
+      "phase": [
+        "checkout"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "rooms",
+        "checkout"
+      ],
+      "roles": {
+        "m": {
+          "where": {
+            "hasProp": "mattress"
+          }
+        }
+      },
+      "narration": [
+        "{m} folds {m.mattress} into a square, spends ten minutes trying to get it back into its box, and finally leaves it in the closet, square, with a note that says SORRY."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "m",
+          "mood": "amused"
+        }
+      ]
+    },
+    {
+      "id": "sb_rideshare_home",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 60,
+      "tags": [
+        "ride"
+      ],
+      "when": {
+        "notFlags": [
+          "driver_named",
+          "player_drives"
+        ]
+      },
+      "_note": "No sober driver was settled at checkout: it is rideshares, never a car with a drunk driver.",
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Two rideshares, one causeway. {a} does the fare math out loud for ten minutes and then sleeps on {b's} shoulder for forty, and the car stays in the beach house driveway for a sober pickup tomorrow."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rideshare_used"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sb_driver_coffee",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 5,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{d} drives the whole of 528 with the radio low and the AC high while the car sleeps. At the gas station {a} buys {d} the biggest coffee in the building as payment, and it is accepted."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 5
+        }
+      ]
+    },
+    {
+      "id": "sb_you_drive",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 5,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "player_drives"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "rel": [
+            {
+              "with": "p",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The car is quiet except for the turn signal. {a} is the last one awake, riding shotgun, handing you sour gummies one at a time and calling out the toll lanes like a co-pilot."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 4
+        }
+      ]
+    },
+    {
+      "id": "sb_lovebugs",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "By the airport the windshield is a lovebug crime scene, and every pass of the wipers turns the dots into a smear. {a} narrates each pass like a nature documentary."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "the lovebugs got the windshield. rest in peace. we hardly knew it"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 1
+        }
+      ]
+    },
+    {
+      "id": "sb_superlatives",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 6,
+      "tags": [
+        "recall",
+        "funny"
+      ],
+      "roles": {
+        "a": {}
+      },
+      "recall": {
+        "role": "a",
+        "tags": [
+          "sb_week"
+        ],
+        "maxAgeDays": 6
+      },
+      "narration": [
+        "Somewhere past the toll plaza the car holds the superlatives, and Most Likely To Be Brought Up At A Wedding goes, unanimously, to the time that {memory}."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "amused"
+        }
+      ]
+    },
+    {
+      "id": "sb_asleep_shoulder",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 5,
+      "tags": [
+        "romance",
+        "bunk",
+        "postable"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bunk"
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "bunk"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                0,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "In the back seat {a} falls asleep against the window and wakes up at the airport exit on {b's} shoulder. Neither of them moves. Nobody in the car says one word about it, loudly."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 3,
+          "attractionBack": 3
+        },
+        {
+          "op": "moment",
+          "caption": "{a} asleep on {b's} shoulder in the back seat",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "sb_drive_stop",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 5,
+      "tags": [
+        "food",
+        "funny"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The gas station at the next exit has a hand-painted sign for fresh boiled peanuts. {a} wants to stop. {b} wants to be home in forty minutes and has said so twice."
+      ],
+      "choice": {
+        "prompt": "Both of them turn to you as the exit comes up.",
+        "options": [
+          {
+            "id": "stop",
+            "label": "Stop. Peanuts are tradition now.",
+            "tone": "hype",
+            "narration": "You vote stop. Twenty minutes later the car smells like boiled peanuts and wet sand, and {a} is happier than at any point on the beach.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 3
+              }
+            ]
+          },
+          {
+            "id": "push",
+            "label": "Keep going. Home is forty minutes.",
+            "tone": "responsible",
+            "narration": "You vote no. {a} watches the exit slide past like a lost love.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "promise",
+            "label": "Promise {a} peanuts next trip, in writing",
+            "tone": "kind",
+            "narration": "You put PEANUTS NEXT TIME in the trip chat and pin it. {a} screenshots it for evidence.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb_last_look",
+      "phase": [
+        "drive_home"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "On the causeway {a} turns around in the seat for one last look at the island, already just a line of condos and water towers over the river. {b} says same time next year. Nobody says no."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "post",
+          "caption": "same time next year",
+          "tags": [
+            "beach"
+          ],
+          "with": [
+            "b"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "sb_surge_crowd",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3,
+      "tags": [
+        "chaos"
+      ],
+      "_note": "This trip's own answer to a crowd surge, at the bars or the house; ripples_core answers when this cannot be cast. It raises nothing itself.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The crowd has doubled in twenty minutes, half of it strangers who heard there was something going on, and {a} is up on a chair counting heads like a lifeguard."
+      ],
+      "choice": {
+        "prompt": "{a} looks down at you: hold the crew together, or ride it?",
+        "options": [
+          {
+            "id": "gather",
+            "label": "Round the crew up by the door and hold that spot",
+            "tone": "responsible",
+            "narration": "You round the crew up by the door like a field trip. It takes twenty minutes, you lose {a} twice, and three strangers ask if you are in charge.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": -8,
+                "drama": -2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "ride",
+            "label": "Ride it. Get in the middle.",
+            "tone": "hype",
+            "narration": "You get in the middle of it. The crowd turns into a party, and somebody you have never met high-fives you twice.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 6,
+                "drama": 3
+              }
+            ]
+          },
+          {
+            "id": "corner",
+            "label": "Find a quiet corner with {a} and let it sort itself out",
+            "tone": "chill",
+            "narration": "You and {a} find the one quiet corner and let the crowd sort itself out. It mostly does.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": -2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

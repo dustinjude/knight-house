@@ -1,0 +1,877 @@
+{
+  "_notes": [
+    "An afternoon on the open pool deck: floats, the Lab, sunscreen, a speaker, and the afternoon storm that clears everybody out and then leaves. The backyard faces west, so the day ends on the sunset.",
+    "Three things set early pay off late: the sunscreen (pd_sunscreen hands out the prop burn, pd_burn and pd_aloe_hippie collect), the float (pd_floats hands out float, pd_float_leak sinks it) and the speaker (pd_speaker sets speaker_out, pd_speaker_storm decides speaker_saved or speaker_dead, the after-the-rain beats read them).",
+    "Not hosted: a pool day often lands on the Sunday after a party, and heat left over from Saturday should not shut down an afternoon in the pool. It is still at the house, so the speaker still adds a little heat.",
+    "Drinks come only from beats (pd_cooler, pd_jello), and every role handed one asks noProp ride. Guests go home by rideshare.",
+    "Tag bonuses and their understudies: outdoorsy calls the storm (pd_storm_call), pd_radar is the untagged version; music_head runs the speaker (pd_speaker_music), pd_speaker is the untagged version; shot_maker brings jello shots (pd_jello), pd_cooler pours without anyone tagged; hippie brings the aloe plant (pd_aloe_hippie), pd_burn has the freezer aloe.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json."
+  ],
+  "id": "pool_day",
+  "title": "Pool day",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": false,
+  "chatName": "pool day ☀️",
+  "offer": {
+    "tags": ["recovery_day", "any"],
+    "weight": 0.6,
+    "when": { "dayTags": ["fall_term", "spring_term", "graduation_weekend"], "chance": 0.2 },
+    "blurbs": [
+      "The pool at {venue} is open, the cooler is full, and the radar is clear until about four.",
+      "Floats are out of the garage. {pet} is already in the pool. Nobody gave permission.",
+      "It is too hot to do anything but get in the water at {venue}."
+    ]
+  },
+  "cast": { "base": "residents", "size": [8, 13], "crossGroup": 0.35, "pet": true },
+  "start": 750,
+  "energyStart": 35,
+  "phases": [
+    {
+      "id": "setup",
+      "label": "Setting up",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "By one o'clock the pool deck is too hot to stand on barefoot, so everybody stands on towels and hops between them like stepping stones.",
+        "There is no screen cage over the pool at {venue}: no shade, no mesh, just a straight view of a sky that is completely clear. For now."
+      ]
+    },
+    {
+      "id": "in_the_water",
+      "label": "In the water",
+      "beats": [5, 6],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The whole afternoon happens in the shallow end. Floats drift into each other. Somebody's drink is riding in the cup holder of a flamingo, and somebody else is guarding it.",
+        "It is the hottest part of the day, and the pool is full of people doing absolutely nothing, which is the point."
+      ]
+    },
+    {
+      "id": "storm",
+      "label": "The storm",
+      "beats": [2, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "A little after four the sky over the back fence goes the color of a bruise. The first thunder is far off. The second one is not.",
+        "The afternoon storm comes in the way it does most days: dark in the west, one gust that flips the umbrella, and then everybody running for the lanai."
+      ]
+    },
+    {
+      "id": "after_the_rain",
+      "label": "After the rain",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The rain stops like somebody turned off a tap. The deck steams, the gutters drip, and the air smells like hot concrete and chlorine.",
+        "After the storm the backyard is ten degrees cooler and everything is dripping. There is a skin of leaves on the pool, and nobody minds."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "pd_intro",
+    "narration": [
+      "Pool day at {venue}. The cooler is out on the deck, the floats are in a pile by the lanai door, and {pet} has been standing on the top pool step since breakfast, waiting for permission.",
+      "The pool at {venue} is a perfect, chemical blue. Somebody has put a towel on every chair like a reservation, and {pet} is lying on all of them in turn."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "pd_sunscreen", "in": 1 },
+      { "op": "world", "mess": 2, "partyEnergy": 3 }
+    ]
+  },
+  "outro": {
+    "id": "pd_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The last towel comes off the fence. The pool is flat and dark, a single float turning slow circles in the deep end, and somewhere inside {pet} is asleep in a wet heap.",
+      "The pool lights come on by themselves at dusk. Nobody is out there anymore except one float, drifting into the filter, again and again."
+    ],
+    "effects": [{ "op": "world", "mess": 2 }]
+  },
+  "beats": [
+    {
+      "id": "pd_sunscreen",
+      "phase": ["setup"],
+      "weight": 6,
+      "tags": ["funny"],
+      "_note": "Queued by the intro. Two options hand out the prop burn, which pd_burn and pd_aloe_hippie collect after the rain.",
+      "when": { "notFlags": ["sunscreen"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "effects": [{ "op": "flag", "set": "sunscreen" }],
+      "narration": [
+        "{a} is already flat on the hottest chair on the deck, with no sunscreen on, explaining the theory of the base tan to anyone in range.",
+        "{a} has turned down the sunscreen twice. 'I don't burn,' says {a}, already a little pink across the nose."
+      ],
+      "choice": {
+        "prompt": "{a} waves the sunscreen bottle away from you like a fly.",
+        "options": [
+          {
+            "id": "spray",
+            "label": "Spray {a} down anyway",
+            "tone": "responsible",
+            "narration": "You walk over with the spray can like a cop with a warrant. {a} sighs, sits up and turns around.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "learn",
+            "label": "Let {a} learn",
+            "tone": "petty",
+            "narration": "You say the sun is a great teacher and leave the bottle by the chair. {a} says the sun has never once burned {a}.",
+            "effects": [{ "op": "prop", "who": "a", "key": "burn", "oneOf": ["a sunburn in the exact shape of a tank top", "a burn so even it looks like a choice", "a burn everywhere except where the sunglasses were"] }]
+          },
+          {
+            "id": "bet",
+            "label": "Bet {a} five dollars on a burn by sunset",
+            "tone": "chaotic",
+            "narration": "You bet {a} five dollars on a burn by sunset. {a} shakes on it with total confidence.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "burn", "oneOf": ["a sunburn in the exact shape of a tank top", "a burn so even it looks like a choice", "a burn everywhere except where the sunglasses were"] },
+              { "op": "flag", "set": "burn_bet" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_floats",
+      "phase": ["setup"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "effects": [
+        { "op": "prop", "who": "a", "key": "float", "oneOf": ["the giant flamingo", "the pizza-slice float", "the donut float", "the unicorn that has survived two summers"] },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ],
+      "narration": [
+        "{a} has been blowing up {a.float} with a hair dryer on an extension cord for twenty minutes. {b} has been supervising from a chair, which counts.",
+        "{a} drags {a.float} out of the garage, still half flat from last year, and goes at it with a bike pump. {b} is taking bets on whether it holds air."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "the float is at like sixty percent and {a} is already lying on it. we are not a patient people" }]
+    },
+    {
+      "id": "pd_speaker",
+      "phase": ["setup"],
+      "weight": 6,
+      "tags": ["music"],
+      "when": { "notFlags": ["speaker_out"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} sets the speaker on the edge of the patio table, closer to the pool than electronics should ever be, and starts a playlist called pool day that is the same pool day playlist as last year.",
+        "{a} carries the speaker out of the garage, sets it on the deck table and turns it up to the volume where the neighbors can tell what song it is."
+      ],
+      "effects": [{ "op": "flag", "set": "speaker_out" }, { "op": "world", "partyEnergy": 4, "houseHeat": 1 }]
+    },
+    {
+      "id": "pd_speaker_music",
+      "phase": ["setup"],
+      "weight": 5,
+      "tags": ["music", "music_head"],
+      "_note": "A bonus for whoever the seed calls a music head. pd_speaker is the untagged version; both set speaker_out.",
+      "when": { "notFlags": ["speaker_out"] },
+      "roles": { "m": { "where": { "tag": "music_head" } } },
+      "narration": [
+        "{m} has the speaker out on the deck table and has made a separate playlist for every stage of a pool day: arrival, peak sun, and one called the clouds are coming.",
+        "{m} takes the aux before anyone else is even in the water and keeps it for four hours. Nobody tries to take it back. The playlist is that good."
+      ],
+      "effects": [{ "op": "flag", "set": "speaker_out" }, { "op": "world", "partyEnergy": 5, "houseHeat": 1 }]
+    },
+    {
+      "id": "pd_cooler",
+      "phase": ["setup"],
+      "weight": 5,
+      "tags": ["drinks"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} drags the cooler out of the garage and across the deck: seltzers, the cheap beer, and a whole watermelon on top like a crown. {b} cracks the first can before the lid is all the way open.",
+        "The cooler goes in the only shade on the deck. {a} fills it with ice and seltzers, and {b} sorts the flavors into the ones people like and black cherry."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "pd_jello",
+      "phase": ["setup", "in_the_water"],
+      "weight": 5,
+      "tags": ["drinks", "shot_maker"],
+      "_note": "A bonus for whoever the seed calls the shot maker. Without one, pd_cooler is where the drinks come from.",
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "s": { "where": { "tag": "shot_maker", "noProp": "ride" } }
+      },
+      "narration": [
+        "{s} comes out of the garage with a muffin tin of jello shots that have been setting in the beer fridge since Thursday, offers no explanation, and starts handing them out in the shallow end."
+      ],
+      "effects": [{ "op": "char", "who": "s", "drunk": 6 }],
+      "choice": {
+        "prompt": "{s} holds the tin out to you. The red ones are vodka. The blue ones are a mystery.",
+        "options": [
+          {
+            "id": "red",
+            "label": "Take a red one",
+            "tone": "hype",
+            "narration": "You take a red one. It is perfect, which is somehow suspicious.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 6 }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "blue",
+            "label": "Take a blue one",
+            "tone": "chaotic",
+            "narration": "You take a blue one. It tastes like a swimming pool and a bad decision. {s} watches your face, nods, and says nothing at all.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10 },
+              { "op": "pair", "a": "p", "b": "s", "trust": 2 },
+              { "op": "memory", "text": "you ate one of {s's} blue jello shots at the pool and still don't know what was in it", "who": ["p", "s"], "tags": ["pool", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "later",
+            "label": "Pass, for now",
+            "tone": "responsible",
+            "narration": "You pass for now. {s} sets one aside for you in the shade anyway, on a strip of tape with your name on it in sharpie.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_storm_call",
+      "phase": ["setup", "in_the_water"],
+      "weight": 4,
+      "tags": ["outdoorsy", "weather"],
+      "_note": "A bonus for whoever the seed calls outdoorsy: the forecast is paid off by pd_storm_called. pd_radar is the untagged version.",
+      "when": { "notFlags": ["storm_called"] },
+      "roles": { "o": { "where": { "tag": "outdoorsy" } } },
+      "effects": [{ "op": "flag", "set": "storm_called" }, { "op": "prop", "who": "o", "key": "forecast", "value": "twenty past four" }],
+      "narration": [
+        "{o} squints at the sky to the west, where there is nothing yet but one tall white cloud, and calls it: thunder at {o.forecast}. Get the electronics in by four.",
+        "{o} looks at the one cloud over the trees to the west for a long time and says, to nobody in particular, {o.forecast}. Nobody knows what that means yet."
+      ]
+    },
+    {
+      "id": "pd_radar",
+      "phase": ["setup", "in_the_water"],
+      "weight": 3,
+      "tags": ["weather"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} has the radar up on a phone and keeps turning it around to show people a red and yellow blob over Lake Nona, moving this way at a speed {a} describes as personal."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "radar says we have like an hour. i'm not saying get the speaker in. i'm saying the speaker is not waterproof" }]
+    },
+    {
+      "id": "pd_dog_pool",
+      "phase": ["setup", "in_the_water"],
+      "weight": 4,
+      "tags": ["pet", "funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{pet} has the tennis ball, is standing at the edge of the deep end, and is staring at you with the full force of a {pet.kind} who knows exactly where that ball should go.",
+        "{pet} drops the tennis ball at your feet, backs up three steps and waits, every muscle pointed at the pool."
+      ],
+      "choice": {
+        "prompt": "{a} sees what is about to happen and moves every phone off the edge of the pool.",
+        "options": [
+          {
+            "id": "throw",
+            "label": "Throw it in the deep end",
+            "tone": "chaotic",
+            "narration": "You throw it. {pet} hits the water like a cannonball, comes up with the ball, swims a lap of honor, and climbs out right next to the towels to shake.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 4 },
+              { "op": "world", "mess": 3, "partyEnergy": 4 },
+              { "op": "moment", "caption": "{pet} hitting the deep end at full speed", "about": ["pet"], "risk": "hype" },
+              { "op": "memory", "text": "you threw the ball in the deep end and {pet} cannonballed in after it", "who": ["p"], "tags": ["pool", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "yard",
+            "label": "Throw it into the yard instead",
+            "tone": "responsible",
+            "narration": "You throw it into the yard instead. {pet} brings it back, walks to the edge of the pool, drops it in, and looks at you.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 2 }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "swim",
+            "label": "Get in the pool with {pet}",
+            "tone": "hype",
+            "narration": "You get in. {pet} jumps in after you, the two of you swim one slow lap of the pool together, and {a} films the whole thing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you swam a slow lap of the pool with {pet} while {a} filmed it", "who": ["p", "a"], "tags": ["pool", "warm"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_absent",
+      "phase": ["setup", "in_the_water"],
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["dm"],
+      "roles": {
+        "a": { "who": "absent", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "is the pool open today or is the house being weird about it",
+          "replies": [
+            {
+              "id": "open",
+              "label": "pool's open. bring a float",
+              "tone": "kind",
+              "effects": [{ "op": "arrive", "who": "a" }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "omw. getting a ride, i'm not parking on that street again" }]
+            },
+            {
+              "id": "ice",
+              "label": "only if you bring ice",
+              "tone": "chaotic",
+              "effects": [{ "op": "arrive", "who": "a" }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "two bags. i'm a hero and everyone is going to say so" }]
+            },
+            {
+              "id": "house",
+              "label": "house only today, sorry",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "understood. enjoy your private pool. i'll be at the public one like a peasant" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pd_recall",
+      "phase": ["setup", "in_the_water"],
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["recall", "funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "recall": { "tags": ["pool"], "minAgeDays": 2 },
+      "narration": [
+        "{a} floats past on a noodle, telling anyone who will listen about the last pool day, specifically the part where {memory}.",
+        "Somebody new to the house asks if pool days are always like this. {a} says no, last time {memory}, and this one is tame so far."
+      ]
+    },
+    {
+      "id": "pd_float_leak",
+      "phase": ["in_the_water"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": {
+        "f": { "where": { "hasProp": "float" } },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{f} has been on {f.float} since one o'clock, and it has been losing air the whole time. At this point {f} is lying on a wet sheet of plastic, in the pool, with total dignity.",
+        "There is a hiss coming from {f.float}. {f} hears it and decides not to. {a} watches the float fold slowly in half around {f} like a taco."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{f} is going down with the ship and i respect it" }],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "{f} rode {f.float} all the way to the bottom of the pool and refused to get off", "who": ["f", "a"], "tags": ["pool", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "pd_chicken",
+      "phase": ["in_the_water"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {},
+        "c": {}
+      },
+      "narration": [
+        "{a} is up on {b's} shoulders in the shallow end, calling out the whole pool for a chicken fight. Nobody has answered yet. {c} is looking at you.",
+        "A chicken fight breaks out in the shallow end without anybody agreeing to one. {a} and {b} are undefeated, mostly because nobody has fought them yet, and {c} is looking at you."
+      ],
+      "choice": {
+        "prompt": "{c} sinks down to shoulder height next to you. 'Up or down?'",
+        "options": [
+          {
+            "id": "up",
+            "label": "Climb onto {c's} shoulders",
+            "tone": "hype",
+            "narration": "You climb onto {c's} shoulders. The fight lasts eleven seconds. You go under first and come up laughing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "memory", "text": "you and {c} lost a chicken fight to {a} and {b} in eleven seconds", "who": ["p", "c", "a", "b"], "tags": ["pool", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "down",
+            "label": "Be the base",
+            "tone": "loyal",
+            "narration": "You let {c} climb up and plant your feet. You hold for almost a minute, and then {a} and {b} go into the water sideways, and the whole pool goes up.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "trust": 5 },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "memory", "text": "you and {c} beat {a} and {b} in a chicken fight in the shallow end", "who": ["p", "c", "a", "b"], "tags": ["pool", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "ref",
+            "label": "Referee from the steps",
+            "tone": "chill",
+            "narration": "You referee from the pool steps, make three terrible calls on purpose, and get splashed by both teams at once.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "pair", "a": "p", "b": "c", "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_cannonball",
+      "phase": ["in_the_water"],
+      "weight": 4,
+      "tags": ["chaos"],
+      "roles": {
+        "a": { "where": { "trait": { "reckless": [55, 100] }, "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} takes a running start from the lanai door, which is against every rule of this pool, and cannonballs into the deep end. {b} was holding a phone near the edge. {b} is no longer holding a dry phone."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{b's} phone is in rice and i'm not sorry. that splash was a ten" }],
+      "effects": [{ "op": "world", "partyEnergy": 5, "mess": 1 }, { "op": "pair", "a": "a", "b": "b", "tension": 2 }]
+    },
+    {
+      "id": "pd_couple",
+      "phase": ["in_the_water"],
+      "weight": 3,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple, in a warm beat about the two of them.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "x": { "where": { "protected": true } },
+        "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{x} and {y} have claimed the one strip of shade on the deck, under the eave, with two chairs pushed together, one pair of earbuds and their hands linked across the gap.",
+        "{x} does sunscreen on {y's} shoulders with the focus of a surgeon, gets every inch, then does the backs of both ears, which nobody else here has ever once thought of."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }]
+    },
+    {
+      "id": "pd_float_two",
+      "phase": ["in_the_water"],
+      "weight": 2,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attraction": [30, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} have ended up on the same float, which is rated for one person. They keep drifting into the deep end, away from everybody, and nobody in the pool is fooled.",
+        "{b} swims over to {a's} float to steal a sip and does not swim back. The two of them drift around the deep end for an hour, talking about nothing, feet in the water."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 },
+        { "op": "memory", "text": "{a} and {b} spent the whole afternoon on one float in the deep end", "who": ["a", "b"], "tags": ["romance", "pool"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "pd_lab_shake",
+      "phase": ["in_the_water", "after_the_rain"],
+      "weight": 3,
+      "tags": ["pet", "funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} climbs out of the pool, walks past everybody who is already wet, and goes straight to {a}, the only dry person on the deck. Then shakes. {a} says it was targeted.",
+        "{pet} has worked out the pool steps and now stands on the second one like a lifeguard, refusing to move for anybody, getting petted by everyone who has to climb around."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "pd_storm_called",
+      "phase": ["storm"],
+      "weight": 14,
+      "tags": ["weather", "legend"],
+      "_note": "The payoff for pd_storm_call. The storm is the same storm; this is how it looks when somebody called it.",
+      "when": { "flags": ["storm_called"], "notFlags": ["storm_in"] },
+      "roles": {
+        "o": { "where": { "hasProp": "forecast" } },
+        "a": {}
+      },
+      "narration": [
+        "The first thunder rolls in from the west at {o.forecast}, exactly when {o} said it would. {a} looks at {o} like somebody who has met a prophet. Then it is pouring."
+      ],
+      "effects": [
+        { "op": "flag", "set": "storm_in" },
+        { "op": "pair", "a": "o", "b": "a", "trust": 3 },
+        { "op": "world", "partyEnergy": -4, "mess": 3 },
+        { "op": "memory", "text": "{o} called the afternoon storm on pool day to the minute", "who": ["o", "a"], "tags": ["pool", "legend"], "weight": 1 },
+        { "op": "queue", "beat": "pd_speaker_storm", "in": 1 }
+      ]
+    },
+    {
+      "id": "pd_storm_hits",
+      "phase": ["storm"],
+      "weight": 12,
+      "tags": ["weather"],
+      "when": { "notFlags": ["storm_in"] },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The sky over the back fence goes dark in about four minutes. A gust flips the umbrella into the pool, two pool noodles leave for the neighbor's yard, and then it is raining sideways. {a} and {b} are the last ones under the lanai roof, soaked anyway.",
+        "The first crack of thunder is so close that {a} screams and {b} drops a whole watermelon. Then the rain comes all at once, and everybody is crammed under a lanai roof built for six."
+      ],
+      "effects": [{ "op": "flag", "set": "storm_in" }, { "op": "world", "partyEnergy": -4, "mess": 3 }, { "op": "queue", "beat": "pd_speaker_storm", "in": 1 }]
+    },
+    {
+      "id": "pd_storm_rule",
+      "phase": ["storm"],
+      "weight": 6,
+      "tags": ["weather", "responsible"],
+      "when": { "flags": ["storm_in"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "trait": { "reckless": [50, 100] } } }
+      },
+      "narration": [
+        "Everyone is under the lanai except {a}, who is still floating in the deep end with both arms out, looking up at the storm like it is a show."
+      ],
+      "choice": {
+        "prompt": "The house rule is thirty minutes out of the pool after thunder. {a} is pretending not to know it.",
+        "options": [
+          {
+            "id": "name",
+            "label": "Use {a's} full name",
+            "tone": "responsible",
+            "narration": "You stand at the edge in the rain and say {a's} full name, all of it, like a parent. {a} gets out.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "count",
+            "label": "Count down from thirty, loudly",
+            "tone": "chill",
+            "narration": "You start counting down from thirty at the top of your lungs. By eighteen the whole lanai is counting with you, and by eleven {a} is climbing out, laughing.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "flamingo",
+            "label": "Tell {a} lightning loves an inflatable flamingo",
+            "tone": "deflect",
+            "narration": "You yell that lightning goes straight for inflatable flamingos, which may or may not be science. {a} is out of the pool before you finish the sentence.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you got {a} out of the pool in a thunderstorm by lying about flamingos", "who": ["p", "a"], "tags": ["pool", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_speaker_storm",
+      "phase": ["storm"],
+      "weight": 8,
+      "tags": ["weather", "music"],
+      "_note": "Queued by pd_storm_hits and pd_storm_called for the beat right after the storm starts, so the rescue happens while it is still raining; dropped when no speaker went out.",
+      "when": { "flags": ["speaker_out", "storm_in"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The speaker is still out on the patio table, alone in the rain, playing a song to nobody. {a} looks at it, then at you."
+      ],
+      "choice": {
+        "prompt": "Twenty feet of open deck and a lot of weather between the lanai and the speaker.",
+        "options": [
+          {
+            "id": "sprint",
+            "label": "Sprint for it",
+            "tone": "hype",
+            "narration": "You sprint across the deck through the rain, grab the speaker like a football and slide back under the lanai on your knees. It is still playing. The lanai loses its mind.",
+            "effects": [
+              { "op": "flag", "set": "speaker_saved" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "moment", "caption": "{player} saving the speaker in a thunderstorm", "about": ["p"], "risk": "hype" },
+              { "op": "memory", "text": "you sprinted through the storm to save the speaker and slid back under the lanai on your knees", "who": ["p", "a"], "tags": ["pool", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "towel",
+            "label": "Throw a towel over it from the door",
+            "tone": "responsible",
+            "narration": "You throw a towel over it from the doorway. It is a good throw. The wind takes the towel straight into the pool.",
+            "effects": [{ "op": "flag", "set": "speaker_dead" }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "waterproof",
+            "label": "Say it's waterproof. Probably",
+            "tone": "deflect",
+            "narration": "You say it is waterproof, probably, with real confidence. The speaker plays one more chorus, makes a noise like a duck, and stops.",
+            "effects": [{ "op": "flag", "set": "speaker_dead" }, { "op": "world", "partyEnergy": -2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_would_you_rather",
+      "phase": ["storm"],
+      "weight": 5,
+      "tags": ["funny"],
+      "when": { "flags": ["storm_in"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Under the lanai, with nowhere to go, {a} starts a game of would you rather. It gets strange by the third question, and then {a} turns to you."
+      ],
+      "choice": {
+        "prompt": "'One alligator the size of a {pet.kind}, or ten {pet.kind}s the size of alligators?'",
+        "options": [
+          {
+            "id": "gator",
+            "label": "One alligator. Easy",
+            "tone": "honest",
+            "narration": "You take the one alligator and explain your plan in detail. It involves a pool noodle. {a} says that is the scariest answer so far.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "labs",
+            "label": "Ten giant {pet.kind}s. They would love me",
+            "tone": "chaotic",
+            "narration": "You take the ten giant {pet.kind}s, on the grounds that they would only want to play. {pet}, soaking wet, leans on your legs as if to confirm it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "pet", "trust": 2 }]
+          },
+          {
+            "id": "worse",
+            "label": "Ask {a} a worse one",
+            "tone": "petty",
+            "narration": "You ask {a} a worse one, about the group chat, and the lanai goes very quiet and then very loud.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 4, "drama": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_power",
+      "phase": ["storm"],
+      "weight": 3,
+      "tags": ["weather"],
+      "roles": { "a": {} },
+      "narration": [
+        "The power flickers once, twice, and comes back. Out in the garage the beer fridge shudders back to life. {a} counts out loud between the flash and the thunder: four seconds, then three, then no gap at all."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "pd_dog_storm",
+      "phase": ["storm"],
+      "weight": 3,
+      "tags": ["pet", "wholesome"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} is not a fan of thunder and has decided that {a} is the safest place in the house: all seventy wet pounds of {pet.kind}, sitting in {a's} lap, on a lanai chair built for one."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 4 }]
+    },
+    {
+      "id": "pd_steam",
+      "phase": ["after_the_rain"],
+      "weight": 10,
+      "tags": ["weather"],
+      "when": { "notFlags": ["back_in"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The rain stops like somebody turned off a tap. {a} is the first one back in the pool, because the water is warmer than the air now.",
+        "Thirty minutes after the last thunder, {a} checks the time, announces that the rule has been honored, and walks into the deep end with the dignity of a ship being launched."
+      ],
+      "effects": [{ "op": "flag", "set": "back_in" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "pd_burn",
+      "phase": ["after_the_rain"],
+      "weight": 8,
+      "tags": ["funny"],
+      "_note": "The payoff for pd_sunscreen. The collect option only shows when there was a bet.",
+      "roles": {
+        "p": { "who": "player" },
+        "b": { "where": { "hasProp": "burn" } }
+      },
+      "narration": [
+        "The sun has done its work. {b} has {b.burn} and is standing in front of the sliding door, looking at it in the reflection, very quietly.",
+        "{b} sits down on a towel and makes a sound like a kettle. It turns out {b} has {b.burn}."
+      ],
+      "choice": {
+        "prompt": "{b} looks at you. Neither of you mentions the sunscreen.",
+        "options": [
+          {
+            "id": "aloe",
+            "label": "Get the aloe out of the freezer",
+            "tone": "kind",
+            "narration": "You bring the frozen aloe from the back of the freezer. {b} closes both eyes and says it is the nicest thing anybody has ever done for anyone.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 5 }]
+          },
+          {
+            "id": "collect",
+            "label": "Collect your five dollars",
+            "tone": "petty",
+            "when": { "flags": ["burn_bet"] },
+            "narration": "You hold out your hand. {b} pays you, in quarters, one at a time, out of a car cup holder, maintaining eye contact throughout.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "tension": 2 },
+              { "op": "memory", "text": "you won five dollars off {b} betting on a sunburn, and got paid in quarters", "who": ["p", "b"], "tags": ["pool", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "photo",
+            "label": "Take a picture for the group chat",
+            "tone": "chaotic",
+            "narration": "You take the picture. {b} does not stop you, because {b} cannot lift either arm.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "tension": 2 },
+              { "op": "moment", "caption": "{b's} sunburn, documented for science", "about": ["b"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_aloe_hippie",
+      "phase": ["after_the_rain"],
+      "weight": 6,
+      "tags": ["hippie", "wholesome"],
+      "_note": "A bonus for whoever the seed calls a hippie, on a day somebody got burned. pd_burn is the version without the tag.",
+      "roles": {
+        "h": { "where": { "tag": "hippie" } },
+        "b": { "where": { "hasProp": "burn" } }
+      },
+      "narration": [
+        "{h} breaks a fat leaf off the aloe plant by the lanai door, splits it with a thumbnail and hands it to {b} without a word. {b} looks at {h} like {h} invented medicine."
+      ],
+      "effects": [{ "op": "pair", "a": "h", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "pd_speaker_dead",
+      "phase": ["after_the_rain"],
+      "weight": 14,
+      "tags": ["funny", "music"],
+      "when": { "flags": ["speaker_dead"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The speaker is face down on the patio table in a quarter inch of water. {a} carries it inside and buries it in a bag of rice on the kitchen island, where it will stay, like a memorial, until at least Thursday."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "rip to the speaker. played its last song to nobody, in the rain, like a legend" }],
+      "effects": [
+        { "op": "world", "partyEnergy": -3 },
+        { "op": "memory", "text": "the speaker died on the pool deck in the storm and spent a week in rice on the kitchen island", "who": ["a"], "tags": ["pool", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "pd_speaker_saved",
+      "phase": ["after_the_rain"],
+      "weight": 14,
+      "tags": ["music"],
+      "when": { "flags": ["speaker_saved"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The speaker goes back out on the patio table, a little damp and twice as loud. {a} puts on the song that was playing when the storm hit, from the top, and the pool cheers like it is a comeback."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 5, "houseHeat": 1 }]
+    },
+    {
+      "id": "pd_grill",
+      "phase": ["after_the_rain"],
+      "weight": 6,
+      "tags": ["food"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{a} gets the grill going on the side of the house while the deck is still steaming. Burgers, hot dogs, and one pack of veggie skewers for whoever asked."
+      ],
+      "choice": {
+        "prompt": "{a} holds out the tongs. 'Take over for five minutes?'",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take over the grill",
+            "tone": "responsible",
+            "narration": "You take the tongs. Forty minutes later you are still at the grill, everybody has eaten, nobody has offered to take a turn, and you would not give it up now if they did.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "hover",
+            "label": "Hover and give opinions",
+            "tone": "chill",
+            "narration": "You hover by the grill and give opinions. {a} takes exactly one of them, about the cheese, and pretends it was {a's} idea.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "pineapple",
+            "label": "Put a whole pineapple on",
+            "tone": "chaotic",
+            "narration": "You put a whole pineapple on the grill and turn it with the tongs every five minutes. It takes an hour. It is the best thing anybody eats all day.",
+            "effects": [
+              { "op": "world", "partyEnergy": 4, "mess": 2 },
+              { "op": "memory", "text": "you grilled a whole pineapple on pool day and it was the best thing anybody ate", "who": ["p", "a"], "tags": ["pool", "legend"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd_sunset",
+      "phase": ["after_the_rain"],
+      "weight": 5,
+      "tags": ["wholesome"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The backyard faces west, which is the whole point of the backyard. The sky past the back fence goes orange, then pink, then a purple no phone can get right. {a} tries anyway. {b} just watches.",
+        "Everyone ends up sitting on the edge of the pool with their feet in the water, facing west. The sun goes down behind the neighbor's palm tree, {a} says something nice about everybody, and {b} does not make fun of it."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "the backyard does this every single night and we never look up", "tags": ["sunset"], "with": ["b"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "world", "drama": -1 },
+        { "op": "moment", "caption": "sunset over the back fence after the storm", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "pd_leaving",
+      "phase": ["after_the_rain"],
+      "weight": 4,
+      "tags": ["ride"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} is wrapped in a towel at the curb, waiting for a ride, still dripping. The driver puts a trash bag over the back seat without being asked.",
+        "{a} has a shift in the morning, orders a ride, and hugs everybody, the people still in the pool included, which makes it a very wet hug."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    }
+  ]
+}

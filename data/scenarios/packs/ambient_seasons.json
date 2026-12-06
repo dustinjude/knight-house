@@ -1,0 +1,1371 @@
+{
+  "_notes": [
+    "The calendar, coming: chat and small scenes keyed on dayTags, so the group talks about a date before it arrives. Every beat here asks for a calendar tag; none plays on an ordinary day.",
+    "Halloween and EDC prep ride on halloween_season (an unlabeled October range in calendar.json), homecoming and spirit_splash. New Year's plans ride on Friendsgiving and the rivalry game; spring break planning on the Pirate parade Saturdays and Valentine's Day.",
+    "finals and last_day_of_classes come twice a year, December and May, and winter_break runs both sides of New Year's: the text under those tags fits either.",
+    "Chat beats rest a month: they have one wording. Narration has variants and comes back sooner."
+  ],
+  "id": "ambient_seasons",
+  "title": "The calendar, coming",
+  "kind": "ambient",
+  "beats": [
+    {
+      "id": "ambient_seasons_costume_vote",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["plans", "halloween", "funny"],
+      "_note": "halloween_season is the October run-up (calendar range, no label). The group costume gets negotiated for weeks before anyone buys a thing.",
+      "when": { "dayTags": ["halloween_season"], "slot": ["morning", "afternoon", "evening"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "group costume proposal. a full deck of cards. i need 52 people and so far i have 4 and a maybe" },
+        { "thread": "crew", "from": "b", "text": "i'm not being the 3 of clubs. face card or i walk" },
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "{player} you get a vote. what are you",
+          "replies": [
+            {
+              "id": "joker",
+              "label": "put me down as the joker. it's free real estate",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "the joker's taken. by me. you're the 7 of hearts" }]
+            },
+            {
+              "id": "own",
+              "label": "i'm doing my own thing this year",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "traitor. it better be good" }]
+            },
+            {
+              "id": "back",
+              "label": "anything but the back half of something",
+              "tone": "deflect",
+              "then": [
+                { "thread": "crew", "from": "b", "text": "the back half of something is the only costume that comes with a guaranteed friend" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_hot_glue",
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["halloween", "house"],
+      "when": { "dayTags": ["halloween_season", "homecoming"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} has taken over the kitchen island with a hot glue gun, a stack of cardboard and a costume that has to exist by Halloween. Everybody else eats standing up around the edges, like guests.",
+        "There are strings of hot glue on the barstools, the dog bowl and the remote. {a} says the costume is ninety percent done, and has been saying so for days.",
+        "{a} has burned three fingertips on the glue gun and is still going. The costume is either a lobster or a fire hydrant, and nobody is going to be the one who asks."
+      ],
+      "effects": [{ "op": "world", "mess": 1 }]
+    },
+    {
+      "id": "ambient_seasons_wingspan",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["halloween", "house", "funny"],
+      "when": { "dayTags": ["halloween_season"], "slot": ["morning", "afternoon", "evening"] },
+      "roles": { "a": { "who": "resident", "where": { "trait": { "chatty": [40, 100] } } }, "b": { "who": "resident" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "costume update. the wings are 41 inches across. the front door is 34. i need everyone to start thinking of the lanai slider as the front door"
+        },
+        { "thread": "house", "from": "b", "text": "the slider sticks. you're going to be stuck in it like a moth and i'm going to film it" }
+      ]
+    },
+    {
+      "id": "ambient_seasons_yard_dressing",
+      "weight": 3,
+      "cooldownDays": 10,
+      "tags": ["halloween", "house"],
+      "when": { "dayTags": ["halloween_season", "halloween", "halloweekend"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} spends an hour stretching fake cobweb across the front porch. By morning a real spider has moved into the middle of it and is doing a better job.",
+        "{a} zip-ties the twelve-foot skeleton to the mailbox, because the four o'clock storms have already knocked it flat into the yard twice.",
+        "{a} gets the Halloween lights up: orange along the gutter, purple on the lanai, and one strand by the garage that only works while somebody leans on it."
+      ]
+    },
+    {
+      "id": "ambient_seasons_costume_secret",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["halloween", "dm", "funny"],
+      "when": { "dayTags": ["halloween_season"] },
+      "roles": { "a": { "where": { "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "you're not getting my costume out of me. nobody is. one clue: it involves a pool noodle",
+          "replies": [
+            {
+              "id": "guess",
+              "label": "a flamingo that gave up",
+              "tone": "chaotic",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "wrong. but i'm stealing that for next year" }]
+            },
+            {
+              "id": "vault",
+              "label": "your secret dies with me",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "it's a jellyfish. tell anyone and you're dead" }]
+            },
+            {
+              "id": "twins",
+              "label": "please don't let it be the same as mine",
+              "tone": "honest",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "if we're twins we're settling it in the driveway" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_house_rules_halloween",
+      "weight": 6,
+      "cooldownDays": 30,
+      "tags": ["halloween", "host", "plans"],
+      "_note": "The house throws a Halloween party every year. The host speaks for the house, and is never the player.",
+      "when": { "dayTags": ["halloween_season"], "slot": ["morning", "afternoon", "evening"] },
+      "roles": { "h": { "who": "host" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "halloween party is on. same rules as always. costume or cup duty. nothing that sheds glitter goes near the pool. the dog gets a costume and the dog gets a vote",
+          "replies": [
+            {
+              "id": "cups",
+              "label": "i'll take cup duty. i've seen the glitter situation",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "noted. you're the cup marshal. it comes with no power" }]
+            },
+            {
+              "id": "dog",
+              "label": "what's the dog going as",
+              "tone": "hype",
+              "then": [{ "thread": "house", "from": "h", "text": "a shark. there is a fin. {pet} hates the fin" }]
+            },
+            {
+              "id": "theme",
+              "label": "are we doing a theme or is it chaos again",
+              "tone": "honest",
+              "then": [{ "thread": "house", "from": "h", "text": "it's chaos. it's always chaos. chaos is the theme" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_last_minute",
+      "weight": 15,
+      "cooldownDays": 20,
+      "tags": ["halloween", "plans", "funny"],
+      "when": { "dayTags": ["halloween", "halloweekend"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "it's halloweekend and i have cat ears and a dream. who has face paint. who has a cape. who has a plan",
+          "replies": [
+            {
+              "id": "paint",
+              "label": "bathroom drawer, second from the top. don't use the red, it stains",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "you're a saint. a saint with red hands, apparently" }]
+            },
+            {
+              "id": "yourself",
+              "label": "go as yourself. scariest thing i can think of",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "that's fair and i hate it" }]
+            },
+            {
+              "id": "raisin",
+              "label": "two trash bags and confidence. you're a raisin",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "a raisin. a RAISIN. ok i'm doing it" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_splash_shoes",
+      "weight": 15,
+      "cooldownDays": 20,
+      "tags": ["plans", "campus"],
+      "when": { "dayTags": ["spirit_splash"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "spirit splash today. wear shoes you're ready to throw away and a shirt you never want to see again. the reflecting pond is at least part goose",
+          "replies": [
+            {
+              "id": "in",
+              "label": "already in the worst shoes i own",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "proud of you. see you in the pond" }]
+            },
+            {
+              "id": "phones",
+              "label": "i'll hold everyone's phones and stay on the dry part",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "the phone holder. the real hero of spirit splash" }]
+            },
+            {
+              "id": "goose",
+              "label": "how much goose are we talking",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "enough that you'll want a shower and a tetanus shot" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_splash_sneakers",
+      "weight": 10,
+      "cooldownDays": 6,
+      "tags": ["house", "funny", "pet"],
+      "when": { "dayTags": ["spirit_splash"], "slot": ["afternoon", "evening", "night"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a's} sneakers are drying on the lanai rail after the pond, and the whole back of the house smells like it. {pet} has been standing under them for twenty minutes, deeply interested.",
+        "There is a trail of wet footprints from the side gate to the laundry room, and at the end of it is {a}, sitting on the floor in a black and gold shirt that will never be the same."
+      ]
+    },
+    {
+      "id": "ambient_seasons_homecoming_colors",
+      "weight": 4,
+      "cooldownDays": 8,
+      "tags": ["campus", "funny"],
+      "when": { "dayTags": ["homecoming"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} has worn black and gold every day of homecoming week and is running out of combinations. Today is a gold shirt, black shorts and one gold sock, which counts.",
+        "{a} comes down the stairs in black and gold from the hat to the socks, stops in the kitchen doorway and holds the pose until somebody says something."
+      ]
+    },
+    {
+      "id": "ambient_seasons_edc_installment",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["plans", "edc", "money"],
+      "when": { "dayTags": ["halloween_season", "homecoming"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "the payment plan for edc took its cut today and my bank account made a noise i have never heard before"
+        },
+        {
+          "thread": "crew",
+          "from": "b",
+          "text": "i'm eating rice for two weeks so i can stand in a field for three nights. {player} tell me it's worth it",
+          "replies": [
+            {
+              "id": "worth",
+              "label": "it's worth it. it's always worth it",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "b", "text": "that's all i needed" }]
+            },
+            {
+              "id": "split",
+              "label": "i'll split food with you in the field. we'll survive",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "b", "text": "deal. you're getting half of a fourteen dollar slice of pizza" }]
+            },
+            {
+              "id": "math",
+              "label": "you did this to yourself",
+              "tone": "petty",
+              "then": [{ "thread": "crew", "from": "b", "text": "i know. i'd do it again" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_rhinestones",
+      "weight": 4,
+      "cooldownDays": 8,
+      "tags": ["edc", "house"],
+      "when": { "dayTags": ["halloween_season", "halloweekend"] },
+      "roles": { "a": { "who": "anyone" } },
+      "narration": [
+        "{a} has been gluing rhinestones onto a bucket hat at the kitchen island for two hours. There are rhinestones in the couch now. There will be rhinestones in the couch forever.",
+        "{a} holds up three festival outfits in the living room and makes the room vote. The vote splits three ways, so {a} is wearing all three, one a night, which was the plan all along.",
+        "A package for {a} is waiting on the porch: a mesh top, two pairs of heart-shaped sunglasses and a fanny pack the size of a loaf of bread. EDC is coming."
+      ]
+    },
+    {
+      "id": "ambient_seasons_totem",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["edc", "plans", "funny", "pet"],
+      "when": { "dayTags": ["halloween_season", "halloweekend"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "totem vote for edc. option one: a pool noodle with {pet's} face on it. option two: an inflatable shrimp. there is no option three"
+        },
+        { "thread": "crew", "from": "b", "text": "the shrimp. you can see a shrimp from the back of any crowd on earth" },
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "{player} tiebreaker",
+          "replies": [
+            {
+              "id": "dog",
+              "label": "the dog. it's not even close",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "{pet} would be honored. printing the face tonight" }]
+            },
+            {
+              "id": "shrimp",
+              "label": "the shrimp. respect the shrimp",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "b", "text": "the shrimp people win again" }]
+            },
+            {
+              "id": "both",
+              "label": "both. tape the face to the shrimp",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "a shrimp with a dog face. we will never lose each other again" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_edc_meeting_spot",
+      "weight": 15,
+      "cooldownDays": 30,
+      "tags": ["edc", "plans"],
+      "when": { "dayTags": ["edc"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "rules for tonight. phones die by 1. if you lose us, the meeting spot is the left side of the sound booth at the main stage. left. not right. somebody always waits on the right",
+          "replies": [
+            {
+              "id": "left",
+              "label": "left side of the booth. got it",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "say it back to me at 11pm when you're sweaty and stupid" }]
+            },
+            {
+              "id": "battery",
+              "label": "bringing a battery pack for everyone",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "this is why you're in the will" }]
+            },
+            {
+              "id": "lost",
+              "label": "i'm getting lost on purpose. i'll find you at the shuttle",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "you'll find us at the shuttle line, crying, holding a shrimp" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_edc_pit_crew",
+      "weight": 10,
+      "cooldownDays": 10,
+      "tags": ["edc", "house", "wholesome"],
+      "when": { "dayTags": ["edc"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "anyone" } },
+      "narration": [
+        "{a} lines up everybody's hydration packs on the kitchen island and fills them one at a time like a pit crew, each one with a name on a strip of tape.",
+        "{a} is in the living room handing out earplugs, electrolyte packets and one printed map of the grounds each, because phones die and paper does not."
+      ]
+    },
+    {
+      "id": "ambient_seasons_edc_surge",
+      "weight": 12,
+      "cooldownDays": 30,
+      "tags": ["edc", "plans", "money"],
+      "when": { "dayTags": ["edc"], "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "rideshare surge to tinker field is 3.8x right now. we leave in 20 minutes or we pay rent to get there",
+          "replies": [
+            {
+              "id": "now",
+              "label": "shoes on. leaving now",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "this is the energy i need from all of you" }]
+            },
+            {
+              "id": "split",
+              "label": "split it five ways and it's fine",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "a", "text": "it's never fine. but it's five ways" }]
+            },
+            {
+              "id": "wait",
+              "label": "wait it out. it drops after 8",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "it does not drop after 8. it has never once dropped after 8" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_edc_feet",
+      "weight": 10,
+      "cooldownDays": 10,
+      "tags": ["edc", "funny"],
+      "when": { "dayTags": ["edc"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} is lying on the living room floor with both feet up on the couch, banking energy for tonight, and has asked that nobody say the word \"walk\" until Monday.",
+        "{a} is at the kitchen island taping both heels with the care of a surgeon, a box of blister pads open like a deck of cards."
+      ]
+    },
+    {
+      "id": "ambient_seasons_game_tent",
+      "weight": 8,
+      "cooldownDays": 20,
+      "tags": ["game_day", "plans"],
+      "when": { "dayTags": ["home_game", "rivalry_game"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "i'm on memory mall with a tent, a cooler and a stranger's dog. been here since 7. bring ice and do not bring opinions",
+          "replies": [
+            {
+              "id": "ice",
+              "label": "two bags of ice, on the way",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "two bags. a legend. the stranger's dog says hi" }]
+            },
+            {
+              "id": "late",
+              "label": "i'll be there for kickoff. probably",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "probably is how you end up watching from the top of a parking garage" }]
+            },
+            {
+              "id": "dog",
+              "label": "whose dog",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "no idea. it showed up an hour ago. we have an understanding" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_game_colors",
+      "weight": 5,
+      "cooldownDays": 8,
+      "tags": ["game_day", "funny"],
+      "when": { "dayTags": ["home_game", "rivalry_game", "away_game", "spring_game"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "{a} is drawing a gold stripe under each eye at the bathroom mirror at nine in the morning. Kickoff is at seven. The stripes are not going to make it.",
+        "There is a black and gold flag zip-tied to the mailbox, a cooler by the front door, and {a} on the couch with the pregame show on, already hoarse.",
+        "{a} irons a game-day jersey on the kitchen island with a towel under it, the only thing in the house that has ever been ironed."
+      ]
+    },
+    {
+      "id": "ambient_seasons_game_lightning",
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": ["game_day", "weather"],
+      "when": { "dayTags": ["home_game", "rivalry_game", "spring_game"], "slot": ["afternoon", "evening"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "lightning delay. 45 minutes. i'm under the concourse with nine thousand people and one ceiling fan"
+        },
+        { "thread": "crew", "from": "b", "text": "the sky does this every single game and every single game we act surprised" }
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "weather delay. morale holding. barely", "tags": ["game_day"] }]
+    },
+    {
+      "id": "ambient_seasons_war_on_i4",
+      "weight": 25,
+      "cooldownDays": 30,
+      "tags": ["game_day", "rivalry", "funny"],
+      "when": { "dayTags": ["rivalry_game"], "slot": ["morning", "afternoon"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "war on i-4 today. if anyone in this chat knows a single person from tampa, cut them off until monday"
+        },
+        { "thread": "crew", "from": "b", "text": "my cousin goes there. muting my cousin. it was nice knowing my cousin" },
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "{player} score prediction. you're on record",
+          "replies": [
+            {
+              "id": "blowout",
+              "label": "by 21. at least",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "that's the spirit. i'm holding you to it" }]
+            },
+            {
+              "id": "close",
+              "label": "close. somebody's crying in a parking lot either way",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "as long as it's them" }]
+            },
+            {
+              "id": "voice",
+              "label": "i'm predicting i lose my voice by halftime",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "b", "text": "you'll lose it at the coin toss" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_away_game",
+      "weight": 25,
+      "cooldownDays": 30,
+      "tags": ["game_day", "plans"],
+      "when": { "dayTags": ["away_game"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "game's in tampa. who's driving over and who's watching at the sports bar on university. if you're driving you're not drinking, that's the whole rule",
+          "replies": [
+            {
+              "id": "drive",
+              "label": "i'll drive. dry all day. you owe me wings",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "wings are owed. the sober driver eats free" }]
+            },
+            {
+              "id": "bar",
+              "label": "sports bar. close to home, close to the couch",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "a", "text": "smart. big screens and nobody has to merge onto i-4" }]
+            },
+            {
+              "id": "couch",
+              "label": "i'm watching from the couch in a blanket",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "the couch is also a valid stadium" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_game_after",
+      "weight": 4,
+      "cooldownDays": 10,
+      "tags": ["game_day", "house"],
+      "when": { "dayTags": ["home_game", "rivalry_game"], "slot": ["evening", "night"] },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "anyone" } },
+      "narration": [
+        "The house smells like charcoal and sunscreen. {a} is asleep on the couch in a jersey with a foam finger still on one hand, and nobody is going to be the one who takes it off.",
+        "{a} and {b} are on the lanai replaying one call from the third quarter with two salt shakers and a lime, and neither of them is letting it go before midnight."
+      ]
+    },
+    {
+      "id": "ambient_seasons_spring_game",
+      "weight": 20,
+      "cooldownDays": 30,
+      "tags": ["game_day", "plans", "end_of_year"],
+      "when": { "dayTags": ["spring_game"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "spring game is free and nobody knows a single player. we're going for the weather and the hot dogs and that's ok",
+          "replies": [
+            {
+              "id": "in",
+              "label": "free and outside? in",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "see you at the gate. wear the gold" }]
+            },
+            {
+              "id": "pool",
+              "label": "counteroffer: the pool, and we listen on the radio",
+              "tone": "chill",
+              "then": [{ "thread": "crew", "from": "a", "text": "counteroffer accepted if someone brings a radio. we don't own a radio" }]
+            },
+            {
+              "id": "sunscreen",
+              "label": "bringing sunscreen for everyone this time",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "thank god. half of us still have a shirt tan" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_finals_popcorn",
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": ["finals", "house", "funny"],
+      "when": { "dayTags": ["finals"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "resident", "where": { "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "whoever's been microwaving popcorn at 3am, i can smell your choices from upstairs. also save me some",
+          "replies": [
+            {
+              "id": "me",
+              "label": "that was me. there's half a bag left",
+              "tone": "honest",
+              "then": [{ "thread": "house", "from": "a", "text": "the half bag is mine now. that's the tax" }]
+            },
+            {
+              "id": "not_me",
+              "label": "wasn't me. i've been asleep since 9",
+              "tone": "deflect",
+              "then": [{ "thread": "house", "from": "a", "text": "nobody in this house has been asleep since 9 in a week" }]
+            },
+            {
+              "id": "club",
+              "label": "3am popcorn club. everyone invited tonight",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "i'll bring the butter. we don't have butter. i'll bring hope" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_finals_3am",
+      "weight": 5,
+      "cooldownDays": 4,
+      "tags": ["finals", "house", "wholesome"],
+      "when": { "dayTags": ["finals"], "slot": "night" },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "Three in the morning and the kitchen has three people in it, none of whom planned to be there: {a} eating cereal out of a mug, {b} reading notes out loud to the microwave, and the dishwasher, the only one getting anything done.",
+        "{a} and {b} meet at the fridge at 3:12, look at each other, say nothing, and split the last yogurt with two spoons. It is the longest conversation either of them has had all day.",
+        "The light over the kitchen island is the only one on in the house. {a} is under it with a highlighter and a cold coffee, and {b} drifts down at four just to sit across the counter, not studying, keeping company."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ambient_seasons_finals_quiet_house",
+      "weight": 4,
+      "cooldownDays": 5,
+      "tags": ["finals", "house"],
+      "when": { "dayTags": ["finals"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The house is so quiet during finals that the ice maker dropping a batch at eleven makes three bedroom doors open at once. {a} stands in the hallway like a startled deer.",
+        "Nobody has turned the TV on in four days. {a} walks through the living room and the silence is so complete that the pool filter sounds like a waterfall.",
+        "The recycling bin is all energy drink cans and one apple core, which is somehow worse. {a} has started stacking the overflow into a pyramid by the garage door."
+      ]
+    },
+    {
+      "id": "ambient_seasons_finals_parking",
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": ["finals", "campus", "funny"],
+      "when": { "dayTags": ["finals"], "slot": "morning" },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "garage c full. garage d full. garage h full. my final is in 14 minutes and i am parked at a church"
+        },
+        { "thread": "crew", "from": "b", "text": "run. pray while you run. you are already at a church" }
+      ]
+    },
+    {
+      "id": "ambient_seasons_finals_last_exam",
+      "weight": 5,
+      "cooldownDays": 20,
+      "tags": ["finals", "wholesome"],
+      "when": { "dayTags": ["finals"], "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "last exam done. i walked out of the building and the sun was out and a bird looked at me. i'm free. garage at 9",
+          "replies": [
+            {
+              "id": "garage",
+              "label": "garage at 9. i'll pull the chairs out",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "the chairs. a hero. a real one" }]
+            },
+            {
+              "id": "two_left",
+              "label": "i have two left. please be quiet in the garage",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "we'll be the quietest celebration you've ever heard. we'll whisper the cheers" }]
+            },
+            {
+              "id": "proud",
+              "label": "proud of you. sleep first",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "sleep is for people without a garage" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_finals_quiz",
+      "weight": 4,
+      "cooldownDays": 25,
+      "tags": ["finals", "dm"],
+      "when": { "dayTags": ["finals"], "slot": ["evening", "night"] },
+      "roles": { "a": { "where": { "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "are you up. i need someone to quiz me on 40 flashcards or i'm going to fail and become a sea creature",
+          "replies": [
+            {
+              "id": "quiz",
+              "label": "send them. i'm awake anyway",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "card one: what is the krebs cycle. card two: why did i take this class" }]
+            },
+            {
+              "id": "sea",
+              "label": "sea creature sounds peaceful honestly",
+              "tone": "chaotic",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you're right. no exams in the sea. just vibes and pressure" }]
+            },
+            {
+              "id": "sleep",
+              "label": "go to sleep. you know this stuff",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "this is the most supportive anyone has been all week" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_break_dinner_rolls",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["break", "funny"],
+      "when": { "dayTags": ["winter_break"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "my family keeps asking if i'm eating. i said yes. i've had seven dinner rolls since noon and nothing else"
+        },
+        { "thread": "crew", "from": "b", "text": "my grandparents keep the house at 79 degrees and keep asking if i'm cold" }
+      ],
+      "feed": [{ "from": "b", "kind": "post", "caption": "home for break. the dog here is fine. it is not our dog", "tags": ["break"] }]
+    },
+    {
+      "id": "ambient_seasons_break_cold",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["break"],
+      "when": { "dayTags": ["winter_break"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "it's 28 degrees here. i went outside in shorts out of habit and a neighbor asked if i was ok",
+          "replies": [
+            {
+              "id": "come_back",
+              "label": "come back. it's 78 and the pool's still open",
+              "tone": "hype",
+              "then": [{ "thread": "crew", "from": "a", "text": "don't. i'm weak. i'll book a flight" }]
+            },
+            {
+              "id": "coat",
+              "label": "do you own a coat or is that also a florida thing",
+              "tone": "petty",
+              "then": [{ "thread": "crew", "from": "a", "text": "i'm wearing a hoodie over a hoodie. that's the coat" }]
+            },
+            {
+              "id": "miss",
+              "label": "miss you. the house is too quiet",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "miss you too. tell the dog i'm alive" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_break_skeleton_crew",
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["break", "house", "pet"],
+      "when": { "dayTags": ["winter_break"] },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "{a} and {b} are the skeleton crew at the house this week. The driveway has never been this empty, and {pet} checks every bedroom door twice a day in case somebody is hiding.",
+        "With half the house gone for break, {a} has taken over the big TV for a run of bad holiday movies, and {b} has stopped pretending not to watch.",
+        "The house is quiet enough to hear the pool filter. {a} cooks a real dinner at the kitchen island and {b} sets two places like it is an occasion, because there is nothing else to do."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ambient_seasons_break_dog_duty",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["break", "pet", "house", "plans"],
+      "when": { "dayTags": ["winter_break"] },
+      "roles": { "a": { "who": "resident", "where": { "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "break schedule. who's actually here next week. somebody has to feed {pet} and i'm not trusting the automatic feeder again after what it did",
+          "replies": [
+            {
+              "id": "me",
+              "label": "i'm here. i'll take dog duty",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }, { "op": "pair", "a": "player", "b": "pet", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "{pet} will be thrilled. {pet} will also eat your shoes" }]
+            },
+            {
+              "id": "half",
+              "label": "here half the week. i can do mornings",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "mornings is the hard half. done" }]
+            },
+            {
+              "id": "gone",
+              "label": "gone the whole time. sorry",
+              "tone": "honest",
+              "then": [{ "thread": "house", "from": "a", "text": "fine. bring back snacks from wherever you're going" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_break_old_bedroom",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["break", "dm", "wholesome"],
+      "when": { "dayTags": ["winter_break"] },
+      "roles": { "a": { "where": { "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "my childhood bedroom still has glow in the dark stars on the ceiling and a poster i won't explain. i miss the house",
+          "replies": [
+            {
+              "id": "printer",
+              "label": "same. my room's an office now. i sleep next to a printer",
+              "tone": "honest",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "a printer. that is so dark. come home" }]
+            },
+            {
+              "id": "stars",
+              "label": "bring the stars back. we'll put them on the movie room ceiling",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i'm holding you to that" }]
+            },
+            {
+              "id": "poster",
+              "label": "explain the poster",
+              "tone": "chaotic",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "absolutely not. it's going in the grave with me" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_nye_early",
+      "weight": 20,
+      "cooldownDays": 40,
+      "tags": ["plans", "nye"],
+      "_note": "No tag sits between Friendsgiving and the night itself, so the early ask rides on Friendsgiving and the rivalry game.",
+      "when": { "dayTags": ["friendsgiving", "rivalry_game"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "asking now because last minute me is a disaster. new year's at the house again? who's in, who's in town, who's bringing the bad champagne",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. i'll be back by the 30th",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "the 30th. writing it in pen" }]
+            },
+            {
+              "id": "downtown",
+              "label": "what if we do downtown this year",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "and pay a cover to stand in a line? bold. putting it to a vote" }]
+            },
+            {
+              "id": "flight",
+              "label": "depends when my flight lands",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "then book the early one" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_nye_supply_run",
+      "weight": 25,
+      "cooldownDays": 30,
+      "tags": ["nye", "plans", "host"],
+      "when": { "dayTags": ["new_years_eve"], "slot": ["morning", "afternoon"] },
+      "roles": { "h": { "who": "host" } },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "supply run at 2. ice, cups, the good champagne for midnight and the bad champagne for everything else. who's coming",
+          "replies": [
+            {
+              "id": "cart",
+              "label": "i'm coming. i'll push the cart",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "cart pusher. a vital role" }]
+            },
+            {
+              "id": "total",
+              "label": "can't come but send me the total",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "h", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "h", "text": "you'll regret that sentence when you see the total" }]
+            },
+            {
+              "id": "sparklers",
+              "label": "only if we get sparklers",
+              "tone": "hype",
+              "then": [{ "thread": "house", "from": "h", "text": "sparklers in the backyard, nowhere near the pool float. that is the deal" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_new_year_resolutions",
+      "weight": 20,
+      "cooldownDays": 30,
+      "tags": ["nye", "funny"],
+      "when": { "dayTags": ["new_years_day"], "slot": ["afternoon", "evening"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "resolution: drink water. that's the list. one item. keeping it achievable" },
+        { "thread": "crew", "from": "b", "text": "mine is to stop saying 'one more' in the garage. starting tomorrow. tomorrow tomorrow" },
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "{player} what's yours",
+          "replies": [
+            {
+              "id": "none",
+              "label": "no resolutions. i peaked last year",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "honestly fair" }]
+            },
+            {
+              "id": "gym",
+              "label": "the gym. for real this time",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "b", "text": "see you in the gym parking lot on the 3rd and never again" }]
+            },
+            {
+              "id": "roof",
+              "label": "more nights on the roof",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "that's the only good one anybody's said" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_new_year_couch",
+      "weight": 12,
+      "cooldownDays": 10,
+      "tags": ["nye", "house", "pet"],
+      "when": { "dayTags": ["new_years_day"], "slot": ["afternoon", "evening"] },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "There is confetti in the pool filter, on the lanai and somehow in the fridge. {a} and {b} are on the couch under one blanket, watching a parade neither of them cares about, refusing to move.",
+        "{a} finds {pet} wearing a party hat at two in the afternoon and has no idea who put it there. {pet} is not telling. {b} is not telling either, which is suspicious."
+      ]
+    },
+    {
+      "id": "ambient_seasons_rental",
+      "weight": 15,
+      "cooldownDays": 40,
+      "tags": ["plans", "spring_break", "money"],
+      "_note": "No calendar tag marks the weeks before spring break. The planning rides on the two Pirate parade Saturdays and Valentine's Day, which fall in the right month.",
+      "when": { "dayTags": ["pirate_fest_trip", "valentines"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "spring break rental. four bedrooms in cocoa, two blocks from the water, a hot tub. 140 each if nine of us go. who's in",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. tell me where to send it",
+              "tone": "hype",
+              "effects": [
+                { "op": "pair", "a": "player", "b": "a", "trust": 3 },
+                {
+                  "op": "memory",
+                  "text": "you said yes to the spring break rental {a} found in Cocoa",
+                  "who": ["player", "a"],
+                  "tags": ["plans", "spring_break"],
+                  "weight": 1
+                }
+              ],
+              "then": [{ "thread": "crew", "from": "a", "text": "one down. eight to go. this is a hostage situation now" }]
+            },
+            {
+              "id": "money",
+              "label": "140 is a lot of ramen. let me look at my account",
+              "tone": "responsible",
+              "then": [{ "thread": "crew", "from": "a", "text": "look fast. the deposit's due next week" }]
+            },
+            {
+              "id": "out",
+              "label": "i'm out. broke till april",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "understood. we'll send you pictures of the hot tub to make it worse" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_deposit",
+      "weight": 15,
+      "cooldownDays": 40,
+      "tags": ["plans", "spring_break", "money", "drama"],
+      "when": { "dayTags": ["pirate_fest_trip", "valentines"] },
+      "roles": {
+        "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } },
+        "b": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } }
+      },
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "rental deposit is due friday. four people have paid. the rest of you are a theory" },
+        { "thread": "crew", "from": "b", "text": "i'm paying. i'm PAYING. my check hits thursday. stop putting a skull next to my name" }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+    },
+    {
+      "id": "ambient_seasons_rental_math",
+      "weight": 8,
+      "cooldownDays": 20,
+      "tags": ["plans", "spring_break", "money"],
+      "when": { "dayTags": ["pirate_fest_trip", "valentines"] },
+      "roles": { "a": { "who": "anyone" }, "b": { "who": "anyone" } },
+      "narration": [
+        "{a} has made a spreadsheet for the spring break rental, with tabs. {b} has questions about the tab called \"incidentals\" and is asking them in the kitchen, at volume.",
+        "{a} and {b} are at the kitchen island splitting the rental math to the cent: who gets a bed, who gets the pullout, who pays less for the floor. It is not going well for the floor."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }]
+    },
+    {
+      "id": "ambient_seasons_valentines_plan",
+      "weight": 20,
+      "cooldownDays": 30,
+      "tags": ["valentines", "wholesome"],
+      "when": { "dayTags": ["valentines"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] }, "single": true } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "valentine's plan for anyone without a plan: movie room at 9, a large pizza, and a horror movie so nobody has to feel anything",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. i'm bringing the heart-shaped candy ironically",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "ironically. sure. we all believe you" }]
+            },
+            {
+              "id": "plans",
+              "label": "i have plans actually",
+              "tone": "flirty",
+              "then": [{ "thread": "crew", "from": "a", "text": "look at you. report back. not too much detail" }]
+            },
+            {
+              "id": "two",
+              "label": "only if it's two pizzas",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "two pizzas. i respect a person who knows themselves" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_st_patricks",
+      "weight": 20,
+      "cooldownDays": 30,
+      "tags": ["plans", "funny"],
+      "when": { "dayTags": ["st_patricks"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "wear green today or get pinched. i don't make the rules. i just enforce them, and i've been training",
+          "replies": [
+            {
+              "id": "green",
+              "label": "already in green. head to toe",
+              "tone": "hype",
+              "then": [{ "thread": "crew", "from": "a", "text": "safe. for now" }]
+            },
+            {
+              "id": "none",
+              "label": "i own nothing green. come find out what happens",
+              "tone": "petty",
+              "then": [{ "thread": "crew", "from": "a", "text": "a threat. noted. stretching" }]
+            },
+            {
+              "id": "lime",
+              "label": "i'm wearing a lime on a string. it counts",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "it counts. it absolutely counts. i hate that it counts" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_rental_hot_tub",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["spring_break", "funny"],
+      "when": { "dayTags": ["spring_break"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "update from the rental. the hot tub has a sign that says 'no more than 6'. there are 11 of us in it. the sign has been turned to face the wall"
+        }
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "spring break. hot tub capacity is a suggestion", "tags": ["spring_break"] }]
+    },
+    {
+      "id": "ambient_seasons_holdouts",
+      "weight": 5,
+      "cooldownDays": 6,
+      "tags": ["spring_break", "house"],
+      "when": { "dayTags": ["spring_break"] },
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "Half the house is gone for spring break. {a} and {b} have the pool to themselves and are floating in it like they paid for it.",
+        "{a} and {b} stayed in town for spring break and are pretending it was the plan. They have been to the grocery store twice today for things they did not need, just to see other people."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ambient_seasons_summer_roll_call",
+      "weight": 10,
+      "cooldownDays": 30,
+      "tags": ["plans", "end_of_year"],
+      "when": { "dayTags": ["spring_game", "cinco_de_mayo", "graduation_weekend"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "summer roll call. who's staying in orlando, who's going home, and who's leaving us for an internship in a city with seasons",
+          "replies": [
+            {
+              "id": "stay",
+              "label": "staying. somebody has to keep the pool alive",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "the pool thanks you. the pool has been through a lot" }]
+            },
+            {
+              "id": "home",
+              "label": "home for june, back for july",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "acceptable. barely" }]
+            },
+            {
+              "id": "later",
+              "label": "ask me after finals",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "you have until the last garage night. that's the deadline" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_cinco_finals",
+      "weight": 25,
+      "cooldownDays": 30,
+      "tags": ["plans", "finals", "end_of_year"],
+      "when": { "dayTags": ["cinco_de_mayo"], "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet", "trait": { "chatty": [40, 100] } } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "last final at 10. margaritas at the house at 4. tequila is not a study aid, i checked",
+          "replies": [
+            {
+              "id": "limes",
+              "label": "4pm. i'll bring limes",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "limes. salt. a towel. you know the drill" }]
+            },
+            {
+              "id": "now",
+              "label": "it's 4 somewhere",
+              "tone": "chaotic",
+              "then": [{ "thread": "crew", "from": "a", "text": "it's 10am. go take your final" }]
+            },
+            {
+              "id": "done",
+              "label": "i finished yesterday. i'm already on the float",
+              "tone": "hype",
+              "then": [{ "thread": "crew", "from": "a", "text": "i hate you and i'm coming straight there" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient_seasons_last_garage",
+      "weight": 8,
+      "cooldownDays": 10,
+      "tags": ["end_of_year", "garage", "wholesome"],
+      "when": { "dayTags": ["graduation_weekend", "cinco_de_mayo"], "slot": ["evening", "night"] },
+      "roles": { "a": { "who": "anyone" }, "b": { "who": "anyone" } },
+      "narration": [
+        "The garage door is half up, the chairs are still in a circle from last night, and {a} takes a picture of it with nobody in it. It does not get posted. It is not for that.",
+        "{a} and {b} sit on the roof until the neighbor's porch light goes off, counting the stars they can actually see through the haze, which is eleven. Nobody says it is almost the end of the year. Both of them think it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "ambient_seasons_storage_boxes",
+      "weight": 6,
+      "cooldownDays": 10,
+      "tags": ["end_of_year", "house"],
+      "when": { "dayTags": ["graduation_weekend", "cinco_de_mayo"] },
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "There are empty boxes stacked by the front door for somebody's summer storage, and {a} keeps writing on them in marker: \"fragile\", \"probably fine\", \"not the good plates\".",
+        "{a} finds a cup from the first party of the year behind the couch, still with a name on it in marker, and puts it on the kitchen island like an exhibit."
+      ]
+    }
+  ]
+}

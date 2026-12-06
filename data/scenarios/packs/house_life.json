@@ -1,0 +1,1070 @@
+{
+  "id": "house_life",
+  "title": "House life",
+  "kind": "ambient",
+  "_notes": "Daily life among the people who live at the house, between nights out. Rent, dishes, the thermostat, the driveway, the couch rule, the dog's walks, a package nobody claims, the fridge shelves, quiet hours. The owner's partner is cast structurally as the resident who is in the protected couple and is not the owner, and is the house's unofficial referee; when the player is that partner, house_life_ref_player asks the player to do the job instead. Chat beats rest three weeks to three months (a one-off joke longest), narration filler eight to twelve days. houseHeat only falls here, because a rise between nights does nothing.",
+  "beats": [
+    {
+      "id": "house_life_rent_short",
+      "weight": 3,
+      "cooldownDays": 60,
+      "tags": ["rent", "money"],
+      "when": { "slot": ["morning", "afternoon"], "playerNot": "owner" },
+      "roles": {
+        "a": { "who": "resident", "where": { "protected": false, "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "ok this is embarrassing. i'm like 140 short on rent and payday is the 15th. can you float me",
+          "replies": [
+            {
+              "id": "float", "label": "sending it now. no rush", "tone": "kind",
+              "effects": [
+                { "op": "pair", "a": "player", "b": "a", "trust": 6 },
+                { "op": "memory", "text": "you floated rent money when it was tight", "who": ["player", "a"], "tags": ["rent_loan", "house"], "weight": 2 }
+              ],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "you're a saint. the 15th. i swear on {pet}" }]
+            },
+            {
+              "id": "half", "label": "i can do 70. that's what i've got", "tone": "honest",
+              "effects": [
+                { "op": "pair", "a": "player", "b": "a", "trust": 3 },
+                { "op": "memory", "text": "you covered half a rent gap when money was tight", "who": ["player", "a"], "tags": ["rent_loan", "house"], "weight": 1 }
+              ],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "70 is perfect honestly. i'll find the rest" }]
+            },
+            {
+              "id": "owner", "label": "tell {owner} now. they'd rather know early", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "yeah. you're right. i hate that you're right" }]
+            },
+            {
+              "id": "broke", "label": "can't this month, i'm broke too", "tone": "honest",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "no that's fair. we're all broke. solidarity" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_rent_paid_back",
+      "weight": 5,
+      "cooldownDays": 30,
+      "tags": ["rent", "money", "callback"],
+      "when": { "slot": ["morning", "afternoon", "evening"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "who": "resident", "rel": [{ "with": "p", "trust": [35, 100] }] }
+      },
+      "recall": { "role": "a", "tags": ["rent_loan"], "minAgeDays": 4, "maxAgeDays": 40 },
+      "narration": [
+        "There is an envelope on the kitchen island with your name on it in {a's} handwriting, because {memory}. Inside is all of it, plus a gas station scratch-off taped on as interest."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "check the island. we're square. if the scratch-off hits we split it",
+          "replies": [
+            {
+              "id": "ticket", "label": "you didn't have to do the ticket", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i did though. it's called class" }]
+            },
+            {
+              "id": "scratch", "label": "scratching it right now", "tone": "hype",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "two dollars? we're rich. half is mine" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+    },
+    {
+      "id": "house_life_rent_chase",
+      "weight": 3,
+      "cooldownDays": 45,
+      "tags": ["rent", "host"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "h": { "who": "host" },
+        "a": { "who": "resident", "where": { "protected": false, "notTag": "quiet" }, "rel": [{ "with": "h", "trust": [30, 100] }] }
+      },
+      "chat": [
+        { "thread": "house", "from": "h", "text": "rent check. everyone's in except one person and that person knows who they are" },
+        { "thread": "house", "from": "a", "text": "it's in my drafts. it's basically sent" },
+        {
+          "thread": "house", "from": "h", "text": "drafts aren't money {a}",
+          "replies": [
+            {
+              "id": "shame", "label": "public shaming works. keep going", "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "i will remember this" }]
+            },
+            {
+              "id": "cover", "label": "i'll cover {a} till friday", "tone": "kind",
+              "effects": [
+                { "op": "pair", "a": "player", "b": "a", "trust": 5 },
+                { "op": "memory", "text": "you covered rent for a few days when it was late", "who": ["player", "a"], "tags": ["rent_loan", "house"], "weight": 1 }
+              ],
+              "then": [{ "thread": "house", "from": "h", "text": "this house runs on enabling. fine" }]
+            },
+            {
+              "id": "state_of_mind", "label": "drafts are a state of mind", "tone": "chaotic",
+              "then": [{ "thread": "house", "from": "h", "text": "so is eviction" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "h", "tension": 3 }]
+    },
+    {
+      "id": "house_life_rent_owner",
+      "weight": 3,
+      "cooldownDays": 45,
+      "tags": ["rent", "money"],
+      "_note": "The same problem from the other side, when the player owns the house.",
+      "when": { "slot": ["morning", "afternoon"], "playerIs": "owner" },
+      "roles": {
+        "a": { "who": "resident", "where": { "protected": false }, "rel": [{ "with": "player", "trust": [30, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "hey so. rent's going to be 3 days late. car thing. i'm so sorry",
+          "replies": [
+            {
+              "id": "fine", "label": "no stress. 3 days is fine", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 5 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "best landlord in florida and it's not close" }]
+            },
+            {
+              "id": "dinner", "label": "fine. late fee is you cook dinner friday", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "deal. hope you like pasta. it's the only thing i make" }]
+            },
+            {
+              "id": "firm", "label": "i need it by friday. the mortgage doesn't care about cars", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "understood. i'll figure it out" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_dish_tower",
+      "weight": 3,
+      "cooldownDays": 25,
+      "tags": ["dishes", "mess"],
+      "when": { "world": { "mess": [35, 100] } },
+      "roles": {
+        "a": { "who": "resident", "where": { "trait": { "chatty": [35, 100] }, "notTag": "quiet" } }
+      },
+      "narration": [
+        "The sink has reached the stage where a pan is balanced on a colander balanced on a mixing bowl, and nobody will take anything off the top in case the whole thing goes."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "the dishes are structural now. we need an engineer",
+          "replies": [
+            {
+              "id": "do", "label": "doing them now. somebody put something good on", "tone": "kind",
+              "effects": [{ "op": "world", "mess": -8 }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "hero. actual hero" }]
+            },
+            {
+              "id": "rota", "label": "we need a dish rota. i'll make one tonight", "tone": "responsible",
+              "effects": [
+                { "op": "world", "mess": -2 },
+                { "op": "memory", "text": "you made the house a dish rota", "who": ["player"], "tags": ["dish_rota", "house"], "weight": 1 }
+              ],
+              "then": [{ "thread": "house", "from": "a", "text": "a rota. look at you. adulthood" }]
+            },
+            {
+              "id": "paper", "label": "paper plates until morale improves", "tone": "chaotic",
+              "effects": [{ "op": "world", "mess": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "honestly yes. i'll get the big pack" }]
+            },
+            {
+              "id": "not_mine", "label": "none of those are mine", "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "the cereal bowl with your spoon in it says otherwise" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_dishwasher_feud",
+      "weight": 3,
+      "cooldownDays": 35,
+      "tags": ["dishes", "tension"],
+      "roles": {
+        "a": { "who": "resident", "where": { "trait": { "chatty": [30, 100] }, "notTag": "quiet" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 60] }] }
+      },
+      "narration": [
+        "{a} reloads the dishwasher after {b} has already loaded it, in full view of {b}, plate by plate. Neither of them says a word. The silence has a temperature."
+      ],
+      "chat": [
+        { "thread": "house", "from": "b", "text": "if you're going to reload it every time just do it from the start" },
+        {
+          "thread": "house", "from": "a", "text": "bowls go on the top rack. this isn't a debate. it's physics",
+          "replies": [
+            {
+              "id": "side_a", "label": "{a} is right. bowls up top", "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "pair", "a": "player", "b": "b", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "unbelievable. it's a cult" }]
+            },
+            {
+              "id": "side_b", "label": "it all comes out clean, who cares", "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }, { "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "it does NOT all come out clean. look at the forks" }]
+            },
+            {
+              "id": "rule", "label": "new rule: whoever loads it owns it", "tone": "responsible",
+              "effects": [
+                { "op": "pair", "a": "a", "b": "b", "tension": -4 },
+                { "op": "memory", "text": "you laid down the law on the dishwasher", "who": ["player"], "tags": ["dish_rota", "house"], "weight": 1 }
+              ],
+              "then": [{ "thread": "house", "from": "a", "text": "fine. but i'm watching" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 6 }]
+    },
+    {
+      "id": "house_life_dish_rota_fine_print",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["dishes", "callback"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "who": "resident", "where": { "notTag": "quiet" } }
+      },
+      "recall": { "role": "p", "tags": ["dish_rota"], "minAgeDays": 3, "maxAgeDays": 60 },
+      "narration": [
+        "Ever since {memory}, there has been a chart on the fridge, and {a} has been reading it the way lawyers read contracts."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "small note on the dish rules. they say dishes. they don't say WHICH dishes",
+          "replies": [
+            {
+              "id": "all", "label": "all of them. all the dishes", "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "tyranny" }]
+            },
+            {
+              "id": "amend", "label": "honestly fair, amending it", "tone": "chill",
+              "effects": [{ "op": "world", "mess": 2 }, { "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "this is why i read the fine print" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_thermostat_tape",
+      "weight": 3,
+      "cooldownDays": 75,
+      "tags": ["thermostat", "tension"],
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 70] }] }
+      },
+      "narration": [
+        "There is painter's tape over the thermostat buttons now, with '72. TOUCH IT AND DIE' written on it in marker. Underneath, in smaller handwriting, somebody has added: 'coward's number.'"
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "who wrote coward's number on the tape" },
+        {
+          "thread": "house", "from": "b", "text": "a hero",
+          "replies": [
+            {
+              "id": "seventy_two", "label": "72 is fair. everybody's equally miserable", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "thank you. the voice of compromise" }]
+            },
+            {
+              "id": "colder", "label": "it should be 68 and you all know it", "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }, { "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "a second hero" }]
+            },
+            {
+              "id": "fan", "label": "i bought a box fan. i'm out of this war", "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "deserter" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+    },
+    {
+      "id": "house_life_thermostat_treaty",
+      "weight": 3,
+      "cooldownDays": 75,
+      "tags": ["thermostat", "mediator"],
+      "_note": "The owner's partner as the house's referee: a resident in the protected couple who is not the owner. Nobody is named; if the seed changes, whoever fills that role does the job.",
+      "roles": {
+        "m": { "who": "resident", "where": { "protected": true, "not": "owner" } },
+        "a": { "who": "resident", "where": { "protected": false }, "rel": [{ "with": "m", "trust": [30, 100] }] },
+        "b": { "who": "resident", "where": { "protected": false }, "rel": [{ "with": "a", "tension": [0, 100] }, { "with": "m", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "{m} has called a thermostat summit at the kitchen island: {a} on one side, {b} on the other, last month's power bill face up in the middle like evidence. It ends with a schedule. 74 in the day, 71 at night, and nobody touches it after midnight."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "m", "text": "thermostat treaty is on the fridge. signed by both parties. violators clean the grill",
+          "replies": [
+            {
+              "id": "honor", "label": "honoring it. i am a person of peace", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "m", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "m", "text": "the house thanks you" }]
+            },
+            {
+              "id": "heater", "label": "i'm buying a space heater", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "m", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "m", "text": "in florida? i'll allow it once" }]
+            },
+            {
+              "id": "ref", "label": "who made you the ref", "tone": "chill",
+              "then": [{ "thread": "house", "from": "m", "text": "nobody. that's how you know it's real" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -8 },
+        { "op": "pair", "a": "m", "b": "a", "trust": 2 },
+        { "op": "pair", "a": "m", "b": "b", "trust": 2 },
+        { "op": "memory", "text": "{m} brokered the thermostat treaty between {a} and {b}", "who": ["m", "a", "b"], "tags": ["house", "mediator"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "house_life_ref_player",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["mediator"],
+      "_note": "When the player is the owner's partner, the house brings its arguments to the player.",
+      "when": { "playerIs": "protected", "playerNot": "owner" },
+      "roles": {
+        "a": { "who": "resident", "where": { "protected": false, "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [40, 100] }] },
+        "b": { "who": "resident", "where": { "protected": false }, "rel": [{ "with": "a", "tension": [0, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a", "from": "a", "text": "can you please talk to {b} about the trash. {b} listens to you. you're basically the house ref",
+          "replies": [
+            {
+              "id": "talk", "label": "i'll talk to {b} tonight. gently", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -6 }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "bless you. house diplomat" }]
+            },
+            {
+              "id": "meeting", "label": "house meeting sunday. both of you", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "a meeting. god. ok" }]
+            },
+            {
+              "id": "off_duty", "label": "the ref is off duty. talk to each other", "tone": "chill",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "the ref is on strike. noted" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_ref_settles",
+      "weight": 2,
+      "cooldownDays": 12,
+      "tags": ["mediator"],
+      "roles": {
+        "m": { "who": "resident", "where": { "protected": true, "not": "owner" } },
+        "a": { "who": "resident", "where": { "protected": false } },
+        "b": { "who": "resident", "where": { "protected": false }, "rel": [{ "with": "a", "tension": [4, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} are arguing about the good parking spot. {m} settles it with one sentence and a coin flip, and nobody contests it, because the last person who contested one of {m's} coin flips had to clean the grill.",
+        "{m} finds {a} and {b} in a standoff over whose turn it is to buy toilet paper, hears out both sides with total seriousness, and rules that they split a twelve-pack and never speak of it again.",
+        "{a} and {b} have each been switching off the other's lamp in the living room, on principle. {m} finds out, buys a second lamp, and ends the whole thing for twelve dollars."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -5 },
+        { "op": "pair", "a": "m", "b": "a", "trust": 1 },
+        { "op": "pair", "a": "m", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "house_life_blocked_in",
+      "weight": 3,
+      "cooldownDays": 28,
+      "tags": ["driveway", "tension"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 60] }] }
+      },
+      "chat": [
+        { "thread": "house", "from": "a", "text": "whoever's car is behind mine with the sunshade still up, i have a quiz in 25 minutes" },
+        {
+          "thread": "house", "from": "b", "text": "mine. keys are in my room. i'm in the shower. this is a hostage situation",
+          "replies": [
+            {
+              "id": "my_car", "label": "take my car. keys are in the bowl", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 5 }],
+              "then": [{ "thread": "house", "from": "a", "text": "returning it with gas. probably" }]
+            },
+            {
+              "id": "rideshare", "label": "rideshare it and send {b} the bill", "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "tension": 2 }, { "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "house", "from": "b", "text": "i'll pay it. i'll be mad about it, but i'll pay it" }]
+            },
+            {
+              "id": "whiteboard", "label": "driveway order goes by who leaves first. i'm buying a whiteboard", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "a whiteboard. i love a whiteboard" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 5 }]
+    },
+    {
+      "id": "house_life_driveway_shuffle",
+      "weight": 2,
+      "cooldownDays": 9,
+      "tags": ["driveway", "warm"],
+      "when": { "slot": "night" },
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "rel": [{ "with": "a", "trust": [35, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} spend twenty minutes doing the driveway shuffle in the dark, so that whoever has the 8am is closest to the street. There is a lot of pointing and one gentle bump into the recycling bin.",
+        "The driveway holds four cars if everyone parks like they mean it. {a} parks like they mean it. {b} stands in the headlights waving {a} back an inch at a time, then pronounces it art.",
+        "A stranger's car is parked across the end of the driveway again. {a} and {b} write a polite note together, revise it into a slightly less polite note, and tuck it under the wiper."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "house_life_lawn_rut",
+      "weight": 3,
+      "cooldownDays": 45,
+      "tags": ["driveway", "neighbors"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": ["morning", "afternoon"] },
+      "roles": {
+        "a": { "who": "resident", "where": { "wasThere": true, "notTag": "quiet" } }
+      },
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "whoever's friend parked on the lawn last night, there is now a tire rut in the front yard shaped like a bad decision",
+          "replies": [
+            {
+              "id": "rake", "label": "might have been my friend. i'll fix it", "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -2, "houseHeat": -3 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "bring a shovel. it's deep" }]
+            },
+            {
+              "id": "landscaping", "label": "it's landscaping now", "tone": "chaotic",
+              "then": [{ "thread": "house", "from": "a", "text": "the neighbor with all the flags already took a picture of it" }]
+            },
+            {
+              "id": "inside", "label": "i was inside the whole time", "tone": "deflect",
+              "then": [{ "thread": "house", "from": "a", "text": "so was everyone. that's the problem" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_couch_sauce",
+      "weight": 3,
+      "cooldownDays": 45,
+      "tags": ["couch", "tension"],
+      "roles": {
+        "a": { "who": "resident", "where": { "trait": { "chatty": [35, 100] }, "notTag": "quiet" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 70] }] }
+      },
+      "narration": [
+        "There is one orange drop of buffalo sauce on the arm of the couch, and {a} is standing over it like a detective at a crime scene."
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "the couch rule is no red sauce. it has always been no red sauce. we own a TABLE" },
+        {
+          "thread": "house", "from": "b", "text": "it's orange. orange isn't covered",
+          "replies": [
+            {
+              "id": "covered", "label": "it's covered. it's red adjacent", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }, { "op": "pair", "a": "player", "b": "b", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "thank you. the court agrees" }]
+            },
+            {
+              "id": "loophole", "label": "orange is a loophole and i respect it", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "i'm amending the rule tonight. all sauces" }]
+            },
+            {
+              "id": "clean", "label": "i've got the upholstery spray, i'll get it", "tone": "kind",
+              "effects": [{ "op": "world", "mess": -3 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }, { "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "you didn't have to. thank you" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }, { "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "house_life_couch_dog",
+      "weight": 3,
+      "cooldownDays": 30,
+      "tags": ["couch", "pet"],
+      "roles": {
+        "d": { "who": "pet" },
+        "a": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "pet", "trust": [30, 100] }] }
+      },
+      "narration": [
+        "{pet} is on the couch, which is against the couch rule, dead center, chin on {a's} favorite pillow. {a} has decided the rule does not apply to anyone with eyebrows that sad."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "{pet} is on the couch and i'm not moving {pet}. take it up with management",
+          "replies": [
+            {
+              "id": "fine", "label": "management says it's fine", "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "management is a pushover and i love that" }]
+            },
+            {
+              "id": "rules", "label": "rules are rules", "tone": "responsible",
+              "then": [{ "thread": "house", "from": "a", "text": "then you come move {pet}. i'll wait" }]
+            },
+            {
+              "id": "join", "label": "scoot over, i'm coming down", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }, { "op": "char", "who": "player", "mood": "happy" }],
+              "then": [{ "thread": "house", "from": "a", "text": "there's room. barely. {pet} is a lot of dog" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 2 }]
+    },
+    {
+      "id": "house_life_corner_seat",
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["couch", "game_day"],
+      "when": { "dayTags": ["home_game", "away_game", "rivalry_game"], "slot": ["morning", "afternoon"] },
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [0, 100] }] }
+      },
+      "narration": [
+        "Black and gold since ten in the morning. {a} has been in the corner seat of the couch since the early game, holding it for the real one, with a blanket, a jersey and a bag of chips laid out as a perimeter."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "b", "text": "corner seat has been claimed since 10am. that's not a seat anymore, that's a residence",
+          "replies": [
+            {
+              "id": "rights", "label": "squatter's rights. {a} lives there now", "tone": "chill",
+              "then": [{ "thread": "house", "from": "b", "text": "fine. but {a} is paying corner rent" }]
+            },
+            {
+              "id": "sit", "label": "i'm sitting on {a} at kickoff", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "b", "text": "i'll film it" }]
+            },
+            {
+              "id": "wings", "label": "i'll bring {a} wings so {a} never has to get up", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "world", "mess": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "enabler" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }]
+    },
+    {
+      "id": "house_life_walk_turn",
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["pet", "dog"],
+      "_note": "Skipping the walk costs mess and a little of the dog's trust. No ripple here: a reply can be sent mid-night, and a ripple raised on a night's last beat or away from the house goes unanswered.",
+      "roles": {
+        "d": { "who": "pet" },
+        "a": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "pet", "trust": [20, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "whose turn is it to walk {pet}. {pet} is at the door making the noise",
+          "replies": [
+            {
+              "id": "me", "label": "mine. leash me up", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }, { "op": "pair", "a": "player", "b": "pet", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "{pet} heard your name and is spinning" }]
+            },
+            {
+              "id": "chart", "label": "check the chart", "tone": "deflect",
+              "then": [{ "thread": "house", "from": "a", "text": "{pet} ate the chart" }]
+            },
+            {
+              "id": "later", "label": "{pet} can wait an hour", "tone": "chill",
+              "effects": [{ "op": "world", "mess": 4 }, { "op": "pair", "a": "player", "b": "pet", "trust": -2 }],
+              "then": [
+                { "thread": "house", "from": "a", "text": "an hour is a long time for {pet}. i'm hiding my shoes" },
+                { "thread": "house", "from": "a", "text": "update. {pet} found a shoe before i could hide it. it was yours" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_leash_alarm",
+      "weight": 2,
+      "cooldownDays": 8,
+      "tags": ["pet", "dog", "funny"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "d": { "who": "pet" },
+        "a": { "who": "resident", "rel": [{ "with": "pet", "trust": [40, 100] }], "pick": { "by": "trust:pet", "order": "max" } }
+      },
+      "narration": [
+        "{pet} drops the leash on {a's} face at 6:04. {a} lies very still for one minute, pretending to be asleep, and {pet}, who has seen this move before, sits on {a's} chest.",
+        "{pet} has worked out how to nose open {a's} door. At six it swings open, a leash lands on the bed, and a tail starts hitting the dresser like a drum.",
+        "{pet} brings {a} a single shoe at dawn, the left one, as an opening offer. The right one will be produced after the walk."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "tired", "energy": -10 },
+        { "op": "pair", "a": "a", "b": "pet", "trust": 2 }
+      ]
+    },
+    {
+      "id": "house_life_walk_together",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["pet", "dog", "warm"],
+      "when": { "slot": "evening" },
+      "roles": {
+        "d": { "who": "pet" },
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "rel": [{ "with": "a", "trust": [30, 72] }] }
+      },
+      "narration": [
+        "{a} and {b} take {pet} out together at sunset, which mostly means {pet} takes them. A {pet.kind} at full speed is a group project. They come back sweaty, laughing, and already planning tomorrow's.",
+        "{pet} stops dead at the retention pond to stare down a heron, and {a} and {b} end up standing there twenty minutes, talking, because the heron and {pet} are both fully committed.",
+        "The four o'clock storm catches {a}, {b} and {pet} at the far end of the neighborhood. They run the whole way back, soaked, {pet} thrilled about it, and get to the garage laughing too hard to punch in the door code."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "house_life_package",
+      "weight": 3,
+      "cooldownDays": 90,
+      "tags": ["package", "funny"],
+      "roles": {
+        "a": { "who": "resident", "where": { "trait": { "chatty": [35, 100] }, "notTag": "quiet" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [0, 100] }] }
+      },
+      "chat": [
+        { "thread": "house", "from": "a", "text": "there's a box on the porch addressed to 'current resident'. it's heavy. nobody ordered it. it's been there 3 days" },
+        {
+          "thread": "house", "from": "b", "text": "not mine. it sloshes when you tilt it",
+          "replies": [
+            {
+              "id": "open", "label": "open it. finders keepers", "tone": "chaotic",
+              "effects": [{ "op": "memory", "text": "the house opened a mystery package addressed to nobody", "who": ["player", "a", "b"], "tags": ["package", "house"], "weight": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "opening it. if i die my plants go to {b}" }]
+            },
+            {
+              "id": "leave", "label": "leave it. someone will claim it", "tone": "responsible",
+              "then": [{ "thread": "house", "from": "a", "text": "it's been three days. it lives here now" }]
+            },
+            {
+              "id": "garage", "label": "put it in the garage until somebody cracks", "tone": "chill",
+              "effects": [{ "op": "memory", "text": "the mystery package went into the garage unclaimed", "who": ["player", "a", "b"], "tags": ["package", "house"], "weight": 1 }],
+              "then": [{ "thread": "house", "from": "b", "text": "the garage. where things go to be forgotten" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_package_owner",
+      "weight": 5,
+      "cooldownDays": 120,
+      "tags": ["package", "funny", "callback"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "who": "resident", "where": { "notTag": "quiet" } }
+      },
+      "recall": { "role": "p", "tags": ["package"], "minAgeDays": 3, "maxAgeDays": 50 },
+      "narration": [
+        "Weeks after {memory}, the box finally gets an owner: {a} admits to ordering a fog machine at three in the morning and forgetting all about it. The fog machine is now a house asset."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "ok the fog machine is mine. i was going through something",
+          "replies": [
+            {
+              "id": "property", "label": "it's house property now", "tone": "chaotic",
+              "then": [{ "thread": "house", "from": "a", "text": "...fair" }]
+            },
+            {
+              "id": "halloween", "label": "halloween is saved", "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "this is why i bought it. allegedly" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_fridge_shelves",
+      "weight": 3,
+      "cooldownDays": 35,
+      "tags": ["fridge", "tension"],
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 70] }] }
+      },
+      "narration": [
+        "The fridge runs on a shelf system: one shelf each, names on tape, and a shared door for condiments nobody will admit to buying. {a's} things have been migrating onto {b's} shelf, one yogurt at a time."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "b", "text": "my shelf is not a suburb of your shelf {a}",
+          "replies": [
+            {
+              "id": "tape", "label": "draw a line in tape. borders are borders", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "i'm using the blue tape. it's official now" }]
+            },
+            {
+              "id": "construct", "label": "shelves are a construct", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "b", "text": "says someone with a whole shelf" }]
+            },
+            {
+              "id": "share", "label": "take some of my shelf, i've got room", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "a peacekeeper. in this economy" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }]
+    },
+    {
+      "id": "house_life_fridge_purge",
+      "weight": 4,
+      "cooldownDays": 28,
+      "tags": ["fridge", "host", "mess"],
+      "when": { "dayTags": ["recovery_day"], "slot": "afternoon" },
+      "roles": {
+        "h": { "who": "host" }
+      },
+      "chat": [
+        {
+          "thread": "house", "from": "h", "text": "fridge purge at 6. anything without a name and a date goes. this includes the mystery tupperware. especially the mystery tupperware",
+          "replies": [
+            {
+              "id": "help", "label": "i'll help. bringing gloves", "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -5 }, { "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "a real one. gloves are under the sink" }]
+            },
+            {
+              "id": "science", "label": "the tupperware is a science project. i'm invested", "tone": "chaotic",
+              "effects": [{ "op": "world", "mess": 1 }],
+              "then": [{ "thread": "house", "from": "h", "text": "your project has a smell" }]
+            },
+            {
+              "id": "label", "label": "labeling everything i own right now", "tone": "chill",
+              "then": [{ "thread": "house", "from": "h", "text": "label yourself while you're at it" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_label_maker",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["fridge", "funny"],
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a} bought a label maker. Everything in the fridge has a label now, including half an onion ('ONION. HALF. DO NOT.'), and {b} has started sneaking in labels of {b's} own.",
+        "Somebody has labeled the label maker. The label says 'LABEL MAKER.' Underneath it, a second label in the same font says 'WE KNOW.' {a} and {b} are each blaming the other, and neither one is trying very hard.",
+        "There is a new label on the milk that just says 'WHY.' Nobody knows who printed it. {a} and {b} are both acting suspiciously innocent."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "mess": -2 }]
+    },
+    {
+      "id": "house_life_fridge_door",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["fridge"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": {
+        "a": { "who": "resident" }
+      },
+      "narration": [
+        "Inventory of the fridge door: four hot sauces, three of them open, two ranch, and a jar of something green that predates everyone's lease. {a} throws the green jar out without opening it. The house observes a moment of silence.",
+        "{a} opens the fridge, looks at the shelf system, looks at the one shelf nobody has claimed, and quietly moves a single beer onto it. A flag on the moon.",
+        "There is one slice of pizza left in the fridge with a sticky note on it: 'TOUCH THIS AND BE KNOWN.' {a} reads it, considers it for a long moment, and closes the door."
+      ],
+      "effects": [{ "op": "world", "mess": -1 }]
+    },
+    {
+      "id": "house_life_four_am_grilled_cheese",
+      "weight": 3,
+      "cooldownDays": 40,
+      "tags": ["quiet_hours", "tension"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet", "trait": { "chill": [0, 70] } }, "rel": [{ "with": "a", "tension": [0, 70] }] }
+      },
+      "chat": [
+        { "thread": "house", "from": "b", "text": "to whoever came in at 4:10 and made a grilled cheese. i heard every single step of that grilled cheese" },
+        {
+          "thread": "house", "from": "a", "text": "it was a great grilled cheese though",
+          "replies": [
+            {
+              "id": "quiet_hours", "label": "quiet hours are midnight to 8. it's on the fridge", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }, { "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "the fridge is getting crowded with rules" }]
+            },
+            {
+              "id": "save", "label": "did you save me any", "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "half is on the stove. it's yours. it's cold" }]
+            },
+            {
+              "id": "earplugs", "label": "earplugs are like four bucks. i'll grab you some", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "b", "text": "i shouldn't need earplugs in my own house. thank you though" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 5 }]
+    },
+    {
+      "id": "house_life_front_door",
+      "weight": 3,
+      "cooldownDays": 40,
+      "tags": ["quiet_hours", "tension"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "a": { "who": "resident", "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "tension": [0, 70] }] }
+      },
+      "narration": [
+        "The front door was standing open at seven with the AC pouring out into the yard and a lizard sitting in the hallway like it pays rent. {a} came in last, and everyone knows it."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "b", "text": "whoever came in last. the door. the ac. the lizard. we need to talk",
+          "replies": [
+            {
+              "id": "lizard", "label": "i'll catch the lizard", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "b", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "the lizard can stay. the lizard has more sense than some people in this house" }]
+            },
+            {
+              "id": "not_me", "label": "i was asleep by 1, don't look at me", "tone": "deflect",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }],
+              "then": [{ "thread": "house", "from": "b", "text": "noted. {a}, i'm looking at you" }]
+            },
+            {
+              "id": "note", "label": "putting a sticky note on the door. LOCK IT", "tone": "responsible",
+              "then": [{ "thread": "house", "from": "b", "text": "a sticky note won't save us but i respect the energy" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 5 }, { "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "house_life_finals_quiet",
+      "weight": 4,
+      "cooldownDays": 30,
+      "tags": ["quiet_hours", "finals"],
+      "when": { "dayTags": ["finals"], "slot": ["afternoon", "evening"] },
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Quiet hours are now all hours. There is a sign taped to the bottom of the stairs, and {a} has started tiptoeing past it like it is a sleeping animal."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "finals quiet hours start now. headphones or the garage. i'm begging",
+          "replies": [
+            {
+              "id": "garage", "label": "garage it is", "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "remember this moment when i'm mean to you later this week" }]
+            },
+            {
+              "id": "fun_quiet", "label": "what if i'm quiet but in a fun way", "tone": "chaotic",
+              "then": [{ "thread": "house", "from": "a", "text": "no such thing. go away. love you" }]
+            },
+            {
+              "id": "snacks", "label": "doing a snack run for whoever's studying", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "world", "mess": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "a saint walks among us. the spicy chips" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_life_couch_guest",
+      "weight": 3,
+      "cooldownDays": 35,
+      "tags": ["quiet_hours", "pet", "funny"],
+      "when": { "slot": "morning" },
+      "roles": {
+        "d": { "who": "pet" },
+        "a": { "who": "resident", "where": { "notTag": "quiet" } },
+        "c": { "who": "anyone", "where": { "resident": false }, "rel": [{ "with": "a", "trust": [55, 100] }] },
+        "b": { "who": "resident", "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "trust": [0, 100] }] }
+      },
+      "narration": [
+        "There is somebody asleep on the couch under the dog blanket, and it is {c}, who apparently came back with {a} around four and never left. {pet} has accepted {c} as furniture."
+      ],
+      "chat": [
+        { "thread": "house", "from": "b", "text": "does anybody want to explain why {c} is asleep on our couch" },
+        {
+          "thread": "house", "from": "a", "text": "{c} needed a couch. the couch was available",
+          "replies": [
+            {
+              "id": "family", "label": "{c} lives here now. let {c} sleep", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "c", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "b", "text": "fine. new people do dishes" }]
+            },
+            {
+              "id": "rent", "label": "charge {c} rent", "tone": "petty",
+              "then": [{ "thread": "house", "from": "a", "text": "i'll bring it up when {c} wakes up. maybe" }]
+            },
+            {
+              "id": "eggs", "label": "making eggs. wake {c} up", "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "c", "trust": 2 }, { "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "house", "from": "a", "text": "{c} is up. {c} smelled the eggs" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "c", "trust": 2 }, { "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "house_life_garage_quiet_hours",
+      "weight": 2,
+      "cooldownDays": 9,
+      "tags": ["quiet_hours", "warm"],
+      "when": { "slot": "night" },
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "Out of respect for quiet hours, {a} and {b} take the late conversation to the garage: door down, box fan on, voices at what the garage considers quiet. It is not quiet. Nobody upstairs complains, because nobody upstairs can prove it.",
+        "At one in the morning {a} and {b} are sitting on the garage floor eating cereal out of mugs, whispering, because quiet hours started an hour ago and both of them actually respect the rule.",
+        "{a} gets home at four, very quietly, and finds {b} already up at the kitchen island with a bowl of cereal. They hold a whole conversation in whispers and hand signals and go to bed without waking anybody."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "house_life_thermostat_night",
+      "weight": 2,
+      "cooldownDays": 10,
+      "tags": ["thermostat", "funny"],
+      "when": { "slot": "night" },
+      "roles": {
+        "a": { "who": "resident" },
+        "b": { "who": "resident", "rel": [{ "with": "a", "tension": [0, 100] }] }
+      },
+      "narration": [
+        "{a} gets up at two to nudge the thermostat down a degree. At two-forty {b} gets up and nudges it back. Neither of them knows about the other, and the AC has been confused all night.",
+        "The AC kicks on at two in the morning loud enough that {a} and {b} both come out to check on it, and end up standing in the dark hallway listening to it like it is a campfire."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": -5 }, { "op": "char", "who": "b", "energy": -5 }]
+    },
+    {
+      "id": "house_life_good_neighbor",
+      "weight": 4,
+      "cooldownDays": 21,
+      "tags": ["neighbors", "warm"],
+      "_note": "The way houseHeat comes down faster than the daily cooling after a hosted night.",
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": "afternoon" },
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } }
+      },
+      "narration": [
+        "{a} walks a plate of leftover cookies over to the neighbor whose porch light came on twice last night. The neighbor says thanks, and then says 'last night' in a way that means it was noticed."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "neighbor update. cookies delivered. we're forgiven. probably. keep it down this weekend",
+          "replies": [
+            {
+              "id": "ambassador", "label": "you're the house ambassador now", "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "i accept. i want a sash" }]
+            },
+            {
+              "id": "what_said", "label": "what did you tell them", "tone": "chill",
+              "then": [{ "thread": "house", "from": "a", "text": "that we're all in nursing school and very tired" }]
+            },
+            {
+              "id": "warn", "label": "next party we warn them first", "tone": "responsible",
+              "effects": [{ "op": "world", "houseHeat": -2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "yes. a note on the door. a nice one, with a phone number" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "houseHeat": -6 }]
+    },
+    {
+      "id": "house_life_morning_inventory",
+      "weight": 3,
+      "cooldownDays": 18,
+      "tags": ["mess", "morning_after"],
+      "when": { "after": { "kinds": ["party", "holiday"], "hosted": true }, "slot": "morning" },
+      "roles": {
+        "a": { "who": "resident", "where": { "wasThere": true, "notTag": "quiet" } }
+      },
+      "narration": [
+        "There is a single flip-flop in the pool, a pong ball in the dishwasher and a stranger's hoodie folded neatly on the stairs. {a} is walking the house with a trash bag, narrating."
+      ],
+      "chat": [
+        {
+          "thread": "house", "from": "a", "text": "found: one flip flop (pool), one pong ball (dishwasher), one hoodie (nobody's). claim by 5 or it's mine",
+          "replies": [
+            {
+              "id": "hoodie", "label": "the hoodie's mine. i mean it is now", "tone": "chaotic",
+              "then": [{ "thread": "house", "from": "a", "text": "bold. respect" }]
+            },
+            {
+              "id": "bag", "label": "grab me a bag, i'll take the lanai", "tone": "responsible",
+              "effects": [{ "op": "world", "mess": -6 }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "a", "text": "the lanai is the worst one. you're brave" }]
+            },
+            {
+              "id": "flip_flop", "label": "that flip flop has a twin out there. i'm on it", "tone": "kind",
+              "effects": [{ "op": "world", "mess": -2 }],
+              "then": [{ "thread": "house", "from": "a", "text": "found it. it was in the firepit. don't ask" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

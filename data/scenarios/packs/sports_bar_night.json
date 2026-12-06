@@ -1,0 +1,3271 @@
+{
+  "_notes": [
+    "A game on every screen at the sports bar: wings, a napkin bet between friends with a forfeit, a rival fan at the next high-top, halftime darts, then the house. Offered on quiet Mondays and on the Saturday of the away game in Tampa, at a modest weight.",
+    "Chains: the napkin bet (props betx and bety mark the two sides, the forfeit is a prop on {x}; the player can take a side, hold the napkin, or stay out; the final phase opens with the result), the rival fan (prop rival on whoever started it; flags rival_friend, rival_beef, rival_bet pay off later), the one who is always out (leaves for a show at halftime, with a fallback early exit), the blazing wings (prop waiver).",
+    "Tag beats are bonuses: the rival fan leans on sports_fan (fallback: the most reckless), the show leans on always_out (fallback: anyone tired). The final phase opens with exactly one result beat (flag result_in); everything else in it waits for that flag.",
+    "Ground rule 5: the ride is settled at the first beat while everyone is sober: a sober driver gets the prop ride (drunk 0-7, never the shot maker) or it is rideshares. Every role that drinks or is picked by drunk asks noProp ride. The home phase opens with exactly one beat that sets home_ride.",
+    "Strangers (the rival fan, the bartender, the manager) are scenery: never cast, never named. No real players or teams by name beyond UCF."
+  ],
+  "id": "sports_bar_night",
+  "title": "Sports bar night",
+  "kind": "bar",
+  "venue": "sports_bar",
+  "chatName": "game night 📺",
+  "offer": {
+    "tags": [
+      "quiet_night",
+      "away_game"
+    ],
+    "weight": 1,
+    "_note": "A modest offer: on about half the quiet Mondays (and, by the same day hash, on the away game Saturday) it is on the menu at all. Some Mondays are just quiet.",
+    "when": {
+      "chance": 0.55
+    },
+    "blurbs": [
+      "There is a game on every screen at {venue}, wings are fifty cents, and nobody has to care who wins. Somebody will anyway.",
+      "Forty TVs, one game anybody cares about, and a basket of wings that arrives in a cloud of vinegar. {venue}, tonight.",
+      "Nobody wanted to plan anything. {venue} has a wall of TVs and a wing special, which is the same as a plan.",
+      "The game is on at {venue}. Somebody is going to make a bet they cannot cover. It might be you."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [
+      5,
+      10
+    ],
+    "crossGroup": 0.3,
+    "pet": false
+  },
+  "start": 1200,
+  "energyStart": 30,
+  "phases": [
+    {
+      "id": "kickoff",
+      "label": "Kickoff",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Every screen at the sports bar is on, and only one of them matters. The wings come out in a cloud of vinegar and cayenne.",
+        "The sports bar: a wall of TVs, sticky high-tops, and a bartender who changes the channel for nobody."
+      ]
+    },
+    {
+      "id": "first_half",
+      "label": "First half",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "First half. The bar has picked its team, mostly, and the volume on the main screen is up to a level that makes conversation a contact sport.",
+        "Somebody at the bar is yelling at a referee who cannot hear them from four hundred miles away. The wing baskets are down to bones."
+      ]
+    },
+    {
+      "id": "halftime",
+      "label": "Halftime",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 10,
+      "narration": [
+        "Halftime. The whole bar turns its back on the TVs at once, and the dartboard suddenly has a line.",
+        "Halftime: the bathroom line, the patio, the vape cloud by the door, and a halftime show nobody is watching."
+      ]
+    },
+    {
+      "id": "second_half",
+      "label": "Second half",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Second half. Every play is now personal. Strangers at the bar are high-fiving people they will never see again.",
+        "The second half is close, and the bar has gone tense in the good way: everyone leaning forward, nobody eating."
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final whistle",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 10,
+      "narration": [
+        "The clock runs out on every screen at once. Half the bar groans, half the bar screams, and the bartender turns the music back on.",
+        "Final whistle. The TVs go to highlights and the high-tops start emptying toward the parking lot."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Back at the house",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 20,
+      "venue": "knight_house",
+      "narration": [
+        "Back at the house, somebody puts the highlights on the living room TV, because apparently the game is not over until it has been watched twice.",
+        "The garage door goes half up. It is a school night, technically. Nobody is acting like it."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "sbn_intro",
+    "_note": "Queues the ride (one of the two plays, in that order), the napkin bet as the second beat, and the rival fan around the fifth (the sports fan first, then the fallback).",
+    "narration": [
+      "Fifty-cent wings and a game on every screen. Tonight is the sports bar, a high-top by the wall of TVs, and nowhere better to be.",
+      "The sports bar's parking lot is full of trucks with flags on them. Inside it is cold enough to hang meat, and the wall of TVs is already loud."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "sbn_ride_driver",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "sbn_ride_rideshare",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "sbn_bet_setup",
+        "in": 2
+      },
+      {
+        "op": "queue",
+        "beat": "sbn_rival_fan",
+        "in": 5
+      },
+      {
+        "op": "queue",
+        "beat": "sbn_rival_fan_any",
+        "in": 5
+      },
+      {
+        "op": "world",
+        "partyEnergy": 4
+      }
+    ]
+  },
+  "outro": {
+    "id": "sbn_outro",
+    "_note": "Not played when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The living room TV goes dark a little before one. On the coffee table: a napkin with two signatures on it, held down by a remote.",
+      "The garage door comes down. Somewhere in the house, somebody is still rewatching the big play on a phone with the sound off."
+    ]
+  },
+  "beats": [
+    {
+      "id": "sbn_ride_driver",
+      "phase": [
+        "kickoff"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro as the first beat, when nobody has had a drink.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ],
+        "chance": 0.6
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{d} drove, so {d} is on soda water and says so to the bartender before anybody else orders. {a} immediately promises {d} a basket of wings for it.",
+        "{d} sets the keys on the high-top: driving tonight, staying dry, and accepting payment in wings. {a} accepts the terms on behalf of the table."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm driving. dry tonight. i accept payment in wings and only wings"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "dd_car"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_ride_rideshare",
+      "phase": [
+        "kickoff"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Queued by the intro right after the driver beat: plays when the driver beat did not.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Nobody drove tonight. {a} split the rideshare over, and announces that the ride home will be split the same way, no exceptions, no IOUs.",
+        "It is rideshares tonight. {a} shows the table the fare like evidence and says the ride home is already in the budget, which is the most responsible sentence of the night."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "rideshares home tonight. nobody drives. nobody argues about the split"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rideshare"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        }
+      ]
+    },
+    {
+      "id": "sbn_bet_setup",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 2,
+      "tags": [
+        "bet"
+      ],
+      "_note": "Queued by the intro as the second beat. {x} writes the napkin and holds the forfeit (prop forfeit); props betx and bety mark the two sides for the result at the final whistle.",
+      "when": {
+        "notFlags": [
+          "bet_set"
+        ],
+        "chance": 0.85
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "y": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "{x} and {y} cannot agree on who wins tonight, so it is a bet. Not money. Worse: a forfeit, written on a napkin and signed. The loser owes {x.forfeit}.",
+        "It starts as trash talk and ends as a contract. {x} writes it on a napkin in ketchup-stained pen: loser owes {x.forfeit}. {y} signs without reading it twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "bet_set"
+        },
+        {
+          "op": "prop",
+          "who": "x",
+          "key": "forfeit",
+          "oneOf": [
+            "one blazing wing, and no water for a full minute",
+            "a selfie in the other team's hat, posted, caption chosen by the winner",
+            "the dishes at the house for a week",
+            "a song at karaoke on Wednesday, the winner's pick",
+            "the whole wing tab",
+            "a toast to the other team, standing on a chair, read off a napkin"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "x",
+          "key": "betx",
+          "value": "one side of the napkin"
+        },
+        {
+          "op": "prop",
+          "who": "y",
+          "key": "bety",
+          "value": "the other side of the napkin"
+        },
+        {
+          "op": "pair",
+          "a": "x",
+          "b": "y",
+          "tension": 2,
+          "trust": 1
+        }
+      ],
+      "choice": {
+        "prompt": "{x} slides the napkin and the pen across the high-top. 'You in?'",
+        "options": [
+          {
+            "id": "side_x",
+            "label": "Sign on {x}'s side",
+            "tone": "loyal",
+            "narration": "You sign under {x}'s name. {y} calls the two of you a coalition of losers and signs the other side again, bigger.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_side_x"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "side_y",
+            "label": "Sign on {y}'s side",
+            "tone": "chaotic",
+            "narration": "You sign under {y}'s name. {x} looks personally betrayed and orders more wings out of spite.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_side_y"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "judge",
+            "label": "Hold the napkin. Someone has to be the judge.",
+            "tone": "responsible",
+            "narration": "You fold the napkin and put it in your wallet like a contract. Nobody is backing out now. You are the law.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "p_judge"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 1
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Stay out of it",
+            "tone": "chill",
+            "narration": "You stay out. Bets are how friendships end. You will be here for the ending, though, with wings.",
+            "effects": [
+              {
+                "op": "world",
+                "drama": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_last_bet",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "recall"
+      ],
+      "cooldownDays": 13,
+      "_note": "Pays off a napkin bet from an earlier week. A memory reads after that, so it stays in narration.",
+      "recall": {
+        "tags": [
+          "bet"
+        ],
+        "minAgeDays": 5
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Before anyone orders, {a} reminds the table how the last bet went: the night that {memory}. Nobody has learned anything. A fresh napkin is already out.",
+        "{b} asks whether there is a bet tonight. {a} answers with a story instead: the night that {memory}. That is a yes."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_wing_waiver",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "food"
+      ],
+      "cooldownDays": 20,
+      "_note": "The blazing wings. The prop waiver lets the home phase come back to whoever signed.",
+      "when": {
+        "notFlags": [
+          "waiver_signed"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {},
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "The sports bar has a wing flavor called 'Blazing' and makes you sign a napkin waiver to order it. {a} signs it with a flourish. The basket comes out with a pair of gloves and a glass of milk.",
+        "{a} orders the Blazing wings, the ones with a skull on the menu and a waiver on the back. The server asks 'are you sure?' twice. The table falls silent when the basket lands."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} has stopped talking. {a} is sweating from the eyebrows. best night of my life"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "waiver_signed"
+        },
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "waiver",
+          "value": "a signed waiver for the Blazing wings"
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ],
+      "choice": {
+        "prompt": "{a} holds the basket out to you with watering eyes.",
+        "options": [
+          {
+            "id": "solidarity",
+            "label": "Eat one in solidarity",
+            "tone": "loyal",
+            "narration": "You eat one. Your vision goes white at the edges. You and {a} sit on the patio for ten minutes holding the same glass of milk like it is a campfire.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "moment",
+                "caption": "{player} tried the blazing wings. pray for {player}",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} ate the Blazing wings at the sports bar and both had to go sit outside",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "legend"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "milk",
+            "label": "Steal the milk",
+            "tone": "petty",
+            "narration": "You take the milk. {a} watches you drink it with tears in both eyes. It is the cruelest thing anyone at the table has seen this season.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2,
+                "trust": 1
+              },
+              {
+                "op": "memory",
+                "text": "you stole {a}'s milk while {a} was suffering through the Blazing wings",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "lemon_pepper",
+            "label": "Order a basket of lemon pepper for the table",
+            "tone": "kind",
+            "narration": "You order lemon pepper for the people who want to taste things tomorrow. {b} kisses the basket. {a} reaches for one with a gloved hand.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_monday",
+      "phase": [
+        "kickoff"
+      ],
+      "weight": 10,
+      "tags": [
+        "quiet"
+      ],
+      "when": {
+        "dayTags": [
+          "quiet_night"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "It is a Monday, so the sports bar is half empty: the table, three regulars at the bar, and a bartender doing homework between pours. {a} gets the good high-top without a fight.",
+        "Monday at the sports bar. The wings are half price, the crowd is half size, and {b} has already asked the bartender to turn up the one TV that matters."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "sbn_away_crowd",
+      "phase": [
+        "kickoff"
+      ],
+      "weight": 20,
+      "tags": [
+        "hype"
+      ],
+      "when": {
+        "dayTags": [
+          "away_game"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The away game in Tampa is on every screen, and the sports bar is wall-to-wall black and gold: everyone who could not get a ride across I-4 is here instead. {a} gets a high-five from a stranger before sitting down.",
+        "Everyone who did not drive to Tampa for the away game is at the sports bar, and it shows: black and gold everywhere, a Knights flag taped over the dartboard, a chant already going. {b} has face paint on one cheek."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "the sports bar is basically the student section tonight. CHARGE"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 8,
+          "campusRep": 1
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_screens",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Every TV is on a sport except the one above the corner booth, which is somehow showing a cooking competition. {a} asks the bartender to change it. The bartender says the regulars would riot.",
+        "{a} has found the one TV with the right game and a three-second delay, and keeps cheering a beat after the rest of the bar. {b} calls it 'the time machine screen'."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is watching the game on a delay and spoiling it for nobody but {a}"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_jersey",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is wearing a jersey for a team that is not playing tonight, a team that has not been good in a decade, purely out of loyalty. {b} asks why. {a} says it is complicated and means it.",
+        "{a} showed up in a jersey three sizes too big, borrowed from someone who did not know it was being borrowed. {b} recognizes it immediately."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1,
+          "tension": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_rival_fan",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 7,
+      "tags": [
+        "rival"
+      ],
+      "_note": "The rival fan at the next high-top, a stranger, never cast. Leans on the sports fan; sbn_rival_fan_any is the fallback. Whoever starts it gets the prop rival.",
+      "when": {
+        "notFlags": [
+          "rival_met"
+        ],
+        "chance": 0.8
+      },
+      "roles": {
+        "f": {
+          "where": {
+            "tag": "sports_fan",
+            "noProp": "ride"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "The next high-top over is one stranger in the other team's jersey, alone, very loud, eating wings with a fork. On the first big play the stranger stands up and yells right at {f}. {f} stands up too.",
+        "There is a rival fan at the next table: other team's jersey, other team's hat, a foam finger brought from home on purpose. By the end of the quarter, {f} and the foam finger are trading insults across the gap like neighbors over a fence."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_met"
+        },
+        {
+          "op": "prop",
+          "who": "f",
+          "key": "rival",
+          "value": "the one who started it with the rival fan"
+        },
+        {
+          "op": "world",
+          "drama": 2,
+          "partyEnergy": 3
+        }
+      ],
+      "choice": {
+        "prompt": "{f} looks at you: 'are we doing this?'",
+        "options": [
+          {
+            "id": "beer",
+            "label": "Send the rival fan a beer",
+            "tone": "kind",
+            "narration": "You send a beer over with the bartender. The rival fan raises it, confused, then grins. The trash talk stays, but now it is friendly.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_friend"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "tension": 1
+              },
+              {
+                "op": "world",
+                "campusRep": 1,
+                "drama": -2
+              }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Back {f} up with the loudest trash talk you have",
+            "tone": "petty",
+            "narration": "You stand up next to {f} and say something about the other team's offense so specific and so mean that the bartender laughs out loud and has to turn around.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_beef"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": 3
+              }
+            ]
+          },
+          {
+            "id": "side_bet",
+            "label": "Offer the rival fan a side bet",
+            "tone": "chaotic",
+            "narration": "You walk over and offer terms: loser buys a round for the winner's whole table. The rival fan shakes on it, hard, with wing sauce still on that hand.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_bet"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "turn_around",
+            "label": "Turn {f} back around to the TV",
+            "tone": "responsible",
+            "narration": "You put a hand on {f}'s shoulder and turn {f} back toward the screens. 'Not worth it.' {f} sits down, eventually, muttering.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "drama": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_rival_fan_any",
+      "phase": [
+        "kickoff",
+        "first_half"
+      ],
+      "weight": 3,
+      "tags": [
+        "rival"
+      ],
+      "_note": "Fallback for sbn_rival_fan: the most reckless one at the table picks the fight.",
+      "when": {
+        "notFlags": [
+          "rival_met"
+        ],
+        "chance": 0.8
+      },
+      "roles": {
+        "f": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "The high-top next door has a rival fan in the other team's jersey who celebrates every first down by turning around to look at the table. On the third one, {f} turns around and looks back.",
+        "A stranger in the other team's colors has been heckling the whole bar since kickoff. {f} has had exactly enough and is pushing back a stool."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_met"
+        },
+        {
+          "op": "prop",
+          "who": "f",
+          "key": "rival",
+          "value": "the one who started it with the rival fan"
+        },
+        {
+          "op": "world",
+          "drama": 2,
+          "partyEnergy": 3
+        }
+      ],
+      "choice": {
+        "prompt": "{f} looks at you: 'are we doing this?'",
+        "options": [
+          {
+            "id": "beer",
+            "label": "Send the rival fan a beer",
+            "tone": "kind",
+            "narration": "You send a beer over. The rival fan stares at it, then at you, then raises it. It is hard to heckle someone who just bought you a drink. The rival fan tries anyway, gently.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_friend"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "tension": 1
+              },
+              {
+                "op": "world",
+                "campusRep": 1,
+                "drama": -2
+              }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Back {f} up with the loudest trash talk you have",
+            "tone": "petty",
+            "narration": "You and {f} turn around together and deliver a two-person roast of the other team's season so far. The rival fan has no answer. The bar applauds.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_beef"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": 3
+              }
+            ]
+          },
+          {
+            "id": "side_bet",
+            "label": "Offer the rival fan a side bet",
+            "tone": "chaotic",
+            "narration": "You propose a side bet: loser buys the winner's table a round. The rival fan agrees so fast it is suspicious.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_bet"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "turn_around",
+            "label": "Turn {f} back around to the TV",
+            "tone": "responsible",
+            "narration": "You pull {f}'s stool back to the table and slide over a basket of wings as a distraction. It mostly works.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "f",
+                "tension": 1,
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "drama": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_rival_beef",
+      "phase": [
+        "halftime",
+        "second_half"
+      ],
+      "weight": 20,
+      "tags": [
+        "drama",
+        "rival"
+      ],
+      "cooldownDays": 13,
+      "_note": "Payoff for the trash talk.",
+      "when": {
+        "flags": [
+          "rival_beef"
+        ]
+      },
+      "roles": {
+        "f": {
+          "where": {
+            "hasProp": "rival"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rival fan's team scores, and the stranger turns around very slowly to stare at {f} through the entire extra point. The manager comes over and asks both tables, politely, to 'keep it to the screens'.",
+        "The rival fan has recruited two friends since the first half, and now it is three against {f}. The manager walks over holding a dish towel like a referee's flag."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "w",
+          "text": "{f} is about to get us banned from the one bar with good wings"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "drama": 4,
+          "campusRep": -1
+        },
+        {
+          "op": "char",
+          "who": "f",
+          "mood": "salty"
+        },
+        {
+          "op": "rumor",
+          "text": "{f} almost got the whole table kicked out of the sports bar over a stranger in the wrong jersey",
+          "about": [
+            "f"
+          ],
+          "valence": -0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{f} got into it with a rival fan at the sports bar and the manager had to come over",
+          "who": [
+            "f",
+            "w"
+          ],
+          "tags": [
+            "drama",
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_always_out",
+      "phase": [
+        "first_half",
+        "halftime"
+      ],
+      "weight": 5,
+      "tags": [
+        "always_out"
+      ],
+      "cooldownDays": 13,
+      "_note": "A bonus for the one who is always out: watches the half and leaves for a show (sbn_out_leaves). sbn_early_exit is the general fallback for someone leaving.",
+      "when": {
+        "notFlags": [
+          "out_soon"
+        ]
+      },
+      "roles": {
+        "r": {
+          "where": {
+            "tag": "always_out",
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{r} is watching the game, and also has a show downtown at eleven and a warehouse thing after that, and is announcing both to the table every quarter."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "r",
+          "text": "staying till the half then i got a show downtown. who's coming",
+          "replies": [
+            {
+              "id": "monday",
+              "label": "it's a school night",
+              "tone": "honest",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "r",
+                  "text": "and?? sleep is a social construct"
+                }
+              ]
+            },
+            {
+              "id": "send_it",
+              "label": "send me the location",
+              "tone": "hype",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "r",
+                  "text": "that's the spirit. you won't come but that's the spirit"
+                }
+              ]
+            },
+            {
+              "id": "problem",
+              "label": "you have a problem",
+              "tone": "petty",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "r",
+                  "text": "yeah it's called fomo and it's terminal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "out_soon"
+        },
+        {
+          "op": "queue",
+          "beat": "sbn_out_leaves",
+          "in": 3
+        }
+      ]
+    },
+    {
+      "id": "sbn_out_leaves",
+      "phase": [
+        "halftime",
+        "second_half"
+      ],
+      "weight": 1,
+      "tags": [
+        "always_out"
+      ],
+      "cooldownDays": 13,
+      "_note": "Queued by sbn_always_out. The one who leaves is never the sober driver.",
+      "when": {
+        "flags": [
+          "out_soon"
+        ],
+        "notFlags": [
+          "out_left"
+        ]
+      },
+      "roles": {
+        "r": {
+          "where": {
+            "tag": "always_out",
+            "noProp": "ride"
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{r} stands up, pays, and leaves for the show downtown in a rideshare, with the game still on and a wing still in hand. 'Text me the score,' {r} says, and will not read the text.",
+        "At the half, {r} is gone: jacket on, rideshare outside, a fist bump for {a} on the way past. The stool is still spinning."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "r",
+          "text": "rideshare's here. text me the score. i won't read it"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "out_left"
+        },
+        {
+          "op": "prop",
+          "who": "r",
+          "key": "left",
+          "value": "left for a show downtown"
+        },
+        {
+          "op": "leave",
+          "who": "r"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "r",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_early_exit",
+      "phase": [
+        "halftime",
+        "second_half"
+      ],
+      "weight": 1,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "notFlags": [
+          "out_left"
+        ]
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "noProp": [
+              "ride",
+              "betx",
+              "bety"
+            ],
+            "energy": [
+              0,
+              60
+            ]
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{x} taps out at the half: eight a.m. tomorrow, rideshare outside, no regrets. {x} takes one last wing for the road.",
+        "{x} has a shift in the morning and leaves at the half, waving at the table from the door. {a} promises to text the score and actually does."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "x",
+          "text": "rideshare's here. don't lose the bet without me"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "out_left"
+        },
+        {
+          "op": "leave",
+          "who": "x"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "x",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_shots",
+      "phase": [
+        "first_half",
+        "halftime"
+      ],
+      "weight": 4,
+      "tags": [
+        "hype"
+      ],
+      "cooldownDays": 13,
+      "_note": "The shot maker's round. sbn_shots_any is the fallback.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} comes back from the bar with a round of shots in plastic cups and one rule, said with a look: everyone drinks on the next touchdown. The next touchdown comes four minutes later.",
+        "{s} lines up shots along the edge of the high-top without a word, one for everyone who is not driving, and points at the screen. Next score, they go."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{s} has made the game a drinking game without telling anyone the rules"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        }
+      ]
+    },
+    {
+      "id": "sbn_shots_any",
+      "phase": [
+        "first_half",
+        "halftime"
+      ],
+      "weight": 2,
+      "tags": [
+        "hype"
+      ],
+      "cooldownDays": 13,
+      "_note": "Fallback for sbn_shots, with no tag.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} declares a drinking rule: every time the announcer says 'momentum', a shot. The announcer says it eleven times in a quarter. {b} begs for mercy.",
+        "{a} buys a bucket of beers for the table 'to celebrate', and the score has not changed. {b} asks what exactly is being celebrated. {a} says 'us'."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "sbn_rules",
+      "phase": [
+        "first_half",
+        "second_half"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "q": {
+          "where": {
+            "notTag": "sports_fan"
+          }
+        },
+        "e": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{q} asks, sincerely, what a first down is. {e} explains it with salt shakers, a ketchup bottle and three napkins, and by the end {q} understands it and {e} does not.",
+        "{q} has been cheering for the wrong team for a quarter and a half. {e} gently turns the salt shaker around to show which way the good team is going."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "q",
+          "text": "update: i understand football now. the salt is the quarterback"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "q",
+          "b": "e",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "sbn_wing_pyramid",
+      "phase": [
+        "first_half",
+        "second_half"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "food"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is at twenty-two wings and counting, and has been building the bones into a little pyramid on a side plate like a monument to the night.",
+        "Fifty-cent wings have done something to {a}. The bone pile is taller than the ketchup bottle. {b} takes a photo for scale."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is at 22 wings. this is a cry for help or a world record"
+        }
+      ],
+      "effects": [
+        {
+          "op": "memory",
+          "text": "{a} built a pyramid out of twenty-two wing bones at the sports bar",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_darts",
+      "phase": [
+        "halftime"
+      ],
+      "weight": 6,
+      "tags": [
+        "hype"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The dartboard is free for the whole of halftime, which never happens. {a} pulls the darts out of the board and holds a set out, handle first.",
+        "Halftime and the dartboard. {a} has been practicing on the one at the house and wants everyone to know it."
+      ],
+      "choice": {
+        "prompt": "{a}: 'one game. loser buys the next basket.'",
+        "options": [
+          {
+            "id": "play",
+            "label": "Play {a} straight up",
+            "tone": "hype",
+            "narration": "You play it straight. It comes down to the last dart, which you put into the wall a foot from the board. You are buying wings.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "blind",
+            "label": "Throw one behind your back",
+            "tone": "chaotic",
+            "narration": "You throw one behind your back. It hits the board. Not the middle, but the board. Two strangers at the bar stand up and cheer.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} hit the dartboard BEHIND THE BACK. halftime show",
+                "about": [
+                  "p"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "memory",
+                "text": "you hit the dartboard behind your back at the sports bar at halftime",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "legend",
+                  "funny"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              }
+            ]
+          },
+          {
+            "id": "score",
+            "label": "Keep score and heckle",
+            "tone": "chill",
+            "narration": "You take the chalk and keep score, with commentary. {a} misses three in a row because you are doing a golf announcer voice.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_patio_talk",
+      "phase": [
+        "halftime"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {},
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "Out on the patio at halftime, away from the TVs, {a} says it out of nowhere: this is the first night out in three weeks that has not felt like work.",
+        "The patio is humid and quiet at halftime, just the hum of the ice machine. {a} sits on a picnic table and admits to coming tonight mostly to not be alone in an apartment."
+      ],
+      "choice": {
+        "prompt": "{a} is watching the parking lot, not you.",
+        "options": [
+          {
+            "id": "stay",
+            "label": "Sit down and stay out here for a while",
+            "tone": "kind",
+            "narration": "You sit down. The second half starts without the two of you and neither of you moves. It is the best part of the night and there is no TV in it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "memory",
+                "text": "{a} told you on the sports bar patio that it was the first night in weeks that did not feel like work",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "warm",
+                  "secret"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "invite",
+            "label": "Tell {a} to come to Taco Tuesday next week",
+            "tone": "loyal",
+            "narration": "You tell {a} there is a standing Taco Tuesday and {a} is now part of it, no opting out. {a} laughs and says okay like it means more than okay.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "wings",
+            "label": "Go get two baskets of wings and come back",
+            "tone": "chill",
+            "narration": "You go in and come back with two baskets and two waters and do not ask anything else. {a} eats in silence, and the silence is a good one.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_superstition",
+      "phase": [
+        "second_half"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has decided that the team only scores when {a} is standing, so {a} has been standing for the whole second half, holding a wing like a candle.",
+        "{a} will not let anyone touch the lucky basket of celery. Nobody wanted the celery. Now nobody is allowed it."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} has been standing for 40 minutes for 'the energy'. it's working. don't tell {a} it's working"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_big_play",
+      "phase": [
+        "second_half"
+      ],
+      "weight": 14,
+      "tags": [
+        "peak",
+        "hype"
+      ],
+      "_note": "The peak of the night.",
+      "when": {
+        "notFlags": [
+          "big_play"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Fourth quarter, two minutes left, and the play happens: a ball that should not be caught, caught. The whole sports bar comes off its stools at once. A pitcher goes over. Nobody cares.",
+        "It is the kind of play that gets replayed for years: a deep ball, a tipped pass, a catch on the way to the ground. The bar erupts. {a} is standing on a chair before the replay starts."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "big_play"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 10
+        }
+      ],
+      "choice": {
+        "prompt": "{a} grabs you by both shoulders and screams with no words in it.",
+        "options": [
+          {
+            "id": "scream",
+            "label": "Scream back, with no words in it",
+            "tone": "hype",
+            "narration": "You scream back. The two of you scream at each other, nose to nose, for the entire replay, and then for the second replay too.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} screamed in each other's faces at the sports bar when the big play happened",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "legend",
+                  "hype"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "moment",
+                "caption": "the sports bar when THAT happened",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "stranger",
+            "label": "Hug the nearest stranger",
+            "tone": "chaotic",
+            "narration": "You hug the nearest stranger, a large person in a hat, who hugs back and lifts you off the floor. {b} gets a photo of it mid-air.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} got picked up by a stranger at the sports bar and honestly fair",
+                "about": [
+                  "p"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "campusRep": 1
+              }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film the room instead of the screen",
+            "tone": "kind",
+            "narration": "You turn the camera on the room: {a} on a chair, {b} mid-scream, a pitcher on its side, forty strangers with their arms up. It is a better video than the highlight.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "the whole sports bar, one play, everyone losing it",
+                "about": [
+                  "a",
+                  "b"
+                ],
+                "risk": "wholesome"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_fight_song",
+      "phase": [
+        "second_half",
+        "final"
+      ],
+      "weight": 8,
+      "tags": [
+        "hype"
+      ],
+      "_note": "Away game nights only. The fight song is never named.",
+      "when": {
+        "dayTags": [
+          "away_game"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "When the Knights score in Tampa, {a} starts the fight song from the corner booth. Half the sports bar knows the words. The other half learns them by the second verse.",
+        "The Knights take the lead on the away broadcast and the whole sports bar does the charge chant at the wall of TVs, a hundred people yelling at a stadium forty miles away. {b} is hoarse by the end of it."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "we are louder than the actual stadium rn"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 8,
+          "campusRep": 1
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_romance",
+      "phase": [
+        "second_half"
+      ],
+      "weight": 1.5,
+      "tags": [
+        "romance"
+      ],
+      "cooldownDays": 20,
+      "_note": "canRomance guards the pairing.",
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} ended up on the same side of the corner booth and somewhere in the third quarter stopped watching the game. They are both still facing the TV. Neither of them knows the score.",
+        "{a} keeps explaining the game to {b}, who understands the game perfectly and keeps asking anyway."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "{b} definitely knows what a first down is. {b} is asking {a} anyway. i'm in hell",
+          "replies": [
+            {
+              "id": "cute",
+              "label": "let them cook",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. they're cooking. i'm moving seats"
+                }
+              ]
+            },
+            {
+              "id": "expose",
+              "label": "ask {b} a rules question loudly",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "i did. {b} answered perfectly then said 'i think?' looking at {a}. criminal"
+                }
+              ]
+            },
+            {
+              "id": "knew",
+              "label": "this has been building for weeks",
+              "tone": "honest",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "WEEKS? why am i always the last to know"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 6,
+          "attractionBack": 5
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} spent the whole second half at the sports bar pretending to watch the game",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} sat on the same side of the booth at the sports bar and missed the whole fourth quarter",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_driver_called_away",
+      "phase": [
+        "halftime",
+        "second_half"
+      ],
+      "weight": 2,
+      "tags": [
+        "drama",
+        "ride"
+      ],
+      "cooldownDays": 27,
+      "_note": "The sober driver has to leave early, sober, with the car. The ride home becomes rideshares (the driver-gone opener in the home phase), and the driver keeps the prop ride so that beat can find them as absent.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "chance": 0.5
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ],
+            "noProp": [
+              "betx",
+              "bety"
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "At halftime {d} gets a call and goes out to the patio to take it. It's a roommate, locked out in the rain with a dead phone battery, calling from a neighbor's. {d} leaves stone sober, with the car, and the second half starts without a ride home."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "roommate's locked out in the rain. i have the key. i'm so sorry. rideshares home, i'll cover half"
+        }
+      ],
+      "effects": [
+        {
+          "op": "leave",
+          "who": "d"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_bet_x_wins",
+      "phase": [
+        "final"
+      ],
+      "weight": 30,
+      "tags": [
+        "bet"
+      ],
+      "_note": "One of the result beats that open the final phase. {x} wrote the napkin and won; {y} owes the forfeit.",
+      "when": {
+        "flags": [
+          "bet_set"
+        ],
+        "notFlags": [
+          "bet_done"
+        ]
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "hasProp": "betx"
+          }
+        },
+        "y": {
+          "where": {
+            "hasProp": "bety"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "Final whistle, and {x} wins the napkin bet. {x} unfolds the napkin and reads the forfeit out loud to the whole bar: {x.forfeit}. {y} puts both hands over both eyes.",
+        "The clock hits zero and {x} is already standing, napkin in hand. {y} lost. The forfeit, as written: {x.forfeit}."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "bet_done"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "char",
+          "who": "x",
+          "mood": "proud"
+        },
+        {
+          "op": "char",
+          "who": "y",
+          "mood": "salty"
+        }
+      ],
+      "choice": {
+        "prompt": "{y} looks around the table for mercy.",
+        "options": [
+          {
+            "id": "together",
+            "label": "Pay the forfeit alongside {y}. You signed too.",
+            "tone": "loyal",
+            "when": {
+              "flags": [
+                "p_side_y"
+              ]
+            },
+            "narration": "You stand up next to {y}. You signed the napkin; you pay the napkin. Doing it together is worse and somehow better.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 5
+              },
+              {
+                "op": "moment",
+                "caption": "{player} and {y} lost the napkin bet. paying up. don't look",
+                "about": [
+                  "p",
+                  "y"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you and {y} lost the napkin bet at the sports bar and paid the forfeit together",
+                "who": [
+                  "p",
+                  "y",
+                  "x"
+                ],
+                "tags": [
+                  "funny",
+                  "legend"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "lap",
+            "label": "Victory lap around the high-tops with {x}",
+            "tone": "hype",
+            "when": {
+              "flags": [
+                "p_side_x"
+              ]
+            },
+            "narration": "You and {x} do a lap of the high-tops with the napkin held up like a trophy. Two strangers high-five you. {y} would like to die.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "enforce",
+            "label": "A bet is a bet. Every word of it.",
+            "tone": "petty",
+            "narration": "You read the napkin out loud a second time, slower. There is no appeal. {y} pays every word of it while the whole table films.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "tension": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 2
+              },
+              {
+                "op": "moment",
+                "caption": "{y} lost the napkin bet. the napkin is law",
+                "about": [
+                  "y"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "{y} lost the napkin bet at the sports bar and owed {x.forfeit}",
+                "who": [
+                  "y",
+                  "x",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "bet"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "mercy",
+            "label": "Let {y} off with half of it",
+            "tone": "kind",
+            "narration": "You rule half a forfeit. {x} protests for one full minute and then agrees, because it was always going to be you who decided.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_bet_y_wins",
+      "phase": [
+        "final"
+      ],
+      "weight": 30,
+      "tags": [
+        "bet"
+      ],
+      "_note": "The other result: {x} wrote the forfeit and now owes it to {y}.",
+      "when": {
+        "flags": [
+          "bet_set"
+        ],
+        "notFlags": [
+          "bet_done"
+        ]
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "hasProp": "betx"
+          }
+        },
+        "y": {
+          "where": {
+            "hasProp": "bety"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "Final whistle, and {y} wins the napkin bet. {x} wrote the forfeit, which makes it so much better: {x.forfeit}. {y} reads it out loud, twice.",
+        "The clock runs out on {x}. The napkin comes out of a pocket and {y} reads {x}'s own handwriting back: {x.forfeit}. The table is delighted."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "bet_done"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "char",
+          "who": "y",
+          "mood": "proud"
+        },
+        {
+          "op": "char",
+          "who": "x",
+          "mood": "salty"
+        }
+      ],
+      "choice": {
+        "prompt": "{x} looks around the table for mercy.",
+        "options": [
+          {
+            "id": "together",
+            "label": "Pay the forfeit alongside {x}. You signed too.",
+            "tone": "loyal",
+            "when": {
+              "flags": [
+                "p_side_x"
+              ]
+            },
+            "narration": "You stand up next to {x}. You signed the napkin; you pay the napkin. It is humiliating, and it is a lot less humiliating with two.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 5
+              },
+              {
+                "op": "moment",
+                "caption": "{player} and {x} lost the napkin bet. paying up. don't look",
+                "about": [
+                  "p",
+                  "x"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you and {x} lost the napkin bet at the sports bar and paid the forfeit together",
+                "who": [
+                  "p",
+                  "x",
+                  "y"
+                ],
+                "tags": [
+                  "funny",
+                  "legend"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "lap",
+            "label": "Victory lap around the high-tops with {y}",
+            "tone": "hype",
+            "when": {
+              "flags": [
+                "p_side_y"
+              ]
+            },
+            "narration": "You and {y} do a lap of the high-tops holding the napkin up between you. {x} wrote that forfeit. {x} has to live with that.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "enforce",
+            "label": "A bet is a bet. Every word of it.",
+            "tone": "petty",
+            "narration": "You point out that {x} wrote every word of it personally. There is no appeal. {x} pays the forfeit in full while the table films.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "tension": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "trust": 2
+              },
+              {
+                "op": "moment",
+                "caption": "{x} wrote the forfeit and lost the bet. poetry",
+                "about": [
+                  "x"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "{x} wrote the napkin bet's forfeit at the sports bar and then lost it: {x.forfeit}",
+                "who": [
+                  "x",
+                  "y",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "bet"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "mercy",
+            "label": "Let {x} off with half of it",
+            "tone": "kind",
+            "narration": "You rule half a forfeit. {y} argues it into a three-quarters forfeit, and that is where it lands.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "x",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "y",
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbn_bet_void",
+      "phase": [
+        "final"
+      ],
+      "weight": 0.5,
+      "tags": [
+        "bet"
+      ],
+      "_note": "The bet with one side gone home. Opens the final phase when neither result beat can be cast.",
+      "when": {
+        "flags": [
+          "bet_set"
+        ],
+        "notFlags": [
+          "bet_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Final whistle. The napkin bet would be settled now, except one half of it already went home. {a} folds the napkin into a pocket and says it 'rolls over to next week, with interest'."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "bet_done"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        }
+      ]
+    },
+    {
+      "id": "sbn_final_result",
+      "phase": [
+        "final"
+      ],
+      "weight": 30,
+      "tags": [
+        "sports"
+      ],
+      "_note": "The result beat when there was no bet.",
+      "when": {
+        "notFlags": [
+          "bet_set",
+          "result_in"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The game ends on a field goal nobody at the table saw because {a} was showing {b} a video of a dog. The bar's reaction tells them everything they need to know.",
+        "Final score goes up on forty TVs at once. {a} says it was a 'moral victory' before {b} can even ask who won."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_rival_friend",
+      "phase": [
+        "final"
+      ],
+      "weight": 20,
+      "tags": [
+        "warm",
+        "rival"
+      ],
+      "_note": "Payoff for the beer sent to the rival fan.",
+      "when": {
+        "flags": [
+          "rival_friend",
+          "result_in"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {}
+      },
+      "narration": [
+        "On the way out, the rival fan stops at the table, win or lose, sets down a round of something cold for everyone, and shakes your hand with both hands. {a} asks if the two of you are friends now. Apparently yes.",
+        "The rival fan leaves a napkin on the table on the way out: 'good game. see you at the next one.' {a} keeps it."
+      ],
+      "effects": [
+        {
+          "op": "memory",
+          "text": "a rival fan at the sports bar bought the table a round after you sent a beer over",
+          "who": [
+            "p",
+            "a"
+          ],
+          "tags": [
+            "warm",
+            "legend"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "campusRep": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_rival_bet_won",
+      "phase": [
+        "final"
+      ],
+      "weight": 20,
+      "tags": [
+        "rival",
+        "bet"
+      ],
+      "_note": "One of two results for the side bet with the rival fan.",
+      "when": {
+        "flags": [
+          "rival_bet",
+          "result_in"
+        ],
+        "notFlags": [
+          "rival_bet_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rival fan pays up like a professional: one round for the whole table, delivered personally, with a speech about next year. {a} toasts the rival fan with real feeling."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_bet_done"
+        },
+        {
+          "op": "memory",
+          "text": "you won a side bet with a rival fan at the sports bar and the whole table drank on it",
+          "who": [
+            "p",
+            "a"
+          ],
+          "tags": [
+            "legend",
+            "bet"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "sbn_rival_bet_lost",
+      "phase": [
+        "final"
+      ],
+      "weight": 20,
+      "tags": [
+        "rival",
+        "bet"
+      ],
+      "when": {
+        "flags": [
+          "rival_bet",
+          "result_in"
+        ],
+        "notFlags": [
+          "rival_bet_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rival fan won the side bet and comes over to collect: one round, for a table of four strangers in the wrong jerseys. {a} helps carry the drinks over, out of solidarity, and is booed by both tables."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "we are buying drinks for the enemy. this is the worst night of my life. the wings were good though"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rival_bet_done"
+        },
+        {
+          "op": "memory",
+          "text": "you lost a side bet to a rival fan at the sports bar and had to buy a round for the other team's table",
+          "who": [
+            "p",
+            "a"
+          ],
+          "tags": [
+            "funny",
+            "bet"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_tab",
+      "phase": [
+        "final"
+      ],
+      "weight": 4,
+      "tags": [
+        "money",
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "result_in"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} closes out the tab and finds forty-one wings on it under one name. Fifty cents each is cheap until it is forty-one. {b} reads the line out loud for the whole table.",
+        "The tab arrives. {a} looks at it, looks at the bone pile, and does the maths in silence. {b} pats {a} on the back."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_home_dd",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "One of the beats that open the home phase by setting home_ride.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{d} drives everyone home, dry as a bone, while {a} rehashes every play of the fourth quarter from the passenger seat with hand gestures.",
+        "{d} pulls into the driveway and turns the car off and nobody gets out, because the postgame show on the radio is still going. {a} wants to hear the last caller."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober at the sports bar and drove everyone home",
+          "who": [
+            "d",
+            "a"
+          ],
+          "tags": [
+            "warm"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_home_rideshare",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rideshare driver has the postgame show on, and {a} spends the whole ride arguing with the callers from the back seat. The driver agrees with {a} about everything.",
+        "Two rideshares back to the house. In one of them, {a} talks the driver through the big play using a phone, an air freshener and a water bottle."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "sbn_home_driver_gone",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The sober driver left early: rideshares instead.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "x": {
+          "who": "absent",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The sober driver, {x}, already left with the car, so it is rideshares home from the sports bar. {a} orders two and does the split on the curb."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "flag",
+          "set": "rideshare"
+        }
+      ]
+    },
+    {
+      "id": "sbn_home_fallback",
+      "phase": [
+        "home"
+      ],
+      "weight": 0.1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Only plays when no other ride-home opener can be cast. Says only what holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The ride home gets sorted in the sports bar lot the usual way, with the one rule nobody breaks: whoever is behind the wheel has not had a drink. {a} counts heads twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "sbn_home_highlights",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} puts the highlights on the living room TV and narrates over the real announcers. {b} falls asleep on the couch during the second replay of the big play.",
+        "The living room TV is on the postgame show, the volume low, and {a} is pausing every replay to point at things. {b} keeps saying 'we saw it, we were there'."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "sbn_garage_circle",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The garage door goes half up and the camp chairs come out. A joint goes around while {a} and {b} argue about the fourth quarter like it is a court case.",
+        "Garage circle, school-night edition: three chairs, a box fan, and {a} rolling a joint while {b} relitigates the napkin bet."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        }
+      ]
+    },
+    {
+      "id": "sbn_waiver_regret",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "_note": "Payoff for the Blazing wings.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "waiver"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Back at the house, {a} is lying on the kitchen floor because the tile is cool, with a gallon of milk within reach. The Blazing wings have entered the second phase.",
+        "{a} is in the kitchen drinking milk straight from the carton, a moral emergency. {b} reads the waiver out loud from a photo: 'I understand that I may experience regret.'"
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is on the kitchen floor. the wings won. the waiver was right"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "tired",
+          "energy": -6
+        },
+        {
+          "op": "memory",
+          "text": "{a} spent the night after the Blazing wings lying on the kitchen floor with a gallon of milk",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "sbn_house_chat",
+      "phase": [
+        "home"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "house"
+      ],
+      "cooldownDays": 20,
+      "_note": "A resident who stayed home texts the house chat. Only played for a player who lives at the house.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "r": {
+          "who": "absent",
+          "where": {
+            "resident": true
+          }
+        }
+      },
+      "narration": [
+        "A text lands in the house chat from somebody who watched the game on the couch upstairs."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "r",
+          "text": "i heard you all screaming from the driveway. did we win. don't tell me. tell me",
+          "replies": [
+            {
+              "id": "tell",
+              "label": "we won. come downstairs",
+              "tone": "hype",
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "putting on pants. coming down"
+                }
+              ]
+            },
+            {
+              "id": "lie",
+              "label": "we lost. it was brutal",
+              "tone": "chaotic",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "r",
+                  "tension": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "i literally watched it. why would you lie to me"
+                }
+              ]
+            },
+            {
+              "id": "bed",
+              "label": "go to sleep, it's a school night",
+              "tone": "responsible",
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "says the person screaming in the driveway"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

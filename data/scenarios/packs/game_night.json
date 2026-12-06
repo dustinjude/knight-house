@@ -1,0 +1,960 @@
+{
+  "_notes": [
+    "A console tournament or cards at the dining table, with stakes that get out of hand. No real game titles: games are described, never named.",
+    "The format is the player's call (gn_format, queued by the intro): gn_console, gn_cards, or both. Format beats ask for their flag; everything else plays either way.",
+    "The stakes are a chain. gn_stakes hands the prop stakes to whoever proposed them, gn_stakes_raised adds a clause, gn_final decides who pays and queues gn_pay_you or gn_pay_them. The finalist asks noProp stakes, so the one who set the stakes is free to read them out. No stakes, no payment.",
+    "The card alliance (gn_alliance) is a promise the player makes: kept, {a} breaks it later (gn_betrayal, a rumour the table saw); doubled, the player gets the choice to break it first (gn_your_move).",
+    "The winner of the final gets a memory tagged gn_champ, which gn_trophy_back recalls at the next game night.",
+    "Drinks only come from beats, and every role handed one asks noProp ride. Guests go home by rideshare.",
+    "Tag bonuses and their understudies: shot_maker (gn_shot_rule) has gn_drink_rule, gamer (gn_gamer) has gn_ringer, immature (gn_immature) has gn_sore_loser, sports_fan (gn_sports) has gn_scorekeeper. gn_flirt leans on the romantic trait, with gn_partners for anybody.",
+    "Hosted, so heat left over from the weekend can raise the house warning on a weeknight: gn_warning answers it, gn_dog_chaos answers the dog. Both are plain answers with no player and max 3.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json."
+  ],
+  "id": "game_night",
+  "title": "Game night",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "game night 🎮",
+  "offer": {
+    "tags": ["quiet_night", "taco_tuesday"],
+    "weight": 1.2,
+    "when": { "chance": 0.5 },
+    "blurbs": [
+      "Game night at {venue}. Bring a snack and your A game. Leave your dignity at the door.",
+      "The dining table at {venue} has been cleared and the whiteboard is out. Somebody is losing a friend tonight.",
+      "Cards, controllers and the thrift-store trophy. Game night at {venue}."
+    ]
+  },
+  "cast": { "base": "residents", "size": [8, 12], "crossGroup": 0.3, "pet": true },
+  "start": 1200,
+  "energyStart": 35,
+  "phases": [
+    {
+      "id": "setup",
+      "label": "Setting up",
+      "beats": [3, 4],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Chairs get dragged in from every room of the house. Somebody is already stretching their fingers like a concert pianist.",
+        "Teams are being negotiated like trade deals. The snacks are being rationed like a siege."
+      ]
+    },
+    {
+      "id": "rounds",
+      "label": "Rounds",
+      "beats": [6, 7],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Round after round. The whiteboard fills up with names, crossed-out names, and one drawing that has nothing to do with anything.",
+        "The noise from the dining room comes in waves: dead silence, then a scream, then a chair scraping back, then silence again."
+      ]
+    },
+    {
+      "id": "finals",
+      "label": "Finals",
+      "beats": [4, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "It comes down to the last few. Everybody who got knocked out has become a commentator.",
+        "The finals. The light over the dining table feels brighter. The snacks are gone. The stakes are not."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "gn_intro",
+    "_note": "Queues the format vote as the first beat.",
+    "narration": [
+      "The dining table at {venue} has been cleared of mail, a fruit bowl and somebody's laptop. On it now: two decks of cards, a bag of poker chips from a garage sale, and a whiteboard propped against the wall for the bracket.",
+      "Game night at {venue}. The controllers are charging on the kitchen island, the cards are on the dining table, and {pet} is under it, positioned for anything that falls."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "gn_format", "in": 1 },
+      { "op": "world", "partyEnergy": 3 }
+    ]
+  },
+  "outro": {
+    "id": "gn_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The trophy goes upstairs with its new owner. The chips go back in the bag, minus four that are under the fridge forever. The whiteboard stays up for a week as evidence.",
+      "The dining table is a crime scene of cards, cans and crumbs. {pet} is asleep under it on the queen of hearts."
+    ],
+    "effects": [{ "op": "world", "mess": 2 }]
+  },
+  "beats": [
+    {
+      "id": "gn_format",
+      "phase": ["setup"],
+      "weight": 8,
+      "tags": ["games"],
+      "_note": "Queued by the intro. Sets gn_console, gn_cards, or both. Also queues gn_final for the first beat of the finals at the latest, so the night always has a final and room after it for the pay-up.",
+      "when": { "notFlags": ["format_set"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "effects": [{ "op": "flag", "set": "format_set" }, { "op": "queue", "beat": "gn_final", "in": 11 }],
+      "narration": [
+        "{a} wants a console tournament, bracket style, on the big TV. {b} wants cards at the dining table, 'like adults.' Both of them are looking at you."
+      ],
+      "choice": {
+        "prompt": "Somebody has to break the tie.",
+        "options": [
+          {
+            "id": "console",
+            "label": "Console tournament",
+            "tone": "hype",
+            "narration": "You vote console. {a} is plugging in controllers before you finish the word. {b} says fine, but nobody gets to complain about losing to button mashing.",
+            "effects": [{ "op": "flag", "set": "gn_console" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "cards",
+            "label": "Cards at the table",
+            "tone": "honest",
+            "narration": "You vote cards. {b} shuffles in a way that is clearly a threat. {a} sulks for exactly one hand and then gets very competitive.",
+            "effects": [{ "op": "flag", "set": "gn_cards" }, { "op": "pair", "a": "p", "b": "b", "trust": 3 }]
+          },
+          {
+            "id": "both",
+            "label": "Both. Losers of one play the other",
+            "tone": "chaotic",
+            "narration": "You propose both: losers of the console bracket get sent to the card table, and losers there get sent to the dishes. It is a terrible system. Everybody loves it.",
+            "effects": [{ "op": "flag", "set": "gn_console" }, { "op": "flag", "set": "gn_cards" }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_trophy_back",
+      "phase": ["setup"],
+      "weight": 6,
+      "tags": ["recall", "games"],
+      "roles": { "a": {} },
+      "recall": { "tags": ["gn_champ"], "minAgeDays": 1 },
+      "narration": [
+        "The thrift-store trophy is back on the dining table, reminding everybody that {memory}. {a} has added a fresh strip of tape at the bottom for tonight's name."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_trophy",
+      "phase": ["setup"],
+      "weight": 3,
+      "tags": ["games", "funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "The trophy is a bowling trophy from a thrift store, with a strip of tape over somebody else's name. {a} has been polishing it with a sock for ten minutes like it is the actual cup."
+      ]
+    },
+    {
+      "id": "gn_bracket",
+      "phase": ["setup"],
+      "weight": 5,
+      "tags": ["games", "funny"],
+      "when": { "flags": ["gn_console"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} draws the bracket on the whiteboard in three colors and seeds everybody by vibes. {b} is seeded last and takes it personally."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "seeded last. by vibes. i want it on the record that i am going to remember this" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_shuffle",
+      "phase": ["setup"],
+      "weight": 5,
+      "tags": ["games"],
+      "when": { "flags": ["gn_cards"] },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} shuffles the deck with a bridge, a cascade and a riffle, then deals like a casino. {b} asks where that came from. {a} says a summer job, and will not say which."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_taco",
+      "phase": ["setup"],
+      "weight": 6,
+      "tags": ["food"],
+      "when": { "dayTags": ["taco_tuesday"] },
+      "roles": { "a": {} },
+      "narration": [
+        "It is Taco Tuesday, so the snack table is a tray of tacos from the truck on University that {a} carried home on a lap in the back of a rideshare, and not a single one has spilled."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3, "mess": 2 }]
+    },
+    {
+      "id": "gn_board_game",
+      "phase": ["setup", "rounds"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} brings out the board game from the hall closet, the one with the fake money and the little houses, and it goes back into the closet four minutes later by a vote of everybody to one."
+      ]
+    },
+    {
+      "id": "gn_stakes",
+      "phase": ["setup", "rounds"],
+      "weight": 6,
+      "tags": ["games", "stakes"],
+      "_note": "The one who proposes stakes holds the prop stakes, so the pay-up beats can read it out.",
+      "when": { "notFlags": ["stakes_set"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "effects": [{ "op": "flag", "set": "stakes_set" }],
+      "narration": [
+        "{a} stands up and announces that a game with no stakes is a hobby. The whiteboard gets a new section in red marker, labeled TERMS, and the table goes quiet."
+      ],
+      "choice": {
+        "prompt": "{a} holds the red marker out to you. 'You write it.'",
+        "options": [
+          {
+            "id": "dishes",
+            "label": "Loser does the dishes for a week",
+            "tone": "responsible",
+            "narration": "You write it down: loser does the house's dishes for a week. Reasonable. Everybody immediately forgets that you were reasonable.",
+            "effects": [{ "op": "prop", "who": "a", "key": "stakes", "value": "the loser does every dish in the house for a week" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "post",
+            "label": "Loser posts whatever the winner writes",
+            "tone": "chaotic",
+            "narration": "You write it: loser posts whatever the winner writes, word for word, for twenty-four hours. The table goes from quiet to dangerous.",
+            "effects": [{ "op": "prop", "who": "a", "key": "stakes", "value": "the loser posts whatever the winner writes, word for word, and cannot delete it for a day" }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "dino",
+            "label": "Loser takes out the trash in the dinosaur costume",
+            "tone": "hype",
+            "narration": "You write it: the loser takes the trash cans to the curb all week in the inflatable dinosaur costume from Halloween. The table cheers. Somebody goes upstairs to find the costume.",
+            "effects": [{ "op": "prop", "who": "a", "key": "stakes", "value": "the loser takes the trash to the curb all week in the inflatable dinosaur costume" }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "vibes",
+            "label": "No stakes. Just vibes",
+            "tone": "chill",
+            "narration": "You write 'just vibes' and draw a little sun. {a} looks at it like you have betrayed the sport.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_stakes_raised",
+      "phase": ["rounds"],
+      "weight": 6,
+      "tags": ["stakes", "chaos"],
+      "when": { "notFlags": ["stakes_raised"] },
+      "roles": {
+        "s": { "where": { "hasProp": "stakes" } },
+        "r": { "where": { "notTag": "quiet" } }
+      },
+      "effects": [
+        { "op": "prop", "who": "r", "key": "raise", "oneOf": ["and the winner picks the loser's lock screen for a month", "and the loser has to call a parent and say out loud that they lost", "and the loser makes the winner breakfast in bed tomorrow", "and the loser wears the trophy around the house on a string until Friday"] },
+        { "op": "flag", "set": "stakes_raised" },
+        { "op": "world", "partyEnergy": 4, "houseHeat": 1 }
+      ],
+      "narration": [
+        "{r} reads the terms on the whiteboard out loud, says they are not nearly enough of a deterrent, and adds a second clause in green marker: {r.raise}. It passes by a voice vote of everyone except {s}."
+      ],
+      "chat": [{ "thread": "event", "from": "r", "text": "amendment passed. read it and weep" }]
+    },
+    {
+      "id": "gn_stick_drift",
+      "phase": ["rounds"],
+      "weight": 5,
+      "tags": ["games", "funny"],
+      "when": { "flags": ["gn_console"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{a} is losing and has announced, twice, that controller two has stick drift. The character on screen is, to be fair, walking slowly toward a cliff on its own."
+      ],
+      "choice": {
+        "prompt": "{a} holds controller two out to you. 'Try it. Go on.'",
+        "options": [
+          {
+            "id": "swap",
+            "label": "Swap controllers with {a}",
+            "tone": "kind",
+            "narration": "You swap. {a} loses the next round anyway, with the good controller, and stares at it like it betrayed the family.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "skill",
+            "label": "Call it a skill issue",
+            "tone": "petty",
+            "narration": "You say it is a skill issue. The table goes 'ooooh.' {a} says you will regret that, and two rounds later makes sure of it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "test",
+            "label": "Test it scientifically",
+            "tone": "honest",
+            "narration": "You set the controller on the table, untouched, and the whole room watches the character walk off the cliff by itself. It does have stick drift. {a} is vindicated and insufferable.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you proved controller two has stick drift and {a} has not stopped talking about it", "who": ["p", "a"], "tags": ["gn_night", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_dog_cord",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["pet", "funny"],
+      "when": { "flags": ["gn_console"] },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{pet} trots through the living room mid-match, catches the controller cord, and pulls {a's} controller clean out of the console with {a} one hit from winning. {b} rules that acts of dog are part of the game, like weather."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gn_screen_peek",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["games", "funny"],
+      "when": { "flags": ["gn_console"] },
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "It is split screen, so {a} is screen-peeking, openly, and has stopped even pretending not to. {b} has started holding a pillow up next to the TV."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "screen peeking is a war crime and {a} should be tried for it" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_rules_lawyer",
+      "phase": ["rounds"],
+      "weight": 5,
+      "tags": ["games"],
+      "when": { "flags": ["gn_cards"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} has the official rules up on a phone and is reading a clause about wild cards to the table in the voice of a court clerk. {b} has been playing it the other way for years."
+      ],
+      "choice": {
+        "prompt": "{a} and {b} both turn to you to settle it.",
+        "options": [
+          {
+            "id": "rules",
+            "label": "Rules are rules",
+            "tone": "loyal",
+            "narration": "You side with the rules. {a} reads the clause one more time, slower, for the people in the back. {b} plays the next hand in silence.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "b", "tension": 2 }]
+          },
+          {
+            "id": "house",
+            "label": "Invent a house rule on the spot",
+            "tone": "chaotic",
+            "narration": "You invent a house rule on the spot: wild cards are wild, but whoever plays one has to say 'wild' in a voice. It passes unanimously and becomes law.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "memory", "text": "you invented the house rule where whoever plays a wild card has to say 'wild' in a voice", "who": ["p", "a", "b"], "tags": ["gn_night", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "fun",
+            "label": "Say {b's} way is more fun",
+            "tone": "honest",
+            "narration": "You say the rule is the rule, but {b's} way is more fun. {a} closes the phone and says, with great dignity, that the rules will remember this.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 3 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_alliance",
+      "phase": ["rounds"],
+      "weight": 8,
+      "tags": ["games", "drama"],
+      "_note": "A promise the player makes. Kept: gn_betrayal, where {a} breaks it. Doubled: gn_your_move, where the player gets to break it first. Both are queued, so they keep the same three people.",
+      "when": { "flags": ["gn_cards"], "notFlags": ["alliance_set"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Under the table, {a} taps your foot twice, then slides a napkin over. It says: you and me against {b}. Until the end."
+      ],
+      "choice": {
+        "prompt": "{a} is looking very hard at their own cards.",
+        "options": [
+          {
+            "id": "shake",
+            "label": "Tap twice back",
+            "tone": "loyal",
+            "narration": "You tap twice back. For the next three hands the two of you play {b} like an instrument.",
+            "effects": [{ "op": "flag", "set": "alliance_set" }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "queue", "beat": "gn_betrayal", "in": 3 }]
+          },
+          {
+            "id": "show",
+            "label": "Slide the napkin across to {b}",
+            "tone": "honest",
+            "narration": "You slide the napkin across to {b}. {b} reads it, looks at {a}, and laughs so hard the chips fall over. {a} says it was a joke. It was not a joke.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "double",
+            "label": "Agree, and plan to break it first",
+            "tone": "petty",
+            "narration": "You tap twice back, with no intention whatsoever of honoring it.",
+            "effects": [{ "op": "flag", "set": "alliance_set" }, { "op": "flag", "set": "you_double" }, { "op": "queue", "beat": "gn_your_move", "in": 3 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_betrayal",
+      "phase": ["finals"],
+      "weight": 1,
+      "tags": ["games", "drama", "funny"],
+      "after": "gn_alliance",
+      "when": { "flags": ["alliance_set"], "notFlags": ["you_double", "betrayed"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Three players left. {a} looks you in the eye, plays the card that knocks you out, and says, very gently, 'It's just business.' {b} applauds, slowly."
+      ],
+      "effects": [
+        { "op": "flag", "set": "betrayed" },
+        { "op": "pair", "a": "p", "b": "a", "tension": 4 },
+        { "op": "world", "partyEnergy": 4, "drama": 1 },
+        { "op": "rumor", "text": "{a} broke a card-game alliance with {player} at game night and called it business", "about": ["a"], "valence": -0.3, "juicy": 1 },
+        { "op": "memory", "text": "{a} broke your card-game alliance at game night and called it business", "who": ["p", "a", "b"], "tags": ["gn_night", "funny"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "gn_your_move",
+      "phase": ["finals"],
+      "weight": 1,
+      "tags": ["games", "drama"],
+      "after": "gn_alliance",
+      "when": { "flags": ["you_double"], "notFlags": ["betrayed"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "effects": [{ "op": "flag", "set": "betrayed" }],
+      "narration": [
+        "Three players left: you, {a} and {b}. The card that knocks {a} out is in your hand, and {a} has no idea."
+      ],
+      "choice": {
+        "prompt": "{a} smiles at you across the table, an ally to the end.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Play it",
+            "tone": "petty",
+            "narration": "You play it. {a} looks at the card, then at you, for a long, long time. 'It's just business,' you say. {b} applauds, slowly.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 4 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "rumor", "text": "{player} broke a card-game alliance with {a} at game night and called it business", "about": ["p"], "valence": -0.3, "juicy": 1, "witnesses": ["a", "b"] },
+              { "op": "memory", "text": "you broke your card-game alliance with {a} at game night and called it business", "who": ["p", "a", "b"], "tags": ["gn_night", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "honor",
+            "label": "Honor the alliance",
+            "tone": "loyal",
+            "narration": "You hold the card. {a} knocks {b} out on the next hand, and the two of you shake on it across the table like statesmen.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "warn",
+            "label": "Show {a} the card and apologize first",
+            "tone": "kind",
+            "narration": "You turn the card face up and apologize to {a} before you play it. {a} says that is somehow worse, laughs anyway, and you play it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_reflection",
+      "phase": ["rounds"],
+      "weight": 4,
+      "tags": ["games"],
+      "when": { "flags": ["gn_cards"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "From where you are sitting, the dark sliding door behind {a} works like a mirror, and in it, perfectly reflected, is {a's} entire hand."
+      ],
+      "choice": {
+        "prompt": "Nobody else has noticed. Yet.",
+        "options": [
+          {
+            "id": "use",
+            "label": "Say nothing and use it",
+            "tone": "petty",
+            "narration": "You say nothing and use it. You win the next three hands. {a} cannot work out how and starts blaming the deck.",
+            "effects": [
+              { "op": "world", "partyEnergy": 2 },
+              { "op": "memory", "text": "you read {a's} cards in the reflection of the sliding door at game night and never said a word", "who": ["p"], "tags": ["gn_night", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "tell",
+            "label": "Tell {a} to move seats",
+            "tone": "honest",
+            "narration": "You tell {a} about the sliding door. {a} turns around, sees it, and moves seats, asking the whole table how long that has been there.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "blinds",
+            "label": "Close the blinds on the way to the fridge",
+            "tone": "kind",
+            "narration": "You get up for a drink and close the blinds on the way back. Nobody notices, {a} keeps the hand, and the honor of the table is intact.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "world", "drama": -1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_dog_card",
+      "phase": ["rounds"],
+      "weight": 6,
+      "tags": ["pet", "funny"],
+      "when": { "flags": ["gn_cards"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} takes the queen of hearts off the edge of the table and lies down under it, chewing. {a} declares the queen dead, and play continues with fifty-one cards."
+      ],
+      "effects": [{ "op": "world", "mess": 1, "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_shot_rule",
+      "phase": ["rounds"],
+      "weight": 5,
+      "tags": ["drinks", "shot_maker"],
+      "_note": "A bonus for whoever the seed calls the shot maker. gn_drink_rule is the untagged version.",
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "s": { "where": { "tag": "shot_maker", "noProp": "ride" } }
+      },
+      "effects": [{ "op": "char", "who": "s", "drunk": 6 }],
+      "narration": [
+        "{s} has quietly lined up a row of shot glasses at the end of the table and attached a rule to each one: lose a round, take a shot. Win three in a row, hand one out."
+      ],
+      "choice": {
+        "prompt": "You just lost a round. {s} slides a glass your way without a word.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take it like a champion",
+            "tone": "hype",
+            "narration": "You take it like a champion, slam the glass down, and immediately lose the next round as well.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8 }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "water",
+            "label": "Make yours a water",
+            "tone": "responsible",
+            "narration": "You swap yours for water. {s} allows it, and refills it from the tap with great ceremony.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 2 }]
+          },
+          {
+            "id": "both",
+            "label": "Make {s} take one with you",
+            "tone": "chaotic",
+            "narration": "You insist {s} takes one with you, for morale. {s} shrugs and does, and the table cheers like somebody scored.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8 }, { "op": "char", "who": "s", "drunk": 6 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_drink_rule",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["drinks", "funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} institutes a rule: anybody who says 'my bad' drinks. {b} says 'my bad' four times in ten minutes and has to sit down for a bit."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "rules are rules. the rules are also hilarious" }],
+      "effects": [{ "op": "char", "who": "b", "drunk": 10 }, { "op": "char", "who": "a", "drunk": 4 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gn_gamer",
+      "phase": ["rounds"],
+      "weight": 4,
+      "tags": ["games", "gamer"],
+      "_note": "A bonus for whoever the seed calls a gamer. gn_ringer is the untagged version.",
+      "when": { "flags": ["gn_console"] },
+      "roles": {
+        "g": { "where": { "tag": "gamer" } },
+        "a": {}
+      },
+      "narration": [
+        "{g} has started playing with the controller upside down to make it fair, and is still winning. {a} demands it be held behind the back next round. {g} wins that too."
+      ],
+      "effects": [{ "op": "pair", "a": "g", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gn_ringer",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["games", "funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} said at the start of the night to have never played this before, and has now won four rounds in a row. {b} is demanding a background check."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} has never played before my ass. i want receipts" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gn_immature",
+      "phase": ["rounds", "finals"],
+      "weight": 4,
+      "tags": ["immature", "funny"],
+      "_note": "A bonus for whoever the seed calls immature. gn_sore_loser is the untagged version.",
+      "roles": {
+        "i": { "where": { "tag": "immature" } },
+        "a": {}
+      },
+      "narration": [
+        "{i} has done a victory dance after every round, win or lose, and the dances are getting longer and more specific. {a} has started rating them out of ten."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "gn_sore_loser",
+      "phase": ["rounds", "finals"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} loses a round that was a sure thing, stands up without a word, walks out the back door, stands in the yard for exactly one minute, and comes back in completely fine."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_flirt",
+      "phase": ["rounds"],
+      "weight": 5,
+      "tags": ["romance"],
+      "_note": "Leans on the romantic trait rather than the flirt tag: the one person the seed calls a flirt is rarely at a weeknight game night, and a trait lets whoever is the most romantic at the table play it. gn_partners is the version for anybody.",
+      "roles": {
+        "f": { "where": { "trait": { "romantic": [70, 100] }, "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "f", "canRomance": true, "attraction": [20, 100] }] }
+      },
+      "narration": [
+        "{f} and {b} are partners for doubles, and {f} keeps forgetting whose turn it is from looking at {b} instead of the cards. They lose. Neither of them seems to mind."
+      ],
+      "effects": [{ "op": "pair", "a": "f", "b": "b", "attraction": 3, "attractionBack": 4 }]
+    },
+    {
+      "id": "gn_partners",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attraction": [30, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} are on the same team, and their hands keep meeting in the chip bowl. It has happened four times. It is not about the chips."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 }]
+    },
+    {
+      "id": "gn_couple_team",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple, in a warm beat about the two of them.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "x": { "where": { "protected": true } },
+        "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{x} and {y} are a team, and nobody can beat them, because they communicate entirely in eyebrows. The table demands they be split up. They refuse, and win again."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }]
+    },
+    {
+      "id": "gn_sports",
+      "phase": ["rounds"],
+      "weight": 3,
+      "tags": ["sports_fan"],
+      "_note": "A bonus for whoever the seed calls a sports fan. gn_scorekeeper is the untagged version.",
+      "roles": { "s": { "where": { "tag": "sports_fan", "notTag": "quiet" } } },
+      "narration": [
+        "{s} has a game on a phone propped against the salt shaker and is following two competitions at once, groaning at moments that have nothing to do with this table."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "sorry. not about you. my team is doing the thing again" }]
+    },
+    {
+      "id": "gn_scorekeeper",
+      "phase": ["rounds", "finals"],
+      "weight": 3,
+      "tags": ["games"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} has taken over the scorekeeping and is keeping it on the whiteboard in handwriting nobody else can read, which is a kind of power."
+      ]
+    },
+    {
+      "id": "gn_absent",
+      "phase": ["setup", "rounds"],
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["dm"],
+      "roles": {
+        "a": { "who": "absent", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "is game night still on. i need to beat somebody at something tonight",
+          "replies": [
+            {
+              "id": "come",
+              "label": "get here. we need fresh blood",
+              "tone": "hype",
+              "effects": [{ "op": "arrive", "who": "a" }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "omw. getting a ride. tell them to fear me" }]
+            },
+            {
+              "id": "full",
+              "label": "bracket's full. next week",
+              "tone": "honest",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "next week. i'm going to practice. i'm going to be terrifying" }]
+            },
+            {
+              "id": "lose",
+              "label": "come lose to me in person",
+              "tone": "petty",
+              "effects": [{ "op": "arrive", "who": "a" }, { "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "ordering a ride. this is personal now" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gn_final",
+      "phase": ["finals"],
+      "weight": 10,
+      "tags": ["games"],
+      "_note": "The finalist asks noProp stakes, so whoever set the stakes is free to read them out in gn_pay_you or gn_pay_them.",
+      "when": { "notFlags": ["final_done"] },
+      "roles": {
+        "p": { "who": "player" },
+        "f": { "where": { "noProp": "stakes" } }
+      },
+      "effects": [{ "op": "flag", "set": "final_done" }],
+      "narration": [
+        "It comes down to you and {f}. The whole table has gone quiet. {pet} is under the table, waiting for anything at all to drop.",
+        "The final is you against {f}, and everybody who got knocked out has pulled a chair up to watch. Somebody is narrating in a golf whisper."
+      ],
+      "choice": {
+        "prompt": "One round. The winner gets the trophy and the right to talk about it forever.",
+        "options": [
+          {
+            "id": "safe",
+            "label": "Play it safe",
+            "tone": "responsible",
+            "narration": "You play it safe, and it very nearly works. {f} wins on the last turn and does a lap of the dining table with the trophy held overhead.",
+            "effects": [
+              { "op": "flag", "set": "gn_you_lost" },
+              { "op": "pair", "a": "p", "b": "f", "trust": 2 },
+              { "op": "queue", "beat": "gn_pay_you", "in": 1 },
+              { "op": "memory", "text": "{f} beat you in the game night final and did a lap of the dining table with the trophy", "who": ["p", "f"], "tags": ["gn_champ", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "miracle",
+            "label": "Go for the move nobody makes",
+            "tone": "chaotic",
+            "narration": "You go for the move nobody makes. It works. The table erupts, a chair goes over, and {f} sits very still with both hands over their face.",
+            "effects": [
+              { "op": "flag", "set": "gn_you_won" },
+              { "op": "queue", "beat": "gn_pay_them", "in": 1 },
+              { "op": "world", "partyEnergy": 6, "houseHeat": 2 },
+              { "op": "moment", "caption": "{player} holding the game night trophy over {f's} head", "about": ["p", "f"], "risk": "hype" },
+              { "op": "memory", "text": "you won the game night final against {f} on a move nobody makes", "who": ["p", "f"], "tags": ["gn_champ", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Talk trash the whole way",
+            "tone": "petty",
+            "narration": "You talk trash the whole round, and it costs you: {f} wins out of pure spite and says so, at length, to the room.",
+            "effects": [
+              { "op": "flag", "set": "gn_you_lost" },
+              { "op": "pair", "a": "p", "b": "f", "tension": 2 },
+              { "op": "queue", "beat": "gn_pay_you", "in": 1 },
+              { "op": "memory", "text": "{f} beat you in the game night final out of pure spite after you talked trash the whole round", "who": ["p", "f"], "tags": ["gn_champ", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "share",
+            "label": "Offer to share the title",
+            "tone": "kind",
+            "narration": "You offer to share the title. {f} says no, beats you, and then hands you the trophy to hold for the picture anyway.",
+            "effects": [
+              { "op": "flag", "set": "gn_you_lost" },
+              { "op": "pair", "a": "p", "b": "f", "trust": 4 },
+              { "op": "queue", "beat": "gn_pay_you", "in": 1 },
+              { "op": "memory", "text": "{f} won the game night final and let you hold the trophy for the picture", "who": ["p", "f"], "tags": ["gn_champ", "warm"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gn_pay_you",
+      "phase": ["finals"],
+      "weight": 1,
+      "tags": ["stakes", "funny"],
+      "after": "gn_final",
+      "_note": "Queued by a loss in gn_final. Without stakes nobody holds the prop and this is dropped.",
+      "when": { "flags": ["gn_you_lost"], "notFlags": ["paid"] },
+      "roles": {
+        "p": { "who": "player" },
+        "s": { "where": { "hasProp": "stakes", "notTag": "quiet" } }
+      },
+      "narration": [
+        "The stakes come due, and they are yours. {s} reads them off the whiteboard with real joy: {s.stakes}. The table applauds like it is a sentencing."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "a deal is a deal {player}. we have witnesses and we have it in writing" }],
+      "effects": [
+        { "op": "flag", "set": "paid" },
+        { "op": "moment", "caption": "{player} paying up on the game night stakes", "about": ["p"], "risk": "embarrassing" },
+        { "op": "memory", "text": "you lost the game night final and {s} read out the terms with real joy", "who": ["p", "s"], "tags": ["gn_night", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "gn_pay_them",
+      "phase": ["finals"],
+      "weight": 1,
+      "tags": ["stakes", "funny"],
+      "after": "gn_final",
+      "_note": "Queued by a win in gn_final: the finalist keeps role f.",
+      "when": { "flags": ["gn_you_won"], "notFlags": ["paid"] },
+      "roles": {
+        "f": { "where": { "noProp": "stakes" } },
+        "s": { "where": { "hasProp": "stakes", "notTag": "quiet" } }
+      },
+      "narration": [
+        "{f} lost the final, and {s} reads the terms off the whiteboard, slowly, for the people in the back: {s.stakes}. {f} accepts them with the dignity of somebody being knighted."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "terms are terms {f}. the whiteboard does not forget" }],
+      "effects": [
+        { "op": "flag", "set": "paid" },
+        { "op": "moment", "caption": "{f} paying up after losing the game night final", "about": ["f"], "risk": "embarrassing" },
+        { "op": "memory", "text": "{f} lost the game night final and had to pay up on the stakes", "who": ["f", "s"], "tags": ["gn_night", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "gn_commentators",
+      "phase": ["finals"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Everybody who is knocked out has become a commentator. {a} does the play-by-play. {b} does color, which is mostly saying 'ohhh' at different pitches."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "gn_whiteboard",
+      "phase": ["finals"],
+      "weight": 3,
+      "tags": ["feed"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} takes a picture of the whiteboard for posterity: every name, almost all of them crossed out, the terms in red, and a drawing of {pet} in the corner that nobody will admit to."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "the whiteboard does not lie. game night results are final and binding", "tags": ["game_night"], "with": ["b"] }]
+    },
+    {
+      "id": "gn_rideshare",
+      "phase": ["finals"],
+      "weight": 3,
+      "tags": ["ride"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} got knocked out early, has class at eight, and orders a ride from the dining table, then watches the final from the doorway with a jacket on until the driver honks twice."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "gn_warning",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3,
+      "max": 3,
+      "tags": ["neighbors"],
+      "_note": "A plain answer: no player, no when, no cooldown, nobody in particular.",
+      "roles": { "a": {} },
+      "narration": [
+        "A text from next door lands in the middle of a round, and {a} reads it out: it is the yelling. It is always the yelling. The table agrees to celebrate in total silence from now on, which turns out to be louder.",
+        "Somebody screams at a card loud enough that a light comes on next door. {a} gets up, slides the back door shut, and declares the rest of the night whisper rules."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -6 }]
+    },
+    {
+      "id": "gn_dog_chaos",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3,
+      "max": 3,
+      "tags": ["pet", "chaos"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} jumps up to see what is so exciting on the table, catches the edge with both paws, and the cards, the chips and the score go everywhere. {a} declares the round void.",
+        "{pet} has stolen the dice cup and is doing laps of the downstairs with it. {a} gives chase. The tournament is paused for a dog."
+      ],
+      "effects": [{ "op": "world", "mess": 4, "partyEnergy": 2 }]
+    }
+  ]
+}

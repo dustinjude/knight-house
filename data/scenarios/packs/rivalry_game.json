@@ -1,0 +1,1699 @@
+{
+  "_notes": [
+    "The War on I-4 at home, the Saturday after Thanksgiving: a week of trash talk in the chat, the bets on the fridge whiteboard, Memory Mall with the other side's buses parked on the edge of it, the game, and the forfeits paid at the house that night.",
+    "Offered only on the rivalry date: offer.tags carries home_game as well so the simulator can play it on other home game Saturdays (it plays a pack on the days its offer tags are on the calendar, and one date cannot give the ten runs content.test asks for), and offer.when.dayTags hides it from the menu on every day but the rivalry one. The tailgate_home_game offer is on the menu that day too: there is no way to say 'not on rivalry day' in offer.when.",
+    "The bets: tonight's two loudest people sign the whiteboard (props betx and bety; the forfeit is a prop on x). x took the blowout (win by more than fourteen); y took the points (anything less, a loss included). The player can sign a side (flags p_side_x, p_side_y) or hold the marker (p_judge). The result sets blowout or points_cover, and the forfeit beat that pays it reads them.",
+    "As in tailgate_home_game, overlays take more than half of a tailgate's draws, so the skeleton is queued and the phases have fixed lengths: the ride on beat 1, the bets on beat 2, the week in the chat on beat 3, the result on beat 14 (the final), and from the result the postgame, the visitor with the plate if the player sent sliders to the buses, the ride home, the forfeit and the toast. A queued beat ignores max, so every queued beat that could also be drawn carries a flag that keeps it to once a night. Nobody named; every tag beat is a bonus."
+  ],
+  "id": "rivalry_game",
+  "title": "War on I-4",
+  "kind": "tailgate",
+  "venue": "memory_mall_tailgate",
+  "hosted": false,
+  "chatName": "war on i-4 ⚔️",
+  "offer": {
+    "tags": ["rivalry_game", "home_game"],
+    "when": { "dayTags": ["rivalry_game"] },
+    "weight": 9,
+    "blurbs": [
+      "The War on I-4. The whiteboard on the fridge has had bets on it since Monday.",
+      "Rivalry Saturday. Everyone is back from Thanksgiving with leftovers and a grudge.",
+      "Black and gold, and nothing that could be mistaken for green. Memory Mall by eleven."
+    ]
+  },
+  "cast": { "base": "residents", "size": [14, 24], "crossGroup": 0.6, "pet": false },
+  "start": 540,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "trash_talk",
+      "label": "Trash talk",
+      "venue": "knight_house",
+      "beats": [4, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Nine in the morning on the Saturday after Thanksgiving. The fridge is full of other families' tupperware and the whiteboard on its door says WAR ON I-4 in three colors of marker.",
+        "Rivalry day starts in the kitchen with leftover pie for breakfast and the group chat already at two hundred unread."
+      ]
+    },
+    {
+      "id": "mall",
+      "label": "Memory Mall",
+      "venue": "memory_mall_tailgate",
+      "at": { "minutes": 660 },
+      "beats": [5, 5],
+      "minutesPerBeat": 30,
+      "narration": [
+        "Memory Mall on rivalry day is twice as full and twice as loud, and along the edge of it, parked in a line, are the buses from the other side of I-4, painted green and gold.",
+        "The first real cold front of the season came through overnight: sixty-six degrees and windy, and half the Mall is in hoodies like it is the Arctic. Everyone is louder to make up for it."
+      ]
+    },
+    {
+      "id": "the_game",
+      "label": "The game",
+      "venue": "bounce_house",
+      "at": { "minutes": 930 },
+      "beats": [4, 4],
+      "minutesPerBeat": 45,
+      "narration": [
+        "The Bounce House is sold out and the visitors' corner is a wedge of green in the upper deck, already chanting. The student section has been standing since the gates opened.",
+        "Kickoff in the War on I-4. The noise is a different noise than the other home games: lower, meaner, and from everywhere at once."
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final",
+      "beats": [1, 1],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The last minutes of the rivalry game. Nobody in the student section is breathing on purpose.",
+        "Fourth quarter. The whole stadium is standing, the visitors' corner included, and the scoreboard is the only thing anyone is looking at."
+      ]
+    },
+    {
+      "id": "postgame",
+      "label": "Postgame",
+      "venue": "memory_mall_tailgate",
+      "at": { "minutes": 1140 },
+      "beats": [2, 2],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Back on Memory Mall in the dark, with the cold front making itself felt and the other side's buses idling at the edge of the lawn.",
+        "The Mall after the rivalry game: half the tents are celebrating and the other half are packing in the particular silence of people who are about to drive seventy miles."
+      ]
+    },
+    {
+      "id": "forfeits",
+      "label": "Forfeits",
+      "venue": "knight_house",
+      "at": { "minutes": 1260 },
+      "beats": [5, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Back at the house, where the whiteboard is still on the fridge and every bet on it is due tonight.",
+        "The house, the kitchen island, and the whiteboard. Nobody has forgotten what is written on it, least of all the people who have to pay."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "rivalry_intro",
+    "_note": "The skeleton: the ride on beat 1, the bets on beat 2, the week in the chat on beat 3, the visitors' buses on beat 6 (the second beat on the Mall), the result on beat 14 (the final). Of the three results, the first in the queue whose chance comes up plays: a blowout about a third of the time, a close win about a third, a loss the rest.",
+    "narration": [
+      "The War on I-4. A week of trash talk ends today, one way or another, and the whole house has been awake since seven to make sure it ends the right way.",
+      "Rivalry Saturday. Somebody has taped a sign to the front door that says NO GREEN BEYOND THIS POINT, and it is being enforced."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "rivalry_driver",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_rideshare_plan",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_bets_board",
+        "in": 2
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_chat_week",
+        "in": 3
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_buses",
+        "in": 6
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_blowout",
+        "in": 14
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_close_win",
+        "in": 14
+      },
+      {
+        "op": "queue",
+        "beat": "rivalry_loss",
+        "in": 14
+      }
+    ]
+  },
+  "outro": {
+    "id": "rivalry_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "By one in the morning the whiteboard on the fridge has been wiped clean, all but one line that somebody went back and underlined twice. It will stay up until next year.",
+      "The house goes quiet a little after one. The cold front has the windows open for the first time since spring, and somewhere down the street a car horn plays the fight song, badly, twice."
+    ],
+    "effects": [{ "op": "world", "mess": 4 }]
+  },
+  "beats": [
+    {
+      "id": "rivalry_driver",
+      "phase": ["trash_talk"],
+      "weight": 2,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the intro as the first beat, while everyone is still under one drink. Ground rule 5: d gets ride and the engine keeps d sober. A quarter of the time nobody drives and rivalry_rideshare_plan says so.",
+      "when": { "notFlags": ["ride_planned"], "chance": 0.75 },
+      "roles": {
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{d} is driving to the Mall and back, which on rivalry day is a real sacrifice, and has a gallon of water and a bag of leftover rolls to get through it. {b} promises to be the most annoying passenger in Florida.",
+        "{d} claims the keys before breakfast is over: driving today, dry all day, and the only person in the house who will remember the fourth quarter. {b} calls shotgun with a mouthful of pie."
+      ],
+      "effects": [
+        { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+        { "op": "flag", "set": "ride_planned" },
+        { "op": "pair", "a": "d", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "rivalry_rideshare_plan",
+      "phase": ["trash_talk"],
+      "weight": 2,
+      "tags": ["ride"],
+      "when": { "notFlags": ["ride_planned"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Nobody is driving today. It is the rivalry game, so the plan is rideshares there and back, and {a} has already screenshotted the surge price as evidence for later complaints.",
+        "{a} announces the transport plan to the kitchen: rideshares both ways, no exceptions, because nobody in this house is going to be sober enough to drive after the War on I-4 and everybody knows it."
+      ],
+      "effects": [{ "op": "flag", "set": "ride_planned" }, { "op": "flag", "set": "no_driver" }]
+    },
+    {
+      "id": "rivalry_bets_board",
+      "phase": ["trash_talk"],
+      "weight": 3,
+      "tags": ["bet", "drama"],
+      "_note": "Queued by the intro. x takes the blowout and writes the forfeit (prop forfeit); y takes the points. rivalry_forfeit_y_pays and rivalry_forfeit_x_pays settle it at the house.",
+      "when": { "notFlags": ["bets_set"] },
+      "roles": {
+        "p": { "who": "player" },
+        "x": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "y": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.petty", "order": "max" } }
+      },
+      "narration": [
+        "The whiteboard on the fridge has one bet on it, and it has been there since Monday. {x} says the team wins by more than fourteen. {y} says no chance. The loser owes {x.forfeit}. Both signatures are in permanent marker, which is not what the whiteboard is for.",
+        "{x} and {y} have been arguing about the spread since Tuesday. This morning it becomes a contract on the fridge whiteboard: {x} takes the blowout, {y} takes the points, and the loser owes {x.forfeit}."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bets_set" },
+        { "op": "prop", "who": "x", "key": "forfeit", "oneOf": ["a jump in the pool, fully clothed, in November", "the dishes for a week, every dish, no soaking excuses", "the other school's fight song, sung standing on the kitchen island", "a selfie in green and gold, posted, caption chosen by the winner", "a full day on campus Monday in a green shirt", "the garage, cleaned, including the corner nobody goes in"] },
+        { "op": "prop", "who": "x", "key": "betx", "value": "the blowout" },
+        { "op": "prop", "who": "y", "key": "bety", "value": "the points" },
+        { "op": "pair", "a": "x", "b": "y", "tension": 3, "trust": 1 }
+      ],
+      "choice": {
+        "prompt": "{x} holds the marker out to you. There is room under both names.",
+        "options": [
+          {
+            "id": "side_x",
+            "label": "Sign under {x}: blowout",
+            "tone": "hype",
+            "narration": "You sign under {x}. Blowout or nothing. {y} looks at both of you like you have already lost something.",
+            "effects": [{ "op": "flag", "set": "p_side_x" }, { "op": "pair", "a": "p", "b": "x", "trust": 3 }, { "op": "pair", "a": "p", "b": "y", "tension": 2 }]
+          },
+          {
+            "id": "side_y",
+            "label": "Sign under {y}: take the points",
+            "tone": "honest",
+            "narration": "You sign under {y}. Rivalry games are close; that is what makes them rivalry games. {x} calls you a coward in front of the whole kitchen.",
+            "effects": [{ "op": "flag", "set": "p_side_y" }, { "op": "pair", "a": "p", "b": "y", "trust": 3 }, { "op": "pair", "a": "p", "b": "x", "tension": 2 }]
+          },
+          {
+            "id": "judge",
+            "label": "Take the marker. You're the commissioner.",
+            "tone": "responsible",
+            "narration": "You take the marker and write COMMISSIONER at the bottom of the board, with your initials. There will be no appeals. {x} and {y} are, for once, equally annoyed.",
+            "effects": [{ "op": "flag", "set": "p_judge" }, { "op": "pair", "a": "p", "b": "x", "trust": 1 }, { "op": "pair", "a": "p", "b": "y", "trust": 1 }]
+          },
+          {
+            "id": "out",
+            "label": "Stay off the board",
+            "tone": "chill",
+            "narration": "You keep your name off the board. Bets are how houses split up. You will, however, be watching the payment very closely.",
+            "effects": [{ "op": "world", "drama": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_chat_week",
+      "phase": [
+        "trash_talk"
+      ],
+      "weight": 6,
+      "tags": [
+        "chat",
+        "funny"
+      ],
+      "_note": "Queued by the intro for beat 3, and drawable too; the flag chat_week keeps it to once.",
+      "when": {
+        "notFlags": [
+          "chat_week"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.chatty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The chat has been unlivable since Monday. Every morning at seven {a} has posted a countdown and the same screenshot of an old scoreboard, and every morning {b} has answered with the same single word."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "5 days. 4 days. 3 days. 2. 1. TODAY. black and gold or don't bother coming"
+        },
+        {
+          "thread": "crew",
+          "from": "b",
+          "text": "i've muted this chat four times this week and unmuted it four times. i'm in. obviously i'm in",
+          "replies": [
+            {
+              "id": "hype",
+              "label": "charge on. i've been ready since monday",
+              "tone": "hype",
+              "effects": [
+                {
+                  "op": "world",
+                  "partyEnergy": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "THIS is the energy. everyone else take notes"
+                }
+              ]
+            },
+            {
+              "id": "mute",
+              "label": "i've muted it six times. i win",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "tension": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "and yet here you are. reading every message"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "label": "who's bringing the leftovers",
+              "tone": "chill",
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "b",
+                  "text": "everyone. it's the saturday after thanksgiving. we're bringing four kinds of stuffing to a tailgate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "chat_week"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "rivalry_leftovers",
+      "phase": ["trash_talk", "mall"],
+      "weight": 5,
+      "tags": ["warm", "food"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Everyone is back from Thanksgiving with tupperware. {a} has combined three families' leftovers into one tray of turkey sliders for the grill and is calling it the unification.",
+        "{a} brought back a whole pie from home and is guarding it from {b} like it is the trophy. It is a pumpkin pie. It is not leaving the cooler until the third quarter."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "rivalry_no_green",
+      "phase": ["trash_talk"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} comes down the stairs in a shirt that is, under the kitchen lights, unmistakably green. The kitchen goes silent the way a saloon goes silent in an old western.",
+        "{a} is wearing a hoodie that {a} swears is teal. In the morning light by the back door it is, without question, the other team's color."
+      ],
+      "choice": {
+        "prompt": "Every head in the kitchen turns to you, the closest person.",
+        "options": [
+          {
+            "id": "change",
+            "label": "Send {a} back upstairs",
+            "tone": "loyal",
+            "narration": "You point at the stairs without a word. {a} goes, muttering about teal, and comes back down in black.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "lend",
+            "label": "Hand {a} your spare gold shirt",
+            "tone": "kind",
+            "narration": "You go up and come back down with your spare gold shirt, the good one. {a} puts it on over the green and you both agree it never happened.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you lent {a} your good gold shirt on rivalry day so {a} would not be caught in green", "who": ["p", "a"], "tags": ["warm", "rivalry"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "ride",
+            "label": "Let it ride, for the comedy",
+            "tone": "petty",
+            "narration": "You say nothing and let {a} walk out the door in it. By noon three strangers on the Mall have asked {a} if {a} is lost.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "moment", "caption": "{a} wore green to the rivalry game. we are not related", "about": ["a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_owner_flag",
+      "phase": ["trash_talk"],
+      "weight": 4,
+      "tags": ["host", "warm"],
+      "roles": { "o": { "who": "owner", "where": { "present": true } }, "a": {} },
+      "narration": [
+        "{o} hangs the big black and gold flag out of the upstairs window facing the street, the one that only comes out once a year. {a} holds the ladder and salutes.",
+        "{o} drags the giant flag out of the hall closet and hangs it off the front of the house, where it covers most of a window and all of the neighbors' view."
+      ],
+      "effects": [{ "op": "pair", "a": "o", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "rivalry_recall",
+      "phase": [
+        "trash_talk",
+        "mall"
+      ],
+      "weight": 7,
+      "cooldownDays": 6,
+      "tags": [
+        "recall",
+        "warm"
+      ],
+      "_note": "Pays off a tailgate earlier in the season. A memory reads after that, so it stays in narration.",
+      "recall": {
+        "role": "a",
+        "tags": [
+          "tailgate"
+        ],
+        "minAgeDays": 5
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} says today has to beat the time {memory}, and {b} says nothing beats that, and they argue about it until somebody changes the subject to the spread.",
+        "{a} is still telling {b} about the time {memory}. Rivalry day has a lot to live up to."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "rivalry_gold_shots",
+      "phase": ["mall"],
+      "weight": 6,
+      "tags": ["hype"],
+      "_note": "The shot maker's rivalry ritual. rivalry_shots_fallback is the understudy.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker" } }, "p": { "who": "player" } },
+      "narration": [
+        "{s} pours two shots for everyone at the tent: one gold, one dyed green. The gold one gets drunk. The green one, {s} explains without words, gets poured out on the grass, slowly, facing the buses.",
+        "{s} has set up a little altar on the tailgate of a truck: a row of gold shots and, beside each, a green one. A ritual nobody explained and everybody understands."
+      ],
+      "effects": [{ "op": "flag", "set": "shots_up" }, { "op": "world", "partyEnergy": 10 }, { "op": "char", "who": "s", "mood": "proud" }],
+      "choice": {
+        "prompt": "{s} slides a pair in front of you.",
+        "options": [
+          {
+            "id": "ritual",
+            "label": "Gold down, green on the grass, with ceremony",
+            "tone": "petty",
+            "narration": "You drink the gold and pour the green out on the grass in a slow circle, staring at the buses the whole time. Somebody in the next tent applauds.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 10, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }]
+          },
+          {
+            "id": "both",
+            "label": "Drink both. It's still alcohol.",
+            "tone": "chaotic",
+            "narration": "You drink both. The whole tent gasps. {s} stares at you for a long second and then, slowly, nods. It is a loophole, and loopholes are respected.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 18, "mood": "hyped" }, { "op": "world", "partyEnergy": 6 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pour both on the grass. Long day.",
+            "tone": "responsible",
+            "narration": "You pour both out and say it is for the defense. Nobody can argue with that, and nobody tries.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_shots_fallback",
+      "phase": ["mall"],
+      "weight": 3,
+      "tags": ["funny"],
+      "when": { "notFlags": ["shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} decides there should be one shot for every year of the rivalry. {b} points out that is a hospital trip. They settle on one shot for every year either of them can personally remember.",
+        "{a} pours shots into the little sauce cups from the grill station and makes a toast to the other side of I-4 that starts gracious and ends in language. {b} drinks to it twice."
+      ],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "hyped" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "world", "partyEnergy": 6 }
+      ]
+    },
+    {
+      "id": "rivalry_buses",
+      "phase": [
+        "mall"
+      ],
+      "weight": 7,
+      "tags": [
+        "drama",
+        "rival"
+      ],
+      "_note": "Queued by the intro for the second beat on the Mall, and drawable there; the flag buses_seen keeps it to once. The sliders set rival_friend, which rivalry_rival_friend pays off after the game.",
+      "when": {
+        "notFlags": [
+          "buses_seen"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.petty",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Two charter buses from the other side of I-4 unload at the edge of the Mall, and a hundred people in green and gold pour out doing the horns with both hands. {a} is already on top of the cooler.",
+        "The visitors' buses pull in honking, every window full of green, and the whole near end of the Mall turns to face them like an army. {a} has a speech ready."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "buses_seen"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} looks down from the cooler at you.",
+        "options": [
+          {
+            "id": "chant",
+            "label": "Climb up next to {a} and lead the chant",
+            "tone": "hype",
+            "narration": "You climb up next to {a} and lead the oldest chant there is. Four tents pick it up, then twenty. The buses honk back. Everyone is having the time of their lives.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 10
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "moment",
+                "caption": "{player} and {a} leading the chant at the visitors' buses. diplomacy is dead",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "burger",
+            "label": "Walk a plate of turkey sliders over to the buses",
+            "tone": "kind",
+            "narration": "You walk a plate of leftover turkey sliders over to the visitors. They are suspicious, then delighted, then they send back a bag of chips with a note that says SEE YOU AT THE GAME, LOSERS.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rival_friend"
+              },
+              {
+                "op": "world",
+                "campusRep": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 3
+              },
+              {
+                "op": "memory",
+                "text": "you walked turkey sliders over to the visiting fans' buses on rivalry day and got a bag of chips back",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "rivalry",
+                  "tailgate"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "count",
+            "label": "Count the buses for the group chat",
+            "tone": "deflect",
+            "narration": "You count the buses and report the number to the chat like a war correspondent. Two buses. The chat decides that is a sign of weakness.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_mixed_family",
+      "phase": ["mall"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The tent next door is one family split down the middle: half in black and gold, half in green, and one exhausted grandparent in a neutral gray hoodie who has been doing this for twenty years. {a} adopts the grandparent for the afternoon.",
+        "Next door, two siblings in opposite colors have drawn a line down the middle of their tent with masking tape. Their parents are sitting exactly on the line. {a} takes bets on who cracks first."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4, "campusRep": 1 }, { "op": "char", "who": "a", "mood": "amused" }]
+    },
+    {
+      "id": "rivalry_cold_front",
+      "phase": ["mall"],
+      "weight": 4,
+      "tags": ["warm", "weather"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The wind picks up across the lawn and it is, by Florida standards, freezing: sixty-four degrees. {a} has a blanket. {b} has two and refuses to share either until {a} admits the cold is real.",
+        "{a} and {b} share one hoodie by taking turns, fifteen minutes each, on a timer. Somewhere a person from up north is laughing at all of them."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "rivalry_cornhole_grudge",
+      "phase": ["mall"],
+      "weight": 5,
+      "tags": ["hype", "games", "rival"],
+      "roles": { "p": { "who": "player" }, "mate": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "A pair of visiting fans in green have challenged the tent to cornhole. The stakes, set by the visitors: the losers have to say one nice thing about the other school, out loud, to the whole row.",
+        "Two visitors walk up to the crew's boards with their own bags, green ones, and ask if the tent wants to play for pride. {mate} is already stretching."
+      ],
+      "choice": {
+        "prompt": "{mate} hands you two bags. Everyone in the row is watching.",
+        "options": [
+          {
+            "id": "win",
+            "label": "Play like your life depends on it",
+            "tone": "loyal",
+            "narration": "You and {mate} win twenty-one to eighteen on a last bag that rattles in through the hole. The visitors have to compliment the campus out loud. They choose the parking, which is an insult.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "mate", "trust": 5 },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "you and {mate} beat two visiting fans at cornhole on rivalry day", "who": ["p", "mate"], "tags": ["legend", "rivalry", "tailgate"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Trash talk on every single throw",
+            "tone": "petty",
+            "narration": "You talk on every throw and lose anyway, which means you have to say something nice about the other school in front of the whole row. You say their buses are punctual. It counts, barely.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "trust": 2 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "throw",
+            "label": "Lose on purpose to make friends",
+            "tone": "kind",
+            "narration": "You throw the last bag wide on purpose. The visitors know. {mate} knows. You say something genuinely kind about their mascot and the whole row boos you with love.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "tension": 3 }, { "op": "world", "campusRep": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_dm_garage",
+      "phase": ["mall", "the_game"],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": ["chat", "funny"],
+      "roles": { "p": { "who": "player" }, "a": { "who": "resident", "pick": { "by": "trust:p", "order": "max" } } },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "if we lose today i'm moving into the garage. not as a joke. i'll live there. i'll be the garage person",
+          "replies": [
+            { "id": "same", "label": "i'll take the other corner", "tone": "loyal", "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }], "then": [{ "thread": "dm:a", "from": "a", "text": "roommates in exile. i'll bring the box fan" }] },
+            { "id": "dramatic", "label": "you're so dramatic. we're up by 3", "tone": "honest", "then": [{ "thread": "dm:a", "from": "a", "text": "up by 3 is how it STARTS" }] },
+            { "id": "rent", "label": "garage rent is $400. utilities included", "tone": "petty", "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }], "then": [{ "thread": "dm:a", "from": "a", "text": "i hate that i'm considering it" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rivalry_sign",
+      "phase": ["mall"],
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} has made a sign out of a pizza box: I-4 IS A ONE WAY STREET, with an arrow pointing toward Tampa. It is the best sign on the Mall and {a} knows it. {b} holds it up for every passing camera.",
+        "{a} spent last night making a poster that says THIS IS OUR EXIT, and {b} spent this morning explaining it to people. A local news camera films it for four seconds."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 5, "campusRep": 1 },
+        { "op": "moment", "caption": "best sign on memory mall and it's not close", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "rivalry_bridge_crews",
+      "phase": ["mall"],
+      "weight": 4,
+      "tags": ["warm", "crossgroup"],
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "c": { "who": "group:dustin_crew" },
+        "m": { "where": { "group": "main_crew" } }
+      },
+      "narration": [
+        "Rivalry day is the one day both of {br's} crews agree on everything, so {br} has just stopped pretending they are two tailgates. {c} and {m} are splitting a bag of chips and a common enemy.",
+        "{br} walks the other crew over from three rows away and nobody asks any questions, because today the only thing that matters is the color of the shirt. {c} is wearing the right one."
+      ],
+      "effects": [{ "op": "pair", "a": "c", "b": "m", "trust": 4 }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "rivalry_walk",
+      "phase": ["the_game"],
+      "weight": 5,
+      "tags": ["hype", "walk"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The walk north is louder than any game this season. Somewhere ahead, a group in green is trying to walk the same sidewalk, and the sidewalk is having a very long conversation with itself. {a} keeps {b} by the sleeve.",
+        "The crowd on the walk to the stadium chants the whole way, a new chant every block. {a} knows all of them. {b} learns them by the gate."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "war on i-4. it's never been louder out here", "tags": ["gameday"] }],
+      "effects": [{ "op": "world", "partyEnergy": 7 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "rivalry_chant_battle",
+      "phase": ["the_game"],
+      "weight": 5,
+      "tags": ["hype", "stadium", "rival"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The visitors' corner gets a chant going. The student section answers with a louder one that is mostly profanity, and {a} invents a third one in the middle of it that does not catch on at all.",
+        "Every time the visitors' corner chants, the student section waits for them to finish and then answers twice as loud. {a} is conducting with both arms."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "char", "who": "a", "mood": "hyped" }]
+    },
+    {
+      "id": "rivalry_bet_sweat",
+      "phase": ["the_game"],
+      "weight": 6,
+      "tags": ["bet", "funny"],
+      "_note": "The bet, sweated live: x took the blowout, y took the points.",
+      "when": { "flags": ["bets_set"] },
+      "roles": { "x": { "where": { "hasProp": "betx" } }, "y": { "where": { "hasProp": "bety" } } },
+      "narration": [
+        "Every score changes who owes what. When it gets to two touchdowns {x} starts describing the forfeit to {y} in loving detail. When it closes back up {y} does it right back.",
+        "{x}, who took {x.betx}, cheers every score like a personal victory. {y}, who took {y.bety}, cheers every score too, but only up to a point, and then gets very quiet about the margin."
+      ],
+      "chat": [{ "thread": "event", "from": "x", "text": "{y} start warming up. i can feel the margin. it's coming" }],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "tension": 2 }]
+    },
+    {
+      "id": "rivalry_nearly",
+      "phase": ["the_game"],
+      "weight": 5,
+      "tags": ["drama", "stadium"],
+      "_note": "A near thing that stays a near thing: every option ends with nobody swinging.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "drunk": [45, 100], "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "A visiting fan two rows down turns around and says something about the defense, and {a} is halfway over the seat back before {b} gets a hand on {a's} belt loop.",
+        "Someone in green on the aisle has been chirping at {a} for a quarter and a half, and {a} is done listening. {b} sees it coming a second too late."
+      ],
+      "choice": {
+        "prompt": "{a} is half out of the row and you are right there.",
+        "options": [
+          {
+            "id": "pull",
+            "label": "Pull {a} back down by the shirt",
+            "tone": "responsible",
+            "narration": "You and {b} haul {a} back into the row by the shirt. {a} is furious for one play and then grateful for the rest of the game. The visitor sits down, red in the face.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "pair", "a": "p", "b": "b", "trust": 3 }, { "op": "world", "drama": 1 }]
+          },
+          {
+            "id": "words",
+            "label": "Win it with one sentence instead",
+            "tone": "loyal",
+            "narration": "You lean over the seats and deliver one perfect sentence about the visitors' kicker. The row laughs. The visitor laughs. {a} sits down, having been outdone, and is fine with that.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "you ended a near fight in the student section with one sentence about the visitors' kicker", "who": ["p", "a", "b"], "tags": ["legend", "rivalry"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "usher",
+            "label": "Wave down an usher",
+            "tone": "honest",
+            "narration": "You wave down an usher, who moves the visitor three sections over with a speed that suggests practice. {a} calls you a narc and buys you a lemonade at halftime.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2, "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_bounce",
+      "phase": ["the_game"],
+      "weight": 5,
+      "tags": ["hype", "stadium"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "End of the third. The song comes on, the stands start to move, and this time the whole stadium bounces except one green wedge in the upper corner, which just has to stand there and feel it. {a} points at them mid-jump.",
+        "The bounce on rivalry day is something else: the aluminum hums under forty thousand pairs of feet, and {b} swears the press box moved. {a} has lost a shoe and does not care."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 12 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "the bounce on rivalry day. the visitors felt that", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "rivalry_blowout",
+      "phase": [
+        "final",
+        "postgame"
+      ],
+      "weight": 40,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "_note": "Queued by the intro first of the three results. Its text says how it ended, not where anyone is standing, since a ripple answer can push it into the postgame. It queues the evening.",
+      "when": {
+        "notFlags": [
+          "result_in"
+        ],
+        "chance": 0.35
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "It is a blowout. By the fourth quarter the visitors' corner is a scattering of green holdouts and empty aluminum, and {a} has started counting them out loud, one by one.",
+        "Final: a three-touchdown win over the other side of I-4. {a} grabs {b} and yells the score directly into {b's} ear, twice, as if {b} might not have heard."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "won"
+        },
+        {
+          "op": "flag",
+          "set": "blowout"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 18,
+          "campusRep": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "memory",
+          "text": "the rivalry game was a blowout and {a} counted the visitors out loud as they left",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "rivalry",
+            "gameday",
+            "win",
+            "legend",
+            "tailgate"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "WAR ON I-4. not even close",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_postgame_win",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rival_friend",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_roundup",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_home",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_ride_fallback",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_forfeit_y_pays",
+          "in": 4
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_garage_toast",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "rivalry_close_win",
+      "phase": [
+        "final",
+        "postgame"
+      ],
+      "weight": 40,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "when": {
+        "notFlags": [
+          "result_in"
+        ],
+        "chance": 0.55
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "It ends as a win by four, on a goal-line stand that takes three tries and about ten years off everyone's life. {a} has been holding {b's} wrist since the second quarter and only now lets go.",
+        "A win, by a field goal, after the other side's last pass falls incomplete in the end zone by inches. {a} sits down on the bleachers and laughs at nothing for a full minute."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "won"
+        },
+        {
+          "op": "flag",
+          "set": "points_cover"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 15,
+          "campusRep": 1
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "memory",
+          "text": "the rivalry game came down to the last play and {a} held on to {b} the whole fourth quarter",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "rivalry",
+            "gameday",
+            "win",
+            "tailgate"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_postgame_win",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rival_friend",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_roundup",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_home",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_ride_fallback",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_forfeit_x_pays",
+          "in": 4
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_garage_toast",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "rivalry_loss",
+      "phase": [
+        "final",
+        "postgame"
+      ],
+      "weight": 40,
+      "tags": [
+        "tense",
+        "result"
+      ],
+      "when": {
+        "notFlags": [
+          "result_in"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "It ends as a loss to the other side of I-4, which is a sentence nobody in the crew will say out loud tonight. {a} turns a phone face down on the bleacher and leaves it there.",
+        "Loss. The green wedge in the upper corner goes wild and stays to sing, and the rest of the stadium has to listen to every word. {b} puts both hands over {a's} ears."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "lost"
+        },
+        {
+          "op": "flag",
+          "set": "points_cover"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -12,
+          "drama": 1
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "sad"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_postgame_loss",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rival_friend",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_roundup",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_home",
+          "in": 2
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_driver_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_rideshare_arrival",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_ride_fallback",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_forfeit_x_pays",
+          "in": 4
+        },
+        {
+          "op": "queue",
+          "beat": "rivalry_garage_toast",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "rivalry_postgame_win",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 8,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "_note": "Queued by the result. A queued beat ignores max, so the flag postgame_told keeps it to once.",
+      "when": {
+        "flags": [
+          "won"
+        ],
+        "notFlags": [
+          "postgame_told"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The visitors' buses pull out past the tents in the dark, every window closed, and the whole Mall waves them goodbye in perfect, mocking unison. {a} waves with both hands until the last bus turns.",
+        "After a rivalry win Memory Mall does not want to go home. {b} climbs on the cooler to give a speech that is mostly the score, repeated, and the tent next door asks for an encore."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "postgame_told"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 10
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "rivalry_postgame_loss",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 8,
+      "tags": [
+        "warm",
+        "result"
+      ],
+      "_note": "Queued by the result. A queued beat ignores max, so the flag postgame_told keeps it to once.",
+      "when": {
+        "flags": [
+          "lost"
+        ],
+        "notFlags": [
+          "postgame_told"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The visitors' buses pull out honking, every horn at once, all the way across the lawn. {a} stands at the edge of the tent and takes every honk personally.",
+        "Packing up after a rivalry loss is quiet work. {a} and {b} fold the tent without a word and agree, by not saying it, that next year starts now."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "postgame_told"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "partyEnergy": -4
+        }
+      ]
+    },
+    {
+      "id": "rivalry_rival_friend",
+      "phase": [
+        "postgame"
+      ],
+      "weight": 9,
+      "tags": [
+        "warm",
+        "rival"
+      ],
+      "_note": "Queued by every result for the second postgame beat, ahead of the ride roundup; it drops unless the player sent sliders to the buses (flag rival_friend).",
+      "when": {
+        "flags": [
+          "rival_friend",
+          "result_in"
+        ],
+        "notFlags": [
+          "plate_back"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "One of the visitors from the buses walks over in the dark to return the plate from the turkey sliders, washed, with a note that says GOOD GAME on it in marker. {a} decides to keep the plate forever."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "plate_back"
+        },
+        {
+          "op": "world",
+          "campusRep": 2
+        },
+        {
+          "op": "memory",
+          "text": "a visiting fan brought the slider plate back after the rivalry game, washed, with GOOD GAME written on it",
+          "who": [
+            "a"
+          ],
+          "tags": [
+            "warm",
+            "rivalry"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "rivalry_driver_roundup",
+      "phase": ["postgame"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the result for the last beat on the Mall; the clock keeps it there, and rivalry_driver_arrival tells the ride at the house when this cannot play.",
+      "when": { "notFlags": ["ride_home"], "clock": [1150, 1259] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{d}, {d.ride}, has been on water since breakfast and is ready to go. The cooler and the chairs go in the trunk, {b} goes in the front seat, and the rest of the crew books rideshares from the curb.",
+        "{d}, {d.ride}, rounds up the first carload with the calm of someone who will remember all of today. {b} gets in still singing; everyone who does not fit splits a rideshare."
+      ],
+      "effects": [
+        { "op": "flag", "set": "ride_home" },
+        { "op": "pair", "a": "b", "b": "d", "trust": 4 },
+        { "op": "memory", "text": "{d} stayed sober all rivalry day and drove everyone home", "who": ["d", "b"], "tags": ["warm", "gameday"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "rivalry_rideshare_home",
+      "phase": ["postgame"],
+      "weight": 6,
+      "tags": ["ride"],
+      "when": { "flags": ["no_driver"], "notFlags": ["ride_home"], "clock": [1150, 1259] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Rideshares off campus after the rivalry game are a war of their own. {a} gets three cars in a row to the curb by sheer refreshing, and the crew piles in by color, still singing."
+      ],
+      "effects": [{ "op": "flag", "set": "ride_home" }]
+    },
+    {
+      "id": "rivalry_driver_arrival",
+      "phase": ["forfeits"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "when": { "notFlags": ["ride_home"] },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "b": {} },
+      "narration": [
+        "{d}, {d.ride}, pulls into the driveway with the first carload and turns off the engine. {b} gets out and touches the front door like it is home base."
+      ],
+      "effects": [
+        { "op": "flag", "set": "ride_home" },
+        { "op": "pair", "a": "b", "b": "d", "trust": 4 },
+        { "op": "memory", "text": "{d} stayed sober all rivalry day and drove everyone home", "who": ["d", "b"], "tags": ["warm", "gameday"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "rivalry_rideshare_arrival",
+      "phase": ["forfeits"],
+      "weight": 6,
+      "tags": ["ride"],
+      "when": { "flags": ["no_driver"], "notFlags": ["ride_home"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The rideshares drop everyone at the curb one after another. {a} gets out of the last one, looks at the flag on the house, and salutes it."
+      ],
+      "effects": [{ "op": "flag", "set": "ride_home" }]
+    },
+    {
+      "id": "rivalry_ride_fallback",
+      "phase": ["forfeits"],
+      "weight": 1,
+      "tags": ["ride"],
+      "_note": "The last net under the ride home, for a driver who left early or picked up a drink somewhere and lost the keys.",
+      "when": { "notFlags": ["ride_home"] },
+      "roles": { "a": {} },
+      "narration": [
+        "However today was supposed to end, it ends with rideshares from the edge of campus, three of them, unloading at the house one at a time. {a} is in the last one and has to be told twice that this is the stop."
+      ],
+      "effects": [{ "op": "flag", "set": "ride_home" }]
+    },
+    {
+      "id": "rivalry_forfeit_y_pays",
+      "phase": ["forfeits"],
+      "weight": 8,
+      "tags": ["bet", "funny"],
+      "_note": "A blowout: x took it, y took the points and pays. Queued by the blowout result.",
+      "when": { "flags": ["bets_set", "blowout"], "notFlags": ["forfeit_paid"] },
+      "roles": { "p": { "who": "player" }, "x": { "where": { "hasProp": "betx" } }, "y": { "where": { "hasProp": "bety" } } },
+      "narration": [
+        "The whiteboard comes off the fridge and {x} reads it out loud to the kitchen like a verdict: blowout. {y} owes {x.forfeit}. {x} has been waiting since Monday to say those words.",
+        "{x} took the blowout and the blowout came. {y}, who took the points, is standing at the kitchen island looking at the whiteboard, which says, in permanent marker, {x.forfeit}."
+      ],
+      "effects": [
+        { "op": "flag", "set": "forfeit_paid" },
+        { "op": "char", "who": "x", "mood": "proud" },
+        { "op": "char", "who": "y", "mood": "salty" },
+        { "op": "memory", "text": "{y} lost the rivalry bet to {x} and owed {x.forfeit}", "who": ["x", "y"], "tags": ["funny", "bet", "rivalry"], "weight": 2 }
+      ],
+      "choice": {
+        "prompt": "{y} looks around the kitchen for mercy.",
+        "options": [
+          {
+            "id": "together",
+            "label": "Pay it alongside {y}. You signed too.",
+            "tone": "loyal",
+            "when": { "flags": ["p_side_y"] },
+            "narration": "You step up next to {y}. You signed the whiteboard; you pay the whiteboard. It is worse together and somehow also better.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "y", "trust": 6 },
+              { "op": "memory", "text": "you and {y} took the points on rivalry day, lost, and paid the forfeit together", "who": ["p", "y", "x"], "tags": ["funny", "bet", "rivalry"], "weight": 2 },
+              { "op": "moment", "caption": "{player} and {y} paying the war on i-4 forfeit. don't look. actually look", "about": ["p", "y"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "collect",
+            "label": "Collect with {x}, loudly",
+            "tone": "hype",
+            "when": { "flags": ["p_side_x"] },
+            "narration": "You and {x} do a lap of the kitchen island with the whiteboard held overhead like a title belt. {y} would like to be anywhere else on earth.",
+            "effects": [{ "op": "pair", "a": "p", "b": "x", "trust": 4 }, { "op": "pair", "a": "p", "b": "y", "tension": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "enforce",
+            "label": "A bet is a bet. Every word of it.",
+            "tone": "petty",
+            "narration": "You read the forfeit out loud a second time, slower, with emphasis. There is no appeal. {y} pays every word of it while the whole kitchen films.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "y", "tension": 3 },
+              { "op": "pair", "a": "p", "b": "x", "trust": 2 },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "moment", "caption": "{y} lost the rivalry bet. the whiteboard is law", "about": ["y", "x"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "mercy",
+            "label": "Argue {y} down to half",
+            "tone": "kind",
+            "narration": "You argue that a blowout is a team effort and {y} only owes half. {x} protests for a full minute and then agrees, because it is late and the forfeit is still funny at half strength.",
+            "effects": [{ "op": "pair", "a": "p", "b": "y", "trust": 5 }, { "op": "pair", "a": "p", "b": "x", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_forfeit_x_pays",
+      "phase": ["forfeits"],
+      "weight": 8,
+      "tags": ["bet", "funny"],
+      "_note": "A close win or a loss: the points covered, so x, who wrote the forfeit, pays it. Queued by those two results.",
+      "when": { "flags": ["bets_set", "points_cover"], "notFlags": ["forfeit_paid"] },
+      "roles": { "p": { "who": "player" }, "x": { "where": { "hasProp": "betx" } }, "y": { "where": { "hasProp": "bety" } } },
+      "narration": [
+        "{x} took the blowout and wrote the forfeit, which makes this so much better. {y} takes the whiteboard off the fridge and reads {x's} own handwriting back to {x}: {x.forfeit}.",
+        "The points covered. {y} has been quiet about it all the way home and now, at the kitchen island, is not quiet at all: {x} owes {x.forfeit}, and {x} wrote those words personally."
+      ],
+      "effects": [
+        { "op": "flag", "set": "forfeit_paid" },
+        { "op": "char", "who": "y", "mood": "proud" },
+        { "op": "char", "who": "x", "mood": "salty" },
+        { "op": "memory", "text": "{x} wrote the rivalry bet forfeit, lost it to {y}, and owed {x.forfeit}", "who": ["x", "y"], "tags": ["funny", "bet", "rivalry"], "weight": 2 }
+      ],
+      "choice": {
+        "prompt": "{x} looks around the kitchen for mercy.",
+        "options": [
+          {
+            "id": "together",
+            "label": "Pay it alongside {x}. You signed too.",
+            "tone": "loyal",
+            "when": { "flags": ["p_side_x"] },
+            "narration": "You stand next to {x}. You took the blowout too; you pay too. {x} looks at you with the gratitude of someone who will not be the only one in the photos.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "x", "trust": 6 },
+              { "op": "memory", "text": "you and {x} took the blowout on rivalry day, lost, and paid the forfeit together", "who": ["p", "x", "y"], "tags": ["funny", "bet", "rivalry"], "weight": 2 },
+              { "op": "moment", "caption": "{player} and {x} paying the war on i-4 forfeit. we picked the blowout. we were wrong", "about": ["p", "x"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "collect",
+            "label": "Collect with {y}, loudly",
+            "tone": "hype",
+            "when": { "flags": ["p_side_y"] },
+            "narration": "You and {y} read the whiteboard out loud in unison, twice, like a choir. {x} puts both hands over both eyes.",
+            "effects": [{ "op": "pair", "a": "p", "b": "y", "trust": 4 }, { "op": "pair", "a": "p", "b": "x", "tension": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "enforce",
+            "label": "A bet is a bet. Every word of it.",
+            "tone": "petty",
+            "narration": "You remind the kitchen that {x} wrote these exact words. There is no appeal. {x} pays in full while the whole house watches and somebody narrates.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "x", "tension": 3 },
+              { "op": "pair", "a": "p", "b": "y", "trust": 2 },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "moment", "caption": "{x} wrote the forfeit and lost the bet. poetry", "about": ["x", "y"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "mercy",
+            "label": "Argue {x} down to half",
+            "tone": "kind",
+            "narration": "You argue that writing the forfeit was punishment enough and {x} owes half. {y} protests and then agrees, mostly because half of it is still on camera.",
+            "effects": [{ "op": "pair", "a": "p", "b": "x", "trust": 5 }, { "op": "pair", "a": "p", "b": "y", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rivalry_win_island",
+      "phase": ["forfeits"],
+      "weight": 5,
+      "tags": ["hype", "kitchen"],
+      "when": { "flags": ["won"] },
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "After a rivalry win the kitchen island becomes a stage. {a} is standing on it, conducting the fight song with a turkey leg, and {b} is filming from the floor with a flashlight on.",
+        "The leftovers come out at eleven at night and get eaten standing up, straight from the tupperware, as a victory meal. {a} toasts the defense with a fork full of stuffing."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 8, "mess": 4 }, { "op": "char", "who": "a", "drunk": 4, "mood": "hyped" }]
+    },
+    {
+      "id": "rivalry_loss_quiet",
+      "phase": ["forfeits"],
+      "weight": 5,
+      "tags": ["warm"],
+      "when": { "flags": ["lost"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "After a rivalry loss nobody turns the TV on. {a} heats up a plate of leftovers for {b} without asking, and they eat at the kitchen island in a silence that is almost comfortable.",
+        "{a} takes the big flag down off the front of the house, folds it carefully, and puts it back in the closet for next year. {b} holds the ladder and says nothing, which is the right thing to say."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 5 }]
+    },
+    {
+      "id": "rivalry_pool_november",
+      "phase": ["forfeits"],
+      "weight": 4,
+      "tags": ["funny", "pool"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } }, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Nobody owes it, nobody asked for it, and the pool is sixty-eight degrees, but {a} goes in fully clothed anyway, for the culture. {b} times how long {a} lasts. It is nine seconds.",
+        "{a} announces that the rivalry is not over until somebody goes in the pool, in November, in the dark. {b} holds the towel and refuses to look away."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 6, "mess": 2 },
+        { "op": "char", "who": "a", "energy": 8 },
+        { "op": "memory", "text": "{a} jumped in the pool fully clothed after the rivalry game in November and lasted nine seconds", "who": ["a", "b"], "tags": ["funny", "legend", "rivalry"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "rivalry_garage_toast",
+      "phase": [
+        "forfeits"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "garage"
+      ],
+      "_note": "Queued by the result for the last beat of the night. A queued beat ignores max, so the flag toasted keeps it to once.",
+      "when": {
+        "notFlags": [
+          "toasted"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The garage circle, door half up, cold air coming in under it for the first time this year. {a} raises a can to make the last toast of rivalry day and then hands the job to you.",
+        "In the garage the box fan is off for once; the cold front did its job. {a} passes the last one of the night around and says somebody has to close out the War on I-4 properly."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "toasted"
+        }
+      ],
+      "choice": {
+        "prompt": "The circle is waiting on your toast.",
+        "options": [
+          {
+            "id": "team",
+            "label": "To the team",
+            "tone": "hype",
+            "narration": "You raise it to the team, win or lose, and the whole circle answers with the chant from the stands, quietly, because of the neighbors.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "payers",
+            "label": "To everyone who paid their forfeit",
+            "tone": "kind",
+            "narration": "You toast everyone who paid up today with dignity, and everyone who paid up without it. The circle laughs, and whoever paid gets a round of applause.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "label": "To next year",
+            "tone": "honest",
+            "narration": "You toast next year, because there is always next year, and because some of the people in this circle will be somewhere else by then. Nobody says that part. Everybody hears it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "memory",
+                "text": "you toasted to next year in the garage after the rivalry game and the whole circle went quiet",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "rivalry"
+                ],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

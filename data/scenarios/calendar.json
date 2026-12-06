@@ -26,6 +26,7 @@
     { "date": "2025-10-04", "tags": ["home_game"], "label": "Home game" },
     { "date": "2025-10-17", "tags": ["spirit_splash"], "label": "Spirit Splash" },
     { "date": "2025-10-18", "tags": ["home_game"], "label": "Homecoming game" },
+    { "date": "2025-10-24", "tags": ["spirit_splash"], "label": "Spirit Splash rain date" },
     { "date": "2025-10-31", "tags": ["halloween", "halloweekend"], "label": "Halloween" },
     { "date": "2025-11-01", "tags": ["halloweekend"], "label": "Halloweekend" },
     { "date": "2025-11-07", "tags": ["festival", "edc"], "label": "EDC Orlando" },
@@ -38,6 +39,7 @@
     { "date": "2025-12-31", "tags": ["new_years_eve"], "label": "New Year's Eve" },
     { "date": "2026-01-01", "tags": ["new_years_day"], "label": "New Year's Day" },
     { "date": "2026-01-31", "tags": ["pirate_fest_trip"], "label": "Pirate parade" },
+    { "date": "2026-02-07", "tags": ["pirate_fest_trip"], "label": "Pirate parade, second weekend" },
     { "date": "2026-02-14", "tags": ["valentines"], "label": "Valentine's Day" },
     { "date": "2026-03-17", "tags": ["st_patricks"], "label": "St. Patrick's Day" },
     { "date": "2026-03-28", "tags": ["festival"], "label": "Spring festival weekend" },
@@ -55,6 +57,7 @@
     { "from": "2026-04-29", "to": "2026-05-05", "tags": ["finals"], "label": "Finals week" },
     { "from": "2026-05-08", "to": "2026-05-10", "tags": ["graduation_weekend"], "label": "Graduation weekend" },
     { "from": "2025-08-18", "to": "2025-12-09", "tags": ["fall_term"] },
-    { "from": "2026-01-12", "to": "2026-05-05", "tags": ["spring_term"] }
+    { "from": "2026-01-12", "to": "2026-05-05", "tags": ["spring_term"] },
+    { "from": "2025-10-01", "to": "2025-10-30", "tags": ["halloween_season"] }
   ]
 }

@@ -1,0 +1,3263 @@
+{
+  "_notes": [
+    "Taco Tuesday at the cantina near campus: cheap tacos, a broken frozen-margarita machine, pitchers, one check for the whole table, then the house. A low-stakes night where the conversations happen.",
+    "Chains: the over-order (prop order, set early, paid off at the bill split, then leftovers in the fridge with a name on them, prop leftovers), the one who 'only had water' (prop tab, paid off at the check), and the debit card left behind the bar (prop card, paid off at the check or at home).",
+    "Ground rule 5: the ride is settled at the first beat while everyone is sober. Sometimes the player decides (drive, nominate, or rideshares), sometimes a sober driver volunteers, otherwise rideshares. The driver gets the prop ride (drunk 0-7, never the shot maker). Player drink options hide behind notFlags p_driving. The home phase opens with exactly one beat that sets home_ride, and every other home beat waits for that flag.",
+    "Strangers (the server, the bartender, the grackle) are scenery: never cast, never named."
+  ],
+  "id": "taco_tuesday",
+  "title": "Taco Tuesday",
+  "kind": "bar",
+  "venue": "campus_cantina",
+  "chatName": "taco tuesday 🌮",
+  "offer": {
+    "tags": [
+      "taco_tuesday"
+    ],
+    "weight": 2,
+    "blurbs": [
+      "Two-dollar tacos and a margarita special at {venue}. It is Tuesday. That is the whole pitch.",
+      "Somebody in the group chat says 'tacos?' at 6:40 and gets eleven taco emojis back in under a minute.",
+      "The frozen margarita machine at {venue} is broken every Tuesday. Everybody goes anyway.",
+      "Taco Tuesday at {venue}: a long table on the patio, chips that refill themselves, and nowhere anybody has to be that matters."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [
+      5,
+      10
+    ],
+    "crossGroup": 0.3,
+    "pet": false
+  },
+  "start": 1170,
+  "energyStart": 30,
+  "phases": [
+    {
+      "id": "patio",
+      "label": "The patio",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The cantina patio is string lights, plastic chairs and a ceiling fan pushing the same warm air around in a circle. The chips show up before anyone orders.",
+        "Seven-thirty on a Tuesday, and the long table on the cantina patio is already sticky with lime. The menu is one laminated page. Everybody orders off the chalkboard anyway."
+      ]
+    },
+    {
+      "id": "tacos",
+      "label": "Tacos",
+      "beats": [
+        5,
+        6
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The tacos come out on metal trays lined with wax paper, three at a time, faster than anyone can eat them. The salsa bar is a free-for-all.",
+        "Second round of tacos. The table has gone quiet in the way that means the food is good."
+      ]
+    },
+    {
+      "id": "margaritas",
+      "label": "Margaritas",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The pitchers come out. The conversations get longer, the voices get louder, and the patio fan loses its fight with the humidity.",
+        "Margarita hour. The rim salt is everywhere: on the table, on the phones, in somebody's hair."
+      ]
+    },
+    {
+      "id": "check",
+      "label": "The check",
+      "beats": [
+        3,
+        3
+      ],
+      "minutesPerBeat": 10,
+      "narration": [
+        "The server sets one check down for the whole table, face down, like a card in a game nobody wants to play.",
+        "The check comes in a little black folder with a mint on top. Nobody reaches for it. Everyone looks at the mint."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Back at the house",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 20,
+      "venue": "knight_house",
+      "narration": [
+        "Back at the house, the leftovers go in the fridge and the garage door goes half up. It is barely eleven. On a Tuesday, that counts as late.",
+        "The garage, the box fan, and a to-go box going cold on the beer pong table. Nobody has to be anywhere until a class that may or may not happen."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "tt_intro",
+    "_note": "Queues the ride (the player's call, a volunteer driver, or rideshares: exactly one plays) and the over-order, which comes as the third beat.",
+    "narration": [
+      "Two-dollar tacos, a pitcher special, and a patio that smells like charred onions and lime. Tonight is Taco Tuesday at {venue}.",
+      "The parking lot at {venue} is full of cars with UCF parking decals. The long table on the patio has been pushed together out of three smaller ones, and it wobbles."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "tt_ride_ask",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "tt_ride_driver",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "tt_ride_rideshare",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "tt_order_big",
+        "in": 3
+      },
+      {
+        "op": "world",
+        "partyEnergy": 3
+      }
+    ]
+  },
+  "outro": {
+    "id": "tt_outro",
+    "_note": "Not played when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The garage door comes down before one, which on Taco Tuesday counts as a win. The fridge hums. Somewhere inside it, a to-go box with a name on it waits for morning.",
+      "The house goes quiet early. The last thing anybody hears is the fridge door, opened very slowly, and the crinkle of a foil wrapper that does not belong to the person opening it."
+    ]
+  },
+  "beats": [
+    {
+      "id": "tt_ride_ask",
+      "phase": [
+        "patio"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Queued by the intro as the first beat. The player settles the ride: drive (prop ride on the player, flag p_driving), nominate a sober driver, or rideshares.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ],
+        "chance": 0.5
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Before the first pitcher, {a} asks it at the long table: who is driving back to the house, or is it rideshares. Everybody gets very interested in the chips.",
+        "{a} is doing ride maths on a napkin: this many people, two cars, one pitcher special that ends at nine. The napkin says somebody stays sober."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "before anyone orders a pitcher. who's driving"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "ride_set"
+        }
+      ],
+      "choice": {
+        "prompt": "{d} has not ordered a drink yet. Neither have you.",
+        "options": [
+          {
+            "id": "drive",
+            "label": "Take the keys: you're driving tonight",
+            "tone": "responsible",
+            "narration": "You put your keys on the table next to a water. The table cheers like you just paid for everything, which you have not.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "a",
+                "text": "{player} is driving. tip your driver in tacos"
+              }
+            ],
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "ride",
+                "value": "the sober driver"
+              },
+              {
+                "op": "flag",
+                "set": "dd_car"
+              },
+              {
+                "op": "flag",
+                "set": "p_driving"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "nominate",
+            "label": "Nominate {d}",
+            "tone": "honest",
+            "narration": "You point at {d}. {d} looks at the pitcher special on the chalkboard, looks at the keys, and orders a horchata with the energy of a hostage.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "d",
+                "text": "fine. i'm driving. but somebody is buying my tacos"
+              }
+            ],
+            "effects": [
+              {
+                "op": "prop",
+                "who": "d",
+                "key": "ride",
+                "value": "the sober driver"
+              },
+              {
+                "op": "flag",
+                "set": "dd_car"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 1,
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Everyone splits rideshares",
+            "tone": "chill",
+            "narration": "You vote rideshares. {a} says it is a ten-minute ride and a six-dollar split, which on a Tuesday is basically free.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rideshare"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_ride_driver",
+      "phase": [
+        "patio"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro behind tt_ride_ask: a volunteer when the player was not asked.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ],
+        "chance": 0.6
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{d} drove, so {d} is on horchata tonight and says so before the server even arrives. {a} promises to buy {d}'s tacos, all of them.",
+        "{d} sets the car keys on the table like a centerpiece: driving tonight, not drinking, and taking requests for the radio on the way home. {a} requests silence."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm driving. five seats. somebody buy me a horchata and we're even"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "dd_car"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_ride_rideshare",
+      "phase": [
+        "patio"
+      ],
+      "weight": 1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Queued by the intro last: plays when neither earlier ride beat did.",
+      "when": {
+        "notFlags": [
+          "ride_set"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Nobody drove tonight. Three rideshares pulled into the cantina lot in a row, and {a} is already promising the table a fair split for the ride home.",
+        "It is rideshares tonight: ten minutes from the house, six bucks a head. {a} says that is cheaper than two tacos, which is true and also somehow sad."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "rideshares home. nobody drives. i'll do the split, i love doing the split"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "rideshare"
+        },
+        {
+          "op": "flag",
+          "set": "ride_set"
+        }
+      ]
+    },
+    {
+      "id": "tt_order_big",
+      "phase": [
+        "patio",
+        "tacos"
+      ],
+      "weight": 6,
+      "tags": [
+        "money",
+        "funny"
+      ],
+      "_note": "Queued by the intro as the third beat. The over-order is a prop on {o}: the bill split and the leftovers both find it.",
+      "when": {
+        "notFlags": [
+          "over_order"
+        ]
+      },
+      "roles": {
+        "o": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{o} orders {o.order} and adds, with a straight face, 'for me.' The server writes it down without blinking. The table blinks.",
+        "When it is {o}'s turn, {o} orders {o.order}, then asks the table if anybody wants anything. The server has to flip the notepad over."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{o} just ordered {o.order}. on two dollar taco night. we are splitting this how"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "over_order"
+        },
+        {
+          "op": "prop",
+          "who": "o",
+          "key": "order",
+          "oneOf": [
+            "fourteen tacos and a side of queso",
+            "the family platter meant for six",
+            "nine tacos, a quesadilla and two orders of street corn",
+            "every taco on the specials board, twice",
+            "a burrito the size of a forearm, plus tacos 'for the table'"
+          ]
+        },
+        {
+          "op": "char",
+          "who": "o",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "tt_water_only",
+      "phase": [
+        "patio",
+        "tacos"
+      ],
+      "weight": 4,
+      "tags": [
+        "money",
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "_note": "Setup: the prop tab is paid off at the check by tt_check_water.",
+      "roles": {
+        "w": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{w} announces to the table that {w} is 'just doing water tonight, saving money', then eats chips out of every basket within reach.",
+        "{w} orders a water, no food, 'not hungry', and then spends the next hour taking one taco at a time off other people's trays. {b} is keeping count."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{w} is 'just having water'. {w} has had two of my tacos. i'm counting"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "w",
+          "key": "tab",
+          "value": "just water, allegedly"
+        },
+        {
+          "op": "pair",
+          "a": "w",
+          "b": "b",
+          "tension": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_machine_broken",
+      "phase": [
+        "patio"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The frozen margarita machine has an 'out of order' sign so sun-faded it is basically a historical marker. {a} asks the server when it will be fixed. The server laughs, kindly, and walks away.",
+        "{a} walks straight to the frozen margarita machine and pulls the handle. Nothing comes out but a sad click. {b} reads the sign out loud: 'out of order', in marker, from what looks like years ago."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "frozen machine is broken. third tuesday in a row. it's a lifestyle at this point"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_chips",
+      "phase": [
+        "patio"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has eaten three baskets of chips before anyone opens a menu and announces being 'not that hungry, actually'. {b} moves the fourth basket out of reach.",
+        "The chips are free and bottomless and {a} is treating that as a challenge. {b} has stopped refilling the salsa because it is enabling."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is on basket four. we haven't ordered. someone stop this"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_grackle",
+      "phase": [
+        "patio",
+        "tacos"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "A grackle lands on the patio railing, looks {a} dead in the eye, and takes a chip out of the basket in front of the whole table. {a} lets it happen. {b} calls the bird the newest member of the group.",
+        "The patio grackles are working the tables in shifts. One of them gets a whole tortilla off {a}'s tray and flies off with it like a cape."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "a bird just robbed {a} and {a} said thank you"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "memory",
+          "text": "a grackle stole food off {a}'s plate on the cantina patio and {a} let it",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_bridge_intro",
+      "phase": [
+        "patio",
+        "tacos"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "crossgroup"
+      ],
+      "roles": {
+        "b": {
+          "who": "bridge",
+          "where": {
+            "present": true
+          }
+        },
+        "c": {
+          "where": {
+            "group": "dustin_crew"
+          }
+        },
+        "a": {
+          "where": {
+            "group": "main_crew",
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{b} brought {c} from the other group and does the introductions without saying a word: points at {c}, points at the table, sits down. {a} slides over a basket of chips. That is the whole ceremony.",
+        "{c} came with {b} and does not know half the table. {a} fixes that in about four minutes, mostly by asking {c} to settle the hard shell versus soft shell argument."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "c",
+          "trust": 3
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "c",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_salsa_dare",
+      "phase": [
+        "tacos"
+      ],
+      "weight": 4,
+      "tags": [
+        "chaos",
+        "food"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The salsa bar has five squeeze bottles, and the last one has a skull drawn on the label in marker. {a} fills a ramekin with the skull one and slides it across.",
+        "{a} comes back from the salsa bar with one ramekin of something dark red and a warning from the server, quoted word for word: 'that one is not for fun.'"
+      ],
+      "choice": {
+        "prompt": "{a}: 'one chip. full dip. no water for a minute.'",
+        "options": [
+          {
+            "id": "eat",
+            "label": "Eat it straight-faced",
+            "tone": "chaotic",
+            "narration": "You hold the straight face for about four seconds. Then your soul leaves through your ears. {a} films the exact moment your face changes.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} vs the skull salsa. the salsa won",
+                "about": [
+                  "p"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you ate the skull salsa at the cantina and cried in front of the whole patio",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "legend"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": 6,
+                "mood": "hyped"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "you_first",
+            "label": "Make {a} go first",
+            "tone": "petty",
+            "narration": "You make {a} go first. {a} does it, turns the color of the salsa, and drinks the whole water pitcher in one go. Now nobody has to eat it.",
+            "effects": [
+              {
+                "op": "memory",
+                "text": "{a} ate the skull salsa at the cantina on a dare and drank a whole water pitcher",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "together",
+            "label": "Both of you, on three",
+            "tone": "hype",
+            "narration": "On three, you both go in. On four, you both regret it. The whole patio watches the two of you fan your tongues with menus.",
+            "effects": [
+              {
+                "op": "moment",
+                "caption": "{player} and {a} took on the skull salsa together. no survivors",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "risk": "hype"
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} ate the skull salsa together on three and both cried",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "legend"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_shell_debate",
+      "phase": [
+        "tacos"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} orders hard shell, and {b} reacts like {a} just kicked a dog. The debate goes on for three tacos and gets personal.",
+        "{b} has a theory that corn tortillas are the only honest tortillas. {a} has a flour tortilla in hand and nothing to lose. It gets loud."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} ordered hard shell at a real taco place. i need a minute"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2,
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_traveler_story",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 13,
+      "_note": "A bonus for the travelers. tt_worst_taco is the story everyone has.",
+      "roles": {
+        "t": {
+          "where": {
+            "tagsAny": [
+              "traveler",
+              "adventurer"
+            ]
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{t} describes the best taco of all time, eaten off a plastic plate at a roadside stand on a trip nobody else at the table was on, and the cantina's tacos have to sit there and hear it.",
+        "{t} starts a story with 'so I was on a bus in the mountains' and the table settles in, because {t}'s stories always end with a taco and a near-death experience."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "t",
+          "b": "a",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "t",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "tt_worst_taco",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} tells the table about the worst taco of all time, eaten at a gas station at three in the morning after a concert. The details get worse every time {b} asks a follow-up question.",
+        "{a} and {b} get into who has eaten the worst taco. {a} wins with a story involving a hotel lobby, a vending machine and a microwave that had seen things."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_real_talk",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "secret"
+      ],
+      "cooldownDays": 20,
+      "_note": "The low-stakes night where a real conversation happens. Private: no rumour, no chat.",
+      "roles": {
+        "a": {},
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "At the far end of the long table, halfway down a pitcher, {a} says the thing that has been sitting there all night: the semester is going badly, and nobody back home knows yet.",
+        "The patio fan clicks around, and {a} stops mid-taco to say it plainly: thinking about switching majors. Maybe dropping a class. Maybe both. It has not been said out loud before."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at the salt on the table, not at you.",
+        "options": [
+          {
+            "id": "listen",
+            "label": "Ask questions and actually listen",
+            "tone": "kind",
+            "narration": "You ask the boring, useful questions: which class, since when, what would make it better. {a} answers every one, and by the end looks lighter.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 7
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "chill"
+              },
+              {
+                "op": "memory",
+                "text": "{a} told you over tacos that the semester was going badly, and you listened",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "warm",
+                  "secret"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "joke",
+            "label": "Make a joke to take the pressure off",
+            "tone": "deflect",
+            "narration": "You make a joke about the frozen margarita machine having a worse semester than anyone, and {a} laughs too hard at it. It helps. It does not fix anything, but it helps.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "trade",
+            "label": "Trade it for your own worst semester",
+            "tone": "honest",
+            "narration": "You tell {a} about your own worst semester, the full version, including the parts you usually leave out. {a} laughs at the bad parts, which is how you know it landed.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} traded worst-semester stories over margaritas at the cantina",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_pitcher_vote",
+      "phase": [
+        "margaritas"
+      ],
+      "weight": 6,
+      "tags": [
+        "hype"
+      ],
+      "_note": "The player's drink options hide when the player is driving; the driving options only show then.",
+      "when": {
+        "notFlags": [
+          "pitcher_set"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "With the frozen machine out, it is pitchers or nothing. {a} wants house on the rocks. {b} wants spicy mango, which costs two dollars more and is, according to {b}, worth it.",
+        "The pitcher special ends in eight minutes. {a} and {b} are arguing flavors at a volume that has the server hovering."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "pitcher_set"
+        }
+      ],
+      "choice": {
+        "prompt": "The server is standing over the table with a pen. Everyone looks at you.",
+        "options": [
+          {
+            "id": "rocks",
+            "label": "Two pitchers of house on the rocks",
+            "tone": "chill",
+            "when": {
+              "notFlags": [
+                "p_driving"
+              ]
+            },
+            "narration": "You order two pitchers of house. They are mostly ice and about half tequila, which is the correct ratio for a Tuesday.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 9
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 6
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "mango",
+            "label": "Spicy mango, and you cover the two dollars",
+            "tone": "hype",
+            "narration": "Spicy mango wins. The rim is chili salt, the first sip is a mistake, the second is a revelation. {b} looks at you like you hung the moon.",
+            "when": {
+              "notFlags": [
+                "p_driving"
+              ]
+            },
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 9
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 6
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              }
+            ]
+          },
+          {
+            "id": "horchata",
+            "label": "Pitcher for them, horchata for the driver",
+            "tone": "responsible",
+            "when": {
+              "flags": [
+                "p_driving"
+              ]
+            },
+            "narration": "You order the pitcher for the table and a horchata for yourself. The horchata is honestly better. You do not tell anyone this.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 6
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "vote",
+            "label": "Make them vote and stay out of it",
+            "tone": "chill",
+            "narration": "You call a vote. It is a tie. The server breaks it by bringing one of each and walking away before anyone can argue.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 6
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_shots",
+      "phase": [
+        "margaritas"
+      ],
+      "weight": 5,
+      "tags": [
+        "hype"
+      ],
+      "cooldownDays": 13,
+      "_note": "The shot maker's round. tt_shots_any is the fallback.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} disappears to the bar and comes back with a tray of tequila shots, salt already on a saucer, a pile of limes on the side. Nobody ordered them. Nobody sends them back.",
+        "{s} slides a tequila shot to everyone who is not driving, without a word, and waits. The table looks at {s}. {s} looks at the shots. That settles it."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{s} said nothing and handed out tequila. a tuesday miracle"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_shots_any",
+      "phase": [
+        "margaritas"
+      ],
+      "weight": 2,
+      "tags": [
+        "hype"
+      ],
+      "cooldownDays": 13,
+      "_note": "Fallback for tt_shots, with no tag.",
+      "when": {
+        "notFlags": [
+          "shots_up"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} decides the margaritas are not working fast enough and orders a round of well tequila, which the bartender pours with visible pity.",
+        "{a} comes back from the bar with shots of something gold and a bartender's warning that it is 'the cheap one'. {b} takes it anyway, for the bit."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "tt_salsa_bar_romance",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 2,
+      "tags": [
+        "romance"
+      ],
+      "cooldownDays": 20,
+      "_note": "canRomance guards the pairing. The prop salsa lets the home phase find the two of them again (tt_home_pool).",
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:a",
+            "order": "max"
+          }
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} end up at the salsa bar at the same time, and twenty minutes later they are still there, building one plate between them and feeding each other chips to test the heat.",
+        "{a} and {b} have drifted to the far end of the patio with one margarita and two straws. Neither of them has looked at the rest of the table in a while."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "{a} and {b} have been at the salsa bar for 20 min. nobody needs that much salsa",
+          "replies": [
+            {
+              "id": "leave_it",
+              "label": "leave them alone, it's cute",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. it IS cute. i'm still timing it"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "label": "go get chips and report back",
+              "tone": "chaotic",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "update: they're sharing a fork. i'm getting more chips as cover"
+                }
+              ]
+            },
+            {
+              "id": "knew",
+              "label": "this has been happening for weeks",
+              "tone": "honest",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "WEEKS? and you said nothing?"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "salsa",
+          "value": "one plate, two people"
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "salsa",
+          "value": "one plate, two people"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 6,
+          "attractionBack": 6
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} spent twenty minutes at the cantina salsa bar sharing one plate",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} spent half of Taco Tuesday at the salsa bar together",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_card_tab",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "_note": "Setup: the prop card is paid off at the check (tt_card_check) or at home (tt_card_home).",
+      "roles": {
+        "c": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{c} opens a tab at the bar with a debit card and says 'remind me to close it' to nobody in particular.",
+        "{c} hands the bartender a debit card for a tab, then immediately forgets it exists. {b} watches the card go behind the register and makes a mental note, then forgets too."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "c",
+          "key": "card",
+          "value": "a debit card behind the bar"
+        }
+      ]
+    },
+    {
+      "id": "tt_quiz",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has a quiz at nine tomorrow and is going through flashcards between margaritas, which is either dedication or a cry for help. {b} quizzes {a} and gets every answer wrong on purpose.",
+        "{a} is reading lecture slides on a phone under the table. {b} reaches over and turns the screen brightness all the way down, for {a}'s own good."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "if i fail this quiz it's the cantina's fault"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_lightning",
+      "phase": [
+        "patio",
+        "tacos"
+      ],
+      "weight": 2,
+      "tags": [
+        "chill"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Heat lightning flickers behind the parking lot with no thunder at all, the way it does every summer night here. {a} counts the seconds out loud anyway, waiting for a boom that never comes.",
+        "The four o'clock storm left the patio steaming and the plastic chairs still wet. {b} sits on a napkin. {a} sits on three napkins and calls it engineering."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_hot_take",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} drops a hot take into a quiet moment: cilantro tastes like soap and anyone who says otherwise is lying for attention. {b} eats a fistful of cilantro straight off the garnish tray, holding eye contact.",
+        "{a} declares that guacamole is overrated, at a cantina, on Taco Tuesday, out loud. {b} slowly moves the guacamole out of {a}'s reach for the rest of the night."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_phone_stack",
+      "phase": [
+        "tacos"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ],
+      "cooldownDays": 20,
+      "_note": "The low-stakes night where conversations happen, made literal.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} proposes the phone stack: every phone face down in the middle of the long table, and the first one to touch theirs pays for the guacamole. Phones start landing on the pile one at a time.",
+        "{a} is tired of everyone filming their tacos and calls a phone stack. The pile in the middle of the table buzzes like a hive."
+      ],
+      "choice": {
+        "prompt": "The stack is waiting on one more phone.",
+        "options": [
+          {
+            "id": "in",
+            "label": "Put yours on top",
+            "tone": "loyal",
+            "narration": "You put yours on top. For forty minutes nobody checks anything, and the table has the kind of conversation it only has with the phones away.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              },
+              {
+                "op": "memory",
+                "text": "the whole table did a phone stack at the cantina and actually talked for forty minutes",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "cheat",
+            "label": "Stack it, then sneak a look under the table",
+            "tone": "chaotic",
+            "narration": "You last eleven minutes before checking a notification under the table. {a} sees the glow on your face and points without a word. The guacamole is on you.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 1
+              },
+              {
+                "op": "memory",
+                "text": "you broke the phone stack at the cantina after eleven minutes and paid for the guacamole",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "money"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "excuse",
+            "label": "Keep it out: you're 'on call for a group project'",
+            "tone": "deflect",
+            "narration": "You say you are on call for a group project, which is not a thing. {a} lets it go, and spends the rest of the night calling you 'the doctor'.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_remember_when",
+      "phase": [
+        "margaritas"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "recall"
+      ],
+      "cooldownDays": 13,
+      "_note": "Pays off a funny memory from an earlier week. A memory reads after that, so it stays in narration.",
+      "recall": {
+        "tags": [
+          "funny",
+          "money"
+        ],
+        "minAgeDays": 5
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Two pitchers in, the table hits the 'remember when' part of the night, and {a} tells the best one again: the night that {memory}. {b} adds a detail that was definitely not there before.",
+        "{a} brings up an old one between tacos, and the whole table groans in the fond way: the time that {memory}."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_tres_leches",
+      "phase": [
+        "margaritas"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 20,
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The server brings out one slice of tres leches with a candle and seven forks, on the house, because it is somebody's birthday. It is nobody's birthday. {a} told the server it was {b}'s.",
+        "{a} tells the server it is {b}'s birthday. Three servers come out singing. {b} has to blow out a candle in a slice of flan while making a wish under duress."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 1,
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "memory",
+          "text": "{a} told the cantina it was {b}'s birthday and the staff sang to {b} over free dessert",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_driver_called_away",
+      "phase": [
+        "tacos",
+        "margaritas"
+      ],
+      "weight": 2,
+      "tags": [
+        "drama",
+        "ride"
+      ],
+      "cooldownDays": 27,
+      "_note": "The sober driver has to leave early, sober, with the car. The ride home becomes rideshares (the driver-gone opener in the home phase), and the driver keeps the prop ride so that beat can find them as absent.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "p_driving"
+        ],
+        "chance": 0.5
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}'s manager calls mid-taco: somebody no-showed the closing shift and it pays double. {d} boxes up the last two tacos, hands {a} a twenty for the check, and leaves stone sober with the car."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "got called into work. double pay. i'm sorry. rideshares home, i'll cover half, love you"
+        }
+      ],
+      "effects": [
+        {
+          "op": "leave",
+          "who": "d"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_check_split",
+      "phase": [
+        "check"
+      ],
+      "weight": 40,
+      "tags": [
+        "money"
+      ],
+      "_note": "The bill split, with the over-order on the bill. tt_check_even is the split when nobody over-ordered.",
+      "when": {
+        "notFlags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "o": {
+          "where": {
+            "hasProp": "order"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "One check, face down, for the whole table. {a} flips it over and reads the total out loud. Then {a} reads one line out loud too: {o.order}.",
+        "The check is long enough to fold. {a} runs a finger down it and stops at {o}'s part: {o.order}. Everyone looks at {o}. {o} looks at the mint."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "split_done"
+        }
+      ],
+      "choice": {
+        "prompt": "{a}: 'so are we splitting it even or what.'",
+        "options": [
+          {
+            "id": "even",
+            "label": "Split it evenly, no maths",
+            "tone": "chill",
+            "narration": "You say split it even. {o} says 'great, love that' a little too fast. Somebody who had two tacos does quiet arithmetic and says nothing.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "drama": 1
+              },
+              {
+                "op": "memory",
+                "text": "the Taco Tuesday check got split evenly and {o} got away with {o.order}",
+                "who": [
+                  "o",
+                  "a"
+                ],
+                "tags": [
+                  "money",
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "itemize",
+            "label": "Itemize it, line by line",
+            "tone": "honest",
+            "narration": "You itemize it. It takes fifteen minutes and a calculator. {o} owes more than the rest of the table combined and pays with the face of someone at a funeral.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "tension": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "memory",
+                "text": "you itemized the Taco Tuesday check and {o} owed more than the rest of the table combined",
+                "who": [
+                  "p",
+                  "o",
+                  "a"
+                ],
+                "tags": [
+                  "money",
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "cover",
+            "label": "Quietly cover {o}'s part",
+            "tone": "kind",
+            "narration": "You slip your card into the folder with a note for the server: the big order is on you. {o} finds out from the server and goes quiet, in a nice way.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "happy"
+              },
+              {
+                "op": "memory",
+                "text": "you quietly paid for {o}'s giant taco order",
+                "who": [
+                  "p",
+                  "o"
+                ],
+                "tags": [
+                  "warm",
+                  "money"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "request",
+            "label": "Pay it all and send everyone a payment request",
+            "tone": "responsible",
+            "narration": "You put the whole thing on your card and send everyone a payment request before the folder closes. {o}'s request comes with an itemized note. Everyone else's just says 'tacos'.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "tension": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_check_even",
+      "phase": [
+        "check"
+      ],
+      "weight": 10,
+      "tags": [
+        "money"
+      ],
+      "_note": "The bill split when nobody is holding the over-order.",
+      "when": {
+        "notFlags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "One check for the whole table. {a} wants to itemize. {b} wants to split it even and leave. The mint sits on top of the folder, untouched, like a referee.",
+        "The server sets down one folder and backs away. {a} reaches for it, {b} reaches for it, and both pull back like it is hot."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "split_done"
+        }
+      ],
+      "choice": {
+        "prompt": "Both of them look at you to settle it.",
+        "options": [
+          {
+            "id": "even",
+            "label": "Split it even and go",
+            "tone": "chill",
+            "narration": "You split it even. It comes to eleven dollars each, which on Taco Tuesday is a full meal and two drinks. Nobody complains.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "drama": -1
+              }
+            ]
+          },
+          {
+            "id": "itemize",
+            "label": "Itemize it properly",
+            "tone": "honest",
+            "narration": "You itemize it. {a} is thrilled. {b} goes to wait in the parking lot.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "cover",
+            "label": "Get the whole thing yourself",
+            "tone": "kind",
+            "narration": "You put your card in before anyone can stop you. It is a cheap night, and the table acts like you bought them a car.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "memory",
+                "text": "you paid for the whole table at Taco Tuesday",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "warm",
+                  "money"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_check_water",
+      "phase": [
+        "check"
+      ],
+      "weight": 8,
+      "tags": [
+        "money",
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "_note": "Payoff for tt_water_only. Waits for the split.",
+      "when": {
+        "flags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "w": {
+          "where": {
+            "hasProp": "tab"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "When the folder opens, {w} reminds the table: 'I only had water.' {a} points at the empty chip baskets, the guacamole, and the three tacos {w} 'tried', one at a time.",
+        "{w} puts down four dollars for 'the water' and starts to stand up. {a} holds up a phone with a photo of {w} eating somebody else's taco at 8:14."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "{w} 'only had water' and four of my tacos"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "w",
+          "tension": 3
+        },
+        {
+          "op": "memory",
+          "text": "{w} claimed to have only had water at Taco Tuesday and still ate four people's tacos",
+          "who": [
+            "w",
+            "a"
+          ],
+          "tags": [
+            "funny",
+            "money"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_leftovers",
+      "phase": [
+        "check"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny"
+      ],
+      "_note": "Setup for the fridge at home (tt_fridge_heist). Waits for the split.",
+      "when": {
+        "flags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "o": {
+          "where": {
+            "hasProp": "order",
+            "noProp": "leftovers"
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "{o} cannot finish {o.order}, which surprises nobody except {o}. The server brings three to-go boxes and a look. {o} writes a name on every lid in marker.",
+        "Two-thirds of {o.order} is still on the table. {o} boxes it up with the care of a museum curator and writes a name on each lid, twice."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "o",
+          "key": "leftovers",
+          "value": "three to-go boxes with a name on every lid"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "o",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_card_check",
+      "phase": [
+        "check"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny"
+      ],
+      "_note": "The card is caught before leaving. Saving it sets card_saved, so tt_card_home never plays. Waits for the split.",
+      "when": {
+        "flags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "c": {
+          "where": {
+            "hasProp": "card"
+          }
+        }
+      },
+      "narration": [
+        "On the way out, the bartender holds up a debit card and squints at the name. It is {c}'s. {c} is already halfway to the parking lot.",
+        "The bartender waves a debit card over the bar like a winning ticket. Nobody claims it. It is {c}'s, and {c} is already outside."
+      ],
+      "choice": {
+        "prompt": "The bartender holds the card out to the nearest person from the table.",
+        "options": [
+          {
+            "id": "grab",
+            "label": "Grab it for {c}",
+            "tone": "responsible",
+            "narration": "You close the tab, grab the card, and hand it to {c} in the parking lot. {c} stares at it like it came back from the dead.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "card_saved"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 4
+              }
+            ]
+          },
+          {
+            "id": "ransom",
+            "label": "Grab it and hold it hostage for a taco",
+            "tone": "chaotic",
+            "narration": "You take the card and hold it up in the parking lot: one taco, next Tuesday, or it goes in the pool. {c} agrees to the terms immediately.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "card_saved"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 2,
+                "tension": 1
+              },
+              {
+                "op": "memory",
+                "text": "you held {c}'s debit card hostage in the cantina parking lot for a taco",
+                "who": [
+                  "p",
+                  "c"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "lesson",
+            "label": "Leave it. {c} needs to learn.",
+            "tone": "petty",
+            "narration": "You shake your head at the bartender. The card goes back behind the register, where it will spend the night. You feel a little bad. Mostly you do not.",
+            "effects": [
+              {
+                "op": "world",
+                "drama": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_server_tip",
+      "phase": [
+        "check"
+      ],
+      "weight": 4,
+      "tags": [
+        "money"
+      ],
+      "when": {
+        "flags": [
+          "split_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The server has been running the whole patio alone in the heat for three hours. {a} looks at the check and says twenty percent of two-dollar tacos is 'like, nothing anyway'.",
+        "{a} is doing the tip on a phone and wants to round down. The server is refilling chips at the next table, sweating through the shirt."
+      ],
+      "choice": {
+        "prompt": "{a} holds the pen over the tip line.",
+        "options": [
+          {
+            "id": "big",
+            "label": "Tip thirty percent and tell {a} why",
+            "tone": "kind",
+            "narration": "You take the pen and write thirty percent. 'Two-dollar tacos, full-price work,' you tell {a}. {a} says fine, fine, and adds a dollar out of shame.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 1
+              },
+              {
+                "op": "world",
+                "campusRep": 1
+              }
+            ]
+          },
+          {
+            "id": "standard",
+            "label": "Twenty percent. It's the rule.",
+            "tone": "responsible",
+            "narration": "You say twenty is the rule and the rule is the rule. {a} writes twenty without arguing.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "cash",
+            "label": "Leave a ten in cash on top",
+            "tone": "loyal",
+            "narration": "You put a ten under the salt shaker on the way out. The server catches you doing it and gives you a free horchata next week, for life, basically.",
+            "effects": [
+              {
+                "op": "world",
+                "campusRep": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_home_dd",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "One of the beats that open the home phase by setting home_ride.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "p_driving",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{d} pulls into the driveway with a car full of people who smell like lime and fryer oil. {a} thanks {d} four separate times on the walk to the garage.",
+        "{d} drives everyone home stone sober with the windows down. {a} hangs an arm out the window the whole way and narrates every gas station."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober on Taco Tuesday and drove everyone home",
+          "who": [
+            "d",
+            "a"
+          ],
+          "tags": [
+            "warm"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_home_player_drives",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "when": {
+        "flags": [
+          "p_driving"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "You are the sober one with the keys, so the ride home is yours: a car full of full people, one of them asleep already, and {a} in the passenger seat asking about a gas station.",
+        "The drive home is ten minutes. {a} spends the first two of them lobbying for gas station ice cream."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ],
+      "choice": {
+        "prompt": "{a}: 'one ice cream. one. it's on the way.'",
+        "options": [
+          {
+            "id": "stop",
+            "label": "Pull into the gas station",
+            "tone": "kind",
+            "narration": "You pull in. {a} comes back with four ice cream sandwiches and a bag of ice nobody asked for. The car is happy.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "straight",
+            "label": "Straight home. There's ice cream in the freezer.",
+            "tone": "responsible",
+            "narration": "You drive straight home. There is, in fact, no ice cream in the freezer. {a} checks twice and stares at you.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "gas",
+            "label": "Only if {a} fills the tank",
+            "tone": "petty",
+            "narration": "You make it a deal: ice cream if {a} pays for gas. {a} does it. It costs {a} thirty-one dollars to get a two-dollar ice cream.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "memory",
+                "text": "{a} paid thirty-one dollars in gas to get a gas station ice cream on the way home from Taco Tuesday",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_home_driver_gone",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The sober driver left early: rideshares instead.",
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "p_driving",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "x": {
+          "who": "absent",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The sober driver, {x}, already left with the car, so it is rideshares home. {a} orders two and does the split before they pull into the lot."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "flag",
+          "set": "rideshare"
+        }
+      ]
+    },
+    {
+      "id": "tt_home_rideshare",
+      "phase": [
+        "home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Two rideshares back to the house, ten minutes each. {a} gives the driver five stars for having a phone charger and a mint, and tells the driver about the skull salsa.",
+        "The rideshare smells like pine air freshener and the cantina. {a} falls asleep in it for six minutes and wakes up in the driveway, refreshed."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "tt_home_fallback",
+      "phase": [
+        "home"
+      ],
+      "weight": 0.1,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Only plays when no other ride-home opener can be cast. Says only what holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The ride home gets sorted in the cantina lot the usual way, with the one rule nobody breaks: whoever is behind the wheel has not had a drink. {a} counts heads twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "tt_fridge_heist",
+      "phase": [
+        "home"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "kitchen"
+      ],
+      "_note": "Payoff for the leftovers.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "o": {
+          "where": {
+            "hasProp": "leftovers"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "leftovers"
+          }
+        },
+        "p": {
+          "who": "player"
+        }
+      },
+      "narration": [
+        "{o}'s to-go boxes go into the fridge with a name on every lid. Twenty minutes later, one lid is open, and {a} is standing at the kitchen island holding a taco and a guilty face.",
+        "The leftovers have been in the fridge for fifteen minutes. {a} has already been in it twice, very quietly, with the fridge light as the only witness. Then there is a second witness."
+      ],
+      "choice": {
+        "prompt": "{a} puts a finger to their lips.",
+        "options": [
+          {
+            "id": "rat",
+            "label": "Call {o} into the kitchen",
+            "tone": "honest",
+            "narration": "You call {o}'s name. {o} arrives in under four seconds, which is suspicious in itself, and sees everything.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "o",
+                "tension": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              },
+              {
+                "op": "memory",
+                "text": "{a} got caught eating {o}'s labeled leftovers at the kitchen island after Taco Tuesday",
+                "who": [
+                  "a",
+                  "o",
+                  "p"
+                ],
+                "tags": [
+                  "funny"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "join",
+            "label": "Take a taco too. Now you're both guilty.",
+            "tone": "chaotic",
+            "narration": "You take one too. You eat it together over the sink in silence, like accomplices. It is the best taco of the night, because it was stolen.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} split {o}'s labeled leftovers over the kitchen sink after Taco Tuesday and never told",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "secret",
+                  "food"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "guard",
+            "label": "Close the fridge and stand in front of it",
+            "tone": "loyal",
+            "narration": "You close the fridge and lean on it with your arms crossed. {a} puts the taco back. It was already bitten. It goes back anyway.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tt_card_home",
+      "phase": [
+        "home"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "_note": "Payoff for the card when nobody saved it at the check.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ],
+        "notFlags": [
+          "card_saved"
+        ]
+      },
+      "roles": {
+        "c": {
+          "where": {
+            "hasProp": "card"
+          }
+        },
+        "a": {}
+      },
+      "narration": [
+        "In the garage, {c} pats every pocket twice and goes pale: the debit card is still behind the bar at the cantina. {a} has to physically stop {c} from calling a rideshare back there at midnight.",
+        "{c} goes to order a late-night snack and cannot find the card. The realization arrives in stages: wallet, pockets, car, cantina."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "c",
+          "text": "my card is at the cantina. it lives there now. i'll visit it tomorrow"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "c",
+          "mood": "annoyed"
+        },
+        {
+          "op": "memory",
+          "text": "{c} left a debit card behind the bar at the cantina on Taco Tuesday",
+          "who": [
+            "c",
+            "a"
+          ],
+          "tags": [
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_garage_circle",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The garage door goes half up and the camp chairs come out. On a Tuesday the circle is small: {a}, {b}, a box fan, and a joint that keeps going out because nobody is paying attention to it.",
+        "Garage circle, Tuesday edition. {a} rolls, {b} asks the big questions, and somebody's playlist is set to a volume the neighbors would approve of."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        }
+      ]
+    },
+    {
+      "id": "tt_home_pool",
+      "phase": [
+        "home"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "late"
+      ],
+      "cooldownDays": 20,
+      "_note": "Payoff for the salsa bar. canRomance guards the pairing; what happens in the pool stays there, and the chat only speculates.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "salsa",
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "hasProp": "salsa",
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} skip the garage circle. Somebody hears the pool gate, then a splash, then a lot of shushing. The pool light goes off from the inside. Nobody goes to look.",
+        "{a} and {b} said goodnight in the driveway, loudly, to everyone. Twenty minutes later both of them are on the pool deck in the dark, and neither of them is saying goodnight."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "why did the pool light just go off. who's in the pool. i know who's in the pool",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "nobody's in the pool. go to bed",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "w",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "fine. but i heard the gate. twice"
+                }
+              ]
+            },
+            {
+              "id": "called",
+              "label": "it's {a} and {b}. it was always going to be",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "since the salsa bar. i KNEW it"
+                }
+              ]
+            },
+            {
+              "id": "good",
+              "label": "good for them, honestly",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "dm:w",
+                  "from": "w",
+                  "text": "good for them. somebody tell them the neighbors have a second floor"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 8,
+          "attractionBack": 8
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} turned the pool light off from inside the pool after Taco Tuesday",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.1,
+          "juicy": 3,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} ended Taco Tuesday in the pool with the light off",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance",
+            "hookup"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "tt_food_coma",
+      "phase": [
+        "home"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny"
+      ],
+      "cooldownDays": 13,
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is flat on the living room couch in a full taco coma, one hand on stomach, eyes on the ceiling fan. {b} puts a blanket over {a} like a paramedic at a scene.",
+        "{a} has achieved a state beyond full. {b} asks if {a} is okay and gets a thumbs-up with the eyes closed."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} has entered taco coma. do not disturb. pray"
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -8,
+          "mood": "tired"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "tt_house_chat",
+      "phase": [
+        "home"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "house"
+      ],
+      "cooldownDays": 20,
+      "_note": "A resident who stayed home texts the house chat. Only played for a player who lives at the house.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "r": {
+          "who": "absent",
+          "where": {
+            "resident": true
+          }
+        }
+      },
+      "narration": [
+        "A text lands in the house chat from somebody who stayed in."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "r",
+          "text": "did anyone bring me a taco. i know you didn't. i'm asking anyway",
+          "replies": [
+            {
+              "id": "fridge",
+              "label": "there's a box in the fridge with a name on it. go",
+              "tone": "chaotic",
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "eating it. tell whoever it was i'm sorry. i'm not"
+                }
+              ]
+            },
+            {
+              "id": "promise",
+              "label": "next tuesday you're coming and i'm buying",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "r",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "screenshotting this. it's legally binding"
+                }
+              ]
+            },
+            {
+              "id": "shouldve",
+              "label": "should've come",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "r",
+                  "tension": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "r",
+                  "text": "i had a lab report. i hate it here"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+{
+  "_notes": [
+    "Welcome Week: the first night everyone is back. Move-in leftovers at the house, who changed over the summer, a pregame, the first night downtown, and the first garage circle of the year.",
+    "The dog is home but not cast, so the dog never follows the night downtown: the house beats name the dog by slot only.",
+    "ww_wall_list leaves a memory tagged garage_wall and welcome_week. Graduation weekend reads it back in May."
+  ],
+  "id": "welcome_week",
+  "title": "Welcome Week",
+  "kind": "party",
+  "venue": "knight_house",
+  "chatName": "welcome back 🔑",
+  "offer": {
+    "tags": ["welcome_week"],
+    "weight": 5,
+    "blurbs": [
+      "Everyone is back. There is a mattress on the stairs and a plan to go downtown.",
+      "First night back. The garage fridge has not been opened since May, and that is tonight's problem too.",
+      "The driveway is full again. Somebody already ordered the rideshares."
+    ]
+  },
+  "cast": { "base": "residents", "size": [10, 20], "crossGroup": 0.45, "pet": false },
+  "start": 1080,
+  "energyStart": 40,
+  "phases": [
+    {
+      "id": "move_in",
+      "label": "Move-in",
+      "beats": [4, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The house is full for the first time since May: boxes in the hallway, a mattress on the stairs, and the AC losing a fight with the front door, which has been propped open since noon.",
+        "Everyone is back. The driveway is full, the fridge is full of things that belong to nobody, and it is ninety-one degrees at six o'clock."
+      ]
+    },
+    {
+      "id": "pregame",
+      "label": "Pregame",
+      "beats": [4, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The boxes can wait. The kitchen island is cleared for cups, and somebody has found the speaker.",
+        "Pregame. Half the house is showered and the other half is arguing about whether a shower is required to go downtown."
+      ]
+    },
+    {
+      "id": "downtown",
+      "label": "Downtown",
+      "venue": "wall_st_plaza",
+      "at": { "dayOffset": 0, "minutes": 1350 },
+      "beats": [4, 5],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The rides drop everyone at the corner of Orange and Wall Street at ten-thirty, where the line outside every bar is made of people who moved here on Saturday.",
+        "Downtown is a wall of noise and freshmen. Every door on Wall Street has a line and a bass line coming out of it."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "First circle",
+      "venue": "knight_house",
+      "at": { "dayOffset": 0, "minutes": 1560 },
+      "beats": [4, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The rides drop everyone back at the curb a little after two. Somebody has already opened the garage and pulled down the chairs.",
+        "Back at the house. The garage door is up, the box fan is on, and the first circle of the year is assembling itself."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "ww_intro",
+    "narration": [
+      "Everybody is back. The driveway has three cars that were not here in May, a mattress is leaning against the stairs, and the front door has been propped open since noon, which the AC has noticed.",
+      "Welcome Week. The house went quiet for a summer and now it is loud again: boxes, a vacuum somewhere upstairs, and a speaker on the kitchen island that nobody remembers bringing in."
+    ],
+    "effects": [{ "op": "queue", "beat": "ww_sober_driver", "in": 1 }, { "op": "world", "mess": 6, "partyEnergy": 4 }]
+  },
+  "outro": {
+    "id": "ww_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The garage door comes down at four. Upstairs, half the boxes are still taped shut and somebody is asleep on a mattress with no sheets on it. The year has started.",
+      "The last chair gets folded and the garage goes dark. The list on the wall stays up. Upstairs, somebody's alarm for an eight a.m. goes off in three hours."
+    ],
+    "effects": [{ "op": "world", "mess": 4 }]
+  },
+  "beats": [
+    {
+      "id": "ww_couch_door",
+      "phase": ["move_in"],
+      "weight": 6,
+      "tags": ["funny", "house"],
+      "roles": { "p": { "who": "player" }, "a": {}, "b": {} },
+      "narration": [
+        "{a} and {b} have spent twenty minutes trying to get a couch, picked up off a curb for free, through the front door. It is wider than the door. It may be wider than physics."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you, sweating. 'Pivot.'",
+        "options": [
+          {
+            "id": "pivot",
+            "label": "Grab a corner and start yelling 'pivot'",
+            "tone": "hype",
+            "narration": "You take a corner and start yelling. Forty minutes, one dented door frame and a lot of language later, the couch is inside. Nobody can sit on it yet. Everybody does.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              { "op": "world", "mess": 3, "partyEnergy": 4 },
+              { "op": "memory", "text": "you, {a} and {b} spent forty minutes getting a curb couch through the front door on move-in day", "who": ["p", "a", "b"], "tags": ["welcome_week", "funny", "house"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "hinges",
+            "label": "Take the door off the hinges",
+            "tone": "responsible",
+            "narration": "You get a screwdriver from the garage and take the front door off. The couch walks right in. The door takes longer to go back on than the couch took to come in.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "lanai",
+            "label": "Say the couch lives on the lanai now",
+            "tone": "chill",
+            "narration": "You suggest the lanai. The couch goes around the side of the house in three minutes and becomes the best seat in East Orlando.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "memory", "text": "the welcome week couch never made it inside and became the lanai couch", "who": ["p", "a", "b"], "tags": ["welcome_week", "funny", "house"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film it and say nothing",
+            "tone": "petty",
+            "narration": "You film it from the stairs without a word. {a} sees the phone halfway through and says some things that will have to be cut.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 },
+              { "op": "moment", "caption": "{a} and {b} vs the couch, round four", "about": ["a", "b"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_new_look",
+      "phase": ["move_in", "pregame"],
+      "weight": 6,
+      "tags": ["funny"],
+      "_note": "Who changed over the summer. The change is a prop, so the memory keeps it.",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} walks into the kitchen with {a.summer_change} and stands in the doorway, waiting for somebody to say something."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "summer_change", "oneOf": ["a buzz cut", "bangs", "a septum piercing", "a tan that stops exactly at the wrist", "a small tattoo of an orange on one ankle", "glasses that change the whole face", "bleached hair"] },
+        { "op": "memory", "text": "{a} came back from the summer with {a.summer_change}", "who": ["a"], "tags": ["welcome_week", "funny"], "weight": 1 }
+      ],
+      "choice": {
+        "prompt": "{a} is looking straight at you.",
+        "options": [
+          {
+            "id": "lose_it",
+            "label": "Lose your mind about it",
+            "tone": "hype",
+            "narration": "You lose your mind about it, loudly, with hands. {a} pretends to be embarrassed and does a slow turn.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "mood": "proud" }]
+          },
+          {
+            "id": "who_hurt",
+            "label": "Ask who hurt {a} this summer",
+            "tone": "petty",
+            "narration": "You ask who hurt {a} this summer. The kitchen howls. {a} says, 'Many people,' and accepts a hug.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "nothing",
+            "label": "Act like nothing changed",
+            "tone": "chaotic",
+            "narration": "You say hi like it is any other day. {a} lasts nine seconds before shouting, 'Nothing?'",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }, { "op": "char", "who": "a", "mood": "amused" }]
+          },
+          {
+            "id": "honest",
+            "label": "Tell {a} it actually looks great",
+            "tone": "honest",
+            "narration": "You tell {a}, plainly, that it looks great. {a} did not prepare for sincerity and has to leave the room for a second.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_summer_abroad",
+      "phase": ["move_in", "pregame"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "tagsAny": ["traveler", "adventurer"] } }, "b": {} },
+      "narration": [
+        "{a} is back from a summer of hostels with a backpack that has seen four countries and a story that starts, 'So I was on an overnight bus.' {b} makes the mistake of asking a follow-up question. Nobody leaves the kitchen for twenty minutes."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "memory", "text": "{a} came back from a summer abroad and told the overnight bus story in the kitchen", "who": ["a", "b"], "tags": ["welcome_week", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ww_summer_job",
+      "phase": ["move_in", "pregame"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} spent the summer running a ride at a theme park off I-4 and still says 'keep all hands and arms inside the vehicle' every time somebody opens the fridge.",
+        "{a} worked the summer at a pool bar on International Drive and now makes every drink in the kitchen with a flourish and a little paper umbrella from a stash nobody asked about."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "ww_fridge",
+      "phase": ["move_in"],
+      "weight": 8,
+      "tags": ["funny", "house", "garage"],
+      "_note": "Taping it shut pays off in the circle (ww_fridge_opened).",
+      "when": { "playerIs": "resident" },
+      "roles": { "p": { "who": "player" }, "a": { "who": "resident" } },
+      "narration": [
+        "{a} opens the garage fridge for the first time since May and closes it again immediately. Something in there has developed a personality."
+      ],
+      "chat": [{ "thread": "house", "from": "a", "text": "nobody open the garage fridge. i'm serious. there's a tupperware in there with a heartbeat" }],
+      "choice": {
+        "prompt": "{a} is holding out a pair of dish gloves.",
+        "options": [
+          {
+            "id": "gloves",
+            "label": "Take the gloves",
+            "tone": "responsible",
+            "narration": "You take the gloves, a trash bag and a deep breath. Ten minutes later the fridge is empty and you have seen things.",
+            "effects": [
+              { "op": "world", "mess": -6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you cleaned out the garage fridge on the first day back and saw things", "who": ["p", "a"], "tags": ["welcome_week", "funny", "house"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "dare",
+            "label": "Dare {a} to smell the oldest thing in it",
+            "tone": "chaotic",
+            "narration": "You dare {a}. {a}, who has never turned down a dare in this house, opens a tupperware from May, smells it, and has to sit down on the garage floor.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 },
+              { "op": "memory", "text": "{a} took a dare and smelled a tupperware that had been in the garage fridge all summer", "who": ["p", "a"], "tags": ["welcome_week", "funny", "embarrassing"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "tape",
+            "label": "Tape it shut and write the date on it",
+            "tone": "chill",
+            "narration": "You tape the fridge shut with packing tape and write today's date on it in marker, like a crime scene. {a} adds 'DO NOT' underneath.",
+            "effects": [{ "op": "flag", "set": "ww_fridge_taped" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_pool_green",
+      "phase": ["move_in"],
+      "weight": 4,
+      "tags": ["funny", "pool_deck"],
+      "roles": { "a": { "who": "resident" } },
+      "narration": [
+        "The pool went green while everybody was gone. {a} is out on the pool deck with a jug of shock and the instructions, reading them out loud like scripture, while a frog watches from the top step."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "annoyed" }]
+    },
+    {
+      "id": "ww_dog_reunion",
+      "phase": ["move_in", "pregame"],
+      "weight": 5,
+      "tags": ["dog", "warm"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{pet} sees {a} come through the front door for the first time since May and loses control of the entire back half: tail, hips, a full lap of the living room, a lamp.",
+        "{a} gets three steps into the house before {pet} arrives at full speed and sits on both of {a's} feet so nobody can leave again."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }, { "op": "pair", "a": "a", "b": "pet", "trust": 5 }]
+    },
+    {
+      "id": "ww_quiet_one",
+      "phase": ["move_in", "pregame"],
+      "weight": 5,
+      "tags": ["warm", "lanai"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "mood": ["chill", "happy", "tired", "sad", "anxious"], "noProp": "ride" } } },
+      "narration": [
+        "{a} has been on the lanai steps with the same drink for an hour, smiling at the right moments and not saying much. Something happened this summer that is not a story yet."
+      ],
+      "choice": {
+        "prompt": "{a} scoots over to make room on the step.",
+        "options": [
+          {
+            "id": "ask",
+            "label": "Sit down and ask how the summer actually was",
+            "tone": "kind",
+            "narration": "You sit, ask how the summer actually was, and wait through the first answer for the real one. It takes a while. {a} looks lighter after.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "a", "mood": "chill" },
+              { "op": "memory", "text": "you sat on the lanai steps on the first night back and asked {a} how the summer really was", "who": ["p", "a"], "tags": ["welcome_week", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "sit",
+            "label": "Sit and say nothing",
+            "tone": "chill",
+            "narration": "You sit. Neither of you says a thing for ten minutes, and it is the best ten minutes {a} has had in a while.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "drag",
+            "label": "Drag {a} into the kitchen",
+            "tone": "hype",
+            "narration": "You drag {a} into the kitchen, where somebody is doing an impression of somebody's parents. {a} laughs for the first time all night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "char", "who": "a", "mood": "happy" }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_boxes",
+      "phase": ["move_in"],
+      "weight": 3,
+      "tags": ["funny", "garage"],
+      "roles": { "a": { "who": "resident" }, "b": {} },
+      "narration": [
+        "There is a mountain of flattened boxes by the garage door that {a} has been 'about to take out' since three. {b} adds one more to the top, very gently, like a house of cards."
+      ],
+      "effects": [{ "op": "world", "mess": 3 }]
+    },
+    {
+      "id": "ww_mattress",
+      "phase": ["move_in"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} and {b} are carrying a mattress up the stairs and have stopped on the landing to argue about who is steering. The mattress is winning."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }]
+    },
+    {
+      "id": "ww_care_package",
+      "phase": ["move_in", "pregame"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a's} parents sent {a} back with a cooler of frozen home-cooked meals, each one labeled with a day of the week. By nine o'clock the house has eaten Wednesday and Thursday."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "annoyed" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "ww_thermostat",
+      "phase": ["move_in", "pregame"],
+      "weight": 3,
+      "tags": ["drama", "house"],
+      "roles": { "a": { "who": "resident" }, "b": { "who": "resident" } },
+      "narration": [
+        "{a} turns the thermostat down to sixty-eight. {b} turns it back up to seventy-four. This happens four times before either of them says a single word about it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 3 }]
+    },
+    {
+      "id": "ww_house_rules",
+      "phase": ["move_in"],
+      "weight": 4,
+      "tags": ["funny", "host"],
+      "_note": "The owner's version. When the player owns the house, ww_rules_yours asks the player instead.",
+      "roles": { "o": { "who": "owner", "where": { "present": true } } },
+      "narration": [
+        "{o} tapes a fresh list of house rules to the fridge. It is last year's list plus one new rule at the very top: 'NOBODY touches the thermostat. I will know.'"
+      ],
+      "effects": [{ "op": "char", "who": "o", "mood": "proud" }]
+    },
+    {
+      "id": "ww_rules_yours",
+      "phase": ["move_in"],
+      "weight": 10,
+      "tags": ["host", "house"],
+      "when": { "playerIs": "owner" },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Last year's house rules are still on the fridge, curled at the corners, with a coffee ring over rule four. It is your house, and a new year."
+      ],
+      "choice": {
+        "prompt": "{a} hands you a marker. 'New year, new rules?'",
+        "options": [
+          {
+            "id": "thermostat",
+            "label": "Rule one: nobody touches the thermostat",
+            "tone": "responsible",
+            "narration": "You write it at the top in capitals and underline it twice. {a} reads it and, slowly, takes a hand off the thermostat.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you made 'nobody touches the thermostat' rule one of the house", "who": ["p"], "tags": ["welcome_week", "funny", "house"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "sacred",
+            "label": "Rule one: the garage circle is sacred",
+            "tone": "loyal",
+            "narration": "You write 'THE GARAGE CIRCLE IS SACRED' and nothing else. {a} says that is not a rule, it is a religion. You say yes.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you replaced every house rule with 'the garage circle is sacred'", "who": ["p", "a"], "tags": ["welcome_week", "warm", "house"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "none",
+            "label": "Throw the list out. No rules this year",
+            "tone": "chaotic",
+            "narration": "You crumple last year's rules and throw them at {a}. The fridge has never looked so free. Somebody is going to regret this by October.",
+            "effects": [{ "op": "world", "mess": 4, "partyEnergy": 4 }, { "op": "char", "who": "a", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_shots",
+      "phase": ["pregame"],
+      "weight": 8,
+      "tags": ["hype", "kitchen"],
+      "when": { "notFlags": ["ww_shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker", "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{s} lines up the first round of the year on the kitchen island and says one word: 'Welcome.' {b} takes the first glass like a diploma.",
+        "{s} pours a row of shots down the kitchen island, level by eye, and slides the first one to {b}. The year has officially started."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "first round of the year. kitchen" }],
+      "effects": [
+        { "op": "flag", "set": "ww_shots_up" },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "char", "who": "s", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 }
+      ]
+    },
+    {
+      "id": "ww_shots_freezer",
+      "phase": ["pregame"],
+      "weight": 4,
+      "tags": ["funny", "kitchen"],
+      "when": { "notFlags": ["ww_shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [35, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} finds a bottle left over from May at the back of the freezer, frosted solid, and pours it into whatever is clean. Nothing is a shot glass. {b} gets the measuring cup."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} found a bottle from may in the freezer and served it to me in a measuring cup. welcome back i guess" }],
+      "effects": [
+        { "op": "flag", "set": "ww_shots_up" },
+        { "op": "world", "partyEnergy": 7, "mess": 3 },
+        { "op": "char", "who": "a", "drunk": 8 },
+        { "op": "char", "who": "b", "drunk": 8 }
+      ]
+    },
+    {
+      "id": "ww_outfit",
+      "phase": ["pregame"],
+      "weight": 5,
+      "tags": ["hype"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} comes down the stairs in an outfit that has clearly been planned since July and stops on the landing for a slow turn."
+      ],
+      "choice": {
+        "prompt": "{a} wants a verdict, from you specifically.",
+        "options": [
+          {
+            "id": "scream",
+            "label": "Scream",
+            "tone": "hype",
+            "narration": "You scream. The whole living room screams with you. {a} walks the rest of the stairs like a runway.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "moment", "caption": "{a}, first night back, planned since july", "about": ["a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "shoes",
+            "label": "Say the shoes won't survive downtown",
+            "tone": "honest",
+            "narration": "You say the shoes will not survive the walk from the rideshare to the bar. {a} looks down, sighs, and goes back upstairs. The second pair is better.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "escalate",
+            "label": "Go upstairs and change into something louder",
+            "tone": "chaotic",
+            "narration": "You go upstairs and come back down in something louder. {a} takes it as a declaration of war, which it is.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }, { "op": "world", "partyEnergy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_sober_driver",
+      "phase": ["move_in"],
+      "weight": 9,
+      "tags": ["ride", "warm"],
+      "roles": { "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } } },
+      "narration": [
+        "{d} is driving downtown and back tonight, sober, which comes with two powers: the aux in the car, and the right to leave behind anybody who is not at the curb by two."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "driving tonight. four seats. pickup on wall street at 2. not 2:05. 2" }],
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the car" }]
+    },
+    {
+      "id": "ww_rideshares",
+      "phase": ["pregame"],
+      "weight": 6,
+      "tags": ["ride", "funny"],
+      "when": { "notFlags": ["ww_rides"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} orders two rideshares to downtown and puts the first driver on speaker to argue about which side of the house is the front. The second one is already outside, idling, a little annoyed."
+      ],
+      "effects": [{ "op": "flag", "set": "ww_rides" }]
+    },
+    {
+      "id": "ww_flip_cup",
+      "phase": ["pregame"],
+      "weight": 5,
+      "tags": ["hype", "kitchen"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "Flip cup down the length of the kitchen island, people who live here against people who do not. {a} is anchoring the other side and has already flipped one cup into the sink."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 6 }, { "op": "char", "who": "b", "drunk": 6 }],
+      "choice": {
+        "prompt": "Your side is one person short.",
+        "options": [
+          {
+            "id": "anchor",
+            "label": "Anchor",
+            "tone": "hype",
+            "narration": "You take the anchor spot and flip it on the first try, which you will be bringing up for a week. {a} demands a rematch before the cup has stopped rolling.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "memory", "text": "you anchored flip cup on the first night back and hit it on the first try", "who": ["p", "a"], "tags": ["welcome_week", "legend"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "ref",
+            "label": "Ref it instead",
+            "tone": "responsible",
+            "narration": "You appoint yourself referee and call {a} for an early start twice. {a} calls you a narc. Your side wins on a technicality.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "throw",
+            "label": "Join the other side and throw it",
+            "tone": "chaotic",
+            "narration": "You join {a's} side and throw it so badly that {b} accuses you of being a plant, which you are.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 6 }, { "op": "pair", "a": "p", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_bridge",
+      "phase": ["pregame"],
+      "weight": 5,
+      "tags": ["warm", "crossover"],
+      "roles": { "b": { "who": "bridge", "where": { "present": true } }, "x": { "who": "absent", "where": { "group": "dustin_crew" } } },
+      "narration": [
+        "{b} walks in with {x} from the other crew, both carrying a case and a bag of ice, which on the first night back is the price of getting waved straight in."
+      ],
+      "effects": [{ "op": "arrive", "who": "x" }, { "op": "pair", "a": "b", "b": "x", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "ww_fling_text",
+      "phase": ["pregame", "downtown"],
+      "weight": 2,
+      "tags": ["funny", "romance"],
+      "roles": { "a": { "where": { "single": true, "notTag": "quiet" } } },
+      "narration": [
+        "{a} gets a text from a summer fling who is apparently 'in Orlando this week,' reads it out loud to everyone, and puts the phone face down like it bit."
+      ],
+      "effects": [{ "op": "rumor", "text": "{a's} summer fling is in Orlando this week and texting", "about": ["a"], "valence": 0, "juicy": 1 }]
+    },
+    {
+      "id": "ww_lanai_smoke",
+      "phase": ["pregame"],
+      "weight": 5,
+      "tags": ["chill", "lanai"],
+      "roles": { "a": { "where": { "tag": "stoner", "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} and {b} are out on the lanai with a joint, catching up on the summer one exhale at a time, and are going to be late for both rideshares."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "chill" }, { "op": "char", "who": "b", "mood": "chill" }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "ww_lanyards",
+      "phase": ["downtown"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The line outside is two hundred freshmen, half of them still wearing orientation lanyards around their necks. {a} says it looks like a field trip, too loudly, and gets a look from what is definitely an RA."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "ww_carded",
+      "phase": ["downtown"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The bouncer holds {a's} ID up to the light, looks at {a}, looks at the ID, and asks what year {a} graduated high school. {b} answers for {a}, and gets it wrong."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 1 }]
+    },
+    {
+      "id": "ww_old_faces",
+      "phase": ["downtown"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} runs into somebody from the freshman dorms on the upstairs balcony and spends twenty minutes catching up with a person whose name {a} never actually learned.",
+        "Every five feet downtown {a} runs into somebody from last year, and the hug gets bigger each time as the names get less certain."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "ww_lost",
+      "phase": ["downtown"],
+      "weight": 5,
+      "tags": ["drama"],
+      "_note": "Deciding the lost friend is fine queues ww_lost_found with the same person.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} is gone. Last seen at the side bar. Last text: a single letter. Phone at four percent."
+      ],
+      "choice": {
+        "prompt": "Somebody has to go look.",
+        "options": [
+          {
+            "id": "lap",
+            "label": "Do a lap of the whole block",
+            "tone": "loyal",
+            "narration": "You do a lap of every bar on the block and find {a} on the upstairs balcony, explaining the plot of a movie to a bouncer. You bring {a} back by the wrist.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "you found {a} on a balcony downtown on the first night back, explaining a movie to a bouncer", "who": ["p", "a"], "tags": ["welcome_week", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "post_up",
+            "label": "Hold the picnic tables and text a meeting spot",
+            "tone": "responsible",
+            "narration": "You post up at the picnic tables and text everyone a meeting spot. Twenty minutes later {a} walks up holding a water, very proud of having found you.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "fine",
+            "label": "Decide {a} is fine",
+            "tone": "chill",
+            "narration": "You decide {a} is fine. It is a theory. It has a lot of supporting evidence.",
+            "effects": [{ "op": "flag", "set": "ww_lost_waiting" }, { "op": "queue", "beat": "ww_lost_found", "in": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_lost_found",
+      "phase": ["downtown", "home"],
+      "weight": 0.01,
+      "tags": ["funny"],
+      "after": "ww_lost",
+      "_note": "Queued by ww_lost. The weight is near zero so it is never drawn on its own with the wrong person.",
+      "when": { "flags": ["ww_lost_waiting"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} reappears an hour later with a slice of pizza the size of a laptop, a stranger's hat, and no explanation at all."
+      ],
+      "effects": [
+        { "op": "flag", "clear": "ww_lost_waiting" },
+        { "op": "memory", "text": "{a} vanished downtown on the first night back and came back with pizza and a stranger's hat", "who": ["a"], "tags": ["welcome_week", "funny", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ww_surge",
+      "phase": ["downtown"],
+      "weight": 6,
+      "tags": ["ride"],
+      "when": { "clock": [1440, 2400] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "It is past midnight and the ride home costs three times what it cost at nine. {a} holds the phone up so everybody can see the number and gasp at it."
+      ],
+      "choice": {
+        "prompt": "The number is not going down by itself.",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Pay it and collect later",
+            "tone": "responsible",
+            "narration": "You pay it and announce the split. Four people pay you back before the car arrives. One never will, and you both know who.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "pizza",
+            "label": "Wait out the surge at the pizza window",
+            "tone": "chill",
+            "narration": "You lead everybody to the pizza window on Orange and wait out the surge one slice at a time. By the time the price drops, nobody is hungry and everybody is happy.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you waited out surge pricing at the pizza window downtown on the first night back", "who": ["p", "a"], "tags": ["welcome_week", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "walk",
+            "label": "March two blocks to where it's cheaper",
+            "tone": "chaotic",
+            "narration": "You lead a march two blocks north, where the price drops by a dollar. It costs everyone forty minutes and a blister. You call it a win.",
+            "effects": [{ "op": "char", "who": "p", "energy": -6 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_pizza_window",
+      "phase": ["downtown"],
+      "weight": 3,
+      "tags": ["funny", "food"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "At the pizza window on Orange, {a} eats a slice the size of a laptop on the curb while {b} holds a paper plate underneath it like a catcher's mitt."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ww_raver_exit",
+      "phase": ["downtown"],
+      "weight": 3,
+      "tags": ["chaos"],
+      "roles": { "a": { "where": { "tagsAny": ["raver", "always_out"], "noProp": "ride" } } },
+      "narration": [
+        "{a} gets a text about something at a warehouse and leaves in a rideshare with two strangers and a glow stick, promising to be home by sunrise. Nobody believes the sunrise part."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "ww_balcony",
+      "phase": ["downtown"],
+      "weight": 3,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true }] }
+      },
+      "narration": [
+        "On the upstairs balcony, {a} and {b} have found the only breeze downtown and are sharing it from a lot closer than the breeze requires."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 5, "attractionBack": 5 },
+        { "op": "rumor", "text": "{a} and {b} were glued together on a balcony downtown on the first night back", "about": ["a", "b"], "valence": 0.2, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "ww_declined",
+      "phase": ["downtown"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": {} },
+      "narration": [
+        "{a} tries to buy a round with a card that was canceled in June. The bartender hands it back with the face of somebody who has done this a thousand times this week. {b} pays, and will be reminding {a} of it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ww_freshman",
+      "phase": ["downtown"],
+      "weight": 2,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "A freshman in a lanyard asks {a} which way campus is. {a} points east, says 'about fifteen miles,' and buys the freshman a water."
+      ],
+      "effects": [{ "op": "world", "campusRep": 2 }]
+    },
+    {
+      "id": "ww_driver_home",
+      "phase": ["home"],
+      "weight": 8,
+      "tags": ["ride", "warm"],
+      "roles": { "d": { "where": { "hasProp": "ride" } } },
+      "narration": [
+        "{d} pulls into the driveway sober and smug with a car full of people who are neither, and gets a round of applause from whoever is already in the garage."
+      ],
+      "effects": [{ "op": "char", "who": "d", "mood": "proud" }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "ww_last_rideshare",
+      "phase": ["home"],
+      "weight": 3,
+      "tags": ["ride", "funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "The last rideshare drops {a} at the curb at two-thirty, along with the driver's whole life story and a promise to rate five stars, which {a} keeps."
+      ]
+    },
+    {
+      "id": "ww_circle_opens",
+      "phase": ["home"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "Sets ww_circle. Every circle beat asks for it.",
+      "when": { "notFlags": ["ww_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The camp chairs come down off the garage wall for the first time since May. {a} counts them and goes to find two more, and {b} drags the cooler into the middle for a table.",
+        "The garage door goes up to half and the chairs come out. {a} produces a lighter, {b} turns the speaker down to where the box fan can be heard, and it is like nobody ever left."
+      ],
+      "effects": [{ "op": "flag", "set": "ww_circle" }, { "op": "world", "partyEnergy": -3 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "ww_best_worst",
+      "phase": ["home"],
+      "weight": 8,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} sets the rule for the first circle of the year: everybody says the best and the worst thing about their summer. No skipping. It goes around."
+      ],
+      "choice": {
+        "prompt": "It comes around to you.",
+        "options": [
+          {
+            "id": "real",
+            "label": "Tell the worst part for real",
+            "tone": "honest",
+            "narration": "You tell the worst part, for real. The circle goes quiet in the good way, and {a} passes you the lighter without being asked.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you told the first garage circle of the year the worst part of your summer", "who": ["p", "a"], "tags": ["welcome_week", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "corny",
+            "label": "Best: this. Worst: that it took this long",
+            "tone": "kind",
+            "narration": "You say the best part of the summer is right now and the worst part is that it took this long. It is corny. Somebody throws a bottle cap at you, which means it landed.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "roast",
+            "label": "Say the worst part was watching {a's} stories",
+            "tone": "petty",
+            "narration": "You say the worst part of your summer was watching {a's} stories. {a} throws a shoe. The circle votes it the best answer.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_wall_list",
+      "phase": ["home"],
+      "weight": 8,
+      "tags": ["warm", "circle", "garage"],
+      "_note": "The setup for graduation weekend: the memory is tagged garage_wall.",
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} finds a marker in the junk drawer, writes THIS YEAR on the garage wall above the beer pong table, and draws a line under it. Everybody gets one line on the list."
+      ],
+      "effects": [{ "op": "flag", "set": "ww_wall" }],
+      "choice": {
+        "prompt": "{a} holds the marker out to you.",
+        "options": [
+          {
+            "id": "nobody_moves",
+            "label": "Write 'nobody moves out'",
+            "tone": "loyal",
+            "narration": "You write NOBODY MOVES OUT in the biggest letters on the wall. Nobody says anything about it. Everybody reads it twice.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you wrote 'nobody moves out' on the garage wall", "who": ["p", "a"], "tags": ["welcome_week", "garage_wall", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "roof",
+            "label": "Write 'the roof, at least once'",
+            "tone": "chaotic",
+            "narration": "You write THE ROOF, AT LEAST ONCE and underline it. {a} looks up at the ceiling, then at you, and nods slowly.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you wrote 'the roof, at least once' on the garage wall", "who": ["p", "a"], "tags": ["welcome_week", "garage_wall", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "graduate",
+            "label": "Write 'pass everything'",
+            "tone": "honest",
+            "narration": "You write PASS EVERYTHING. The circle boos it as boring, and then three more people write the same thing underneath.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you wrote 'pass everything' on the garage wall and three people copied you", "who": ["p", "a"], "tags": ["welcome_week", "garage_wall", "funny"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Draw the dog instead",
+            "tone": "chill",
+            "narration": "You draw {pet} instead of writing anything: big ears, a tongue, a ball. It is objectively the best thing on the wall.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you drew {pet} on the garage wall instead of writing a goal for the year", "who": ["p", "a"], "tags": ["welcome_week", "garage_wall", "dog", "warm"], "weight": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww_wall_lines",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["funny", "circle", "garage"],
+      "after": "ww_wall_list",
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The list on the garage wall gets longer. {a} writes 'learn to cook one thing.' {b} writes 'beat the pong champs.' Somebody, anonymously, writes 'hot tub,' and the house does not have a hot tub."
+      ],
+      "effects": [
+        { "op": "memory", "text": "{a} wrote 'learn to cook one thing' on the garage wall", "who": ["a", "b"], "tags": ["welcome_week", "garage_wall", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ww_circle_counts",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} looks around the circle and counts, out loud, like a camp counselor. Everyone made it back. {a} does not explain why that needed checking, and nobody asks."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "ww_circle_schedule",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} reads out a class schedule like a horror story: an eight a.m. on Monday, Wednesday and Friday, in a building nobody has heard of. The circle observes a moment of silence."
+      ]
+    },
+    {
+      "id": "ww_circle_dog",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["dog", "warm", "circle"],
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} noses the door to the house open, does one slow lap of the circle, and lies down on the cool concrete across {a's} feet, the way it was in May."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "ww_circle_plans",
+      "phase": ["home"],
+      "weight": 5,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["ww_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} and {b} plan the whole semester in ten minutes: EDC tickets, the Halloween theme, one beach weekend, and a pact to go to at least one class each week."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "ww_fridge_opened",
+      "phase": ["home"],
+      "weight": 12,
+      "tags": ["funny", "circle", "garage"],
+      "_note": "The payoff for taping the garage fridge shut in ww_fridge.",
+      "when": { "flags": ["ww_circle", "ww_fridge_taped"] },
+      "roles": { "a": {} },
+      "narration": [
+        "At three in the morning {a} forgets about the tape, rips it off and opens the garage fridge looking for a seltzer. The circle evacuates to the driveway in under ten seconds."
+      ],
+      "effects": [
+        { "op": "world", "mess": 3, "partyEnergy": 4 },
+        { "op": "memory", "text": "{a} opened the taped-shut garage fridge in the middle of the first circle of the year", "who": ["a"], "tags": ["welcome_week", "funny", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ww_mockingbird",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["warm", "circle", "late"],
+      "when": { "flags": ["ww_circle"], "clock": [1640, 2400] },
+      "roles": { "a": {} },
+      "narration": [
+        "A mockingbird starts up in the backyard at four in the morning, which is a thing mockingbirds do here. {a} says it is the house welcoming everybody back, and nobody has the energy to disagree."
+      ]
+    }
+  ]
+}

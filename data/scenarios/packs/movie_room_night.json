@@ -1,0 +1,982 @@
+{
+  "_notes": [
+    "A quiet night in the upstairs movie room: picking something takes longer than the film. No real titles anywhere: films are described, never named.",
+    "The pick is a chain. The intro queues mrn_pitches, which hands three people a film prop and asks the player for the deciding vote; the winning option gives that person the prop picker. mrn_lights_out and mrn_verdict read it. With no pick (the dog ate the vote, or mrn_pitches never played), mrn_lights_cold starts the movie instead.",
+    "The snack run needs a sober driver: the role asks drunk 0-7 and gets the prop ride. Anyone handed a drink asks noProp ride.",
+    "A hangout does not drink on its own: the only drinks are the ones beats pour.",
+    "Hosted, so heat left over from a weekend party can raise the house warning on a Monday: mrn_warning answers it in a way that fits a movie night, and mrn_dog_chaos answers the dog. Both are plain answers with no player and max 3.",
+    "Tag bonuses and their understudies: film_buff (mrn_buff_pause) has mrn_trivia_page, gamer (mrn_console_gamer) has mrn_console_any.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json."
+  ],
+  "id": "movie_room_night",
+  "title": "Movie night",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "movie room 🎬",
+  "offer": {
+    "tags": ["quiet_night", "any"],
+    "weight": 0.7,
+    "when": { "chance": 0.2 },
+    "blurbs": [
+      "The projector upstairs at {venue} is free tonight, and so is everybody, apparently.",
+      "Movie night in the upstairs room. Bring a blanket and an opinion. Leave the opinion at the door.",
+      "{pet} is already on the sectional in the movie room. Everyone else is welcome to negotiate."
+    ]
+  },
+  "cast": { "base": "residents", "size": [8, 11], "crossGroup": 0.2, "pet": true },
+  "start": 1200,
+  "energyStart": 30,
+  "phases": [
+    {
+      "id": "picking",
+      "label": "Picking something",
+      "beats": [4, 5],
+      "minutesPerBeat": 15,
+      "narration": [
+        "It takes a room full of people about forty minutes to agree on a two-hour movie, and tonight is on pace.",
+        "The remote goes around the movie room like a talking stick. Every thumbnail gets a speech."
+      ]
+    },
+    {
+      "id": "the_movie",
+      "label": "The movie",
+      "beats": [5, 7],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Lights off. The projector fan is the loudest thing in the room, and then the movie is.",
+        "The movie is on. Phones are face down, mostly. The beanbag with the slow leak is sighing in the corner like it has seen this one."
+      ]
+    },
+    {
+      "id": "credits",
+      "label": "Credits",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The credits roll and nobody moves, partly out of respect and partly because the sectional has them.",
+        "The lights stay off through the credits. Somebody at the back is already asleep, and somebody else is already talking about the next one."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "mrn_intro",
+    "_note": "Queues the pitch at slot two, so one ordinary beat (a seat, a snack, a scroll) plays first.",
+    "narration": [
+      "Upstairs at {venue}, the movie room is doing what it does best: blackout curtains, a sectional that has eaten four phones and one remote, and a projector that throws a ten-foot picture onto the only wall in the house nobody is allowed to hang anything on.",
+      "The movie room at the top of the stairs is dark at eight. The projector is warming up, the beanbag with the slow leak is doing its slow leak, and {pet} has claimed the middle of the sectional."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "mrn_pitches", "in": 2 },
+      { "op": "world", "drama": -1, "partyEnergy": 2 }
+    ]
+  },
+  "outro": {
+    "id": "mrn_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The projector goes back to its blue standby screen and lights up an empty room. There are popcorn kernels in the sectional that will be found in April.",
+      "Somebody switches the projector off at the wall, and the movie room goes properly dark for the first time all night. {pet} stays up there, on the warm spot."
+    ],
+    "effects": [{ "op": "world", "mess": 2 }]
+  },
+  "beats": [
+    {
+      "id": "mrn_pitches",
+      "phase": ["picking"],
+      "weight": 6,
+      "tags": ["funny", "picking"],
+      "when": { "notFlags": ["pitched"] },
+      "_note": "The three pitchers get a film each from different lists. The option that wins hands the prop picker to that person; mrn_lights_out and mrn_verdict read it. Labels name a prop the beat sets, not the option, so they render.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {},
+        "c": {}
+      },
+      "effects": [
+        { "op": "prop", "who": "a", "key": "film", "oneOf": ["the three-hour one", "the black-and-white one with subtitles", "the space one where the ending is just a door", "the documentary about the cult"] },
+        { "op": "prop", "who": "b", "key": "film", "oneOf": ["a sequel nobody defends", "the one where the car jumps between two buildings", "the heist one with eleven plot holes", "the bad shark one"] },
+        { "op": "prop", "who": "c", "key": "film", "oneOf": ["the animated one that wrecks everybody in the first ten minutes", "the comfort movie for the fortieth time", "the horror one with the cabin in the woods", "the rom-com set entirely in an airport"] },
+        { "op": "flag", "set": "pitched" }
+      ],
+      "narration": [
+        "Three pitches are on the table. {a} wants {a.film}. {b} wants {b.film} and is already making the case with hand gestures. {c} would like everybody to know that {c.film} is right there, on the screen, highlighted.",
+        "After forty minutes the shortlist is down to three. {a} is holding out for {a.film}, {b} for {b.film}, and {c} has gone quiet and keeps pointing the remote at {c.film}."
+      ],
+      "choice": {
+        "prompt": "It is a three-way tie, and every head in the room turns to you for the deciding vote.",
+        "options": [
+          {
+            "id": "vote_a",
+            "label": "Vote for {a.film}",
+            "tone": "honest",
+            "narration": "You vote for {a.film}. {a} punches the air. {b} says this is how democracies die.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "picker", "value": "yes" },
+              { "op": "flag", "set": "film_picked" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 2 }
+            ]
+          },
+          {
+            "id": "vote_b",
+            "label": "Vote for {b.film}",
+            "tone": "hype",
+            "narration": "You vote for {b.film}, loudly. {b} is dimming the lights before the vote is even counted.",
+            "effects": [
+              { "op": "prop", "who": "b", "key": "picker", "value": "yes" },
+              { "op": "flag", "set": "film_picked" },
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "vote_c",
+            "label": "Vote for {c.film}",
+            "tone": "kind",
+            "narration": "You vote for {c.film}, and {c} looks at you like you pulled them out of a river.",
+            "effects": [
+              { "op": "prop", "who": "c", "key": "picker", "value": "yes" },
+              { "op": "flag", "set": "film_picked" },
+              { "op": "pair", "a": "p", "b": "c", "trust": 4 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Let {pet} decide",
+            "tone": "chaotic",
+            "narration": "You put one treat on each of three cushions, one per pitch. {pet} eats all three in a single pass, the room rules it a three-way tie, and the arguing starts again from the top.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 2 },
+              { "op": "world", "partyEnergy": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_scroll",
+      "phase": ["picking"],
+      "weight": 4,
+      "tags": ["funny", "picking"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} has the remote and has been scrolling for eleven straight minutes. Every thumbnail gets a verdict: seen it, hated it, too long, too sad, has that one actor in it.",
+        "{a} reads the description of every movie on the screen out loud in a trailer voice. It was funny for the first six. This is the thirtieth."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "we have now spent longer picking a movie than the movie is going to be" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "mrn_seating",
+      "phase": ["picking"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "There are five good seats in the movie room and a lot more people than that. {a} claimed the corner of the sectional at a quarter past seven and has not gotten up since, not even for water. {b} is on the beanbag with the slow leak, sinking an inch every twenty minutes.",
+        "{b} goes downstairs for a drink and comes back to find {a} in the spot, under the blanket, eyes closed, claiming to have been there the whole time."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "you leave the room you lose the seat. that's not my rule, that's the law of this house" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "mrn_wine",
+      "phase": ["picking", "the_movie"],
+      "weight": 3,
+      "tags": ["drinks"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} comes up the stairs with a box of white, a bottle of red and a sleeve of plastic cups, and announces that this is a movie night, not a funeral. {b} takes two cups.",
+        "{a} brings up a six-pack of something seasonal from the garage fridge and sets it on the ottoman like a centerpiece. {b} is the first hand in."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 10 },
+        { "op": "char", "who": "b", "drunk": 10 },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "mrn_snack_run",
+      "phase": ["picking"],
+      "weight": 5,
+      "tags": ["food", "ride"],
+      "_note": "The driver is sober (drunk 0-7) and gets the prop ride before anyone gets in the car. Every option ends with the snacks coming back.",
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "drunk": [0, 7] } }
+      },
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the snack run driver" }],
+      "narration": [
+        "The pantry has been checked twice. It contains half a sleeve of saltines, a jar of olives nobody admits to buying and a tub of protein powder. {d}, who has not had a drop tonight, is at the top of the stairs with car keys.",
+        "Somebody opens the snack drawer and closes it again, slowly, like a coffin. {d}, the only person in the room who has not been drinking, already has keys in hand: the Wawa on Alafaya is six minutes away."
+      ],
+      "choice": {
+        "prompt": "{d} jingles the keys at you. 'Coming, or sending a list?'",
+        "options": [
+          {
+            "id": "go",
+            "label": "Ride shotgun",
+            "tone": "loyal",
+            "narration": "You ride shotgun to the Wawa on Alafaya with the windows down. {d} drives like a grandparent, both hands on the wheel, and the two of you argue about chips the entire way there and back.",
+            "effects": [
+              { "op": "prop", "who": "d", "key": "haul", "oneOf": ["four kinds of chips, sour gummy worms and a frozen pizza nobody can explain", "a bucket of popcorn chicken, two pints of ice cream and the good pretzels", "nine candy bars, a rotisserie chicken and none of the things anybody asked for", "a tub of queso, a sleeve of cookies and a bag of ice for some reason"] },
+              { "op": "pair", "a": "p", "b": "d", "trust": 5 },
+              { "op": "queue", "beat": "mrn_snack_back", "in": 2 },
+              { "op": "memory", "text": "you and {d} did the snack run to the Wawa on Alafaya and came back with all the wrong snacks", "who": ["p", "d"], "tags": ["movie_night", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "list",
+            "label": "Text {d} a list",
+            "tone": "chill",
+            "narration": "You text {d} a list with nine things on it. Three of them are different flavors of the same chip.",
+            "chat": [{ "thread": "dm:d", "from": "d", "text": "got the list. ignoring at least half of it" }],
+            "effects": [
+              { "op": "prop", "who": "d", "key": "haul", "oneOf": ["four kinds of chips, sour gummy worms and a frozen pizza nobody can explain", "a bucket of popcorn chicken, two pints of ice cream and the good pretzels", "nine candy bars, a rotisserie chicken and none of the things on the list", "a tub of queso, a sleeve of cookies and a bag of ice for some reason"] },
+              { "op": "pair", "a": "p", "b": "d", "trust": 1 },
+              { "op": "queue", "beat": "mrn_snack_back", "in": 3 }
+            ]
+          },
+          {
+            "id": "pantry",
+            "label": "Make the case for the saltines",
+            "tone": "deflect",
+            "narration": "You make a real case for the saltines and the olives. You lose the vote ten to one, and {d} goes alone.",
+            "effects": [
+              { "op": "prop", "who": "d", "key": "haul", "oneOf": ["four kinds of chips, sour gummy worms and a frozen pizza nobody can explain", "a bucket of popcorn chicken, two pints of ice cream and the good pretzels", "a tub of queso, a sleeve of cookies and a bag of ice for some reason"] },
+              { "op": "queue", "beat": "mrn_snack_back", "in": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_snack_back",
+      "phase": ["the_movie"],
+      "weight": 1,
+      "tags": ["food"],
+      "after": "mrn_snack_run",
+      "_note": "Queued by mrn_snack_run. Only the driver has the prop haul, so this cannot be cast on a night with no snack run.",
+      "roles": {
+        "d": { "where": { "hasProp": "haul" } },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{d} comes back up the stairs with two bags and the receipt in their teeth. Inventory: {d.haul}. {a} takes the bags like a newborn.",
+        "The snack run is back. {d} empties both bags onto the ottoman: {d.haul}. {a} is already opening the wrong thing."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{d} is a hero and i will hear nothing else about it" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "d", "trust": 2 },
+        { "op": "world", "mess": 2, "partyEnergy": 3 },
+        { "op": "flag", "set": "snacks_in" }
+      ]
+    },
+    {
+      "id": "mrn_dog_seat",
+      "phase": ["picking", "the_movie"],
+      "weight": 3,
+      "tags": ["pet", "funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{pet} is in the best seat on the sectional, chin on the armrest, blanket half on, with the look of a {pet.kind} who has never once been asked to move.",
+        "The only open seat in the room is under {pet}, who got up on the sectional during the trailers and has gone completely boneless."
+      ],
+      "choice": {
+        "prompt": "{pet} opens one eye at you, and closes it again. {a} is watching to see how this goes.",
+        "options": [
+          {
+            "id": "floor",
+            "label": "Take the floor",
+            "tone": "kind",
+            "narration": "You take the floor. {pet} lets one paw hang down over your shoulder for the whole movie, which is either affection or a claim.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 4 }]
+          },
+          {
+            "id": "treat",
+            "label": "Negotiate with a treat",
+            "tone": "chill",
+            "narration": "You produce a treat from somewhere. {pet} considers the offer, accepts it, and lies back down in exactly the same spot. {a} says that was a tip, not a deal.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "pair", "a": "p", "b": "pet", "trust": 1 }]
+          },
+          {
+            "id": "sit",
+            "label": "Sit down anyway",
+            "tone": "chaotic",
+            "narration": "You sit down on the dog. {pet} does not move. You are now sitting on a seventy-pound {pet.kind} who is fine with it, and the room agrees it is the best seat in the house.",
+            "effects": [
+              { "op": "world", "partyEnergy": 2 },
+              { "op": "moment", "caption": "{player} watching the whole movie sitting on {pet}", "about": ["p", "pet"], "risk": "hype" },
+              { "op": "memory", "text": "you watched a whole movie sitting on {pet}, who did not mind", "who": ["p"], "tags": ["movie_night", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_absent_text",
+      "phase": ["picking", "the_movie"],
+      "weight": 2,
+      "cooldownDays": 21,
+      "tags": ["dm"],
+      "roles": {
+        "a": { "who": "absent", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "wait is there a movie night at the house. the story says there's a movie night at the house",
+          "replies": [
+            {
+              "id": "come",
+              "label": "get over here. we saved you the beanbag",
+              "tone": "kind",
+              "effects": [{ "op": "arrive", "who": "a" }, { "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "omw. getting a ride. if it's the leaky beanbag i'm turning around" }]
+            },
+            {
+              "id": "closed",
+              "label": "closed set tonight. you know what you did",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "what did i do. genuinely. what did i do" }]
+            },
+            {
+              "id": "spoil",
+              "label": "it's the one where the dog dies. you're welcome",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i was going to watch that. i was going to watch that tomorrow" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mrn_recall",
+      "phase": ["picking", "credits"],
+      "weight": 3,
+      "cooldownDays": 14,
+      "tags": ["recall", "funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "recall": { "tags": ["movie_night"], "minAgeDays": 2 },
+      "narration": [
+        "{a} brings up the last movie night, specifically the part where {memory}. It gets a bigger laugh than anything in tonight's trailers.",
+        "Somebody asks for a normal movie night for once. {a} points out that last time {memory}, so normal is off the table."
+      ]
+    },
+    {
+      "id": "mrn_lights_out",
+      "phase": ["the_movie"],
+      "weight": 14,
+      "tags": ["movie"],
+      "when": { "flags": ["film_picked"], "notFlags": ["movie_on"] },
+      "roles": {
+        "w": { "where": { "hasProp": "picker" } },
+        "a": {}
+      },
+      "narration": [
+        "{a} kills the lights. The opening logo fills the wall, and {w}, who picked {w.film}, says one more time that everybody is going to love this, and then says nothing at all for two hours.",
+        "Lights off. {w} leans forward the second {w.film} starts, the way people do when they picked it and need it to be good. {a} passes the popcorn down the row."
+      ],
+      "effects": [{ "op": "flag", "set": "movie_on" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "mrn_lights_cold",
+      "phase": ["the_movie"],
+      "weight": 14,
+      "tags": ["movie"],
+      "_note": "The understudy for mrn_lights_out, on a night the vote went to the dog (a tie) or never happened.",
+      "when": { "notFlags": ["film_picked", "movie_on"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Nobody ever agreed on anything. {a} hits play on whatever thumbnail was highlighted when the arguing stopped, and the room accepts it like the weather.",
+        "{a} gives up on democracy, picks the first thing with a decent poster, and kills the lights before anyone can object."
+      ],
+      "effects": [{ "op": "flag", "set": "movie_on" }]
+    },
+    {
+      "id": "mrn_commentary",
+      "phase": ["the_movie"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } },
+        "c": {}
+      },
+      "narration": [
+        "Twenty minutes in, {a} has started doing the voices. All of them. {c} is visibly trying to watch the movie.",
+        "{a} has a running commentary going, under the breath and then not under the breath. Every time a character on screen opens a door, {a} says 'don't.' {c} has turned the volume up twice."
+      ],
+      "choice": {
+        "prompt": "{a} looks over at you in the dark, clearly hoping for backup.",
+        "options": [
+          {
+            "id": "join",
+            "label": "Take the other half of the voices",
+            "tone": "hype",
+            "narration": "You take the other half of the voices. Within ten minutes the room is laughing harder at the two of you than anybody has laughed at the movie.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "c", "tension": 2 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "you and {a} did every voice in the movie until nobody was watching the actual movie", "who": ["p", "a"], "tags": ["movie_night", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "shush",
+            "label": "Shush {a} for {c}",
+            "tone": "loyal",
+            "narration": "You shush {a}, firmly, on behalf of {c}. {c} mouths 'thank you' across the dark.",
+            "effects": [{ "op": "pair", "a": "p", "b": "c", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          },
+          {
+            "id": "game",
+            "label": "Make it a game: every door, everybody yells 'don't'",
+            "tone": "chaotic",
+            "narration": "You make it official: every time anybody on screen opens a door, the whole room yells 'don't.' It turns out to be a movie with a lot of doors.",
+            "effects": [
+              { "op": "flag", "set": "dont_game" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "c", "tension": 1 },
+              { "op": "world", "partyEnergy": 6, "houseHeat": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_dont_callback",
+      "phase": ["the_movie", "credits"],
+      "weight": 8,
+      "tags": ["funny"],
+      "_note": "The payoff for the door game in mrn_commentary.",
+      "when": { "flags": ["dont_game"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The last door of the movie opens. The whole room yells 'don't' at a character who, it turns out, is just getting a glass of water. {a} laughs so hard the beanbag finally gives up.",
+        "Ninety minutes and forty-one doors in, the yelling has become a chant. {a} is hoarse. The movie has never been better."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "the whole movie room yelled 'don't' at every door in the movie, forty-one times", "who": ["a"], "tags": ["movie_night", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "mrn_asleep",
+      "phase": ["the_movie"],
+      "weight": 4,
+      "tags": ["funny", "wholesome"],
+      "when": { "clock": [1290, 1700] },
+      "roles": {
+        "p": { "who": "player" },
+        "s": { "pick": { "by": "trait.chill", "order": "max" } },
+        "w": {}
+      },
+      "narration": [
+        "Forty minutes in, {s} is out. Head back, mouth open, still holding a handful of popcorn like it might be needed later. {w} points, and the whole row turns to look.",
+        "{s} has gone horizontal across two cushions and is snoring, gently, in time with the projector fan. {w} points, and the whole row turns to look."
+      ],
+      "choice": {
+        "prompt": "{s} is asleep. The movie has an hour left, and the twist is in it.",
+        "options": [
+          {
+            "id": "blanket",
+            "label": "Pull a blanket over {s}",
+            "tone": "kind",
+            "narration": "You pull the good blanket over {s} and turn the volume down two notches. {w} nods at you like you passed a test.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "s", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "w", "trust": 2 },
+              { "op": "memory", "text": "you put a blanket over {s}, who fell asleep forty minutes into movie night", "who": ["p", "s"], "tags": ["movie_night", "warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "document",
+            "label": "Document it",
+            "tone": "chaotic",
+            "narration": "You take the photo. Then the video. Then {w} hands you one popcorn kernel to balance on {s's} forehead, and it stays there through the entire second act.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "w", "trust": 3 },
+              { "op": "moment", "caption": "{s} asleep at movie night with a popcorn kernel balanced on the forehead", "about": ["s"], "risk": "embarrassing" },
+              { "op": "memory", "text": "you balanced a popcorn kernel on {s's} forehead while {s} slept through movie night", "who": ["p", "s", "w"], "tags": ["movie_night", "embarrassing"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "wake",
+            "label": "Wake {s} up for the twist",
+            "tone": "honest",
+            "narration": "You shake {s} awake ten seconds before the twist. {s} sees it, gasps, says 'I knew it,' and is asleep again before the next scene.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_crying",
+      "phase": ["the_movie"],
+      "weight": 3,
+      "tags": ["wholesome", "funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "At the sad part, the light off the screen catches {a's} face, and {a's} face is wet. {a} catches your eye and holds very, very still.",
+        "The music swells, somebody on screen says goodbye to somebody, and from the end of the sectional comes a sound like a small kettle. It is {a}, who is now looking straight at you."
+      ],
+      "choice": {
+        "prompt": "{a} is pretending to have something in both eyes.",
+        "options": [
+          {
+            "id": "tissues",
+            "label": "Pass the paper towels without a word",
+            "tone": "kind",
+            "narration": "You pass the roll of paper towels down the row without a word. {a} tears off one sheet and squeezes your arm with the other hand.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+          },
+          {
+            "id": "too",
+            "label": "Admit you're crying too",
+            "tone": "honest",
+            "narration": "You admit you are crying too. Then {a} admits it, out loud, and then three more people do, and the movie room becomes a support group with a projector.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "world", "drama": -2 },
+              { "op": "memory", "text": "you and {a} both cried at the same part of the movie and admitted it to the whole room", "who": ["p", "a"], "tags": ["movie_night", "warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "expose",
+            "label": "Point it out to the room",
+            "tone": "petty",
+            "narration": "You say, at a perfectly normal volume, 'Oh my god, {a} is crying.' {a} throws a pillow at you so hard the popcorn bowl goes over.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 },
+              { "op": "world", "mess": 2, "partyEnergy": 2 },
+              { "op": "rumor", "text": "{a} cried at movie night, full tears, and denied it after", "about": ["a"], "valence": -0.2, "juicy": 1, "witnesses": ["p"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_blanket_share",
+      "phase": ["the_movie"],
+      "weight": 2,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attraction": [30, 100] }] }
+      },
+      "narration": [
+        "There are three blankets in the movie room and a lot more people than that, and somehow {a} and {b} have ended up under the same one. Neither has said a word about it. Both are suddenly very interested in the movie.",
+        "{b} gets cold in the second act. {a} lifts one corner of the blanket without looking away from the screen, and {b} slides under it like that was always the plan."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 },
+        { "op": "memory", "text": "{a} and {b} shared a blanket through the whole second half of movie night", "who": ["a", "b"], "tags": ["romance", "movie_night"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "mrn_blanket_you",
+      "phase": ["the_movie"],
+      "weight": 2,
+      "tags": ["romance"],
+      "when": { "playerIs": "single" },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "single": true, "protected": false }, "rel": [{ "with": "p", "canRomance": true, "attraction": [45, 100] }] }
+      },
+      "narration": [
+        "{a} ends up next to you on the sectional, and a few minutes into the second act lifts one corner of the blanket. Room under here, apparently."
+      ],
+      "choice": {
+        "prompt": "{a} is holding up the corner of the blanket, eyes on the screen.",
+        "options": [
+          {
+            "id": "under",
+            "label": "Get under the blanket",
+            "tone": "flirty",
+            "narration": "You get under the blanket. Neither of you says anything for an hour, and neither of you could tell anybody what happened in the movie.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "attraction": 6, "attractionBack": 3, "trust": 2 },
+              { "op": "memory", "text": "you and {a} shared a blanket through the whole second half of movie night", "who": ["p", "a"], "tags": ["romance", "movie_night"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "other",
+            "label": "Grab the other blanket",
+            "tone": "chill",
+            "narration": "You grab the spare blanket off the back of the sectional. {a} shrugs and goes back to the movie.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "ghost",
+            "label": "Flip the blanket over {a's} head",
+            "tone": "deflect",
+            "narration": "You flip the blanket over {a's} head like a sheet on a ghost. {a} sits there under it for a full minute, out of spite, and the row loses it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_loveseat",
+      "phase": ["the_movie"],
+      "weight": 3,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple, in a warm beat about the two of them.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "x": { "where": { "protected": true } },
+        "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{x} and {y} have the loveseat, which is theirs by a law nobody remembers passing. Twenty minutes in, {y} is asleep on {x's} shoulder, and {x} has not moved a muscle since, not even for the popcorn.",
+        "{x} and {y} are sharing one blanket and one bowl, and have been quietly rating every couple in the movie on a scale only they understand. {y} gives the leads a four. {x} says that is generous."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }, { "op": "world", "drama": -1 }]
+    },
+    {
+      "id": "mrn_buff_pause",
+      "phase": ["the_movie"],
+      "weight": 5,
+      "tags": ["film_buff", "funny"],
+      "_note": "A bonus for whoever the seed calls a film buff. The understudy is mrn_trivia_page.",
+      "roles": {
+        "p": { "who": "player" },
+        "f": { "where": { "tag": "film_buff" } }
+      },
+      "narration": [
+        "{f} pauses the movie on a shot of a hallway and asks the room to really look at it. The color. The door at the end. The fact that the whole scene is one take.",
+        "{f} hits pause right before the big moment to explain that this scene was shot forty times, an actor broke a hand on take nine, and take nine is the one in the movie."
+      ],
+      "choice": {
+        "prompt": "{f} is standing in front of the wall, lit up by the frozen frame, waiting for a reaction.",
+        "options": [
+          {
+            "id": "ask",
+            "label": "Ask what happened on take ten",
+            "tone": "kind",
+            "narration": "You ask what happened on take ten. {f} lights up, talks for six more minutes, and the room minds a lot less than it pretends to.",
+            "effects": [{ "op": "pair", "a": "p", "b": "f", "trust": 5 }]
+          },
+          {
+            "id": "play",
+            "label": "Grab the remote and hit play",
+            "tone": "chaotic",
+            "narration": "You lunge for the remote and hit play mid-sentence. {f} keeps explaining over the top of the movie, louder, and wins.",
+            "effects": [{ "op": "pair", "a": "p", "b": "f", "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "popcorn",
+            "label": "Throw one piece of popcorn",
+            "tone": "petty",
+            "narration": "You throw one piece of popcorn. Then the whole room does. {f} stands there in the light of the projector and takes it with both eyes closed, like rain.",
+            "effects": [{ "op": "pair", "a": "p", "b": "f", "tension": 1 }, { "op": "world", "partyEnergy": 4, "mess": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_trivia_page",
+      "phase": ["the_movie"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} has the movie's trivia page open at full brightness and is reading it aloud at the worst possible moments. The dog in this scene was played by four different dogs. The house in this scene was burned down for real. {b} has asked {a} to stop three times.",
+        "{a} keeps pausing to read fun facts off a phone. The lead learned to fence for this. The rain is milk. {b} is sitting on both hands."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "if {a} reads one more fun fact out loud i'm going to become a fun fact" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "partyEnergy": 1 }]
+    },
+    {
+      "id": "mrn_pause",
+      "phase": ["the_movie"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} needs a pause. The room negotiates. It is decided that {a} gets ninety seconds, {b} counts them down out loud, and {a} comes back up the stairs at a dead sprint with a drink in each hand.",
+        "{a} asks for a pause for the third time. {b} hands over the remote and says {a} can just hold it now, since apparently this is {a's} movie."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "pause count: three. all three were {a}. we have been watching this two hour movie for two and a half hours" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "mrn_projector",
+      "phase": ["the_movie"],
+      "weight": 2,
+      "tags": ["chaos"],
+      "when": { "flags": ["movie_on"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The projector fan goes from a whir to a whine to a scream. The picture goes orange, then brown, then off, and the little red light on the front starts blinking. {a} says it needs twenty minutes to cool down, which is a guess."
+      ],
+      "choice": {
+        "prompt": "A room full of people in the dark, staring at a blank wall.",
+        "options": [
+          {
+            "id": "fan",
+            "label": "Aim the box fan at it",
+            "tone": "responsible",
+            "narration": "You drag the box fan in from the hallway and aim it at the projector. Eight minutes later the picture comes back, a little greener than before, and the room gives the fan a standing ovation.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "laptop",
+            "label": "Finish it on a laptop",
+            "tone": "chill",
+            "narration": "You balance a laptop on the ottoman, and the whole room crowds around a fifteen-inch screen like a campfire. It is, somehow, better.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "drama": -1 },
+              { "op": "memory", "text": "the projector died and you finished the movie with the whole room crowded around a laptop on the ottoman", "who": ["p", "a"], "tags": ["movie_night", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "ghost",
+            "label": "Tell a ghost story while it cools",
+            "tone": "chaotic",
+            "narration": "You tell the story of the ghost who lives in the movie room, which you are making up as you go. By the time the projector comes back on, two people have moved closer to the door and {a} is holding a pillow like a shield.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_verdict",
+      "phase": ["credits"],
+      "weight": 8,
+      "tags": ["funny"],
+      "roles": {
+        "p": { "who": "player" },
+        "w": { "where": { "hasProp": "picker" } },
+        "c": { "where": { "hasProp": "film", "noProp": "picker" } }
+      },
+      "narration": [
+        "The credits roll. Every head turns to {w}, who picked {w.film} and now has to live with it. {c}, still loyal to {c.film}, has notes.",
+        "The lights come up. {w} is sitting very straight, like a defendant. {c}, who wanted {c.film}, is cracking both knuckles."
+      ],
+      "choice": {
+        "prompt": "{w} looks at you. 'Be honest.'",
+        "options": [
+          {
+            "id": "defend",
+            "label": "Defend {w's} pick",
+            "tone": "loyal",
+            "narration": "You call it the best thing this room has watched all year. {w} points at you and says 'thank you' to the whole room. {c} says the room has not watched much this year.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "w", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "c", "tension": 1 },
+              { "op": "memory", "text": "you defended {w's} pick at movie night against the entire room", "who": ["p", "w"], "tags": ["movie_night"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "six",
+            "label": "Give it a six",
+            "tone": "honest",
+            "narration": "You give it a six. A solid six. {w} takes it better than expected, and {c} asks for a recount.",
+            "effects": [{ "op": "pair", "a": "p", "b": "w", "trust": 2 }, { "op": "pair", "a": "p", "b": "c", "trust": 1 }]
+          },
+          {
+            "id": "refund",
+            "label": "Demand two hours of your life back",
+            "tone": "petty",
+            "narration": "You demand two hours of your life back, with interest. {c} cheers. {w} says you are banned from picking until spring.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "w", "tension": 3 },
+              { "op": "pair", "a": "p", "b": "c", "trust": 3 },
+              { "op": "world", "partyEnergy": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_post_credits",
+      "phase": ["credits"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} insists there is a scene after the credits and makes the whole room sit through nine minutes of names in the dark. There is no scene after the credits. {a} watches the last name scroll away like a person at a train station.",
+        "{a} swears there is a scene after the credits, and there is: eleven seconds of a door closing. {b} demands the nine minutes back."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "it's coming. i can feel it. nobody move" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "mrn_console_gamer",
+      "phase": ["credits"],
+      "weight": 5,
+      "tags": ["gamer", "late"],
+      "_note": "A bonus for whoever the seed calls a gamer. The understudy is mrn_console_any; both set console_up so only one plays.",
+      "when": { "notFlags": ["console_up"] },
+      "roles": {
+        "p": { "who": "player" },
+        "g": { "where": { "tag": "gamer" } }
+      },
+      "effects": [{ "op": "flag", "set": "console_up" }, { "op": "world", "partyEnergy": 4 }],
+      "narration": [
+        "Before the credits are done, {g} has a console out of a backpack and plugged into the projector. A racing game on a ten-foot wall is a different sport: every corner is a religious experience.",
+        "{g} has been waiting all night for the credits. Thirty seconds after the last name, there is a fighting game on the movie room wall, ten feet tall, and two controllers on the ottoman."
+      ],
+      "choice": {
+        "prompt": "{g} holds the second controller out to you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Take the controller",
+            "tone": "hype",
+            "narration": "You take the controller. On a ten-foot wall every hit lands in your chest, and you lose to {g} by a hair four times running, and want a fifth.",
+            "effects": [{ "op": "pair", "a": "p", "b": "g", "trust": 4 }, { "op": "world", "partyEnergy": 3, "houseHeat": 1 }]
+          },
+          {
+            "id": "coach",
+            "label": "Back-seat drive from the beanbag",
+            "tone": "chill",
+            "narration": "You coach from the beanbag. {g} ignores every single word and wins anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "g", "trust": 2 }]
+          },
+          {
+            "id": "bed",
+            "label": "Call it a night",
+            "tone": "responsible",
+            "narration": "You say goodnight to a room that is just getting started again. The engines and the yelling carry through the house until two.",
+            "effects": [{ "op": "end" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_console_any",
+      "phase": ["credits"],
+      "weight": 3,
+      "tags": ["late"],
+      "when": { "notFlags": ["console_up"] },
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} carries the console up from the living room, cords trailing down the stairs, and plugs it into the projector. {b} gets the first controller by being closest. The movie room becomes a tournament on a ten-foot wall.",
+        "Nobody wants to go to bed, so {a} brings the console upstairs. {b} wins the first match by mashing every button at once, which is a strategy."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "winner stays on. loser takes the popcorn bowls down" }],
+      "effects": [{ "op": "flag", "set": "console_up" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "mrn_part_two",
+      "phase": ["credits"],
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["plans"],
+      "_note": "A choice, not chat replies: the offer of a second night is made while the night is still running, so the next day's menu is settled from the morning on.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} is already reading about the sequel on a phone, and has the look of somebody making plans for other people."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "same time tomorrow. part two. i'm not asking" }],
+      "choice": {
+        "prompt": "{a} looks up from the phone, straight at you.",
+        "options": [
+          {
+            "id": "in",
+            "label": "Already clearing my schedule",
+            "tone": "hype",
+            "narration": "You say you're in before anybody else can answer. {a} points at you like a witness and reserves the good blanket on the spot.",
+            "chat": [{ "thread": "event", "from": "a", "text": "that's the spirit. i'm bringing the good blanket" }],
+            "effects": [{ "op": "offer", "scenario": "movie_room_night", "days": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "limit",
+            "label": "One movie a week is my limit",
+            "tone": "honest",
+            "narration": "You say one movie a week is your limit. {a} calls you a coward, respectfully, and starts recruiting the rest of the row instead.",
+            "chat": [{ "thread": "event", "from": "a", "text": "coward. respectfully" }]
+          },
+          {
+            "id": "pick",
+            "label": "Only if I pick",
+            "tone": "petty",
+            "narration": "You say only if you pick. {a} says absolutely not, holds out for about four seconds, and then says fine, but no subtitles.",
+            "effects": [{ "op": "offer", "scenario": "movie_room_night", "days": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mrn_ride_home",
+      "phase": ["credits"],
+      "weight": 4,
+      "tags": ["ride"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} orders a ride from the top of the stairs and gets a minivan, four minutes out. {a} hugs everybody on the sectional, {pet} included, and is gone.",
+        "{a} has an eight o'clock class and says so to the room, which boos. The rideshare is already at the curb with its hazards on."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "mrn_warning",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3,
+      "max": 3,
+      "tags": ["neighbors"],
+      "_note": "A plain answer: no player, no when, no cooldown, nobody in particular. On a quiet night the heat is usually left over from the weekend, so the text says so.",
+      "roles": { "a": {} },
+      "narration": [
+        "Next door is still sore about the weekend, and a text from them lands at the worst possible moment. {a} turns the projector speaker down to eighteen without a vote, and the rest of the movie is mostly subtitles.",
+        "A porch light comes on across the side yard. {a} looks at the window, looks at the volume, and takes the movie down to a level that would not wake a cat."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -6 }]
+    },
+    {
+      "id": "mrn_dog_chaos",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3,
+      "max": 3,
+      "tags": ["pet", "chaos"],
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} finds the popcorn bowl on the floor in the dark and gets through most of it before anyone notices, because the crunching sounded like part of the movie. {a} is the one who turns the lights on.",
+        "{pet} decides the movie room needs patrolling and walks the full length of the sectional across everybody's laps, stopping on each one. {a} gets stepped on last, in the worst possible place."
+      ],
+      "effects": [{ "op": "world", "mess": 4, "partyEnergy": 2 }]
+    }
+  ]
+}

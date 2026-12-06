@@ -37,6 +37,61 @@ node src/cli.mjs mock                        # second terminal: fake game to cli
 Optional: `npm link` inside `tools/lanes` and `tools/pin-debugger` to get `lanes` and `khpin`
 on your PATH.
 
+## Play it
+
+The web prototype (`web/`) runs on the Consequence Director (`server/`). It needs Node 22 and
+nothing else: no install step, no build, no internet.
+
+```bash
+node server/director-server.mjs                  # serves http://127.0.0.1:8787 and opens it
+node server/director-server.mjs --port 0 --no-open --saves /tmp/kh-saves --root /path/to/content
+```
+
+`--port 0` picks a free port, which the server prints. `--saves` keeps your save slots out of
+`server/saves`. `--root` (or `KH_CONTENT_ROOT`) points at the folder whose `data/` holds the
+scenario packs, if they are not in this checkout.
+
+How a game goes:
+
+- **Pick who you are.** Start as one of the residents. The same seed gives the same year.
+- **Days.** The left panel shows tonight's options, the clock (skip ahead, next day, undo), the
+  house meters and what is coming up. Click a day in "Coming up" to jump there (for testing).
+- **The phone** (right; the phone button on a narrow screen). It has four apps: Chat (threads,
+  quick replies, your own messages), Feed (stories, posts, likes and comments, posting a moment
+  from last night), Invites (plan a party, send invites, watch the RSVPs come in) and People
+  (everyone you know, trust and tension, who is with who). Tap a notification banner to open its
+  thread.
+- **Throw a party.** "Plan it in Invites" opens Invites: pick a night, a guest list, who gets in
+  and extras such as beer pong and a DJ. On the night, "Start the party" runs it.
+- **Nights.** Space or Enter moves the night on, 1 to 9 picks an option, Ctrl+Z (or Undo) takes
+  back the last step, "End the night" goes home. A reload in the middle of a night picks up where
+  you were.
+- **Mini-games.** At the house, the night panel has **Garage** (beer pong) and **Aux** (the DJ
+  booth) any time a night is running. They glow when the night offers you a turn. Beer pong lets
+  you pick 1v1 or 2v2 and who plays from the people who are there. The DJ booth plays the
+  crowd that is there. Escape or the game's own Done closes it. A card then shows what people
+  said and how the meters and the people moved.
+
+Single systems can be tried on their own at `/dev/app-harness.html`, `/dev/beer-pong.html` and
+`/dev/dj-booth.html`.
+
+### End-to-end test
+
+`web/test/e2e.mjs` plays the whole thing in a real browser: two new games, a planned party with
+RSVPs, chat, feed, people, a full house party with beer pong, the DJ booth, undo and a reload, then
+quick tours at 1100x700 and 390x844. It runs its own server on a free port with a temporary saves
+folder, and checks the page after every step. It fails on console errors or failed requests, on
+stray `undefined`/`NaN`/`[object Object]` text, and on badges or meters that disagree with the
+server. It uses a globally installed Playwright:
+
+```bash
+NODE_PATH=$(npm root -g) node web/test/e2e.mjs                       # content: $KH_CONTENT_ROOT, else this checkout
+NODE_PATH=$(npm root -g) node web/test/e2e.mjs --root /path/to/content --shots /tmp/kh-e2e
+```
+
+Screenshots of every step go to `--shots`. The exit code is 0 on a pass, 1 on a failure (with a
+`FAIL-*.png`), and 2 if it could not run.
+
 ## Who you play
 
 The player picks their character at the start of a new game. By default the choices are the

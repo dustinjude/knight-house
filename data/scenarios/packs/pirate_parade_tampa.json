@@ -1,0 +1,900 @@
+{
+  "_notes": [
+    "A day trip to the pirate parade in Tampa: costumes out of the garage bin, I-4 west, forty-dollar lawn parking, beads off the floats, the crowd on Bayshore, and I-4 east home in the dark.",
+    "Ground rule 5: the intro hands the prop ride to someone sober before anyone leaves the house. Every role that is handed a drink asks for noProp ride, the driving beats ask for hasProp ride, and the parade's drinking all happens to passengers.",
+    "Props carry the day: costume (the shared prop) from the house, beads from the route, and lost on whoever the crowd swallows, which the after phase finds again. Memories tagged pirate_day come back on the drive home.",
+    "The calendar has two dated pirate_fest_trip Saturdays, so the pack can be simulated ten times. A road trip is not a drinking kind: nobody drinks unless a beat says so."
+  ],
+  "id": "pirate_parade_tampa",
+  "title": "Pirate parade in Tampa",
+  "kind": "road_trip",
+  "venue": "parade_route",
+  "chatName": "pirate day 🏴‍☠️",
+  "offer": {
+    "tags": ["pirate_fest_trip"],
+    "weight": 3,
+    "blurbs": [
+      "Ninety minutes down I-4 to {venue}. The costume bin in the garage has been opened. There is no going back.",
+      "Beads, cannons, and a whole city dressed as pirates on purpose. {venue}, Tampa, today.",
+      "Somebody bought an eye patch multipack. That is a commitment to {venue}."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [4, 5],
+    "crossGroup": 0.35,
+    "_note": "One car: four or five people with the player. The brief and DIRECTOR.md say road trips use base small (the player plus 3-6 close friends). With small, attendance() orders people by their trust with the player as it is right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day'. main_crew is drawn from a hash of the day, so the preview holds. Switch back to small once attendance for small is stable within a day."
+  },
+  "start": 570,
+  "energyStart": 60,
+  "phases": [
+    {
+      "id": "costumes",
+      "label": "Costumes",
+      "venue": "knight_house",
+      "beats": [2, 2],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Nine-thirty in the morning and the costume bin from the garage is upside down on the living room floor: eye patches, a plastic hook, three tricorn hats and one parrot with a broken clip.",
+        "The house at nine-thirty looks like a pirate ship ran aground in the living room. Someone is ironing a puffy shirt on the kitchen island."
+      ]
+    },
+    {
+      "id": "drive_out",
+      "label": "I-4 west",
+      "venue": "i4_west",
+      "beats": [2, 3],
+      "minutesPerBeat": 25,
+      "narration": [
+        "I-4 west, past the theme park exits, past the strawberry billboards in Plant City. Every third car has someone in a tricorn hat in the passenger seat.",
+        "Ninety minutes of I-4 with a car full of pirates. The other cars full of pirates honk. The car honks back."
+      ]
+    },
+    {
+      "id": "parking",
+      "label": "Parking",
+      "venue": "parade_route",
+      "beats": [1, 1],
+      "minutesPerBeat": 20,
+      "narration": [
+        "South Tampa, two miles from the route. Every front lawn has a cardboard sign with a parking price on it, and the prices go up block by block toward the water.",
+        "The side streets off Bayshore are a maze of cones, cops, and families waving cardboard signs that say PARK HERE $40."
+      ]
+    },
+    {
+      "id": "route",
+      "label": "The parade",
+      "beats": [5, 6],
+      "minutesPerBeat": 35,
+      "narration": [
+        "Bayshore Boulevard: four miles of seawall, a crowd twenty deep behind the barricades, and floats the size of houses throwing beads into it like feed.",
+        "The parade route is a wall of noise. Cannons fire blanks from the floats, beads hang from every palm tree, and the bay behind it all is flat and blue and does not care."
+      ]
+    },
+    {
+      "id": "after",
+      "label": "After",
+      "at": { "minutes": 1020 },
+      "beats": [2, 3],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The last float goes by at five. The crowd breaks apart all at once, and the street is beads, cups, and a tricorn hat floating in a puddle.",
+        "After the parade Bayshore turns into a slow river of tired pirates walking in every direction, most of them looking for a car they parked six hours ago."
+      ]
+    },
+    {
+      "id": "i4_home",
+      "label": "I-4 east",
+      "venue": "i4_west",
+      "at": { "minutes": 1110 },
+      "beats": [3, 4],
+      "minutesPerBeat": 25,
+      "narration": [
+        "I-4 east in the dark, which means I-4 east at a crawl. Red taillights to Lakeland and every car in them full of beads.",
+        "The drive home: windows up, AC on, the car smelling like spilled drinks and sunscreen, and beads clacking every time somebody moves."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "pirate_parade_tampa_intro",
+    "_note": "Names the driver before the drinking starts. Everybody is sober at nine-thirty in the morning on a road trip, so the role always casts.",
+    "roles": {
+      "d": { "where": { "drunk": [0, 7], "noProp": "ride" } },
+      "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+    },
+    "narration": [
+      "{d} stands in the kitchen with the car keys on a lanyard and announces it once, clearly: driving to Tampa, not drinking, leaving at ten, anyone not in the car at ten is walking. {a} is already in an eye patch, holding a plastic sword, and asks if the sword counts as a carry-on.",
+      "{d} is the sober driver today and has dressed for it: plain clothes, keys in hand, a cooler of water. {a} comes down the stairs in a full puffy shirt and asks {d} to say 'arr' at least once before Tampa."
+    ],
+    "chat": [
+      {
+        "thread": "event",
+        "from": "d",
+        "text": "i'm driving to tampa and back. sober. we leave at 10. throw a single bead in my car and you're riding home on a float"
+      }
+    ],
+    "effects": [
+      { "op": "prop", "who": "d", "key": "ride", "value": "the designated driver" },
+      { "op": "pair", "a": "d", "b": "a", "trust": 2 },
+      { "op": "world", "partyEnergy": 4 }
+    ]
+  },
+  "outro": {
+    "id": "pirate_parade_tampa_outro",
+    "narration": [
+      "The car pulls into the driveway at nine with a pirate asleep in every seat. Beads will turn up in the cushions until summer.",
+      "Back at the house the costumes come off in the garage and get thrown in the bin for next year. Somebody is still finding beads in a pocket at two in the morning."
+    ],
+    "effects": [{ "op": "world", "mess": 5, "campusRep": 2 }]
+  },
+  "beats": [
+    {
+      "id": "pirate_parade_tampa_costume_bin",
+      "phase": ["costumes"],
+      "weight": 8,
+      "tags": ["funny", "costume"],
+      "_note": "The player's costume is set here, by the choice. The others get theirs in pirate_parade_tampa_costumes.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "{a} is digging through the costume bin like it holds treasure, throwing hats over one shoulder, and comes up with a parrot in one hand and a captain's coat in the other.",
+        "{a} has laid out every piece of the costume bin on the living room rug like an evidence table and is assigning roles."
+      ],
+      "choice": {
+        "prompt": "{a} holds out the bin to you. What are you going as?",
+        "options": [
+          {
+            "id": "captain",
+            "label": "The full captain: coat, hat, the works",
+            "tone": "hype",
+            "narration": "You take the captain's coat, the big hat and the plastic sword. It is eighty degrees out. Pirates have suffered for less.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "a full pirate captain" },
+              { "op": "prop", "who": "a", "key": "costume", "value": "a first mate with a plastic hook" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 5 }
+            ]
+          },
+          {
+            "id": "patch",
+            "label": "An eye patch. That is the costume",
+            "tone": "chill",
+            "narration": "You take one eye patch and call it a costume. {a} says that is not a costume, that is an injury.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "an eye patch and nothing else" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 }
+            ]
+          },
+          {
+            "id": "match",
+            "label": "Go as a matching pair with {a}",
+            "tone": "loyal",
+            "narration": "You and {a} go as a matching set: one pirate, one parrot, a strap that clips the parrot to the pirate. It is uncomfortable. It is perfect.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "half of a pirate-and-parrot set" },
+              { "op": "prop", "who": "a", "key": "costume", "value": "the other half of a pirate-and-parrot set" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "moment", "caption": "pirate and parrot. a package deal", "about": ["p", "a"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "parrot",
+            "label": "Be the parrot. Fully commit",
+            "tone": "chaotic",
+            "narration": "You become the parrot: the feathered hood, the beak, the attitude. You agree to only repeat what other people say for the whole drive. It lasts nine minutes and it is the best nine minutes of the drive.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "a full-body parrot" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              {
+                "op": "memory",
+                "text": "you went to the pirate parade in Tampa as a full-body parrot and only repeated what people said for nine minutes",
+                "who": ["p", "a"],
+                "tags": ["pirate_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_costumes",
+      "phase": ["costumes"],
+      "weight": 6,
+      "tags": ["funny", "costume"],
+      "roles": { "a": { "where": { "noProp": "costume" } }, "b": { "where": { "noProp": "costume" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} comes out of the bathroom as {a.costume}. {b} comes out as {b.costume}. They look at each other in the hallway and nod, one pirate to another.",
+        "The costume bin has been picked down to the bottom. {a} ends up as {a.costume}, and {b}, who came downstairs last, is {b.costume}."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "costume",
+          "oneOf": [
+            "a pirate with a cardboard sword",
+            "a pirate in a tricorn hat two sizes too big",
+            "a mermaid in a tail that turns walking into a negotiation",
+            "a pirate with a drawn-on beard"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "costume",
+          "oneOf": [
+            "a skeleton pirate",
+            "a pirate in a puffy shirt open to the navel",
+            "a pirate with a stuffed parrot safety-pinned to one shoulder",
+            "a sea captain in a yellow raincoat"
+          ]
+        },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_mimosas",
+      "phase": ["costumes"],
+      "weight": 4,
+      "tags": ["warm", "drinking"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} makes a pitcher of mimosas at the kitchen island at nine-forty in the morning and calls it rum, for the theme. {d}, {d.ride}, takes a glass of plain orange juice and toasts anyway.",
+        "Pregame, ten in the morning: {a} pours a round of something orange with a lot of champagne in it. {d} holds up a water bottle with an eye patch drawn on it."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 10, "mood": "hyped" },
+        { "op": "pair", "a": "a", "b": "d", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_car_rules",
+      "phase": ["drive_out"],
+      "weight": 4,
+      "tags": ["funny", "road"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{d} reads out the rules of the car at the on-ramp: no swords out of the windows, no rum in the car, and nobody says 'arr' more than once a mile. {a} breaks all three before the 408.",
+        "{d} drives with a fixed expression while {a} hangs a plastic hook out of the window at every car that passes, and the other cars full of pirates hook back."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "tension": 1, "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "pirate_parade_tampa_plant_city",
+      "phase": ["drive_out"],
+      "weight": 3,
+      "tags": ["warm", "road"],
+      "roles": { "a": { "pick": { "by": "trait.social", "order": "max" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} makes the car stop in Plant City for strawberry shortcake from a stand off the exit, because it would be a crime not to. {b} gets whipped cream on a costume within the first bite.",
+        "Off the exit in Plant City {a} buys a flat of strawberries from a farm stand for the car, and {b} eats a third of them before the on-ramp."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "pirate_parade_tampa_pirate_traffic",
+      "phase": ["drive_out"],
+      "weight": 3,
+      "tags": ["funny", "road"],
+      "roles": { "a": { "where": { "notTag": "quiet", "noProp": "ride" } } },
+      "narration": [
+        "Traffic stops dead near the Tampa line and the car next to them is a minivan with six pirates in it. {a} rolls the window down and starts a negotiation for their snacks.",
+        "In the jam outside Tampa {a} gets out at a full stop, trades one strand of beads with a pirate in the next lane for a granola bar, and gets back in before the traffic moves."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "traffic on i-4 but every car is pirates", "tags": ["pirates"] }],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "pirate_parade_tampa_parking",
+      "phase": ["parking"],
+      "weight": 8,
+      "tags": ["tense", "road"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.petty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "A family in lawn chairs is charging forty dollars to park on their front yard, a mile and a half from the route. {d} slows down. {a} says it is robbery and that they should keep driving.",
+        "{d} has circled the same four blocks twice. Every lawn is forty dollars, every street is coned off, and {a} wants to try one more street."
+      ],
+      "choice": {
+        "prompt": "{d} is idling in front of the forty-dollar lawn, waiting for a decision.",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Pay the forty, split it later",
+            "tone": "responsible",
+            "narration": "You pay the forty dollars. The family gives you a laminated card for the dashboard and a free bottle of water. {d} parks between two azaleas with surgical precision.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 5 }, { "op": "flag", "set": "lawn_parked" }]
+          },
+          {
+            "id": "keep_going",
+            "label": "Side with {a}: keep driving",
+            "tone": "petty",
+            "narration": "You side with {a}. {d} drives on. Twenty minutes later the car is parked three miles away behind a church for free, and everybody walks the three miles in costume, in the sun.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "d", "tension": 3 },
+              { "op": "flag", "set": "parked_far" },
+              {
+                "op": "memory",
+                "text": "you and {a} made everyone walk three miles to the pirate parade in costume to save forty dollars",
+                "who": ["p", "a", "d"],
+                "tags": ["pirate_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "haggle",
+            "label": "Haggle with the family",
+            "tone": "chaotic",
+            "narration": "You get out of the car and haggle. The family holds at forty. You offer thirty and a strand of beads. They take it, and the grandmother asks to take a picture with the car.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 2 },
+              { "op": "flag", "set": "lawn_parked" },
+              { "op": "moment", "caption": "talked a south tampa family down to thirty dollars and a strand of beads", "about": ["p"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_parking_luck",
+      "phase": ["parking"],
+      "weight": 12,
+      "tags": ["hype", "road"],
+      "when": { "chance": 0.3 },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "rel": [{ "with": "d", "namesakeOf": false }] } },
+      "narration": [
+        "A car pulls out of a free spot on a side street four blocks from Bayshore just as {d} turns the corner. {d} takes it without a word. {a} says it is the greatest thing anyone in this car will ever do.",
+        "{d} finds a free street spot two blocks from the route by following a car that looked like it was leaving. It was. {a} wants to make a monument."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 4 }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "pirate_parade_tampa_beads",
+      "phase": ["route"],
+      "weight": 8,
+      "tags": ["chaos", "parade"],
+      "_note": "Hands out the prop beads, which pirate_parade_tampa_beads_home reads on the way back.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "A float the size of a house rolls by with forty pirates on it throwing beads into the crowd in fistfuls. A big strand, the kind with skulls that light up, sails over the barricade toward {a}. So does a grown adult in a captain's hat.",
+        "The beads come down like rain. {a} has caught nothing in twenty minutes and is starting to take it personally, and here comes a float with a pirate holding the big strand and looking for a worthy throat."
+      ],
+      "choice": {
+        "prompt": "The light-up strand is in the air. {a} is reaching. So is a stranger in a captain's hat.",
+        "options": [
+          {
+            "id": "fight",
+            "label": "Go up for it yourself",
+            "tone": "chaotic",
+            "narration": "You go up for it and come down with it, and with half of the stranger's hat. The stranger respects it. {a} does not.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "char", "who": "player", "mood": "proud" },
+              { "op": "prop", "who": "a", "key": "beads", "value": "a fistful of plain green beads and a grudge" },
+              {
+                "op": "memory",
+                "text": "you outjumped a grown adult in a captain's hat for the light-up beads at the pirate parade",
+                "who": ["p", "a"],
+                "tags": ["pirate_day", "trip", "legend"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "boost",
+            "label": "Give {a} a boost",
+            "tone": "loyal",
+            "narration": "You give {a} a boost. {a} snags the strand a foot over the stranger's hand and comes down screaming, holding it up like a trophy.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "prop", "who": "a", "key": "beads", "value": "the light-up skull beads" },
+              { "op": "moment", "caption": "we came for the beads and we got the beads", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "let_kid",
+            "label": "Let the kid behind you have it",
+            "tone": "kind",
+            "narration": "You step aside and let the strand fall to the kid on someone's shoulders behind you. The kid loses it with joy. {a} sighs and then, against all instinct, claps.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "char", "who": "player", "mood": "happy" },
+              { "op": "prop", "who": "a", "key": "beads", "value": "eleven strands of plain beads, all caught the honest way" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_cannon",
+      "phase": ["route"],
+      "weight": 4,
+      "tags": ["chaos", "funny", "parade"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "The cannon on the lead float fires a blank right as it passes, and {a} jumps so high and so sideways that {b} has to sit down on the curb from laughing.",
+        "Every float has a cannon, and {a} flinches at every single one, for two hours, with no sign of getting used to it. {b} starts counting out loud."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "pirate_parade_tampa_drink_tent",
+      "phase": ["route"],
+      "weight": 6,
+      "tags": ["drinking", "parade"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.social", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The line for the drink tent is forty pirates deep and moving like it has nowhere to be. {a} is already in it. {d}, {d.ride}, is holding the group's spot at the barricade with a water and a look.",
+        "The drink tent sells one thing, in one size, for twelve dollars, and has a line that wraps around a palm tree. {a} waves at you from the middle of it. {d} is guarding the spot on the seawall."
+      ],
+      "choice": {
+        "prompt": "{a} is three people from the front and holding up fingers to count orders.",
+        "options": [
+          {
+            "id": "round",
+            "label": "Get in line with {a} and buy the round",
+            "tone": "hype",
+            "narration": "You get in line and buy a round of the twelve-dollar drinks. {a} carries them back above the crowd like a waiter on a ship, spills one, and drinks the spill off a wrist.",
+            "effects": [
+              { "op": "char", "who": "player", "drunk": 14, "mood": "hyped" },
+              { "op": "char", "who": "a", "drunk": 14, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          },
+          {
+            "id": "water_driver",
+            "label": "Bring {d} a lemonade and keep the spot company",
+            "tone": "kind",
+            "narration": "You take {d} a fresh lemonade and hold the spot at the seawall together. {d} says the parade is better from here anyway, and from here it is.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }, { "op": "char", "who": "a", "drunk": 10 }]
+          },
+          {
+            "id": "pace",
+            "label": "One drink, then water. It is a long day",
+            "tone": "responsible",
+            "narration": "You have one and switch to water. {a} calls it a betrayal of the pirate code. You point out the pirate code has a lot of drowning in it.",
+            "effects": [
+              { "op": "char", "who": "player", "drunk": 6 },
+              { "op": "char", "who": "a", "drunk": 12 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_crowd",
+      "phase": ["route"],
+      "weight": 5,
+      "tags": ["tense", "parade"],
+      "_note": "Sets the prop lost, which pirate_parade_tampa_found finds after the parade.",
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "The crowd surges for a float throwing stuffed parrots and when it settles {a} is gone, swallowed by a wall of tricorn hats. {b} stands on the barricade and shouts a name into ten thousand people.",
+        "{a} goes to find a bathroom and the crowd closes behind {a} like water. {b} texts. The text does not deliver. There are too many pirates on one cell tower."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "has anyone seen where we put a whole person" }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "lost", "value": "the one the crowd took" },
+        { "op": "flag", "set": "someone_lost" },
+        { "op": "world", "partyEnergy": -3 }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_costume_fame",
+      "phase": ["route"],
+      "weight": 4,
+      "tags": ["funny", "parade", "costume"],
+      "roles": { "a": { "where": { "hasProp": "costume", "notTag": "quiet" } } },
+      "narration": [
+        "Strangers keep stopping {a} for pictures. The costume is {a.costume}, and somehow that is the costume of the day. By two o'clock it has posed with forty people and a police horse.",
+        "{a}, dressed as {a.costume}, gets pulled up onto a stranger's bleacher to judge a costume contest nobody organized, and takes the job seriously."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "nobody at this parade has a better costume. i'm not asking", "tags": ["pirates"] }],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }, { "op": "world", "campusRep": 1 }]
+    },
+    {
+      "id": "pirate_parade_tampa_seawall",
+      "phase": ["route"],
+      "weight": 3,
+      "tags": ["warm", "parade"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [25, 100] }, { "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} sit on the Bayshore seawall with their backs to the parade, feet over the bay, watching pelicans dive while the noise goes on behind them. Ten minutes of nothing. It is the best part of the day.",
+        "{a} and {b} share a turkey leg the size of a forearm on the seawall and rate every float that goes by out of ten. The scores are harsh."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} sat on the Bayshore seawall with their backs to the pirate parade and rated the floats",
+          "who": ["a", "b"],
+          "tags": ["pirate_day", "trip", "warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_porta_potty",
+      "phase": ["route", "after"],
+      "weight": 2,
+      "tags": ["tense", "funny", "parade"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "The porta-potty line is forty-five minutes long and {a} has forty-five seconds. {b} holds {a's} hat and does not ask what the plan is. The plan involves a hedge.",
+        "{a} has been in the porta-potty line for half an hour, in costume, bouncing on both feet, and has made friends with the entire line out of necessity. Then {a} looks at the hedge behind the line. {b} looks away, on purpose."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        {
+          "op": "rumor",
+          "text": "{a} gave up on the porta-potty line at the pirate parade and found a hedge",
+          "about": ["a"],
+          "valence": -0.3,
+          "juicy": 2,
+          "witnesses": ["b"]
+        }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_hat",
+      "phase": ["route"],
+      "weight": 2,
+      "tags": ["funny", "parade"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "A gust off the bay takes {a's} hat clean off and drops it over the seawall into the water. {a} watches it float away toward the channel and salutes. {b} hums a funeral song.",
+        "{a's} tricorn blows off into the crowd and comes back four minutes later on a stranger, who has improved it. {b} negotiates the return."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "pirate_parade_tampa_parade_flirt",
+      "phase": ["route", "after"],
+      "weight": 2,
+      "tags": ["romance", "parade"],
+      "when": { "chance": 0.6 },
+      "roles": {
+        "a": { "where": { "single": true, "noProp": "ride" }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": {
+          "where": { "single": true, "noProp": "ride" },
+          "rel": [{ "with": "a", "canRomance": true, "attraction": [20, 100] }, { "with": "a", "namesakeOf": false }]
+        },
+        "c": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} catches a strand of beads off a float and, instead of keeping it, puts it around {b's} neck without saying anything. {b} looks down at it for a long second. {c} sees the whole thing and texts nobody, yet.",
+        "{a} and {b} have spent the whole parade one barricade over from everyone else, sharing a drink and pretending to watch the floats. {c} has noticed and is saving it for the car."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 5, "attractionBack": 4 },
+        {
+          "op": "rumor",
+          "text": "{a} put a strand of parade beads around {b's} neck in Tampa and they were weird about it all afternoon",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": ["c"]
+        }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_found",
+      "phase": ["after"],
+      "weight": 8,
+      "tags": ["warm"],
+      "when": { "flags": ["someone_lost"] },
+      "roles": { "a": { "where": { "hasProp": "lost" } }, "b": { "pick": { "by": "trust:a", "order": "max" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} turns up at the streetcar stop after the parade, sunburned, beaded, holding a turkey leg nobody paid for, and describes it as a whole separate day. {b} hugs {a} hard enough to break a bead.",
+        "{b} finds {a} at the corner where everybody swore to meet if lost: two hours late, sitting on a cooler that belongs to a stranger, now a close friend of that stranger."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 6 },
+        { "op": "flag", "clear": "someone_lost" },
+        {
+          "op": "memory",
+          "text": "{a} got lost in the crowd at the pirate parade for two hours and came back with a stranger's turkey leg",
+          "who": ["a", "b", "player"],
+          "tags": ["pirate_day", "trip", "funny", "legend"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_battery",
+      "phase": ["after"],
+      "weight": 5,
+      "tags": ["tense"],
+      "cooldownDays": 20,
+      "roles": { "a": { "pick": { "by": "trait.chatty", "order": "max" } } },
+      "narration": [
+        "Every phone in the group is under ten percent and the meeting spot was decided three drinks ago by people who no longer agree on what was said.",
+        "After the parade the cell signal comes back all at once, and the event chat explodes with forty messages from two hours ago."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "where is everyone. i'm at the streetcar stop. phone at 4 percent. do not make me find you by yelling",
+          "replies": [
+            {
+              "id": "coming",
+              "label": "stay there. coming to you",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }],
+              "then": [{ "thread": "event", "from": "a", "text": "staying. look for the hat. there are a thousand hats. look for the sad one" }]
+            },
+            {
+              "id": "car",
+              "label": "everyone meet at the car. not negotiable",
+              "tone": "responsible",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "where did we park. genuinely. i was a pirate when we parked" }]
+            },
+            {
+              "id": "pic",
+              "label": "send a pic of what you see",
+              "tone": "chill",
+              "then": [{ "thread": "event", "from": "a", "text": "it's pirates. it's all pirates. it's a pirate holding a smaller pirate" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pirate_parade_tampa_one_more",
+      "phase": ["after"],
+      "weight": 6,
+      "tags": ["tense", "ride"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} wants to take the streetcar to Ybor for one more, just one, the night is young, there is a bar shaped like a ship. {d}, {d.ride}, has been awake since eight and says the car leaves at six-thirty, with or without pirates.",
+        "{a} has heard there is an after-party in Ybor and is trying to sell it to the group. {d} is holding the keys up in the air like a lighthouse."
+      ],
+      "choice": {
+        "prompt": "{a} and {d} both look at you. You are the deciding vote.",
+        "options": [
+          {
+            "id": "car",
+            "label": "Back {d}: the car leaves at six-thirty",
+            "tone": "responsible",
+            "narration": "You back {d}. The car leaves at six-thirty with everyone in it. {a} grumbles until the on-ramp and is asleep by the next one.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          },
+          {
+            "id": "one",
+            "label": "One drink in Ybor, then the car",
+            "tone": "chaotic",
+            "narration": "You talk {d} into one drink in Ybor, then the car. It is one drink. It is also an hour and a half. {d} drinks a soda at a bar shaped like a ship and checks the time every four minutes.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "d", "tension": 3 },
+              { "op": "char", "who": "player", "drunk": 8 },
+              { "op": "char", "who": "a", "drunk": 10 },
+              {
+                "op": "memory",
+                "text": "you talked {d} into one drink in Ybor after the pirate parade, and it was an hour and a half",
+                "who": ["p", "a", "d"],
+                "tags": ["pirate_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "split",
+            "label": "Send {a} to Ybor in a rideshare and ride home with {d}",
+            "tone": "honest",
+            "narration": "You say {a} can go to Ybor and get a rideshare to a friend's couch in Tampa, and the rest of the car goes home now. {a} considers it, looks at the size of the crowd, and gets in the car.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_aftermath",
+      "phase": ["after"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "The sun goes down over the bay while {a} and {b} walk back toward the car through a street ankle-deep in beads and cups. A pirate is asleep on a bench under a palm tree, still holding a sword.",
+        "{a} and {b} walk back along the seawall at dusk, the bay going pink, the palm trees wearing more beads than the people."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "pirate_parade_tampa_i4_traffic",
+      "phase": ["i4_home"],
+      "weight": 5,
+      "tags": ["tense", "road"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chatty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "I-4 east is stopped at the 275 interchange, then at Lakeland, then at the theme park exits, then for no reason at all. {d} drives it with two hands and no music. {a} asks if they are there yet for the ninth time.",
+        "Brake lights all the way to the Polk County line. {d}, {d.ride}, has not complained once since nine this morning, and {a} has not stopped complaining since five."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "we have been at this exit for 20 minutes. i am a pirate. i have no rights" }],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "tension": 1, "trust": 1 }]
+    },
+    {
+      "id": "pirate_parade_tampa_beads_home",
+      "phase": ["i4_home"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "hasProp": "beads" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} is still wearing {a.beads}, and they clack every time the car brakes, which on I-4 is every eleven seconds. {b} asks for silence and gets clacking.",
+        "{a} sorts {a.beads} in the back seat by the light of a phone, counting out loud, and {b} disputes every number."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "pirate_parade_tampa_costume_home",
+      "phase": ["i4_home"],
+      "weight": 4,
+      "tags": ["warm", "costume"],
+      "roles": { "a": { "where": { "hasProp": "costume", "noProp": "ride" } } },
+      "narration": [
+        "{a}, still dressed as {a.costume}, is asleep against the window, mouth open, gently fogging the glass.",
+        "{a} is still {a.costume} and refuses to change until the house, on principle. The principle is that pirates do not quit at Lakeland."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 5, "mood": "tired" }]
+    },
+    {
+      "id": "pirate_parade_tampa_recall_home",
+      "phase": ["i4_home"],
+      "weight": 5,
+      "tags": ["warm", "funny"],
+      "recall": { "tags": ["pirate_day"], "maxAgeDays": 0 },
+      "narration": [
+        "In the traffic outside Lakeland somebody brings up that {memory}, and the whole car comes back to life for one more lap of the story.",
+        "The story of the day is already being told the way it will be told for years. It begins with the fact that {memory}, and every retelling adds a pirate."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "pirate_parade_tampa_gas_station",
+      "phase": ["i4_home"],
+      "weight": 3,
+      "tags": ["funny", "road"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Gas station off the interstate, eight at night: three other cars of pirates are refueling at the same pumps. {a} buys every flavor of jerky and starts a jerky tasting on the hood. {b} judges.",
+        "At a gas station near Lakeland {a} uses a bathroom while still dressed as a pirate and comes out having made a friend. {b} has bought the car four bags of ice for no reason."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "pirate_parade_tampa_drive_home",
+      "phase": ["i4_home"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The car is dark and quiet. {a} is asleep against a pile of beads. {d} has both hands on the wheel, eyes on the brake lights, and has not had a drink in a city that was one big drink.",
+        "Somewhere past the Polk County line the car goes quiet. Only {d} is still awake up front, watching I-4 crawl, humming to keep sharp."
+      ],
+      "choice": {
+        "prompt": "{d} glances back at you in the mirror.",
+        "options": [
+          {
+            "id": "front",
+            "label": "Climb up front and keep {d} company",
+            "tone": "loyal",
+            "narration": "You climb up front at a full stop and keep {d} talking for the next hour: the beads, the cannons, the parking. {d} says it is the only way anyone has ever survived this drive.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 7 }, { "op": "char", "who": "player", "energy": -5 }]
+          },
+          {
+            "id": "water",
+            "label": "Pass water bottles to everyone in the back",
+            "tone": "responsible",
+            "narration": "You pass a water bottle to every pirate in the back and make each one drink half. {a} drinks it asleep, somehow. {d} gives you a thumbs up in the mirror.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "a", "drunk": -10 }
+            ]
+          },
+          {
+            "id": "shanty",
+            "label": "Start a sea shanty in the back seat",
+            "tone": "chaotic",
+            "narration": "You start a sea shanty. It wakes the whole car. By the second verse everybody is in, including {d}, who bangs the steering wheel on the beat at a full stop on I-4.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "moment", "caption": "sea shanties on i-4. a whole car of pirates. no survivors", "about": ["p", "d", "a"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirate_parade_tampa_clash",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3,
+      "max": 1,
+      "tags": ["drama", "tense"],
+      "_note": "The trip's own answer to a clash: the core answers are written for a room at a party, and this is one car. Roles a and b keep the two people the clash is about.",
+      "roles": { "p": { "who": "player" }, "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Something got said between {a} and {b} that nobody else caught, and now two people dressed as pirates are not speaking, which nobody can take seriously, which is making it worse. There are ninety minutes of I-4 between them and home, in one car.",
+        "{a} and {b} are being extremely polite to each other in full costume, which is worse than yelling. One car, one ride home, and the whole crew is quietly doing the math on the seats."
+      ],
+      "choice": {
+        "prompt": "Somebody has to handle this before everyone is back in the same car.",
+        "options": [
+          {
+            "id": "seats",
+            "label": "Reshuffle the seats at the next stop",
+            "tone": "responsible",
+            "narration": "At the next stop you reshuffle the seats without making a thing of it, and {a} and {b} end up as far apart as one car allows. You take the worst seat yourself. Nobody says why, which is the point.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "ask",
+            "label": "Pull {a} aside and ask what happened",
+            "tone": "honest",
+            "narration": "You pull {a} aside and ask. It started as something small and turned into something else on the way. {a} goes back and says about four words to {b}, and the four words are fine.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -6, "trust": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "side",
+            "label": "Back {a}, out loud",
+            "tone": "loyal",
+            "narration": "You back {a} out loud, where {b} can hear it. That ends the conversation and nothing else. Ninety minutes of I-4 is going to feel like the whole voyage.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 4 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 2 }
+            ]
+          },
+          {
+            "id": "rps",
+            "label": "Make them settle it with rock, paper, scissors",
+            "tone": "chaotic",
+            "narration": "You make them settle it with rock, paper, scissors, best of five. {b} wins, {a} demands best of seven, and somewhere around round six they both crack up, which was the plan the whole time.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4, "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}

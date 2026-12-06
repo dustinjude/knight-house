@@ -1,0 +1,740 @@
+{
+  "_notes": [
+    "More answers to the five ripple events, written to feel different from ripples_core: the warning arrives from the neighbor or through a bedroom door, the dog steals the things people care about, the crowd loses a phone, the clash moves to the group chats, and the road trips go to a rocket launch or a rideshare split six ways.",
+    "Scenes with a choice weigh 3.2 to 3.8 with a chance (0.3 to 0.35) and a two-week rest, so they take turns with ripples_core and ripples_road_trip. The beats with no player role weigh 3.05 to 3.25 with a smaller chance (0.2 to 0.25), so they slot in among the scenes now and then instead of waiting behind every one of them. The ones that only make sense at a party ask for partyEnergy above 0 (a night is running); the beach day asks for 0 (the day after). ripples_core keeps the plain answers that are always there.",
+    "Warning and dog answers are written for the house. Crowd, clash and road trip answers can happen anywhere, so they name only {venue}. Every road trip says who drives: tonight's sober driver (prop ride), a rideshare, or nobody can drive."
+  ],
+  "id": "ripples_more",
+  "title": "Ripples, another take",
+  "kind": "ripple",
+  "beats": [
+    {
+      "id": "ripples_more_warning_flamingo",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3.3,
+      "cooldownDays": 15,
+      "tags": ["drama", "host", "funny"],
+      "_note": "Weights sit between ripples_core's scenes (3) and its owner scene (4), each with a chance and a two-week rest, so the core scenes still get their turns. The warning comes from outside: the neighbor, by text.",
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host" } },
+      "narration": [
+        "{h's} phone lights up with a text from the neighbor across the street: a photo of eleven people on the front lawn, one of them holding the neighbor's plastic flamingo over their head like a trophy. Underneath it, one word: \"really\"."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "neighbor just sent me a picture of our lawn. bass down by half and everybody off the grass in ten minutes, or this is over"
+        }
+      ],
+      "choice": {
+        "prompt": "{h} holds the phone up so you can see it. The flamingo is still out there.",
+        "options": [
+          {
+            "id": "flamingo",
+            "label": "Walk the flamingo back across the street",
+            "tone": "kind",
+            "narration": "You carry the flamingo across the street and stand it back in its spot while the neighbor watches from the porch. You get a nod. It is a small nod, but it is a nod.",
+            "effects": [
+              { "op": "world", "houseHeat": -12 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 5 },
+              {
+                "op": "memory",
+                "text": "you walked the neighbor's flamingo back across the street in the middle of a party",
+                "who": ["p", "h"],
+                "tags": ["house", "funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "lawn",
+            "label": "Clear the lawn like a crossing guard",
+            "tone": "responsible",
+            "narration": "You do a lap of the front yard with both arms out like a crossing guard and bring eleven people in through the front door. {h} counts them as they pass.",
+            "effects": [{ "op": "world", "houseHeat": -9, "partyEnergy": -3 }, { "op": "pair", "a": "p", "b": "h", "trust": 4 }]
+          },
+          {
+            "id": "heart",
+            "label": "Take {h's} phone and reply with a heart",
+            "tone": "chaotic",
+            "narration": "You take the phone out of {h's} hand and send the neighbor a single heart. {h} stares at the screen until it says \"read\", and then at you, for much longer.",
+            "effects": [{ "op": "world", "houseHeat": 4, "drama": 2 }, { "op": "pair", "a": "p", "b": "h", "tension": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_warning_through_the_door",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3.25,
+      "cooldownDays": 12,
+      "tags": ["drama", "host"],
+      "_note": "No player role and no choice, but a question in the house chat. Night only: between nights there is no lanai crowd to hear.",
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.25 },
+      "roles": { "h": { "who": "host" } },
+      "narration": [
+        "{h} goes upstairs for two minutes and comes back down with a face. The lanai can be heard through a shut bedroom door, word for word.",
+        "{h} stands at the top of the stairs, listening, then types something with both thumbs and very little mercy."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "went upstairs for two minutes and could hear the lanai through a shut door. every word. inside voices or inside, those are the options",
+          "replies": [
+            {
+              "id": "inside",
+              "label": "moving the lanai crowd inside now",
+              "tone": "responsible",
+              "effects": [{ "op": "world", "houseHeat": -8 }, { "op": "pair", "a": "player", "b": "h", "trust": 3 }],
+              "then": [{ "thread": "house", "from": "h", "text": "thank you. i heard things out there i can never unhear" }]
+            },
+            {
+              "id": "voices",
+              "label": "inside voices. passing it on",
+              "tone": "chill",
+              "effects": [{ "op": "world", "houseHeat": -4 }],
+              "then": [{ "thread": "house", "from": "h", "text": "passing it on at a reasonable volume, i hope" }]
+            },
+            {
+              "id": "what",
+              "label": "what did you hear",
+              "tone": "chaotic",
+              "effects": [{ "op": "world", "houseHeat": 2 }],
+              "then": [{ "thread": "house", "from": "h", "text": "something about the pool and a dare. no" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ripples_more_warning_headlights",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 3.05,
+      "cooldownDays": 12,
+      "tags": ["drama", "host", "funny"],
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.25 },
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": {} },
+      "narration": [
+        "{h} has just said the words \"last warning\" in the kitchen when headlights sweep across the living room and the whole party goes silent at once, cups behind backs. It is the pizza. {a} ordered pizza. Nobody is ready to laugh yet.",
+        "{h} is halfway through a warning about the noise when somebody at the front window hisses \"cops\" and the whole house goes dead quiet. It is a rideshare, here for {a}, who has an 8am. The quiet lasts long enough to count as a punishment anyway."
+      ],
+      "effects": [
+        { "op": "world", "houseHeat": -10, "partyEnergy": -4 },
+        {
+          "op": "memory",
+          "text": "the whole house went dead quiet for a car in the driveway, right after {h's} warning",
+          "who": ["h", "a"],
+          "tags": ["funny", "house"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "ripples_more_dog_ringtone",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3.3,
+      "cooldownDays": 15,
+      "tags": ["pet", "chaos"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{pet} has lifted {a's} phone off the arm of the couch and is out on the pool deck with it, tail going, and it is ringing. The ringtone is now the loudest thing at the party."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you. {pet} looks at you. The phone keeps ringing.",
+        "options": [
+          {
+            "id": "play_dead",
+            "label": "Lie down on the deck and play dead",
+            "tone": "chaotic",
+            "narration": "You lie down flat on the pool deck. {pet} cannot stand it, drops the phone to come check on you, and you are licked from chin to hairline. {a} gets the phone back.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "moment", "caption": "{pet} giving mouth-to-mouth on the pool deck", "about": ["p", "pet"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "answer",
+            "label": "Answer it on speaker",
+            "tone": "petty",
+            "narration": "You reach in and hit accept while it is still in {pet's} mouth. It is {a's} dentist's office confirming a cleaning, on speaker, to the whole pool deck. {a} will not be forgiving you.",
+            "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "a", "tension": 4 }]
+          },
+          {
+            "id": "leave_it",
+            "label": "Let {a} handle it",
+            "tone": "deflect",
+            "narration": "You let {a} handle it. {a} chases {pet} around the pool twice and comes back with a phone that will never be dry again.",
+            "effects": [{ "op": "world", "mess": 2 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_dog_pong_ball",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3.2,
+      "cooldownDays": 15,
+      "tags": ["pet", "chaos", "garage"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{pet} has worked out that a pong ball bounces, takes the last one off the table in the garage mid-game, and is now in the backyard with it, half the garage following at a jog."
+      ],
+      "choice": {
+        "prompt": "Somebody has to get the ball back. Everyone turns to you.",
+        "options": [
+          {
+            "id": "trade",
+            "label": "Trade {pet} a tennis ball for it",
+            "tone": "responsible",
+            "narration": "You find a tennis ball in the garage bin and make the trade. {pet} considers the offer for a long time, accepts, and the game goes on with one very wet ball.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "winner",
+            "label": "Declare {pet} the winner",
+            "tone": "chaotic",
+            "narration": "You declare {pet} the winner. The garage cheers. {a}, who was on the losing side, has now officially lost to a dog, and it is going to come up.",
+            "effects": [
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "moment", "caption": "{pet} with the winning ball, champion of the garage", "about": ["pet"], "risk": "hype" },
+              {
+                "op": "memory",
+                "text": "{pet} was declared the winner of a game of pong in the garage, and {a} lost to a dog",
+                "who": ["a", "pet"],
+                "tags": ["dog", "funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "new_ball",
+            "label": "Get a new ball out of the drawer",
+            "tone": "chill",
+            "narration": "You get a new ball out of the drawer by the garage fridge. {pet} watches the game start again without the stolen ball and is deeply, visibly offended.",
+            "effects": [{ "op": "world", "partyEnergy": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_dog_lap",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3.25,
+      "cooldownDays": 12,
+      "tags": ["pet", "wholesome"],
+      "_note": "The chaos ends warm. Cast on whoever talks least, because that is who the dog always picks.",
+      "when": { "chance": 0.25 },
+      "roles": { "a": { "pick": { "by": "trait.chatty", "order": "min" } } },
+      "narration": [
+        "{pet} has been tearing around the house for ten minutes and ends it the only way a {pet.kind} knows: by climbing into {a's} lap, all of it, and falling asleep. {a} is not moving for the rest of the night and is fine with that.",
+        "{pet} finishes a full lap of the house, knocks over exactly one cup, and then lies down across {a's} feet like a sandbag. The chaos is over. {a} has been chosen."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "pet", "trust": 4 },
+        { "op": "world", "mess": 2 },
+        { "op": "memory", "text": "{pet} ran wild and then fell asleep on {a}", "who": ["a", "pet"], "tags": ["dog", "wholesome"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ripples_more_dog_noodle",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 3.05,
+      "cooldownDays": 12,
+      "tags": ["pet", "chaos", "funny"],
+      "when": { "chance": 0.2 },
+      "roles": { "a": { "who": "resident", "where": { "trait": { "chatty": [40, 100] } } }, "b": { "who": "resident" } },
+      "narration": [
+        "{pet} does zoomies through the living room with a pool noodle held sideways in the mouth and clears the room like a bowling ball."
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "dog is doing laps with a pool noodle. two people down. the lamp is fine. the lamp is barely fine" },
+        { "thread": "house", "from": "b", "text": "i'm on the stairs and i'm staying on the stairs. i've seen what the noodle can do" }
+      ],
+      "effects": [{ "op": "world", "mess": 3 }]
+    },
+    {
+      "id": "ripples_more_surge_phone",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3.3,
+      "cooldownDays": 15,
+      "tags": ["chaos"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The crowd moves all at once and when it settles, {a} is patting every pocket with the face of someone who has just lost a phone somewhere in {venue}."
+      ],
+      "choice": {
+        "prompt": "{a} grabs your arm. \"Call it. Call it right now.\"",
+        "options": [
+          {
+            "id": "call",
+            "label": "Call it and follow the ringing",
+            "tone": "responsible",
+            "narration": "You call it and the two of you stand very still, listening. It is ringing from under a pile of jackets nobody has claimed. {a} hugs you hard enough to hurt.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              {
+                "op": "memory",
+                "text": "you found {a's} phone ringing under a pile of jackets at {venue}",
+                "who": ["p", "a"],
+                "tags": ["funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "search",
+            "label": "Get everybody looking",
+            "tone": "hype",
+            "narration": "You get everyone nearby to put their flashlights on and look at the floor. It turns into a search party, then a light show, then a dance. The phone turns up in {a's} back pocket.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              {
+                "op": "memory",
+                "text": "{a} started a search party for a phone that was in {a's} own back pocket",
+                "who": ["a"],
+                "tags": ["embarrassing", "funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "gone",
+            "label": "Tell {a} to let it go",
+            "tone": "honest",
+            "narration": "You tell {a} it is gone, and that phones are just rectangles. {a} takes this badly, then better, then badly again. It turns up by the door at the end of the night, and you take the credit.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_surge_air",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3.2,
+      "cooldownDays": 15,
+      "tags": ["chaos", "wholesome"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": {}, "b": { "pick": { "by": "trust:a", "order": "max" } } },
+      "narration": [
+        "The crowd packs in tight and the air in {venue} goes thick and hot. {a} has turned a strange color and is holding on to the nearest shoulder, which happens to be yours."
+      ],
+      "choice": {
+        "prompt": "{a} says \"I'm fine\" in a voice that is not fine.",
+        "options": [
+          {
+            "id": "outside",
+            "label": "Walk {a} out and get water",
+            "tone": "kind",
+            "narration": "You get {a} out the side and sit on the curb with two cups of water until the color comes back. It takes twenty minutes. Neither of you minds.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "a", "energy": 10 },
+              {
+                "op": "memory",
+                "text": "you walked {a} out of the crowd at {venue} and sat on the curb until things stopped spinning",
+                "who": ["p", "a"],
+                "tags": ["wholesome"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "fan",
+            "label": "Fan {a} with whatever is closest",
+            "tone": "chaotic",
+            "narration": "You fan {a} with the closest flat object, which turns out to be a pizza box. It works. {a} recovers enough to say this is the worst thing anyone has ever done for them, and means thank you.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "moment", "caption": "{a} being revived with a pizza box", "about": ["a"], "risk": "embarrassing" }
+            ]
+          },
+          {
+            "id": "friend",
+            "label": "Find {b} and hand {a} over",
+            "tone": "responsible",
+            "narration": "You find {b} and hand {a} over. {b} takes it from there like a professional, and you go back in.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 2 }, { "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_surge_conga",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3.25,
+      "cooldownDays": 12,
+      "tags": ["chaos", "funny"],
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.25 },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Somebody starts a conga line at the worst possible moment and it gets out of hand inside a minute: it goes through {venue} twice, picks up people who were trying to leave, and somehow {a} is at the front with no memory of joining.",
+        "The crowd surges and then, for no reason anyone can name, starts jumping on the count of three. {a} and {b} end up back to back in the middle of it, shouting the same lyric wrong."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ripples_more_surge_periscope",
+      "ripple": "Event.CrowdSurge",
+      "weight": 3.05,
+      "cooldownDays": 12,
+      "tags": ["chaos"],
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.2 },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The whole crowd at {venue} lurches one way and then the other, and {a} films all of it from the middle with the phone held straight up like a periscope."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "can't see my own feet. having the time of my life", "tags": ["crowd"] }],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "ripples_more_clash_water",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3.4,
+      "cooldownDays": 15,
+      "tags": ["drama"],
+      "_note": "The bridge between the groups steps in, if the bridge is in the room and is not one of the two. Otherwise this scene cannot be cast and another answer plays.",
+      "when": { "chance": 0.3 },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false }], "pick": { "by": "tension:a", "order": "max" } },
+        "m": { "who": "bridge", "where": { "present": true } },
+        "p": { "who": "player" }
+      },
+      "narration": [
+        "{a} and {b} are squared up and loud about it when {m} walks into the middle without a word, hands each of them a cup of water, and waits. It is very hard to keep yelling at someone while holding a cup of water."
+      ],
+      "choice": {
+        "prompt": "{m} glances at you. This is the moment to help, or to watch.",
+        "options": [
+          {
+            "id": "walk",
+            "label": "Take {a} for a walk while {m} stays with {b}",
+            "tone": "loyal",
+            "narration": "You take {a} for a lap while {m} stays with {b}. By the time you come back the two of them are arguing about something else entirely, which counts as peace.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -7 },
+              { "op": "pair", "a": "p", "b": "m", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "toast",
+            "label": "Raise a cup and call a toast to water",
+            "tone": "chaotic",
+            "narration": "You raise a cup and call a toast to water. It is a stupid toast. Half the room joins in anyway, and {a} and {b} drink to it before they realize what they are doing.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -5 },
+              { "op": "world", "partyEnergy": 3 },
+              {
+                "op": "memory",
+                "text": "you got {a} and {b} to toast with water in the middle of a fight",
+                "who": ["p", "a", "b"],
+                "tags": ["funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "watch",
+            "label": "Stay back and let {m} work",
+            "tone": "chill",
+            "narration": "You stay back. {m} does not need you: one more minute of standing there and the whole thing runs out of air.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4 }, { "op": "pair", "a": "p", "b": "m", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_clash_two_chats",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3.2,
+      "cooldownDays": 15,
+      "tags": ["drama"],
+      "when": { "chance": 0.3 },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false }], "pick": { "by": "tension:a", "order": "max" } },
+        "p": { "who": "player" }
+      },
+      "narration": [
+        "The fight between {a} and {b} goes quiet in the room and loud on the phones. Two group chats light up at once, and screenshots start crossing from one to the other faster than anybody can read them."
+      ],
+      "choice": {
+        "prompt": "Your phone buzzes four times in a row. Both chats want to know whose side you are on.",
+        "options": [
+          {
+            "id": "in_person",
+            "label": "Mute both chats and find them in person",
+            "tone": "responsible",
+            "narration": "You mute both chats and find {a} and {b} in person, one at a time. Out loud and without an audience, the whole thing shrinks to its real size, which is small.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "world", "drama": -3 }
+            ]
+          },
+          {
+            "id": "screenshot",
+            "label": "Screenshot all of it, for later",
+            "tone": "petty",
+            "narration": "You screenshot everything. You will never need it. It is good to have.",
+            "effects": [
+              { "op": "world", "drama": 3 },
+              {
+                "op": "rumor",
+                "text": "{a} and {b} took a fight to the group chats and it got ugly",
+                "about": ["a", "b"],
+                "valence": -0.4,
+                "juicy": 2,
+                "witnesses": ["p"]
+              }
+            ]
+          },
+          {
+            "id": "grass",
+            "label": "Post \"touch grass\" in both chats",
+            "tone": "chaotic",
+            "narration": "You post \"touch grass\" in both chats at the same time. It lands in both. {a} laughs first, despite everything, and {b} sends back a photo of a single blade of grass.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "world", "drama": -1, "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_clash_dm",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 2,
+      "cooldownDays": 12,
+      "tags": ["drama", "dm"],
+      "_note": "No player role and no choice, so it can answer between nights too, when gossip raised the clash: one of the two wants the player on their side, by DM.",
+      "when": { "chance": 0.5 },
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": { "rel": [{ "with": "a", "sameGroup": false }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": ["Whatever is going on between {a} and {b} has moved to the phones, where it is somehow worse."],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "did you hear what {b} said about me. be honest",
+          "replies": [
+            {
+              "id": "not_worth",
+              "label": "i heard. it's not worth it",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -3 }, { "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "it's a little worth it. but ok" }]
+            },
+            {
+              "id": "out",
+              "label": "i'm staying out of this one",
+              "tone": "chill",
+              "then": [{ "thread": "dm:a", "from": "a", "text": "smart. annoying. smart" }]
+            },
+            {
+              "id": "side",
+              "label": "yeah and it was fucked up",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 4 }, { "op": "pair", "a": "player", "b": "b", "tension": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "thank you. i'm not crazy" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ripples_more_clash_bathroom_line",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 1.4,
+      "cooldownDays": 10,
+      "tags": ["drama", "wholesome"],
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.4 },
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "sameGroup": false }] } },
+      "narration": [
+        "{a} and {b} storm off in opposite directions and end up, by accident, next to each other in the line for the bathroom. By the time the door opens they are laughing about something, and neither of them goes in first.",
+        "{a} and {b} end up in the same quiet corner of {venue} by accident, both looking for somewhere to sit. One of them says \"that was stupid\" and the other says \"yeah\", and that is the whole apology."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -6 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} made up the same night they blew up, without anybody's help",
+          "who": ["a", "b"],
+          "tags": ["wholesome"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "ripples_more_trip_launch",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.8,
+      "cooldownDays": 15,
+      "tags": ["chaos", "trip"],
+      "_note": "Ground rule 5: the sober driver (prop ride, drunk 0-7) drives, or nobody goes. Without one tonight this scene cannot be cast.",
+      "when": { "chance": 0.35 },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } }
+      },
+      "narration": [
+        "{a} has found out there is a rocket going up off the Cape at 5:52, and {d} has the keys and has had nothing but soda all night. The math is being done out loud, and {d} is in it."
+      ],
+      "choice": {
+        "prompt": "{a} is holding the car door open. The launch window is in four hours.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Get in the car",
+            "tone": "chaotic",
+            "narration": "You get in. {d} drives east with the windows down while everyone else sleeps, and at 5:52 the sky over the river goes orange and a rocket climbs straight up through it. Nobody in the car says anything for a full minute.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "energy": -15 },
+              {
+                "op": "memory",
+                "text": "{d} drove everyone to the coast stone sober to watch a rocket launch at dawn, and the whole car went quiet when it lifted off",
+                "who": ["p", "d", "a"],
+                "tags": ["legend", "trip"],
+                "weight": 3
+              },
+              { "op": "flag", "set": "left_on_trip" },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "next_one",
+            "label": "Promise {a} the next launch, planned",
+            "tone": "kind",
+            "narration": "You pull up the launch schedule and find the next one, an evening launch in two weeks. {a} puts it in the calendar with three alarms, and {d} gets to stay at the party.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          },
+          {
+            "id": "wave",
+            "label": "Wave them off from the curb",
+            "tone": "chill",
+            "narration": "You wave them off from the curb. At 5:52 the photos start arriving: a dark field, a bright line, {a's} face lit up orange. You sleep through every one of them.",
+            "effects": [{ "op": "leave", "who": "a" }, { "op": "leave", "who": "d" }, { "op": "world", "partyEnergy": -5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_trip_rideshare_math",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.4,
+      "cooldownDays": 15,
+      "tags": ["chaos", "trip", "money"],
+      "when": { "chance": 0.3 },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} wants Daytona for the sunrise. Nobody can drive tonight, so {a} has a rideshare XL priced on one phone and a calculator open on the other: ninety-six dollars, six people, sixteen each, leaving in twelve minutes."
+      ],
+      "choice": {
+        "prompt": "{a} turns both phones toward you. \"Sixteen dollars. Yes or no.\"",
+        "options": [
+          {
+            "id": "pay",
+            "label": "Pay the sixteen dollars",
+            "tone": "chaotic",
+            "narration": "You pay the sixteen dollars. The rideshare smells like a pine tree air freshener and the driver plays slow jams the whole way. The sun comes up over Daytona while six of you sit on the sand in a line, wrapped in one beach towel.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "p", "energy": -15 },
+              {
+                "op": "memory",
+                "text": "you split a rideshare to Daytona with {a} at three in the morning and watched the sun come up from the sand",
+                "who": ["p", "a"],
+                "tags": ["legend", "trip"],
+                "weight": 3
+              },
+              { "op": "flag", "set": "left_on_trip" },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "math",
+            "label": "Argue the math until it falls apart",
+            "tone": "petty",
+            "narration": "You point out that two of the six are asleep on a couch. The math falls apart, then the plan, then {a}, who lies down on the floor and says \"fine\" to the ceiling.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 3 }, { "op": "world", "partyEnergy": -2 }]
+          },
+          {
+            "id": "breakfast",
+            "label": "Counter with breakfast in Daytona at ten",
+            "tone": "responsible",
+            "narration": "You counter with breakfast in Daytona at ten, everybody rested, somebody sober at the wheel. {a} accepts with the face of someone who has been offered vegetables.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ripples_more_trip_beach_day",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.3,
+      "cooldownDays": 14,
+      "tags": ["trip", "plans"],
+      "_note": "Between nights only: the trip happens in daylight, by rideshare, and the yes puts the beach day on the menu.",
+      "when": { "world": { "partyEnergy": [0, 0] }, "chance": 0.3 },
+      "roles": { "a": { "where": { "group": "main_crew", "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} has decided today is a beach day and has a rideshare to Cocoa priced out, split four ways, before anybody else is out of bed."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "beach. today. rideshare to cocoa at noon, 4 seats, 18 each. nobody drives, everybody naps on the way back. who's in",
+          "replies": [
+            {
+              "id": "in",
+              "label": "in. saving the window seat",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }, { "op": "offer", "scenario": "cocoa_beach_day", "days": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "window seat is yours. bring the speaker and the good sunscreen" }]
+            },
+            {
+              "id": "broke",
+              "label": "18 dollars is my whole personality right now",
+              "tone": "honest",
+              "then": [{ "thread": "crew", "from": "a", "text": "i'll spot you. pay me back in snacks" }]
+            },
+            {
+              "id": "couch",
+              "label": "pass. i'm one with the couch today",
+              "tone": "deflect",
+              "then": [{ "thread": "crew", "from": "a", "text": "the couch will be there tomorrow. the ocean will also be there tomorrow. fine" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ripples_more_trip_gas_station",
+      "ripple": "Event.SpontaneousRoadTrip",
+      "weight": 3.05,
+      "cooldownDays": 12,
+      "tags": ["trip", "funny"],
+      "when": { "world": { "partyEnergy": [1, 100] }, "chance": 0.25 },
+      "roles": { "a": { "pick": { "by": "trait.reckless", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} wants to go somewhere, anywhere, right now. Nobody can drive, so the road trip shrinks to a walk to the gas station on the corner and comes back as six ice cream sandwiches and a story about the cashier.",
+        "{a} pitches the Keys. Nobody is sober enough to drive to the end of the street, let alone the Keys, so {b} talks it down to a walk around the block, which {a} narrates like an expedition."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    }
+  ]
+}

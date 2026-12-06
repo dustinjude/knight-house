@@ -1,0 +1,937 @@
+{
+  "_notes": [
+    "Sunday at the house: the couch, delivery, piecing yesterday together from the chat and the feed, cleaning up, and the Sunday scaries.",
+    "Yesterday's beats (sr_your_video, sr_recap, sr_hookup_tease, sr_photo_dump, sr_chat_archaeology) recall a memory exactly one day old (minAgeDays 1, maxAgeDays 1), with tags that only nights out write (legend, embarrassing, warm, roof, trip, hookup), so they only play the day after something happened. The people in them are filtered on wasThere: whoever shows the video, posts the dump or teases was there; whoever is being caught up was not. The text says yesterday, because a day out (the beach, the springs, the pool) writes the same tags as a night.",
+    "The night is full without them: on a Sunday that follows nothing, the couch, the delivery, the TV, the dog and the chores fill every slot.",
+    "Not hosted: heat left over from Saturday should not raise a warning on a hungover afternoon.",
+    "Hookups are talked about, never described: sr_hookup_tease casts the two people the way amb_after_hookup_talk does (single, can romance, a crush or talking, into each other), and the teaser is a third person who was there.",
+    "The grocery run has a sober driver (drunk 0-7, the prop ride). Food otherwise comes by delivery.",
+    "Tag bonuses and their understudies: hippie (sr_cure_hippie) has sr_cures, sports_fan (sr_sports_fan) has sr_tv.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json."
+  ],
+  "id": "sunday_recovery",
+  "title": "Sunday recovery",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": false,
+  "chatName": "sunday 🛋️",
+  "offer": {
+    "tags": ["recovery_day"],
+    "weight": 1.5,
+    "blurbs": [
+      "Nobody at {venue} is going anywhere today. The couch is open.",
+      "Sunday at {venue}: blinds down, delivery up.",
+      "The house is in recovery mode. Visiting hours are whenever."
+    ]
+  },
+  "cast": { "base": "residents", "size": [7, 9], "crossGroup": 0.1, "pet": true },
+  "start": 780,
+  "energyStart": 20,
+  "phases": [
+    {
+      "id": "waking_up",
+      "label": "Waking up",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "It is one in the afternoon and the house is waking up in shifts. Every blind is still down. The coffee maker has been run twice and will be run again.",
+        "Sunday at the house moves at the speed of the slowest person in it, which today is everybody."
+      ]
+    },
+    {
+      "id": "the_couch",
+      "label": "The couch",
+      "beats": [5, 6],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The living room has become one big couch: the actual couch, two beanbags dragged down from the movie room, and every blanket in the house.",
+        "Somewhere around three the house reaches maximum horizontal. The TV is on. Nobody is in charge of it."
+      ]
+    },
+    {
+      "id": "cleanup",
+      "label": "Cleanup",
+      "beats": [3, 4],
+      "minutesPerBeat": 25,
+      "narration": [
+        "At some point somebody has to stand up, and then everybody has to stand up. The trash bags come out from under the sink.",
+        "The kitchen has been ignored for exactly as long as it can be ignored."
+      ]
+    },
+    {
+      "id": "sunday_night",
+      "label": "Sunday night",
+      "beats": [2, 3],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The sun goes down behind the back fence, and the weekend goes with it. Tomorrow is Monday, and everybody in the house can feel it.",
+        "Sunday night is quiet. Laundry is running, lunches are being packed, and the group chat has finally gone still."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "sr_intro",
+    "narration": [
+      "Sunday at {venue}. The blinds are still down at one in the afternoon, the coffee maker is on its second pot, and three people on the couch have arranged themselves into the shape of one person.",
+      "Nobody has spoken above a whisper since noon. {pet} is the only one in the house with any energy, and is going from room to room making sure everybody is still alive."
+    ],
+    "effects": [{ "op": "world", "drama": -1 }]
+  },
+  "outro": {
+    "id": "sr_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The house goes to bed early, which in this house means before midnight. The dishwasher runs. The weekend is officially over.",
+      "By ten the living room is empty except for {pet}, asleep in the warm spot on the couch, and a stack of folded blankets that will be unfolded again next Sunday."
+    ],
+    "effects": [{ "op": "world", "mess": -2 }]
+  },
+  "beats": [
+    {
+      "id": "sr_coffee",
+      "phase": ["waking_up"],
+      "weight": 4,
+      "tags": ["morning"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} makes a pot of coffee strong enough to strip paint, leaves it on the kitchen island with a stack of mugs, and goes back to bed without a word.",
+        "{a} is standing in front of the coffee maker, watching it drip, the way other people watch a fireplace."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 10 }]
+    },
+    {
+      "id": "sr_delivery",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 6,
+      "tags": ["food"],
+      "_note": "Three of the answers order and queue sr_food_here; cooking is the fourth.",
+      "when": { "notFlags": ["ordered"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } }
+      },
+      "effects": [{ "op": "flag", "set": "ordered" }],
+      "narration": [
+        "{a} is holding a phone with a delivery order half built and the face of somebody who will not be leaving the house today. 'We're doing this. What do you want.'"
+      ],
+      "choice": {
+        "prompt": "{a} is waiting, thumb over the order button.",
+        "options": [
+          {
+            "id": "burritos",
+            "label": "Breakfast burritos from the place on Alafaya",
+            "tone": "hype",
+            "narration": "You say breakfast burritos, the big ones, from the place on Alafaya, and {a} adds four more to the order without asking anybody.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "order", "value": "a stack of breakfast burritos the size of forearms" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "queue", "beat": "sr_food_here", "in": 2 }
+            ]
+          },
+          {
+            "id": "grease",
+            "label": "The greasiest thing on any menu",
+            "tone": "chaotic",
+            "narration": "You ask for the greasiest thing on any menu within five miles. {a} finds a place that does fried chicken between two waffles and orders three.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "order", "value": "three fried chicken sandwiches on waffles and a tub of fries" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "queue", "beat": "sr_food_here", "in": 2 }
+            ]
+          },
+          {
+            "id": "cook",
+            "label": "Put the phone down, you'll cook",
+            "tone": "kind",
+            "narration": "You make {a} put the phone down, and cook eggs for the whole house in two batches in the one good pan. It takes forty minutes. It is the best meal of the weekend.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "world", "mess": 3 },
+              { "op": "memory", "text": "you cooked eggs for the whole house on a Sunday when nobody else could move", "who": ["p", "a"], "tags": ["sunday", "warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "nothing",
+            "label": "Say you can't look at food yet",
+            "tone": "honest",
+            "narration": "You say you cannot look at food yet. {a} orders for you anyway and says you will be grateful in an hour.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "order", "value": "two bags of greasy fries, four sodas and one salad for appearances" },
+              { "op": "queue", "beat": "sr_food_here", "in": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_food_here",
+      "phase": ["the_couch"],
+      "weight": 1,
+      "tags": ["food"],
+      "after": "sr_delivery",
+      "_note": "Queued by an order in sr_delivery. Only the one who ordered has the prop order.",
+      "roles": { "a": { "where": { "hasProp": "order", "notTag": "quiet" } } },
+      "narration": [
+        "The doorbell rings and {pet} loses it completely. {a} answers the door in a blanket worn like a cape and comes back with {a.order}. The living room sits up for the first time all day."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "food is here. if you want it come get it. i'm not carrying anything up those stairs" }],
+      "effects": [{ "op": "char", "who": "a", "energy": 10 }, { "op": "world", "partyEnergy": 4, "mess": 2 }]
+    },
+    {
+      "id": "sr_your_video",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 12,
+      "tags": ["recall", "yesterday"],
+      "_note": "Only the day after something happened to the player: a memory of the player's from exactly one day ago, tagged legend or embarrassing. The one holding the phone was there.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "wasThere": true, "notTag": "quiet" } }
+      },
+      "recall": { "role": "p", "tags": ["legend", "embarrassing"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "{a} drops onto the couch next to you holding a phone sideways. It is a video from yesterday, and it is the exact moment that {memory}."
+      ],
+      "choice": {
+        "prompt": "{a} has a thumb over the post button. 'Posting this. Unless.'",
+        "options": [
+          {
+            "id": "post",
+            "label": "Post it. Iconic",
+            "tone": "hype",
+            "narration": "You tell {a} to post it. It goes up with no caption, because it does not need one, and the likes start before {a} has put the phone down.",
+            "feed": [{ "from": "a", "kind": "story", "caption": "no context. none needed", "tags": ["yesterday"], "with": ["p"] }],
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "delete",
+            "label": "Make {a} delete it",
+            "tone": "responsible",
+            "narration": "You hold out your hand until {a} deletes it, then make {a} empty the deleted folder too. {a} does it, sighing, like a parent at a museum.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1, "tension": 1 }]
+          },
+          {
+            "id": "again",
+            "label": "Watch it six more times",
+            "tone": "chill",
+            "narration": "You watch it six more times, together, and it gets funnier every single time. By the fifth, {a} is crying.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you and {a} watched the same video from the day before seven times in a row on the couch", "who": ["p", "a"], "tags": ["sunday", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_chat_archaeology",
+      "phase": ["waking_up"],
+      "weight": 8,
+      "tags": ["recall", "yesterday"],
+      "roles": { "a": { "where": { "wasThere": true, "notTag": "quiet" } } },
+      "recall": { "tags": ["legend", "embarrassing", "roof", "trip", "warm"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "{a} is at the kitchen island scrolling back up through yesterday's group chat and reading it out loud like a historian: forty blurry photos, a voice memo nobody can bear to play, and one message, sent much later than it should have been, confirming that {memory}."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "reading the chat from yesterday is like reading a war diary. we lost good people" }]
+    },
+    {
+      "id": "sr_recap",
+      "phase": ["the_couch"],
+      "weight": 8,
+      "tags": ["recall", "yesterday"],
+      "_note": "The one telling it was there, the one hearing it was not (wasThere). The story is from exactly one day ago.",
+      "roles": {
+        "t": { "where": { "wasThere": true, "notTag": "quiet" } },
+        "l": { "where": { "wasThere": false, "notTag": "quiet" } }
+      },
+      "recall": { "tags": ["legend", "embarrassing", "roof", "trip", "warm"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "{t} is catching {l} up on yesterday, with hand gestures and a phone for evidence. {l} keeps making {t} go back to the part where {memory}."
+      ],
+      "chat": [{ "thread": "event", "from": "l", "text": "i miss one day. one. and this is what happens" }],
+      "effects": [{ "op": "pair", "a": "t", "b": "l", "trust": 2 }]
+    },
+    {
+      "id": "sr_hookup_tease",
+      "phase": ["the_couch"],
+      "weight": 10,
+      "tags": ["romance", "gossip", "yesterday"],
+      "_note": "Cast the way amb_after_hookup_talk casts: b and a are still into each other and both were there; recall on a makes sure it was yesterday. The teaser t is a third person who was there, so nobody roasts their own hookup. Speculation only.",
+      "roles": {
+        "b": { "who": "anyone", "where": { "wasThere": true, "single": true } },
+        "a": {
+          "where": { "wasThere": true, "single": true },
+          "rel": [{ "with": "b", "canRomance": true, "status": ["crush", "talking"], "attraction": [50, 100], "attractionBack": [50, 100] }]
+        },
+        "t": { "where": { "wasThere": true, "notTag": "quiet" } }
+      },
+      "recall": { "role": "a", "tags": ["hookup"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "Nobody on the couch has said it out loud yet, but everybody knows that {memory}, and {t} has been waiting all afternoon for {a} to walk through the living room.",
+        "{a} comes downstairs at two in the afternoon, takes one look at the couch, and turns right back around. Too late. Everybody knows that {memory}."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "t",
+          "text": "good afternoon {a}. you look so rested. so well rested. suspiciously well rested",
+          "replies": [
+            {
+              "id": "leave",
+              "label": "leave them alone, it's sunday",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "t", "text": "fine. i'll only say it with my eyes from now on" }]
+            },
+            {
+              "id": "timeline",
+              "label": "we need a timeline. start from the door closing",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "event", "from": "a", "text": "i'm going back upstairs. goodbye forever. tell the dog i loved it" }]
+            },
+            {
+              "id": "board",
+              "label": "i have a whiteboard upstairs for exactly this",
+              "tone": "chaotic",
+              "effects": [{ "op": "pair", "a": "player", "b": "t", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "t", "text": "get the whiteboard. get the good markers" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "sr_photo_dump",
+      "phase": ["the_couch"],
+      "weight": 7,
+      "tags": ["feed", "recall", "yesterday"],
+      "_note": "Whoever posts and whoever is tagged was there.",
+      "roles": {
+        "a": { "where": { "wasThere": true } },
+        "b": { "where": { "wasThere": true } },
+        "c": { "where": { "wasThere": true } }
+      },
+      "recall": { "tags": ["legend", "embarrassing", "roof", "trip", "warm"], "minAgeDays": 1, "maxAgeDays": 1 },
+      "narration": [
+        "{a} posts the photo dump from yesterday: fourteen pictures, nine of them blurry, one of the ceiling, and one that somehow catches the exact moment that {memory}."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "photo dump. 14 photos. 9 blurry. 1 is the ceiling. no further questions", "tags": ["yesterday"], "with": ["b", "c"] }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "sr_cure_hippie",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 4,
+      "tags": ["hippie", "food"],
+      "_note": "A bonus for whoever the seed calls a hippie. sr_cures is the untagged version.",
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "where": { "tag": "hippie" } }
+      },
+      "narration": [
+        "{h} is making a recovery tonic in the blender: ginger, a whole lemon, cayenne, coconut water, and something green from the garden that {h} will not name. It looks like pond water. It works every time."
+      ],
+      "choice": {
+        "prompt": "{h} pours a glass and holds it out to you.",
+        "options": [
+          {
+            "id": "drink",
+            "label": "Drink it in one go",
+            "tone": "hype",
+            "narration": "You drink it in one go. It tastes like a punishment. Ten minutes later you can see colors again.",
+            "effects": [{ "op": "char", "who": "p", "energy": 15 }, { "op": "pair", "a": "p", "b": "h", "trust": 3 }]
+          },
+          {
+            "id": "sip",
+            "label": "Sip it and say it's good",
+            "tone": "kind",
+            "narration": "You sip it and say it is really good. {h} knows you are lying and is touched anyway.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }, { "op": "pair", "a": "p", "b": "h", "trust": 2 }]
+          },
+          {
+            "id": "ask",
+            "label": "Ask what the green thing is first",
+            "tone": "deflect",
+            "narration": "You ask what the green thing is. {h} just smiles. You decide you do not need to know, and drink it.",
+            "effects": [{ "op": "char", "who": "p", "energy": 10 }, { "op": "pair", "a": "p", "b": "h", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_cures",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} swears by pickle juice straight from the jar. {b} swears by a cold shower and an everything bagel. The living room splits into factions and argues about it for half an hour without anybody standing up."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "pickle juice. straight from the jar. i don't make the rules, the pickles do" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "sr_tv",
+      "phase": ["the_couch"],
+      "weight": 5,
+      "tags": ["tv"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The remote has ended up on your chest, which by house law puts you in charge of the TV. {a} has opinions and no remote."
+      ],
+      "choice": {
+        "prompt": "Three thumbnails on the screen. {a} is watching your thumb.",
+        "options": [
+          {
+            "id": "mean",
+            "label": "The cooking show where the judges are mean",
+            "tone": "petty",
+            "narration": "You put on the cooking show where the judges are mean to everybody. The whole couch becomes judges. {a} gives a stranger's risotto a three.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "octopus",
+            "label": "The documentary about the octopus",
+            "tone": "kind",
+            "narration": "You put on the octopus documentary. By the end, half the couch is emotionally invested in an octopus, and {a} is quietly wiping both eyes.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "drama": -1 },
+              { "op": "memory", "text": "you and {a} cried at a documentary about an octopus on a Sunday afternoon", "who": ["p", "a"], "tags": ["sunday", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "hand",
+            "label": "Hand the remote to {a}",
+            "tone": "deflect",
+            "narration": "You hand {a} the remote. {a} puts on something with subtitles, and you are asleep in nine minutes. It is the best nap of the year.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "char", "who": "p", "energy": 10 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_sports_fan",
+      "phase": ["the_couch"],
+      "weight": 8,
+      "tags": ["sports_fan", "tv"],
+      "_note": "A bonus for whoever the seed calls a sports fan. sr_tv is the version for everybody.",
+      "roles": {
+        "s": { "where": { "tag": "sports_fan", "notTag": "quiet" } },
+        "a": {}
+      },
+      "narration": [
+        "{s} has the early game on the TV and the late game on a phone propped against the lamp, and is following both with a stamina nobody else in the house has today. {a} has been recruited to hold the phone."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "this is the most important sunday of my life. every sunday is" }],
+      "effects": [{ "op": "pair", "a": "s", "b": "a", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "sr_dog_walk",
+      "phase": ["the_couch", "cleanup"],
+      "weight": 4,
+      "tags": ["pet"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{pet} has brought the leash to the couch and dropped it on {a's} lap, then on yours, then on {a's} again, and is now sitting in front of both of you, vibrating."
+      ],
+      "choice": {
+        "prompt": "{pet} has not had a walk today, and would like that noted.",
+        "options": [
+          {
+            "id": "walk",
+            "label": "Take {pet} around the block",
+            "tone": "responsible",
+            "narration": "You take {pet} around the block in yesterday's clothes and sunglasses. The sun is a lot. The neighbor two doors down says good afternoon in a tone. {pet} has the best twenty minutes of the week.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 5 }, { "op": "char", "who": "p", "energy": -5 }]
+          },
+          {
+            "id": "ball",
+            "label": "Throw the ball out the back door without getting up",
+            "tone": "chill",
+            "narration": "You throw the ball out the open back door from the couch without sitting up. {pet} brings it back. You throw it again. This goes on for forty minutes and is the most productive thing anybody does all day.",
+            "effects": [{ "op": "pair", "a": "p", "b": "pet", "trust": 3 }]
+          },
+          {
+            "id": "volunteer",
+            "label": "Volunteer {a}",
+            "tone": "petty",
+            "narration": "You volunteer {a}. {a} stares at you for a long time and then goes, because {pet} is already at the door.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }, { "op": "pair", "a": "a", "b": "pet", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_lost_phone",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} cannot find a phone and is calling it from {b's} phone. It is ringing somewhere in the living room on vibrate: inside the couch, under the cushions, underneath {pet}, who is lying on it and will not discuss it."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "found {a's} phone. it was under the dog. the dog would like to keep it" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "sr_late_text",
+      "phase": ["waking_up"],
+      "weight": 2,
+      "cooldownDays": 28,
+      "tags": ["dm"],
+      "roles": {
+        "a": { "who": "anyone", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [50, 100] }] }
+      },
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "ignore everything i sent you this weekend. all of it. especially the voice memo",
+          "replies": [
+            {
+              "id": "beautiful",
+              "label": "the voice memo was beautiful actually",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i'm moving to another state" }]
+            },
+            {
+              "id": "deleted",
+              "label": "already deleted. never happened",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 3 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "this is why you're my favorite. don't tell anyone" }]
+            },
+            {
+              "id": "four",
+              "label": "i've listened to it four times",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "dm:a", "from": "a", "text": "i'm throwing my phone in the pool. goodbye" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sr_kitchen_floor",
+      "phase": ["waking_up", "the_couch"],
+      "weight": 4,
+      "tags": ["funny", "warm"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{a} is lying flat on the kitchen floor because the tile is cold, and has asked, politely, not to be perceived."
+      ],
+      "choice": {
+        "prompt": "{a} opens one eye. 'Please.'",
+        "options": [
+          {
+            "id": "water",
+            "label": "Bring water and crackers",
+            "tone": "kind",
+            "narration": "You bring a glass of water, a sleeve of crackers and a pillow and set them down by {a's} head without a word. {a} raises one hand in thanks and does not otherwise move.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "join",
+            "label": "Lie down next to {a}",
+            "tone": "loyal",
+            "narration": "You lie down next to {a} on the cold tile. It is, in fact, extremely nice down here. {pet} comes over and lies across both of you.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you and {a} lay on the kitchen floor all Sunday afternoon with {pet} on top of you", "who": ["p", "a"], "tags": ["sunday", "warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "photo",
+            "label": "Take a picture",
+            "tone": "petty",
+            "narration": "You take a picture. {a} says, without opening either eye, that you will pay for that, and you believe it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "moment", "caption": "{a} becoming one with the kitchen floor", "about": ["a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_couple",
+      "phase": ["the_couch"],
+      "weight": 3,
+      "tags": ["wholesome", "couple"],
+      "_note": "The protected couple, in a warm beat about the two of them.",
+      "when": { "playerNot": "protected" },
+      "roles": {
+        "x": { "where": { "protected": true } },
+        "y": { "where": { "protected": true }, "rel": [{ "with": "x", "status": ["dating"] }] }
+      },
+      "narration": [
+        "{x} and {y} have been asleep on the couch under one blanket since the coffee, {y's} feet in {x's} lap, and nobody has had the heart to turn the TV up.",
+        "{x} gets up to make {y} a grilled cheese, cuts it diagonally, which {y} insists is the only correct way, and brings it back on the good plate."
+      ],
+      "effects": [{ "op": "pair", "a": "x", "b": "y", "trust": 2 }]
+    },
+    {
+      "id": "sr_nap_pile",
+      "phase": ["the_couch"],
+      "weight": 4,
+      "tags": ["wholesome"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "By four o'clock the living room is a nap pile: {a} on the couch, {b} on the floor, {pet} across both sets of legs. The TV is asking if anyone is still watching. Nobody is."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "drama": -1 }]
+    },
+    {
+      "id": "sr_pool_float",
+      "phase": ["the_couch"],
+      "weight": 3,
+      "tags": ["wholesome", "pool"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} has given up on the couch and is lying on a float in the pool in sunglasses, one hand trailing in the water, not moving. {b} checks on {a} from the lanai every twenty minutes, like a lifeguard at a very slow beach."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "energy": 5 }]
+    },
+    {
+      "id": "sr_storm_nap",
+      "phase": ["the_couch"],
+      "weight": 3,
+      "tags": ["weather", "wholesome"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The afternoon storm rolls in on schedule and the rain hammers the lanai roof. Within ten minutes {a} and {b} are asleep at opposite ends of the couch, which is the only correct response.",
+        "Thunder rattles the sliding door. {pet} gets up on the couch between {a} and {b}, where {pet} is not allowed, and nobody says a word about it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "drama": -1 }]
+    },
+    {
+      "id": "sr_next_weekend",
+      "phase": ["the_couch", "sunday_night"],
+      "weight": 3,
+      "cooldownDays": 21,
+      "tags": ["plans"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "ok what are we doing next weekend. and nobody say nothing, we said nothing this weekend and look at us",
+          "replies": [
+            {
+              "id": "downtown",
+              "label": "downtown. pregame at the house first",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "now that's a plan. somebody tell the house" }]
+            },
+            {
+              "id": "low",
+              "label": "pool and a movie. low key",
+              "tone": "chill",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "low key. famous last words in this group" }]
+            },
+            {
+              "id": "person",
+              "label": "i need one weekend to be a person",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "crew", "from": "a", "text": "valid. i'll put you down as a maybe, which we both know is a yes" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sr_pan_standoff",
+      "phase": ["cleanup"],
+      "weight": 3,
+      "tags": ["chores", "funny"],
+      "roles": {
+        "a": { "who": "resident", "where": { "notTag": "quiet" } },
+        "b": { "who": "resident" }
+      },
+      "narration": [
+        "There is one pan in the sink that nobody will claim. {a} says it is {b's}. {b} says it has been there since Thursday, which makes it nobody's, which makes it the house's."
+      ],
+      "chat": [{ "thread": "house", "from": "a", "text": "the pan has been soaking for four days. it is not soaking anymore. it is living there. somebody claim the pan" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 2 }, { "op": "world", "mess": -1 }]
+    },
+    {
+      "id": "sr_mystery_object",
+      "phase": ["cleanup"],
+      "weight": 5,
+      "tags": ["funny"],
+      "when": { "world": { "mess": [10, 100] } },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Under the couch cushions, {a} finds a hotel key card from Tampa, a fork, and a pair of sunglasses nobody owns. Out by the garage door, there is also a traffic cone.",
+        "Out by the garage door, {a} finds an orange traffic cone that was not there on Friday, standing upright, like it moved in."
+      ],
+      "choice": {
+        "prompt": "{a} holds up the cone like evidence. 'What do we do with it.'",
+        "options": [
+          {
+            "id": "return",
+            "label": "Return it to the city",
+            "tone": "responsible",
+            "narration": "You carry the cone back to the corner, where it probably came from, and set it down. A neighbor watering a lawn watches you do it and says nothing, which is worse.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "world", "mess": -2 }]
+          },
+          {
+            "id": "mascot",
+            "label": "Make it the house mascot",
+            "tone": "chaotic",
+            "narration": "You give it a name and put it on the mantel. {a} draws a face on it in sharpie. It lives here now.",
+            "effects": [
+              { "op": "world", "partyEnergy": 2 },
+              { "op": "memory", "text": "the traffic cone from the garage became the house mascot and lives on the mantel", "who": ["p", "a"], "tags": ["sunday", "house", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "hat",
+            "label": "Put it on {a's} head",
+            "tone": "petty",
+            "narration": "You put the cone on {a's} head like a party hat. {a} wears it for the rest of the cleanup out of pure stubbornness.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 },
+              { "op": "moment", "caption": "{a} doing the whole cleanup in a traffic cone", "about": ["a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_cleanup",
+      "phase": ["cleanup"],
+      "weight": 7,
+      "tags": ["chores", "host"],
+      "when": { "playerIs": "resident" },
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "who": "host", "where": { "present": true } }
+      },
+      "narration": [
+        "{h} has written a chore chart on the back of a pizza box and taped it to the fridge. Your name is on it twice."
+      ],
+      "choice": {
+        "prompt": "{h} hands you a trash bag. 'Pick your poison.'",
+        "options": [
+          {
+            "id": "kitchen",
+            "label": "Take the kitchen",
+            "tone": "responsible",
+            "narration": "You take the kitchen: the sticky counter, the cups in the sink, the thing in the microwave. An hour later it looks like a kitchen in an ad.",
+            "chat": [{ "thread": "house", "from": "h", "text": "kitchen is DONE. whoever did this, i love you. it was {player}. i love {player}" }],
+            "effects": [{ "op": "world", "mess": -8 }, { "op": "pair", "a": "p", "b": "h", "trust": 4 }]
+          },
+          {
+            "id": "garage",
+            "label": "Trade the bathroom for the garage",
+            "tone": "petty",
+            "narration": "You trade the bathroom for the garage, which is a worse job you like more. {h} allows it, with a look.",
+            "effects": [{ "op": "world", "mess": -4 }, { "op": "pair", "a": "p", "b": "h", "trust": 1 }]
+          },
+          {
+            "id": "playlist",
+            "label": "Put on a playlist and make it a party",
+            "tone": "hype",
+            "narration": "You put a playlist on the living room speaker, loud, and suddenly the whole house is cleaning, singing, and fighting over the vacuum. It takes half the time.",
+            "effects": [{ "op": "world", "mess": -6, "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "h", "trust": 2 }]
+          },
+          {
+            "id": "shower",
+            "label": "Take a very long shower",
+            "tone": "deflect",
+            "narration": "You take a very long shower. When you come out, the house is clean and {h} is standing in the hallway with both arms folded.",
+            "effects": [{ "op": "pair", "a": "p", "b": "h", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_laundry",
+      "phase": ["cleanup"],
+      "weight": 4,
+      "tags": ["chores", "funny"],
+      "roles": { "a": { "who": "resident", "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} opens the washer to start a load and finds somebody else's towels in it, still wet, from what smells like Friday."
+      ],
+      "chat": [{ "thread": "house", "from": "a", "text": "whose wet towels have been in the washer since friday. i'm not mad. i'm just putting them on the dog" }],
+      "effects": [{ "op": "world", "mess": -1 }]
+    },
+    {
+      "id": "sr_grocery",
+      "phase": ["cleanup", "sunday_night"],
+      "weight": 4,
+      "tags": ["ride", "food"],
+      "_note": "The driver is sober (drunk 0-7) and gets the prop ride before the keys come out.",
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "drunk": [0, 7] } }
+      },
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the grocery run driver" }],
+      "narration": [
+        "{d} is doing the Publix run for the week, with a list on a phone that is mostly other people's requests, and the car keys already in hand."
+      ],
+      "choice": {
+        "prompt": "{d} looks at you from the doorway. 'Coming?'",
+        "options": [
+          {
+            "id": "go",
+            "label": "Ride along",
+            "tone": "loyal",
+            "narration": "You ride along to the Publix on Alafaya. The two of you split a sub from the deli in the parking lot before going in, which is the correct order.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 5 },
+              { "op": "memory", "text": "you and {d} split a deli sub in the Publix parking lot on a Sunday", "who": ["p", "d"], "tags": ["sunday", "warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "list",
+            "label": "Add three things to the list",
+            "tone": "chill",
+            "narration": "You add three things to the list. Two of them are snacks. {d} adds a fourth for you, which is also a snack.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          },
+          {
+            "id": "sub",
+            "label": "Beg for a sub",
+            "tone": "hype",
+            "narration": "You make your case for a deli sub with real passion. {d} says fine, and comes back with your exact order, down to the extra pickles you never mentioned.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_scaries",
+      "phase": ["sunday_night"],
+      "weight": 5,
+      "tags": ["warm"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{a} says what everybody in the living room is thinking: tomorrow is Monday, there is a whole week in it, and none of it has been started."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you like you might have an answer.",
+        "options": [
+          {
+            "id": "plan",
+            "label": "Write the week on the fridge whiteboard",
+            "tone": "responsible",
+            "narration": "You wipe the fridge whiteboard clean and write the whole week on it, everybody's, in two colors. It does not make the week any shorter. It does make it look possible.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "drama": -2 }]
+          },
+          {
+            "id": "monday",
+            "label": "Call it a Monday problem",
+            "tone": "chill",
+            "narration": "You declare it a Monday problem, officially. {a} accepts this with enormous relief, and the two of you watch one more episode of something.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "behind",
+            "label": "Admit you're behind on everything",
+            "tone": "honest",
+            "narration": "You admit you are behind on everything. {a} admits the same, and the two of you sit with it for a minute, and it is somehow better than pretending.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sr_meal_prep",
+      "phase": ["sunday_night"],
+      "weight": 4,
+      "tags": ["food", "funny"],
+      "roles": {
+        "a": {},
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} is portioning chicken and rice into eleven identical containers on the kitchen island, labeled by day. {b} walks past and takes Wednesday."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "i took wednesday. wednesday me can figure it out" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 1 }]
+    },
+    {
+      "id": "sr_firepit",
+      "phase": ["sunday_night"],
+      "weight": 5,
+      "tags": ["wholesome"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "{a} lights the firepit for the last hour of the weekend. The backyard faces west, the sky over the fence is still a little orange, and a few people drag chairs out to sit with it."
+      ],
+      "choice": {
+        "prompt": "{a} asks everybody for one good thing from the weekend. It goes around the fire, and then it is your turn.",
+        "options": [
+          {
+            "id": "real",
+            "label": "Say something real",
+            "tone": "honest",
+            "narration": "You say something real about this house and these people, and it comes out better than you planned. Nobody makes a joke. {a} pokes the fire and nods.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "world", "drama": -1 }]
+          },
+          {
+            "id": "coffee",
+            "label": "Say the coffee",
+            "tone": "deflect",
+            "narration": "You say the best part of the weekend was the coffee. The fire laughs. {a} says that is not an answer, and lets it go.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "this",
+            "label": "Say 'this, right here'",
+            "tone": "kind",
+            "narration": "You say 'this, right here.' It is corny, and everybody groans, and nobody disagrees.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you said 'this, right here' at the firepit on a Sunday night and nobody disagreed", "who": ["p", "a"], "tags": ["sunday", "warm"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

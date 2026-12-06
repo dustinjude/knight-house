@@ -1,0 +1,1889 @@
+{
+  "_notes": [
+    "Thursday at the campus bar, then a slice at Lazy Moon. Nobody is named in this file: people turn up through roles, tags, traits and links.",
+    "The ride home is settled at the first beat: the intro queues three ways to do it (the player takes the keys, someone else does, or it is rideshares), and the flag bn_ride_set means exactly one plays. The ride home at the end reads the prop ride, so it always names a sober driver or a rideshare.",
+    "Things that start early and land late: the tab (bn_tab_open, then closing it at last call), the eight a.m. (prop eight_am), the craving (prop craving, paid off at Lazy Moon), the trivia team (prop team), the forgotten ID (prop errand), the friend who texted (prop owed), and the classmate in the line (bn_cut).",
+    "Flags are prefixed bn_. Props: ride, tab, eight_am, craving, team, errand, owed."
+  ],
+  "id": "bar_night",
+  "title": "Bar night",
+  "kind": "bar",
+  "venue": "knights_pub",
+  "chatName": "knights pub 🍺",
+  "offer": {
+    "tags": ["bar_night"],
+    "_note": "Only while classes are in session: over winter break the campus bar is not having its busiest night, and two of those Thursdays are Christmas and New Year's Day.",
+    "when": { "dayTags": ["fall_term", "spring_term"] },
+    "weight": 3,
+    "blurbs": [
+      "It is Thursday, which means {venue}, which means somebody has an eight o'clock they are about to ignore.",
+      "The line at {venue} will be around the side of the building by ten. Somebody in the chat is already in it.",
+      "Pitchers at {venue}, then a slice at Lazy Moon. Same plan as every Thursday. It has never once gone to plan.",
+      "Someone just posted a picture of the line outside {venue} with no caption. The line is the caption."
+    ]
+  },
+  "cast": { "base": "main_crew", "size": [6, 14], "crossGroup": 0.25, "pet": false },
+  "start": 1320,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "line", "label": "The line", "beats": [3, 4], "minutesPerBeat": 10,
+      "narration": [
+        "The line at {venue} runs down the side of the building and around the dumpster. It moves one person every ninety seconds, and every one of them gets the flashlight.",
+        "Thursday. It is eighty degrees at ten at night, the line outside {venue} is two hundred people deep, and the sign is wearing a coat of lovebugs."
+      ]
+    },
+    {
+      "id": "inside", "label": "Inside", "beats": [5, 7], "minutesPerBeat": 18,
+      "narration": [
+        "Wristbands on. Inside it is loud, cold and sticky underfoot, the pitchers come in plastic, and every TV is on a different channel.",
+        "The bar is three deep, the patio is full, and the pool table has a row of quarters along the rail. Thursday has started."
+      ]
+    },
+    {
+      "id": "last_call", "label": "Last call", "beats": [3, 4], "minutesPerBeat": 15,
+      "narration": [
+        "Last call comes over the speakers and is mostly drowned out by people yelling about last call.",
+        "The bartenders have stopped smiling and started counting. Last call at {venue}."
+      ]
+    },
+    {
+      "id": "walk", "label": "The walk", "beats": [1, 1], "minutesPerBeat": 15,
+      "narration": [
+        "{venue} empties onto the sidewalk all at once, a hundred people blinking under the parking lot lights. The walk to Lazy Moon is short and takes forever.",
+        "Out the door, wristbands still on, into air like a wet towel. Lazy Moon is a walk away, and the whole group sets off in roughly the right direction."
+      ]
+    },
+    {
+      "id": "lazy_moon", "label": "Lazy Moon", "beats": [3, 4], "minutesPerBeat": 15, "venue": "lazy_moon",
+      "narration": [
+        "{venue} at two in the morning: fluorescent lights, one register, and a line made of everybody who was just at the same bar.",
+        "{venue}. The slices hang off both sides of two paper plates, the booths are full, and the floor already has a crust on it."
+      ]
+    },
+    {
+      "id": "ride_home", "label": "Ride home", "beats": [4, 4], "minutesPerBeat": 10,
+      "narration": [
+        "The curb outside {venue}. Paper plates, phones held up to read license plates, and the hazards of every car that pulls in.",
+        "Ten to three. The people still standing outside {venue} are working out who goes home in what."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "bar_night_intro",
+    "_note": "Queues the three ways the ride home gets settled. Each asks notFlags bn_ride_set and sets it, so the first that plays wins and the others are dropped. The first two roll a chance, the third always plays.",
+    "narration": [
+      "Thursday at {venue}. The line already runs down the side of the building, past the dumpster, and every lovebug in Orange County has found the sign.",
+      "Ten o'clock on a Thursday, and the lot outside {venue} is full of people working out who is driving home before anybody has had a drink. That is the right order."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "bar_night_line_keys", "in": 1 },
+      { "op": "queue", "beat": "bar_night_line_driver", "in": 1 },
+      { "op": "queue", "beat": "bar_night_line_rideshare", "in": 1 },
+      { "op": "world", "partyEnergy": 5 }
+    ]
+  },
+  "outro": {
+    "id": "bar_night_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "Lazy Moon starts putting the chairs up. Back at Knight's Pub a pitcher is still sitting on a high-top, and somebody in this group has an alarm set for six-forty.",
+      "It is Friday now, technically. The paper plates are in the trash, the wristbands are still on, and nobody is cutting theirs off until morning."
+    ]
+  },
+  "beats": [
+    {
+      "id": "bar_night_line_keys",
+      "phase": ["line"],
+      "weight": 1,
+      "tags": ["ride", "warm"],
+      "_note": "Queued by the intro. The player is asked about the ride before anyone has a drink. Ground rule 5: whoever ends up with ride is sober now (drunk 0-7 at the first beat), and the engine keeps them that way.",
+      "when": { "notFlags": ["bn_ride_set"], "chance": 0.45 },
+      "roles": {
+        "p": { "who": "player", "where": { "drunk": [0, 7], "noProp": "ride" } },
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } }
+      },
+      "narration": [
+        "{d} holds the car keys up in the lot outside {venue} and jingles them once. The car got everybody here. Somebody has to get it home sober.",
+        "Before the line, a quick meeting in the parking lot. {d} has the keys out, and the question of who is driving home hangs in the wet air.",
+        "{d} locks the car, then stands there with the keys instead of pocketing them. That is a question, and everyone in the lot knows it."
+      ],
+      "choice": {
+        "prompt": "{d} is looking at you, keys out.",
+        "options": [
+          {
+            "id": "drive", "label": "Take the keys: you're driving tonight", "tone": "responsible",
+            "narration": "You take the keys and put them in your front pocket. {d} immediately looks three drinks happier.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "ride", "value": "the sober driver" },
+              { "op": "flag", "set": "bn_p_driving" },
+              { "op": "flag", "set": "bn_ride_set" },
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 }
+            ]
+          },
+          {
+            "id": "your_turn", "label": "Tell {d} it's {d's} turn", "tone": "honest",
+            "narration": "You say it is {d's} turn. {d} sighs like it is a great sacrifice and clips the keys to a belt loop.",
+            "effects": [
+              { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+              { "op": "flag", "set": "bn_ride_set" },
+              { "op": "pair", "a": "p", "b": "d", "tension": 2 }
+            ]
+          },
+          {
+            "id": "leave_it", "label": "Leave the car here and rideshare home", "tone": "chill",
+            "narration": "You vote to leave the car in the lot and rideshare home. It will still be there in the morning, possibly with a ticket on it, which is a tomorrow problem.",
+            "effects": [
+              { "op": "flag", "set": "bn_rideshare" },
+              { "op": "flag", "set": "bn_ride_set" },
+              { "op": "memory", "text": "you and {d} left the car overnight in the lot at {venue} and went back for it in the morning", "who": ["p", "d"], "tags": ["funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_line_driver",
+      "phase": ["line"],
+      "weight": 1,
+      "tags": ["ride", "warm"],
+      "_note": "The second way the ride gets settled: someone volunteers. Cast from people still sober at the first beat; the shot maker is never the one who stays off the shots.",
+      "when": { "notFlags": ["bn_ride_set"], "chance": 0.75 },
+      "roles": {
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "{d} gets out of the car holding a can of sparkling water and says it once: sober driver, four seats, the car leaves Lazy Moon at two-thirty. {b} calls shotgun for a ride that is four hours away.",
+        "{d} is driving tonight and has planned it like a field trip: car in the far corner of the lot, keys on a carabiner, sparkling water in each back pocket. {b} salutes.",
+        "{d} announces in the parking lot that tonight is a soda night, and spins the car keys on one finger to prove it. {b} hugs {d} like it is a send-off."
+      ],
+      "effects": [
+        { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+        { "op": "flag", "set": "bn_ride_set" },
+        { "op": "pair", "a": "b", "b": "d", "trust": 3 }
+      ]
+    },
+    {
+      "id": "bar_night_line_rideshare",
+      "phase": ["line"],
+      "weight": 1,
+      "tags": ["ride", "funny"],
+      "_note": "The third way: nobody drove. Always castable, so the ride is always settled at the first beat.",
+      "when": { "notFlags": ["bn_ride_set"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Nobody drove. Two rideshares dropped the whole group at the curb outside {venue}, and two more will have to get it home.",
+        "The plan is rideshares both ways, which is the correct plan, and {a} has already looked at what surge pricing does at two in the morning and does not want to talk about it.",
+        "Rideshares there and rideshares back. {a} paid fourteen dollars to go six minutes and is telling everyone in the line about it, as a warning."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bn_rideshare" },
+        { "op": "flag", "set": "bn_ride_set" }
+      ]
+    },
+    {
+      "id": "bar_night_line_wristband",
+      "phase": ["line"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The bouncer reads {a's} license under a flashlight, then asks for the zip code on it. {a} gets it on the second try, with a third one ready as backup. Wristband.",
+        "The bouncer holds {a's} license up next to the real thing for a long, silent five seconds. The photo is from a different haircut. {b} starts laughing before it is handed back.",
+        "The bouncer snaps a paper wristband onto {a's} wrist so tight that {a} spends the next hour checking for a pulse. {b} gets one that falls off before the door."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "the bouncer at {venue} gave {a} a hard time at the door", "who": ["a", "b"], "tags": ["funny", "embarrassing"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_line_classmate",
+      "phase": ["line"],
+      "weight": 3,
+      "cooldownDays": 20,
+      "tags": ["funny", "class"],
+      "_note": "People from class and people you owe a text, in one person who is not in the cast. Letting them into your spot sets bn_cut, which bar_night_in_classmate_pitcher pays off later.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "Two spots up the line is your group project partner, the one with two unanswered texts about the slides sitting on your phone. They see you. They wave with their whole arm.",
+        "Somebody from your Tuesday-Thursday lecture is a few people ahead in the line, and the group chat about the slides has been quiet for two days. They have spotted you. {a} has spotted them spotting you."
+      ],
+      "choice": {
+        "prompt": "{a} has noticed and is waiting to see what you do with it.",
+        "options": [
+          {
+            "id": "wave_back", "label": "Wave them back to stand with you", "tone": "chaotic",
+            "narration": "You wave them back. They bring two friends. The forty people behind you make a noise like a stadium.",
+            "effects": [
+              { "op": "flag", "set": "bn_cut" },
+              { "op": "world", "partyEnergy": 3, "drama": 1 },
+              { "op": "memory", "text": "you waved a whole study group into your spot in the line at {venue}", "who": ["p", "a"], "tags": ["funny", "legend"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "promise", "label": "Shout that the slides will be done by Sunday", "tone": "responsible",
+            "narration": "You shout over two people that the slides will be done by Sunday. Now it is a promise with witnesses, and {a} is one of them.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "memory", "text": "you promised the group slides by Sunday in front of the whole line at {venue}", "who": ["p", "a"], "tags": ["funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "fake_call", "label": "Pretend to take a phone call", "tone": "deflect",
+            "narration": "You put the phone to your ear and have a long, serious conversation with nobody. {a} watches the whole thing and says nothing, which is worse.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": -1 }]
+          },
+          {
+            "id": "cancelled", "label": "Yell that the slides are cancelled", "tone": "petty",
+            "narration": "You yell that the slides are cancelled. They yell back that they already did them. The whole line goes 'ohhh', and {a} has to hold onto the wall.",
+            "effects": [
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you yelled that the group slides were cancelled and found out in front of the whole line at {venue} that they were already done", "who": ["p", "a"], "tags": ["embarrassing", "funny"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_line_owed_text",
+      "phase": ["line", "inside"],
+      "weight": 3,
+      "cooldownDays": 20,
+      "tags": ["chat"],
+      "_note": "Nothing but a DM from a friend who is not here. The prop owed marks that friend, so whichever follow-up the reply chose finds the same person: bar_night_in_x_walkin if the answer was come, bar_night_in_x_caught if it was a lie.",
+      "roles": {
+        "x": { "who": "absent", "where": { "notTag": "quiet" }, "rel": [{ "with": "player", "trust": [45, 100] }], "pick": { "by": "trust:player", "order": "max" } }
+      },
+      "chat": [
+        {
+          "thread": "dm:x", "from": "x",
+          "text": "is that you in the knights pub line or am i losing it. someone posted the line and i swear that's the back of your head",
+          "replies": [
+            {
+              "id": "get_here", "label": "it's me. get here", "tone": "hype",
+              "effects": [{ "op": "flag", "set": "bn_x_coming" }],
+              "then": [{ "thread": "dm:x", "from": "x", "text": "putting on real pants. 20 min" }]
+            },
+            {
+              "id": "not_me", "label": "not me. staying in tonight", "tone": "deflect",
+              "effects": [{ "op": "flag", "set": "bn_x_lied" }],
+              "then": [{ "thread": "dm:x", "from": "x", "text": "huh. ok. could've sworn" }]
+            },
+            {
+              "id": "next_week", "label": "it's me but it's a lot tonight. next thursday?", "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "x", "trust": 2 }],
+              "then": [{ "thread": "dm:x", "from": "x", "text": "next thursday. i'm screenshotting this" }]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "prop", "who": "x", "key": "owed", "value": "the friend who texted" },
+        { "op": "queue", "beat": "bar_night_in_x_walkin", "in": 4 },
+        { "op": "queue", "beat": "bar_night_in_x_caught", "in": 4 }
+      ]
+    },
+    {
+      "id": "bar_night_line_photo",
+      "phase": ["line"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": {
+        "a": { "pick": { "by": "trait.social", "order": "max" } },
+        "b": {},
+        "c": {}
+      },
+      "narration": [
+        "{a} makes everyone get in one picture under the {venue} sign before the line moves. It takes five tries because the line keeps moving, and {b} is mid-blink in the only one where everybody fits.",
+        "{a} hands a phone to a stranger in line and organizes the group under the sign by height, then by vibe. {c} ends up in front, holding the line's only umbrella like a prop."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "thursday. you know where", "with": ["b", "c"], "tags": ["group"] }],
+      "effects": [
+        { "op": "moment", "caption": "the whole group under the {venue} sign before anybody had a drink", "about": ["a", "b", "c"], "risk": "wholesome" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "bar_night_line_lovebugs",
+      "phase": ["line"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "It rained hard at five, so the line is standing in one long puddle along the curb. {a} has been hopping between dry patches in white sneakers for twenty minutes and has lost the fight with both of them.",
+        "A pair of lovebugs lands on {a's} collar, stuck together end to end the way they always are. {b} won't touch them and won't let {a} touch them either, so they go in with the wristband.",
+        "The line is under the only streetlight on the block, which makes it the lovebug capital of Orange County. {a} swats at the air for twenty minutes straight. {b} has stopped swatting and made peace with it."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        { "op": "char", "who": "a", "mood": "annoyed" }
+      ]
+    },
+    {
+      "id": "bar_night_line_cover",
+      "phase": ["line"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["money"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The cover is five dollars tonight, cash only, and the card reader at the door is a piece of tape over a hole. {a} has a debit card and a hopeful expression.",
+        "Cash only at the door. {a} turns out every pocket and comes up with a debit card, a lighter and a single receipt."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at your wallet, then at you.",
+        "options": [
+          {
+            "id": "cover", "label": "Cover {a}", "tone": "kind",
+            "narration": "You hand over a ten for both of you. {a} promises to pay you back, means it, and will forget by the second pitcher.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "atm", "label": "Point {a} at the gas station ATM", "tone": "chill",
+            "narration": "You point across the street at the gas station. {a} comes back eight minutes later, four dollars poorer in fees, holding a bag of chips that was not part of the plan.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 },
+              { "op": "memory", "text": "{a} paid a four dollar ATM fee to get into {venue} and came back with chips", "who": ["p", "a"], "tags": ["funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "plead", "label": "Ask the bouncer, very politely, about the card", "tone": "deflect",
+            "narration": "You ask the bouncer, very politely, whether there is any other way. The bouncer looks at you for a long time. {a} ends up paying in quarters from a cupholder.",
+            "effects": [{ "op": "world", "partyEnergy": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_line_id",
+      "phase": ["line"],
+      "weight": 2,
+      "cooldownDays": 20,
+      "tags": ["funny"],
+      "_note": "The prop errand marks who went home for the ID, so bar_night_in_id_back brings back the same person. They go home and back in a rideshare.",
+      "when": { "notFlags": ["bn_id_run"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} pats every pocket twice at the front of the line and goes pale. The ID is on the kitchen counter at home. The bouncer has heard every version of this and points at the curb.",
+        "{a} reaches the bouncer, opens the phone case, and finds one punch card for a sub shop. No ID. No entry. {a} is ordering a rideshare before the next person is through the door."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "left my id on the counter like a fucking clown. rideshare home and back. 25 min. hold my spot in your hearts" }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "errand", "value": "the ID run" },
+        { "op": "flag", "set": "bn_id_run" },
+        { "op": "leave", "who": "a" },
+        { "op": "queue", "beat": "bar_night_in_id_back", "in": 3 }
+      ]
+    },
+    {
+      "id": "bar_night_line_bridge",
+      "phase": ["line", "inside"],
+      "weight": 3,
+      "tags": ["cross_group", "warm"],
+      "roles": {
+        "g": { "who": "bridge", "where": { "present": true } },
+        "o": { "who": "group:dustin_crew" },
+        "m": { "where": { "group": "main_crew" } }
+      },
+      "narration": [
+        "{g} spots {o} near the front of the line and yells across the whole sidewalk. By the time the line moves, {o} has met {m}, and the two of them are already arguing about where to sit.",
+        "{g} walks the line saying hi to people and comes back with {o} from the other crew in tow. {m} and {o} work out inside a minute that they have been at the same parties all year and never talked."
+      ],
+      "effects": [
+        { "op": "pair", "a": "o", "b": "m", "trust": 5 },
+        { "op": "pair", "a": "g", "b": "o", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "bar_night_in_tab_open",
+      "phase": ["inside"],
+      "weight": 4,
+      "tags": ["money"],
+      "_note": "Opens the tab and marks whose it is with the prop tab. bar_night_lc_close_tab is the bill.",
+      "when": { "notFlags": ["bn_tab_open"] },
+      "roles": {
+        "t": { "pick": { "by": "trait.social", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "{t} hands the bartender a card and says the most dangerous sentence in the building: just put everything on one tab. {b} hears it from across the bar and orders immediately.",
+        "{t} opens a tab, which makes {t} the bank. {b} is already at the bar saying {t's} name like a password."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bn_tab_open" },
+        { "op": "prop", "who": "t", "key": "tab", "value": "the tab" },
+        { "op": "pair", "a": "b", "b": "t", "trust": 2 },
+        { "op": "world", "partyEnergy": 5 }
+      ]
+    },
+    {
+      "id": "bar_night_in_pitchers",
+      "phase": ["inside"],
+      "weight": 5,
+      "tags": ["drinks"],
+      "_note": "The drink options are hidden from a player who took the keys (bn_p_driving), so the night's driver always has two other ways to answer.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} comes back from the bar with two pitchers of the cheapest thing on tap and a sleeve of plastic cups, carrying all of it at once like a waiter in a movie.",
+        "Two pitchers land on the high-top, mostly foam. {a} starts pouring before anybody has a cup, so the first round goes on the table."
+      ],
+      "choice": {
+        "prompt": "A cup lands in front of you, already poured, with too much foam.",
+        "options": [
+          {
+            "id": "drink", "label": "Drink it, foam and all", "tone": "chill",
+            "when": { "notFlags": ["bn_p_driving"] },
+            "narration": "You drink it, foam and all. It is cold and terrible and exactly right. {a} pours you another without asking.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 10, "mood": "happy" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "race", "label": "Race {a} to the bottom of the cup", "tone": "chaotic",
+            "when": { "notFlags": ["bn_p_driving"] },
+            "narration": "You and {a} race to the bottom of the cup and slam them down at the same moment. The argument about who won lasts longer than the race and is louder.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 16, "mood": "hyped" },
+              { "op": "char", "who": "a", "drunk": 10 },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "you and {a} raced a cup of foam at {venue} and argued about who won for twenty minutes", "who": ["p", "a"], "tags": ["funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "pour", "label": "Take over and pour for the table", "tone": "kind",
+            "narration": "You take the pitcher and pour for the whole table, slowly, at an angle, like somebody taught you. Not one cup has more than a finger of foam. {a} is moved.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 2 }
+            ]
+          },
+          {
+            "id": "water", "label": "Swap yours for a water", "tone": "responsible",
+            "narration": "You trade your cup for a water. {a} drinks yours too, which was {a's} plan from the start.",
+            "effects": [
+              { "op": "char", "who": "a", "drunk": 8 },
+              { "op": "char", "who": "p", "energy": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_in_shots_bonus",
+      "phase": ["inside"],
+      "weight": 6,
+      "cooldownDays": 6,
+      "tags": ["hype", "shots"],
+      "_note": "A bonus for whoever is tagged shot_maker. bar_night_in_shots_round is the night without them.",
+      "when": { "notFlags": ["bn_shots"] },
+      "roles": {
+        "s": { "where": { "tag": "shot_maker", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "{s} goes to the bar alone and comes back with a tray of shots in a color the menu does not list. Nobody asks. {b} takes the first one and makes a noise that turns heads at the pool table.",
+        "{s} has a quiet word with the bartender, points at three bottles, and comes back with a round nobody ordered. {b} asks what it is. {s} says, 'Thursday.'"
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{s} came back from the bar with mystery shots and zero explanation. they're green. we're doing it" }],
+      "effects": [
+        { "op": "flag", "set": "bn_shots" },
+        { "op": "char", "who": "s", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 10 },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "memory", "text": "{s} came back from the bar at {venue} with a round of shots nobody ordered", "who": ["s", "b"], "tags": ["legend", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_shots_round",
+      "phase": ["inside"],
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["funny", "shots"],
+      "_note": "The untagged shots. Text never says nobody here can make a good one.",
+      "when": { "notFlags": ["bn_shots"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} orders a round of the cheapest shot on the chalkboard, the one whose name is just a pun. It tastes like a cough drop that fell in a pool. {b} asks for another.",
+        "{a} decides the table is too sober and comes back with a fistful of plastic shot cups pinched together, half of each one running down {a's} wrist. {b} drinks two to be polite."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bn_shots" },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "hyped" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "world", "partyEnergy": 8 }
+      ]
+    },
+    {
+      "id": "bar_night_in_trivia",
+      "phase": ["inside"],
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["funny", "game"],
+      "_note": "The team name is a prop on the captain, so bar_night_in_trivia_result and bar_night_lm_trivia_debrief can say it.",
+      "roles": {
+        "p": { "who": "player" },
+        "c": { "pick": { "by": "trait.chatty", "order": "max" } }
+      },
+      "narration": [
+        "Trivia night: a host with a cordless mic, answer sheets on clipboards, and a blank line at the top for the team name that {c} is guarding with a pen.",
+        "The trivia host is doing a voice tonight. Nobody can tell what the voice is. {c} has grabbed a clipboard and is holding the pen out to you."
+      ],
+      "effects": [{ "op": "queue", "beat": "bar_night_in_trivia_result", "in": 2 }],
+      "choice": {
+        "prompt": "The team needs a name, and {c} is waiting with the pen.",
+        "options": [
+          {
+            "id": "lovebug", "label": "Lovebug Season", "tone": "hype",
+            "narration": "You go with Lovebug Season. {c} writes it in capitals and underlines it twice.",
+            "effects": [
+              { "op": "prop", "who": "c", "key": "team", "value": "Lovebug Season" },
+              { "op": "pair", "a": "p", "b": "c", "trust": 2 }
+            ]
+          },
+          {
+            "id": "pond", "label": "The Retention Pond", "tone": "chill",
+            "narration": "You go with The Retention Pond. The host reads it out, and somebody at the next table laughs much harder than it deserves.",
+            "effects": [
+              { "op": "prop", "who": "c", "key": "team", "value": "The Retention Pond" },
+              { "op": "pair", "a": "p", "b": "c", "trust": 2 }
+            ]
+          },
+          {
+            "id": "pitchers", "label": "Three Pitchers Deep", "tone": "chaotic",
+            "narration": "You go with Three Pitchers Deep, which is less a name than a forecast. The host reads it twice, the second time with concern.",
+            "effects": [
+              { "op": "prop", "who": "c", "key": "team", "value": "Three Pitchers Deep" },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "let_c", "label": "Let {c} name it", "tone": "deflect",
+            "narration": "You hand the pen back. {c} writes {c.team} without even thinking, like it has been ready for weeks.",
+            "effects": [
+              { "op": "prop", "who": "c", "key": "team", "oneOf": ["Ask Us After Finals", "Pending Academic Review", "Quarters on the Rail"] },
+              { "op": "pair", "a": "p", "b": "c", "trust": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_in_trivia_result",
+      "phase": ["inside", "last_call"],
+      "weight": 1,
+      "tags": ["funny", "game"],
+      "_note": "Queued two beats after the team is named; also drawable, guarded by its flag.",
+      "when": { "notFlags": ["bn_trivia_done"] },
+      "roles": {
+        "c": { "where": { "hasProp": "team" } },
+        "a": {}
+      },
+      "narration": [
+        "{c's} team, {c.team}, goes into the final round in second place and loses it on a tiebreaker about how many bones are in a giraffe's neck. {c} disputes the answer with the host for four full minutes.",
+        "The host reads out the standings: {c.team}, fourth of eleven, one point out of the prize, which was a gift card for this exact bar. {c} takes it personally. {a} takes a picture of {c} taking it personally."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bn_trivia_done" },
+        { "op": "pair", "a": "c", "b": "a", "trust": 2 },
+        { "op": "char", "who": "c", "mood": "salty" },
+        { "op": "memory", "text": "{c's} trivia team, {c.team}, lost by one point at {venue} and {c} took it personally", "who": ["c", "a"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_pool",
+      "phase": ["inside"],
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["game"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The pool table has a line of quarters along the rail, which is how {venue} keeps a waiting list. A stranger in a fishing shirt has held the table for forty minutes and does not miss.",
+        "A row of quarters sits on the rail of the pool table, each one somebody's turn. A stranger in a fishing shirt has owned the table since ten, and {a} is chalking a cue like it owes money."
+      ],
+      "choice": {
+        "prompt": "{a} is holding out a second cue.",
+        "options": [
+          {
+            "id": "play_a", "label": "Play {a}: loser buys the next round", "tone": "hype",
+            "narration": "You play {a} with half the table watching. It takes twenty-five minutes because neither of you can sink the eight. {a} decides who lost, and it is you.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "p", "energy": -4 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "doubles", "label": "Team up with {a} against the fishing shirt", "tone": "loyal",
+            "narration": "You and {a} challenge the fishing shirt and lose in six minutes flat. The fishing shirt shakes both your hands. Somehow it is the best part of the night.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you and {a} lost at pool in six minutes to a stranger in a fishing shirt at {venue}", "who": ["p", "a"], "tags": ["funny", "embarrassing"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "coach", "label": "Coach {a} from the high-top, loudly", "tone": "chaotic",
+            "narration": "You coach {a} from the high-top at full volume. {a} misses every shot you call and makes every one you don't. The fishing shirt asks you, kindly, to stop.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          },
+          {
+            "id": "quarter", "label": "Put a quarter on the rail and go to the patio", "tone": "chill",
+            "narration": "You put a quarter on the rail and forget it exists. At twelve-forty a stranger plays your turn for you, and wins.",
+            "effects": [{ "op": "char", "who": "p", "energy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_in_darts",
+      "phase": ["inside"],
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["drama", "game"],
+      "_note": "Darts politics. Taking a side costs something with the other side; if the two are from different groups and it boils over, the clash ripple can follow.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The dartboard by the back booth has a strip of tape on the floor for the throw line, and a second strip a foot behind it from some older argument. {a} throws from the front tape. {b} says that is cheating.",
+        "{a} and {b} are playing cricket on the back dartboard and have stopped keeping score of the game, because they are now keeping score of the rules."
+      ],
+      "choice": {
+        "prompt": "Both of them turn to you, because you are standing closest to the tape.",
+        "options": [
+          {
+            "id": "side_a", "label": "Front tape. {a} is right", "tone": "loyal",
+            "narration": "You say front tape. {a} points at you like a lawyer who just won. {b} throws the next dart a little harder than necessary.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 3 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 5 }
+            ]
+          },
+          {
+            "id": "side_b", "label": "Back tape, obviously", "tone": "honest",
+            "narration": "You say back tape, obviously. {b} does a lap of the dartboard. {a} says your eyes are bad and throws from the front anyway.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 5 }
+            ]
+          },
+          {
+            "id": "bar_stool", "label": "Rule that everyone throws from the bar stool", "tone": "chaotic",
+            "narration": "You rule that from now on everybody throws from the bar stool. A dart ends up in the wall by the bathroom, and the bartender confiscates the darts.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5, "drama": 1 },
+              { "op": "pair", "a": "a", "b": "b", "tension": -2 },
+              { "op": "memory", "text": "the darts at {venue} got confiscated after you made everyone throw from the bar stool", "who": ["p", "a", "b"], "tags": ["legend", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "best_of", "label": "Best of three, and the winner picks the tape forever", "tone": "chill",
+            "narration": "You call it: best of three, winner picks the tape forever. {a} and {b} shake on it, lose track of the score by the second game, and are friends again by the third.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "trust": 2, "tension": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_in_darts_family",
+      "phase": ["inside"],
+      "weight": 10,
+      "tags": ["funny", "family", "game"],
+      "_note": "A bonus for two people with a family link. bar_night_in_darts is the night without them.",
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "family": true }] },
+        "c": {}
+      },
+      "narration": [
+        "{a} and {b} take the dartboard as a team and do not talk, do not celebrate, just hand each other darts and close every number. {c} challenged them and is losing by a hundred.",
+        "{c} challenges {a} and {b} to doubles at darts, which is a mistake only family can make look this easy. They finish {c} off in eleven throws and high-five without looking."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "pair", "a": "c", "b": "a", "trust": 2 },
+        { "op": "memory", "text": "{a} and {b} destroyed {c} at darts at {venue} as a team", "who": ["a", "b", "c"], "tags": ["funny", "legend"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_patio",
+      "phase": ["inside"],
+      "weight": 3,
+      "tags": ["warm", "wholesome"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "Out on the patio the string lights are half burnt out and the picnic table is wet from the five o'clock storm. {a} and {b} sit on it anyway and talk for half an hour about what they are actually going to do after graduation.",
+        "The patio is the only place at {venue} where people can hear each other. {a} and {b} take the far end of the picnic table, and by the time anyone checks on them they have planned a whole road trip that will never happen."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 5 },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "bar_night_in_dance_floor",
+      "phase": ["inside"],
+      "weight": 4,
+      "tags": ["chaos", "hype"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The DJ plays a song from the year everyone here was in middle school, and the dance floor fills in eight seconds. {a} knows every word, including the spoken part. {b} knows the dance and is doing it at {a}.",
+        "{a} pulls {b} onto the dance floor by both wrists. It is the size of a parking space and has forty people on it, and the floor is sticky enough to keep everybody upright."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "floor's sticky and so are we", "with": ["a"], "tags": ["dance"] }],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "moment", "caption": "{a} and {b} on the dance floor at {venue}, mid-chorus", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "bar_night_in_dj_request",
+      "phase": ["inside"],
+      "weight": 4,
+      "tags": ["hype", "music"],
+      "_note": "A bonus for the music people. bar_night_in_dance_floor is the night without them.",
+      "roles": {
+        "m": { "where": { "tagsAny": ["music_head", "hip_hop"] } },
+        "b": {}
+      },
+      "narration": [
+        "{m} has been at the DJ booth for ten minutes, leaning over the laptop, nodding. The next song is the one {m} asked for, and {m} is the only person in the room who knows the second verse. {b} films all of it.",
+        "{m} walks up to the DJ booth with a request and walks back with a fist bump and a promise. Two songs later the bass drops and {m} points at the booth like the two of them planned it together."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 7 },
+        { "op": "char", "who": "m", "mood": "hyped" },
+        { "op": "pair", "a": "m", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "bar_night_in_tv",
+      "phase": ["inside"],
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The TV over the bar is showing a cornhole tournament from somewhere cold, and {a} is now emotionally invested in a team in matching windbreakers. {b} has been told to stop talking twice.",
+        "{a} has picked the cornhole tournament on the corner TV and is yelling advice at it. {b} asks which team {a} is rooting for. {a} does not know their names and does not need to."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 1 },
+        { "op": "memory", "text": "{a} got emotionally invested in a cornhole tournament on the TV at {venue}", "who": ["a", "b"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_tv_fan",
+      "phase": ["inside"],
+      "weight": 4,
+      "tags": ["hype", "sports"],
+      "_note": "A bonus for whoever follows sports. bar_night_in_tv is the night without them.",
+      "roles": {
+        "s": { "where": { "tag": "sports_fan" } },
+        "b": {}
+      },
+      "narration": [
+        "The late game is on every screen and {s} has stopped pretending to be part of any conversation. When it goes to overtime, {s} stands on the rail of a bar stool and {b} holds onto the back of {s's} shirt like a leash.",
+        "{s} has found the one TV at {venue} with the late game on and has adopted the three strangers under it. They are friends now. They have a handshake. {b} has not been introduced."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "char", "who": "s", "mood": "hyped" },
+        { "op": "pair", "a": "s", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_hungry",
+      "phase": ["inside"],
+      "weight": 4,
+      "tags": ["funny", "food"],
+      "_note": "Starts the craving that bar_night_lm_craving pays off at Lazy Moon. bar_night_in_hungry_stoner is the bonus version.",
+      "when": { "notFlags": ["bn_craving"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} has mentioned {a.craving} four times since the wristbands, a little louder each time, like a countdown.",
+        "{a} leans across the high-top and says, very seriously, that the bar is fine but {a.craving} at Lazy Moon is the actual point of the night. {b} agrees too fast."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "craving", "oneOf": ["a slice with ranch on the side", "the garlic knots", "a slice folded in half like a wallet"] },
+        { "op": "flag", "set": "bn_craving" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_hungry_stoner",
+      "phase": ["inside"],
+      "weight": 5,
+      "tags": ["funny", "food"],
+      "_note": "A bonus for whoever is tagged stoner. bar_night_in_hungry is the night without them.",
+      "when": { "notFlags": ["bn_craving"] },
+      "roles": {
+        "t": { "where": { "tag": "stoner" } },
+        "b": {}
+      },
+      "narration": [
+        "{t} has been describing the Lazy Moon menu to {b} since the line, in order, with commentary, building up to {t.craving}. {t} is not hungry yet. {t} is preparing.",
+        "{t} pulls up a picture of {t.craving} and shows it to {b} like a baby picture. Lazy Moon is hours away, and {t} is already counting them."
+      ],
+      "effects": [
+        { "op": "prop", "who": "t", "key": "craving", "oneOf": ["the garlic knots with extra everything", "two slices stacked like a sandwich", "a slice with ranch and red pepper flakes"] },
+        { "op": "flag", "set": "bn_craving" },
+        { "op": "pair", "a": "t", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "bar_night_in_spill",
+      "phase": ["inside", "last_call"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["drama", "funny"],
+      "_note": "A tension spike of 8: between two people from different groups it can raise the clash ripple, which bar_night_rip_bouncer answers.",
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} reaches across the high-top to make a point and takes a full pitcher with it, straight into {b's} lap. The point was not worth it. {b} stands up slowly, dripping, and just looks at {a}.",
+        "A full pitcher goes over. It was {a's} elbow and {b's} lap, and the next ten minutes are a negotiation about who is buying the replacement."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 8 },
+        { "op": "world", "drama": 2 },
+        { "op": "char", "who": "b", "mood": "annoyed" },
+        { "op": "memory", "text": "{a} knocked a full pitcher into {b's} lap at {venue}", "who": ["a", "b"], "tags": ["embarrassing", "funny"], "weight": 1 },
+        { "op": "rumor", "text": "{a} dumped a whole pitcher on {b} at Knight's Pub and some people think it was on purpose", "about": ["a", "b"], "valence": -0.3, "juicy": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_bathroom_line",
+      "phase": ["inside"],
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "The bathroom line at {venue} is eleven people long and has its own culture. {a} comes back from it twenty minutes later with a stranger's phone number, a hair tie, and strong opinions about somebody's ex.",
+        "{a} has been in the bathroom line long enough to be adopted by it. When {a} finally comes back, it is with a compliment, a borrowed lip balm, and a promise to go to a stranger's birthday on Saturday."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "amused" },
+        { "op": "world", "partyEnergy": 2 },
+        { "op": "memory", "text": "{a} got adopted by the bathroom line at {venue}", "who": ["a"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_refills",
+      "phase": ["inside"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny"],
+      "_note": "A bonus for whoever is tagged flirt. Nothing romantic happens with anyone in the cast; the bartender is a stranger.",
+      "roles": {
+        "f": { "where": { "tag": "flirt", "noProp": "ride" } },
+        "b": {}
+      },
+      "narration": [
+        "The bartender has stopped charging {f}. Nobody has said anything about it, and {f} has said nothing about it either, which is the whole trick. {b} tries the same smile and gets charged double.",
+        "{f} orders one drink and comes back with two and a napkin with a smiley face on it. {b} wants to know how. {f} shrugs, which is how."
+      ],
+      "effects": [
+        { "op": "char", "who": "f", "drunk": 6, "mood": "proud" },
+        { "op": "pair", "a": "f", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_eight_am",
+      "phase": ["inside"],
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["funny", "class"],
+      "_note": "The prop eight_am is what bar_night_lc_eight_am reads at last call.",
+      "when": { "notFlags": ["bn_eight_am"] },
+      "roles": {
+        "e": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "{e} announces to the table that tonight is a two-drink night, out by eleven, because of {e.eight_am} at eight in the morning. {b} writes it on a napkin and tucks it into {e's} pocket as evidence.",
+        "{e} has an alarm set for six-forty and {e.eight_am} at eight, and swears to be out by eleven the way people swear they will not cry at a wedding. {b} gives it until midnight."
+      ],
+      "chat": [{ "thread": "event", "from": "e", "text": "two drinks and out by 11. hold me to it. i'm serious. ok i'm a little serious" }],
+      "effects": [
+        { "op": "prop", "who": "e", "key": "eight_am", "oneOf": ["a lab practical", "an organic chem quiz", "an opening shift at the coffee place", "a group presentation", "an advising appointment that took three weeks to get"] },
+        { "op": "flag", "set": "bn_eight_am" },
+        { "op": "pair", "a": "e", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_x_walkin",
+      "phase": ["inside", "last_call"],
+      "weight": 2,
+      "tags": ["hype"],
+      "_note": "The friend who texted, after the answer was come. Queued by bar_night_line_owed_text and drawable afterwards, for a late reply. arrive only works on a role cast with who absent.",
+      "when": { "flags": ["bn_x_coming"], "notFlags": ["bn_x_here"] },
+      "roles": {
+        "p": { "who": "player" },
+        "x": { "who": "absent", "where": { "hasProp": "owed" } },
+        "b": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{x} walks in with damp hair and the energy of someone who was in bed forty minutes ago, does one lap of {venue}, and finds you at the high-top. {b} slides over a cup before anybody says hi.",
+        "{x} gets dropped off out front by a rideshare, tries to skip the line by telling the bouncer 'they're expecting me', and is inside fifteen minutes later anyway, waving at you across the bar."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "oh shit {x} came out. it's a real thursday now" }],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "flag", "set": "bn_x_here" },
+        { "op": "pair", "a": "p", "b": "x", "trust": 4 },
+        { "op": "char", "who": "x", "mood": "hyped" },
+        { "op": "world", "partyEnergy": 6 }
+      ]
+    },
+    {
+      "id": "bar_night_in_x_caught",
+      "phase": ["inside", "last_call"],
+      "weight": 2,
+      "tags": ["drama", "funny"],
+      "_note": "The friend who texted, after the answer was a lie. The narration only says what the friend does; the choice is the player's side of it.",
+      "when": { "flags": ["bn_x_lied"], "notFlags": ["bn_x_here"] },
+      "roles": {
+        "p": { "who": "player" },
+        "x": { "who": "absent", "where": { "hasProp": "owed" } }
+      },
+      "narration": [
+        "{x} walks into {venue} with a different group of friends, spots you at the bar, and stops dead. Then {x} holds up a phone with the DM open on the screen.",
+        "Half past eleven, and {x} turns up at {venue} after all, three people deep at the bar, looking straight at you over a pitcher. 'Staying in,' {x} says, to nobody, holding up a phone."
+      ],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "flag", "set": "bn_x_here" },
+        { "op": "world", "drama": 2 }
+      ],
+      "choice": {
+        "prompt": "{x} is waiting for an explanation.",
+        "options": [
+          {
+            "id": "own_it", "label": "Own it and buy {x} a drink", "tone": "honest",
+            "narration": "You say you wanted one quiet night and got dragged out anyway, which is half true. {x} accepts the drink and about half the apology.",
+            "effects": [{ "op": "pair", "a": "p", "b": "x", "trust": 2, "tension": -2 }]
+          },
+          {
+            "id": "autocorrect", "label": "Say your phone autocorrected", "tone": "deflect",
+            "narration": "You say your phone autocorrected. {x} asks, autocorrected from what. There is no good answer, and you give one anyway.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "x", "tension": 4 },
+              { "op": "memory", "text": "you told {x} your phone autocorrected a text into 'staying in' while you were standing in Knight's Pub", "who": ["p", "x"], "tags": ["embarrassing", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "pull_in", "label": "Pull {x} into the group like nothing happened", "tone": "hype",
+            "narration": "You throw an arm around {x} and introduce {x} to the table like a guest of honor. It mostly works. {x} will bring it up again later, at a worse time.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "x", "trust": 1, "tension": 2 },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_in_id_back",
+      "phase": ["inside", "last_call"],
+      "weight": 2,
+      "tags": ["funny"],
+      "_note": "Queued by bar_night_line_id; the prop errand finds the same person, who comes back the way they went, in a rideshare.",
+      "when": { "flags": ["bn_id_run"], "notFlags": ["bn_id_back"] },
+      "roles": {
+        "a": { "who": "absent", "where": { "hasProp": "errand" } },
+        "b": {}
+      },
+      "narration": [
+        "{a} is back from the ID run, license held up over the crowd like a trophy, having spent twenty-two dollars on rideshares to buy a four-dollar beer. {b} starts a slow clap that the whole table joins.",
+        "{a} comes back through the door waving the license at {b} like a search warrant. The bouncer, unbelievably, asks for the zip code again."
+      ],
+      "effects": [
+        { "op": "arrive", "who": "a" },
+        { "op": "flag", "set": "bn_id_back" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "{a} paid for two rideshares to go home for an ID and back to {venue}", "who": ["a", "b"], "tags": ["funny", "legend"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_dd_soda",
+      "phase": ["inside"],
+      "weight": 7,
+      "tags": ["ride", "warm"],
+      "_note": "Only for a player who took the keys: what being the sober driver looks like from the inside.",
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride" } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "The bartender sees the car keys on the bar in front of you and slides over a soda with a lime in it, no charge. Sober driver perk. {a} claims to be the sober driver too and gets a very long look.",
+        "Three free sodas in, you are the most hydrated person at {venue} and the only one at the table who can still read the chalkboard. {a} has started using you as a menu."
+      ],
+      "effects": [
+        { "op": "char", "who": "p", "energy": 5 },
+        { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+      ]
+    },
+    {
+      "id": "bar_night_in_dd_npc",
+      "phase": ["inside", "last_call"],
+      "weight": 3,
+      "tags": ["ride", "funny"],
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{d}, {d.ride}, is three sodas deep and having a wonderful time watching everybody else get worse. {a} keeps coming over to report on {a's} own condition, like a weather update.",
+        "The bartender has started pouring {d's} soda before {d} reaches the bar. Sober driver perks. {a} asks to be the sober driver next week, and the whole table says no."
+      ],
+      "effects": [
+        { "op": "pair", "a": "d", "b": "a", "trust": 2 },
+        { "op": "char", "who": "d", "mood": "amused" }
+      ]
+    },
+    {
+      "id": "bar_night_in_cross_tables",
+      "phase": ["inside"],
+      "weight": 3,
+      "tags": ["warm", "cross_group"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55] }] }
+      },
+      "narration": [
+        "Two high-tops get pushed together without anyone deciding to, and suddenly {a} and {b} are elbow to elbow. Twenty minutes later they have found out they had the same terrible professor for the same terrible eight a.m.",
+        "{a} and {b} end up on the same side of a pool game against two strangers and win, badly, mostly by luck. They walk back to the high-top like a team that has been together for years."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 7 }]
+    },
+    {
+      "id": "bar_night_in_namesake_tabs",
+      "phase": ["inside", "last_call"],
+      "weight": 8,
+      "cooldownDays": 13,
+      "tags": ["funny", "namesake"],
+      "_note": "who namesake and namesakeOf find the two people who share a first name. Neither role can be the player.",
+      "roles": {
+        "a": { "who": "namesake" },
+        "b": { "who": "namesake", "rel": [{ "with": "a", "namesakeOf": true }] },
+        "c": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Two tabs at the bar are open under the same first name. {a.full} and {b.full} find out when one of them is handed a receipt for a pitcher neither of them ordered.",
+        "The bartender calls out '{a}!' with a card in one hand, and two people walk up. {a.full} and {b.full} look at each other, look at the card, and agree to split whatever it is."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "there are two {a} tabs open at the bar and one of them is about to have a very bad night" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_in_packed",
+      "phase": ["inside"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["chaos"],
+      "_note": "Strangers flood in and raise the crowd surge on purpose. bar_night_rip_surge answers it some weeks, the scenes in ripples_core the others.",
+      "when": { "world": { "partyEnergy": [55, 100] } },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "An intramural team in matching shirts arrives all at once, thirty of them, fresh off a win. {venue} goes from full to impossible. {a} gets pinned against the bar and uses the moment to order. {b} gets the drink passed back over three heads.",
+        "A whole birthday party comes in through the patio gate with a sash and a crown and a speaker of its own. {venue} is past capacity now and nobody is counting. {a} climbs onto a stool to see over it. {b} holds the stool."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "ripple", "tag": "Event.CrowdSurge" }
+      ]
+    },
+    {
+      "id": "bar_night_in_classmate_pitcher",
+      "phase": ["inside", "last_call"],
+      "weight": 7,
+      "tags": ["funny", "class"],
+      "_note": "Pays off bn_cut from bar_night_line_classmate. The narration says what the classmate does, never what the player did.",
+      "when": { "flags": ["bn_cut"], "notFlags": ["bn_cut_paid"] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The group project partner from the line finds your high-top with a full pitcher and the words 'for the line', then vanishes back into the crowd. {a} wants to know what happened in the line.",
+        "The two friends the group project partner brought through the line come by to say thanks and leave a pitcher. They also mention the slides are done. They did them. {a} has questions."
+      ],
+      "effects": [
+        { "op": "flag", "set": "bn_cut_paid" },
+        { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "the group project partner from the line at {venue} paid you back in a pitcher", "who": ["p", "a"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_lc_lights",
+      "phase": ["last_call"],
+      "weight": 3,
+      "tags": ["funny", "late"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The lights come up at {venue} all at once, and everybody looks like they have just been told the truth about themselves. {a} puts on sunglasses. {b} says that does not help.",
+        "Lights up. The floor turns out to be a color nobody wanted to know, and {a} is standing in the middle of it holding a cup that belongs to someone else. {b} takes a picture for legal reasons.",
+        "The lights come up and the music cuts out mid-chorus, and for one second everybody at {venue} holds still, blinking, like a photo. Then {a} yells 'one more' at the ceiling, and {b} joins in."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": -4 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_lc_close_tab",
+      "phase": ["last_call"],
+      "weight": 12,
+      "after": "bar_night_in_tab_open",
+      "tags": ["money", "late"],
+      "_note": "The bill for bar_night_in_tab_open. Splitting it evenly is only offered to a player who drove and drank soda all night: that is the joke, and the cost.",
+      "when": { "flags": ["bn_tab_open"], "notFlags": ["bn_tab_closed"] },
+      "roles": {
+        "p": { "who": "player" },
+        "t": { "where": { "hasProp": "tab" } }
+      },
+      "narration": [
+        "The bartender slides {t} the receipt for the tab, and it is long enough to hang over the edge of the bar. {t} reads it the way people read a diagnosis.",
+        "{t} closes the tab. The receipt has four more pitchers on it than anyone remembers ordering, and {t} turns to the table holding it up like a wanted poster."
+      ],
+      "effects": [{ "op": "flag", "set": "bn_tab_closed" }],
+      "choice": {
+        "prompt": "{t} holds out the receipt and a pen.",
+        "options": [
+          {
+            "id": "share", "label": "Pay your share and the tip", "tone": "responsible",
+            "narration": "You do the math on a napkin, pay your share and put the tip on top. {t} looks at you like you are the only adult in the building.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "trust": 4 }]
+          },
+          {
+            "id": "all_of_it", "label": "Put the whole thing on your card", "tone": "kind",
+            "narration": "You hand over your card for all of it. The table cheers. {t} stares at you, unsure whether this is love or a cry for help.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "t", "trust": 7 },
+              { "op": "char", "who": "p", "mood": "proud" },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you paid the whole tab at {venue} and {t} still brings it up", "who": ["p", "t"], "tags": ["legend", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "split_even", "label": "Split it evenly, sodas and all", "tone": "chill",
+            "when": { "flags": ["bn_p_driving"] },
+            "narration": "You say split it evenly, sodas and all. It is the least you have ever gotten for twenty-six dollars. {t} promises you a slice at Lazy Moon for it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "t", "trust": 5 }]
+          },
+          {
+            "id": "bathroom", "label": "Go to the bathroom, right now", "tone": "chaotic",
+            "narration": "You announce a bathroom trip and stay there through all of the math. When you come out it is settled, and {t} has written your name on the receipt next to a small drawing of a rat.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "t", "tension": 4 },
+              { "op": "memory", "text": "you hid in the bathroom at {venue} while {t} closed out the tab", "who": ["p", "t"], "tags": ["embarrassing", "funny"], "weight": 2 },
+              { "op": "rumor", "text": "{player} hid in the bathroom at Knight's Pub to get out of paying the tab", "about": ["p"], "valence": -0.3, "juicy": 1, "witnesses": ["t"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_lc_tab_solo",
+      "phase": ["last_call"],
+      "weight": 3,
+      "tags": ["money", "funny"],
+      "_note": "Last call on a night with no group tab.",
+      "when": { "notFlags": ["bn_tab_open"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Everyone closes out separately, which takes twenty minutes and most of one bartender's will to live. {a} signs for a twelve-dollar tab and tips eight. {b} signs for eight and tips twelve.",
+        "Closing out one card at a time. {a} cannot find a card and spends the whole closing rush patting pockets, until {b} points out that it has been in the card reader since eleven."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "bar_night_lc_eight_am",
+      "phase": ["last_call"],
+      "weight": 6,
+      "tags": ["late", "class"],
+      "_note": "Pays off bar_night_in_eight_am. The one option that hands a drink hands it to e, so e asks noProp ride.",
+      "roles": {
+        "p": { "who": "player" },
+        "e": { "where": { "hasProp": "eight_am", "noProp": "ride" } }
+      },
+      "narration": [
+        "{e} said eleven. It is a lot later than eleven. {e} still has {e.eight_am} at eight, and has just ordered another round with a straight face.",
+        "{e} checks the time, then the alarm already set for six-forty, and laughs in a way that is not entirely laughing. There is still {e.eight_am} at eight."
+      ],
+      "choice": {
+        "prompt": "{e} is weighing one more against a whole Friday.",
+        "options": [
+          {
+            "id": "send_home", "label": "Order {e} a rideshare and walk {e} out", "tone": "responsible",
+            "narration": "You order the rideshare yourself and walk {e} out to the curb. {e} hugs you like you are being shipped off to war, and according to the chat is asleep by one-forty.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "e", "trust": 5 },
+              { "op": "leave", "who": "e" }
+            ]
+          },
+          {
+            "id": "one_more", "label": "One more. Friday is a social construct", "tone": "chaotic",
+            "narration": "You say one more and mean three. {e} agrees with the whole chest. Friday morning is going to be a documentary.",
+            "effects": [
+              { "op": "char", "who": "e", "drunk": 12, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "e", "trust": 2 },
+              { "op": "memory", "text": "{e} stayed out until close at {venue} with {e.eight_am} at eight the next morning, and you were the bad influence", "who": ["p", "e"], "tags": ["legend", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "alarms", "label": "Set five alarms on {e's} phone", "tone": "kind",
+            "narration": "You take {e's} phone and set five alarms from six-thirty to seven-ten, each with a label. The last one just says GO. {e} stays, but stays with a plan.",
+            "effects": [{ "op": "pair", "a": "p", "b": "e", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_lc_patio_talk",
+      "phase": ["last_call"],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": ["warm", "tense", "late"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "rel": [{ "with": "p", "trust": [50, 100] }], "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "Out on the patio, with last call happening loudly behind the door, {a} says it without looking up: failing a class, nobody knows, and the drop deadline was last week.",
+        "{a} finds you on the patio, sits on the wet end of the picnic table, and says the thing that has been under the whole night: not sure about coming back next semester."
+      ],
+      "choice": {
+        "prompt": "{a} is looking at the string lights, not at you.",
+        "options": [
+          {
+            "id": "listen", "label": "Just listen", "tone": "kind",
+            "narration": "You don't try to fix anything. You sit on the wet bench and listen until {a} runs out of words, and then a little longer.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "{a} told you something real on the patio at {venue} at last call", "who": ["p", "a"], "tags": ["warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "plan", "label": "Make a plan: Monday, office hours, together", "tone": "responsible",
+            "narration": "You put it in both your phones: Monday, office hours, together. {a} laughs at how fast you did it, but does not delete it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you and {a} made a Monday plan on the patio at {venue} at last call", "who": ["p", "a"], "tags": ["warm"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "sober_talk", "label": "Say this deserves a sober morning and coffee", "tone": "honest",
+            "narration": "You say it is a real conversation and it deserves a sober morning, coffee, and you. {a} nods, relieved to put it down for tonight.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "joke", "label": "Make a joke about it", "tone": "deflect",
+            "narration": "You make a joke. {a} laughs at it, and the door closes on whatever was coming next. It stays closed the rest of the night.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": -2, "tension": 3 },
+              { "op": "char", "who": "a", "mood": "sad" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_lc_vote",
+      "phase": ["last_call"],
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["hype", "funny", "food"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {},
+        "c": {}
+      },
+      "narration": [
+        "{a} calls a vote at the door: Lazy Moon or bed. It is not a real vote. {b} votes for bed and is outvoted by everyone, including {b}.",
+        "{a} stands on the rail outside the door and shouts 'Lazy Moon' like a battle cry. {b} and {c} are already walking."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "lazy moon. show of hands. not a real vote. hands down, we're going" }],
+      "effects": [
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_walk_curb",
+      "phase": ["walk"],
+      "weight": 6,
+      "tags": ["funny", "warm"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "Halfway to Lazy Moon, {a} sits down on the curb outside the gas station and announces that this curb is home now. {b} is ten steps ahead and does not turn around.",
+        "{a} stops at the crosswalk on University, sits down on the curb, and declares the light too long. The new plan is to wait right here, forever, for the pizza to come."
+      ],
+      "choice": {
+        "prompt": "{a} is on the curb, looking up at you.",
+        "options": [
+          {
+            "id": "sit", "label": "Sit down on the curb too", "tone": "chill",
+            "narration": "You sit down next to {a}. The light changes three times. Nobody minds. Eventually {b} comes back with the face of a parent at a theme park.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "char", "who": "p", "energy": 3 }
+            ]
+          },
+          {
+            "id": "first_slice", "label": "Promise {a} the first slice, your treat", "tone": "kind",
+            "narration": "You promise {a} the first slice, your treat. {a} stands up so fast it requires sitting back down, and then stands up slower.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "countdown", "label": "Count down from five like a parent", "tone": "responsible",
+            "narration": "You count down from five. At two, {a} is up and walking, outraged, but walking.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1, "tension": 1 }]
+          },
+          {
+            "id": "film", "label": "Film it for the group chat", "tone": "petty",
+            "narration": "You film it. {a} gives a speech to the camera about rights. The video is forty seconds long and will outlive all of you.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "moment", "caption": "{a} sitting on the curb on the walk to Lazy Moon, refusing to move", "about": ["a"], "risk": "embarrassing" },
+              { "op": "memory", "text": "{a} gave a speech about rights from the curb on the walk to Lazy Moon and you filmed it", "who": ["p", "a"], "tags": ["funny", "embarrassing"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_walk_four_across",
+      "phase": ["walk"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The group walks four across down a sidewalk built for two, and {a} walks straight into a palm tree mid-sentence, apologizes to it, and keeps going. {b} has to stop and hold onto a light pole.",
+        "On the walk, {a} decides to race {b} to the next streetlight, loses by a lot, and claims the streetlight moved."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    },
+    {
+      "id": "bar_night_walk_shoes",
+      "phase": ["walk"],
+      "weight": 2,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} is carrying both shoes by the straps and walking barefoot on a sidewalk that is still warm from the afternoon. {b} says it is disgusting, and then offers a piggyback for the last block.",
+        "{a's} sandal strap breaks at the crosswalk. {b} kneels on the sidewalk and fixes it with a hair tie, with a level of focus nobody has seen from {b} all semester."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "bar_night_lm_order",
+      "phase": ["lazy_moon"],
+      "weight": 6,
+      "tags": ["food"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "The slice at {venue} is bigger than a face and hangs off both sides of two paper plates. The person at the register has seen this whole group before, tonight, in other people.",
+        "One long line, one cashier, a glass case of slices the size of a laptop. {a} is already at the front of it, ordering for people who have not decided."
+      ],
+      "choice": {
+        "prompt": "The person at the register is looking at you.",
+        "options": [
+          {
+            "id": "pepperoni", "label": "One pepperoni, folded twice", "tone": "chill",
+            "narration": "You get the pepperoni and fold it twice so it fits in one hand. It does not fit in one hand.",
+            "effects": [{ "op": "char", "who": "p", "energy": 8, "mood": "happy" }]
+          },
+          {
+            "id": "same", "label": "Whatever {a} is getting", "tone": "loyal",
+            "narration": "You say you will have whatever {a} is getting, and {a} turns around to explain the order like it is a family recipe.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "p", "energy": 6 }
+            ]
+          },
+          {
+            "id": "whole_pie", "label": "A whole pie for the booth", "tone": "hype",
+            "narration": "You order a whole pie for the booth. It comes out on a tray as wide as the table, and the booth goes quiet with respect.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "char", "who": "p", "energy": 6 }
+            ]
+          },
+          {
+            "id": "knots", "label": "Garlic knots and nothing else", "tone": "chaotic",
+            "narration": "You order garlic knots and nothing else, which is a statement. They come out shining. You do not share them, and that is also a statement.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5, "mood": "proud" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_lm_scale",
+      "phase": ["lazy_moon"],
+      "weight": 3,
+      "cooldownDays": 13,
+      "tags": ["funny", "food"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} holds a slice up next to {b's} face for scale. The slice wins. The picture goes in the group chat with no caption, because none is needed.",
+        "{a} makes {b} hold the slice flat like a magazine cover and takes nine pictures. In all nine, the slice is bigger than {b's} head, and {b} looks proud of it."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "for scale", "with": ["b"], "tags": ["food"] }],
+      "effects": [
+        { "op": "moment", "caption": "{b} next to a Lazy Moon slice for scale, and losing", "about": ["b"], "risk": "hype" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "bar_night_lm_craving",
+      "phase": ["lazy_moon"],
+      "weight": 9,
+      "tags": ["funny", "food"],
+      "_note": "Pays off the prop craving from bar_night_in_hungry or bar_night_in_hungry_stoner.",
+      "roles": {
+        "c": { "where": { "hasProp": "craving" } },
+        "b": {}
+      },
+      "narration": [
+        "{c} has been talking about {c.craving} since before the wristbands, and orders before the door has closed behind the group. The first bite gets a moment of silence from the whole booth.",
+        "The order arrives: {c.craving}, on a paper plate. {c} just looks at it for a second, like a reunion. {b} reaches over and gets swatted."
+      ],
+      "effects": [
+        { "op": "char", "who": "c", "mood": "happy", "energy": 10 },
+        { "op": "pair", "a": "c", "b": "b", "trust": 1 },
+        { "op": "memory", "text": "{c} talked about {c.craving} from the line at Knight's Pub all the way to the booth at Lazy Moon", "who": ["c", "b"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_lm_booth",
+      "phase": ["lazy_moon"],
+      "weight": 4,
+      "tags": ["warm", "wholesome"],
+      "roles": { "a": {}, "b": {}, "c": {} },
+      "narration": [
+        "Everybody fits into the corner booth at {venue} by sitting partly on each other. {a} falls asleep upright mid-bite, slice still in hand, and {b} gently takes it away and eats it.",
+        "The corner booth goes quiet the way it only does at two in the morning: everybody chewing, nobody on a phone. {a} says it was a good Thursday. {b} and {c} nod with their mouths full.",
+        "The long table in the back is the only one big enough, so the whole group takes it. {a} builds a tower out of paper plates, and {b} and {c} add to it like a group project that is going well for once."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 1 },
+        { "op": "char", "who": "a", "energy": -6 }
+      ]
+    },
+    {
+      "id": "bar_night_lm_ranch",
+      "phase": ["lazy_moon"],
+      "weight": 3,
+      "cooldownDays": 6,
+      "tags": ["funny", "food"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} asks for a side of ranch, and {b} reacts as if {a} has asked for a second passport. It turns into a twelve-minute argument that ends with {b} trying it and going very quiet.",
+        "{a} dips the crust in ranch, then the tip, then the middle. {b} watches like it is a car accident. 'It's a dip,' {a} says. 'Not for the whole slice,' {b} says, much too loud."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 2, "trust": 1 },
+        { "op": "memory", "text": "{a} and {b} had a whole argument about ranch at Lazy Moon", "who": ["a", "b"], "tags": ["funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "bar_night_lm_trivia_debrief",
+      "phase": ["lazy_moon"],
+      "weight": 6,
+      "tags": ["funny", "game"],
+      "_note": "The trivia team, still not over it.",
+      "when": { "flags": ["bn_trivia_done"] },
+      "roles": {
+        "c": { "where": { "hasProp": "team" } },
+        "a": {}
+      },
+      "narration": [
+        "In the booth at {venue}, {c} calls an emergency meeting of {c.team}. The team agrees the last round was rigged. {c} drafts a strongly worded comment card on a napkin, and {a} signs it.",
+        "{c} is still not over trivia and is now explaining the last round to the person behind the counter, who did not ask. {a} pays for both slices to make it stop."
+      ],
+      "effects": [
+        { "op": "pair", "a": "c", "b": "a", "trust": 2 },
+        { "op": "char", "who": "c", "mood": "amused" }
+      ]
+    },
+    {
+      "id": "bar_night_lm_shared_slice",
+      "phase": ["lazy_moon"],
+      "weight": 2,
+      "cooldownDays": 13,
+      "tags": ["romance", "warm"],
+      "_note": "Two single people who could be into each other. canRomance keeps out family and the protected couple; nothing is said about it out loud.",
+      "roles": {
+        "a": { "where": { "single": true, "protected": false } },
+        "b": { "where": { "single": true, "protected": false }, "rel": [{ "with": "a", "canRomance": true, "attraction": [35, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} split one slice at the end of the counter, one plate, two hands, and do not seem to notice they are the only two people at {venue} not talking.",
+        "{b} picks the pepperoni off {a's} slice without asking, and {a} lets it happen, which everybody in the booth sees and nobody mentions."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 3 }]
+    },
+    {
+      "id": "bar_night_rh_player_drives",
+      "phase": ["ride_home"],
+      "weight": 10,
+      "tags": ["ride", "warm", "late"],
+      "_note": "The player took the keys at the first beat and still holds ride, so is sober. Every option ends the night with everyone home.",
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": {}
+      },
+      "narration": [
+        "Back at the car in the Knight's Pub lot, {a} and the rest pile in, and the car smells like garlic knots before anyone has opened the box.",
+        "The car is where it was left, alone in the Knight's Pub lot. {a} climbs into the back like it is a lifeboat and is asking about the aux before the door is shut."
+      ],
+      "choice": {
+        "prompt": "You have the keys, a car full of passengers, and the last sober brain in it.",
+        "options": [
+          {
+            "id": "doors", "label": "Drop everyone off and wait until each one is inside", "tone": "responsible",
+            "narration": "You drop {a} first and wait at every curb with the headlights on until each front door opens and closes. That is the job.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "drive_thru", "label": "Stop at a drive-thru on the way", "tone": "kind",
+            "narration": "You swing through a drive-thru at quarter to three for a sweet tea the size of a paint can and four orders of fries nobody needs. {a} calls it the best decision of the night.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "p", "energy": 5 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "aux", "label": "Hand {a} the aux", "tone": "chaotic",
+            "narration": "You hand {a} the aux. It is a mistake. {a} plays the same song four times in a row and makes the back seat sing harmony. You get everyone home anyway.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "{a} played the same song four times in a row in your car on the way home from Lazy Moon", "who": ["p", "a"], "tags": ["funny"], "weight": 1 },
+              { "op": "end" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_rh_npc_driver",
+      "phase": ["ride_home"],
+      "weight": 30,
+      "tags": ["ride", "warm", "late"],
+      "_note": "Only cast on whoever holds ride, and the engine has kept them sober all night. Heavy, so that on a night with a sober driver the player rides with them; the rideshare beats are for nights without one, or when the driver has already gone.",
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{d}, {d.ride}, pulls the car up to the curb outside {venue} with the hazards on and the windows down, and honks once like a school bus. {a} cheers like it is a parade.",
+        "{d} has been on soda since ten for exactly this minute, and is herding everybody toward the car with the keys held up like a tour guide's flag. {a} is carrying a box of crusts for later."
+      ],
+      "choice": {
+        "prompt": "There is one seat left: shotgun, or the middle of the back.",
+        "options": [
+          {
+            "id": "shotgun", "label": "Call shotgun and run the music", "tone": "hype",
+            "narration": "You call shotgun and get the aux, which in {d's} car is a responsibility. {d} approves of exactly one of your songs.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "middle", "label": "Take the middle seat so {a} gets the window", "tone": "kind",
+            "narration": "You take the middle seat, knees up, so {a} can have the window. {a} is asleep against it before the first light.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "gas", "label": "Put gas money in the cupholder", "tone": "responsible",
+            "narration": "You put a twenty in the cupholder before anybody else gets in. {d} pretends not to see it and drives everyone home with the radio low.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 5 },
+              { "op": "end" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_rh_rideshare",
+      "phase": ["ride_home"],
+      "weight": 7,
+      "tags": ["ride", "late"],
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The rideshare app is showing surge pricing in the shade of red usually saved for hurricane warnings. {a} is standing next to you, holding a slice in each hand, watching your phone.",
+        "The curb outside {venue} is lined with people staring at their phones, all waiting on the same four rideshares. {a} has one bar of battery and a lot of faith in you."
+      ],
+      "choice": {
+        "prompt": "Twenty-nine dollars to get home now, or wait.",
+        "options": [
+          {
+            "id": "split", "label": "Pay it and split it with {a}", "tone": "loyal",
+            "narration": "You order it and split it. The car smells like a pine tree air freshener and somebody else's night. {a} is asleep on your shoulder by Alafaya.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "wait", "label": "Wait out the surge on the curb", "tone": "chill",
+            "narration": "You sit on the curb with {a} and wait out the surge with the last of the crusts. The price drops at ten to three, and the conversation in between is one you will both remember.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "char", "who": "p", "energy": -4 },
+              { "op": "memory", "text": "you and {a} waited out surge pricing on the curb outside Lazy Moon and talked the whole time", "who": ["p", "a"], "tags": ["warm"], "weight": 1 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "first_car", "label": "Order two and give {a} the first car", "tone": "kind",
+            "narration": "You order two. The first one is {a's}. You wait for the second alone, with the moths under the {venue} sign.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "char", "who": "p", "energy": -5 },
+              { "op": "end" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_rh_pickup",
+      "phase": ["ride_home"],
+      "weight": 4,
+      "cooldownDays": 20,
+      "tags": ["ride", "warm", "late"],
+      "_note": "A friend at home, who has not been drinking (absent people are not in the room's round), offers a ride. Taking it hands them the prop ride, so they are named as tonight's sober pickup.",
+      "roles": {
+        "p": { "who": "player", "where": { "noProp": "ride" } },
+        "r": { "who": "absent", "where": { "drunk": [0, 7], "notTag": "quiet" }, "rel": [{ "with": "p", "trust": [55, 100] }], "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "At twenty to three your phone lights up with a text from {r}, who is awake for no reason anyone will ever learn."
+      ],
+      "chat": [{ "thread": "dm:r", "from": "r", "text": "you still out? i'm up anyway. i can come get you. don't make it weird" }],
+      "choice": {
+        "prompt": "{r} is up, sober, and offering.",
+        "options": [
+          {
+            "id": "yes", "label": "Say yes, and that {r} is the best", "tone": "kind",
+            "narration": "You say yes. {r} pulls up eleven minutes later in pajama pants with the passenger door already unlocked, and does not say one word about the slice on your shirt.",
+            "effects": [
+              { "op": "prop", "who": "r", "key": "ride", "value": "the sober pickup" },
+              { "op": "pair", "a": "p", "b": "r", "trust": 6 },
+              { "op": "memory", "text": "{r} got out of bed to pick you up from Lazy Moon at three in the morning", "who": ["p", "r"], "tags": ["warm"], "weight": 2 },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "no", "label": "Say a rideshare is already on the way", "tone": "responsible",
+            "narration": "You say the rideshare is already three minutes out, which is almost true. {r} makes you send your trip and stays up until it ends.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "r", "trust": 3 },
+              { "op": "end" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_rh_split_ride",
+      "phase": ["lazy_moon", "ride_home"],
+      "weight": 2,
+      "cooldownDays": 13,
+      "tags": ["ride", "funny"],
+      "roles": {
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} and {b} split a rideshare home. {b} tries to bring a slice in without a plate, the driver turns all the way around in the seat and just looks, and the slice gets eaten on the curb first.",
+        "{a} orders a rideshare with one eye closed and gets a minivan. {b} climbs into the third row on purpose and waves out the back window as it pulls away."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "in the car. driver has a candle going and a bowl of mints. five stars already. home in 12" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" }
+      ]
+    },
+    {
+      "id": "bar_night_rh_opposite_directions",
+      "phase": ["lazy_moon", "ride_home"],
+      "weight": 3,
+      "cooldownDays": 20,
+      "tags": ["romance", "late", "ride"],
+      "_note": "Two single people who are into each other leave in one rideshare. Nothing past the car door is shown. The memory is tagged hookup and names only the two of them, so amb_after_hookup_talk can bring it up the next morning from one of them.",
+      "roles": {
+        "a": { "where": { "single": true, "protected": false, "noProp": "ride" } },
+        "b": { "where": { "single": true, "protected": false, "noProp": "ride" }, "rel": [{ "with": "a", "canRomance": true, "attraction": [45, 100], "attractionBack": [45, 100] }] },
+        "w": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "{a} and {b} decide to split one rideshare to save money, which is a strange decision for two people who live in opposite directions. {w} points this out. Nobody listens to {w}.",
+        "{a} and {b} get into the same rideshare. It has one stop on it. {w} watches the taillights all the way to the light on University before typing anything."
+      ],
+      "chat": [{ "thread": "crew", "from": "w", "text": "{a} and {b} just got in ONE rideshare. they live 20 min apart. i'm just saying numbers" }],
+      "effects": [
+        { "op": "leave", "who": "a" },
+        { "op": "leave", "who": "b" },
+        { "op": "pair", "a": "a", "b": "b", "attraction": 3, "attractionBack": 3 },
+        { "op": "memory", "text": "{a} and {b} left Lazy Moon together in one rideshare", "who": ["a", "b"], "tags": ["hookup", "romance"], "weight": 2 },
+        { "op": "rumor", "text": "{a} and {b} took one rideshare home from Lazy Moon and they do not live anywhere near each other", "about": ["a", "b"], "valence": 0.2, "juicy": 2, "witnesses": ["w"] }
+      ]
+    },
+    {
+      "id": "bar_night_rh_curb",
+      "phase": ["ride_home"],
+      "weight": 1,
+      "tags": ["ride"],
+      "_note": "The plain fallback for the ride home: no roles, and it names the rideshares.",
+      "narration": [
+        "The curb outside {venue} at quarter to three: grease-spotted paper plates, one sandal that belongs to nobody, and a line of rideshares with their hazards on, picking people up one name at a time.",
+        "Everybody on the curb is watching a little car icon crawl toward {venue}. One by one the doors open, the names get checked, and the curb empties."
+      ]
+    },
+    {
+      "id": "bar_night_rip_surge",
+      "ripple": "Event.CrowdSurge",
+      "weight": 5,
+      "cooldownDays": 14,
+      "tags": ["chaos"],
+      "_note": "This night's own answer when the bar boils over, only while the night is still at the bar. The cooldown and the chance give the scenes in ripples_core their turn.",
+      "when": { "chance": 0.5, "clock": [1320, 1545] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "The dance floor at {venue} goes past full and starts to move as one thing, toward the DJ, then the bar, then back. {a} grabs your sleeve so the crowd can't split you up."
+      ],
+      "choice": {
+        "prompt": "The crowd is pulling toward the middle of the floor.",
+        "options": [
+          {
+            "id": "go", "label": "Go with it", "tone": "hype",
+            "narration": "You go with it. For two songs there is no such thing as personal space, and you come out by the patio door soaked, hoarse, and wearing a stranger's wristband.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -8, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you and {a} got carried across the whole dance floor at {venue}", "who": ["p", "a"], "tags": ["legend", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "patio", "label": "Pull {a} out to the patio", "tone": "responsible",
+            "narration": "You steer {a} out through the patio door into air that is only slightly better. The two of you watch the rest of it through the glass, like an aquarium.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "booth", "label": "Climb up on the back booth to see", "tone": "chaotic",
+            "narration": "You climb up on the back booth to see over it all. It is a great view for nine seconds, until the bouncer points at you and you get down.",
+            "effects": [
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar_night_rip_bouncer",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 5,
+      "cooldownDays": 14,
+      "tags": ["drama"],
+      "_note": "The engine hands the two people the clash is about to a and b. Only while the night is at the bar, where there is a bouncer. No rumour: a clash must not feed the gossip that raises the next one.",
+      "when": { "chance": 0.65, "clock": [1320, 1545] },
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "sameGroup": false }], "pick": { "by": "tension:a", "order": "max" } },
+        "w": {}
+      },
+      "narration": [
+        "The bouncer crosses the bar in four steps and stands between {a} and {b} without a word. It works better than anything either of them said. {w} buys them both a water and makes them drink it at the same time.",
+        "It gets loud between {a} and {b}, loud enough that the bouncer comes in from the door and just stands there with folded arms until both of them sit down. {w} turns the high-top so they are not facing each other."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": -4 },
+        { "op": "world", "partyEnergy": -3, "drama": 1 }
+      ]
+    }
+  ]
+}

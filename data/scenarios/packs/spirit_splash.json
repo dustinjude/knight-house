@@ -1,0 +1,1206 @@
+{
+  "_notes": [
+    "Spirit Splash: the Friday of homecoming week, when the whole school runs into the Reflecting Pond at noon. The calendar also carries a rain date a week later, so no line may assume homecoming week except ss_tailgate_tomorrow, which asks for the homecoming day tag. A daytime night out: the morning at the house, the line on the pond wall, the splash, the walk home soaked, and the afternoon back at the house.",
+    "The setups pay off later the same day: the zip-top bags (ss_bag_fails, ss_phone_bare), the pond shoes (ss_lost_shoe_prop, ss_one_shoe, ss_hot_pavement), the duck plan (an option in ss_duck_fight, ss_duck_war), the doorway promise to the dog (ss_dog_duck) and the shower line (ss_hot_water).",
+    "Every splash beat asks for the flag ss_in, set by the countdown, so the pond always starts with the countdown. Memories are tagged spirit_splash so graduation weekend can recall them."
+  ],
+  "id": "spirit_splash",
+  "title": "Spirit Splash",
+  "kind": "festival",
+  "venue": "ucf_campus",
+  "chatName": "spirit splash 🦆",
+  "offer": {
+    "tags": ["spirit_splash"],
+    "weight": 6,
+    "blurbs": [
+      "Noon at the Reflecting Pond. Wear black and gold and nothing you love.",
+      "Somebody bought a box of gallon zip-top bags. Phones go in them. People go in the pond.",
+      "Class is optional today. The pond is not."
+    ]
+  },
+  "cast": { "base": "residents", "size": [9, 16], "crossGroup": 0.4, "pet": false },
+  "start": 600,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "morning",
+      "label": "Black and gold",
+      "venue": "knight_house",
+      "beats": [5, 6],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Ten in the morning on a Friday and the kitchen is already loud. Everyone is in black and gold, and nobody is in class.",
+        "The house is up early for once: black shirts, gold face paint, a box of zip-top bags on the kitchen island, and a cooler that was packed last night by somebody who meant it."
+      ]
+    },
+    {
+      "id": "line",
+      "label": "The wall",
+      "venue": "ucf_campus",
+      "beats": [4, 5],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The walk over takes twenty-five minutes down Alafaya. By eleven the wall around the Reflecting Pond is three people deep, all of them in black and gold.",
+        "Campus is a sea of black and gold. The library is reflected in the pond, and the pond looks exactly as clean as it is."
+      ]
+    },
+    {
+      "id": "splash",
+      "label": "The splash",
+      "beats": [5, 6],
+      "minutesPerBeat": 10,
+      "narration": [
+        "Noon. The band is playing the fight song, somebody on a stage has a microphone, and a few thousand people are leaning toward the same disgusting water.",
+        "The wall is packed solid. The water is the color of iced tea. Somebody on the stage is about to start a countdown."
+      ]
+    },
+    {
+      "id": "walk_home",
+      "label": "The walk home",
+      "beats": [3, 4],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Everybody climbs out at once and campus turns into a parade of squelching shoes. It is still eighty-six degrees, in October.",
+        "The walk home is twenty-five minutes down Alafaya, soaking wet, under a sun that has not heard it is fall."
+      ]
+    },
+    {
+      "id": "back_home",
+      "label": "Back at the house",
+      "venue": "knight_house",
+      "beats": [4, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Back at the house every towel is out on the pool deck and every shoe is on the driveway, upside down, draining.",
+        "The house smells like the Reflecting Pond and sunscreen. The AC is losing, and the afternoon is just getting started."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "ss_intro",
+    "_note": "Queues the two openers. Exactly one plays: the shot maker's gold shots, or the mixing-bowl mimosas when the shot maker is not here.",
+    "narration": [
+      "Spirit Splash is at noon. The plan was made in the group chat at one in the morning: meet at the house at ten, walk over by eleven, get a spot on the wall of the Reflecting Pond, and go in when everybody goes in.",
+      "It is Spirit Splash day, which means that at noon a few thousand people are going to run into the Reflecting Pond on purpose. The house is up early to be some of them."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "ss_sober_driver", "in": 1 },
+      { "op": "queue", "beat": "ss_shots_gold", "in": 1 },
+      { "op": "queue", "beat": "ss_mimosas", "in": 1 },
+      { "op": "world", "partyEnergy": 6, "campusRep": 2 }
+    ]
+  },
+  "outro": {
+    "id": "ss_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "By six the driveway is a row of shoes drying upside down, the pool deck is covered in towels, and the whole house smells faintly of the Reflecting Pond. Somebody is asleep on the lanai in a wet shirt.",
+      "The sun goes down behind the backyard and takes some of the heat with it. Every towel in the house is wet. There is a rubber duck in the freezer and nobody will say why."
+    ],
+    "effects": [{ "op": "world", "mess": 4 }]
+  },
+  "beats": [
+    {
+      "id": "ss_shots_gold",
+      "phase": ["morning"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro. The fallback is ss_mimosas, so the morning opens either way.",
+      "when": { "notFlags": ["ss_shots_up"] },
+      "roles": {
+        "s": { "where": { "tag": "shot_maker", "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{s} has lined up shots on the kitchen island at ten-fifteen in the morning, every glass rimmed in gold sugar. Nobody asked. Everybody lines up, {b} first.",
+        "There is a row of shots on the kitchen island with gold sugar on the rims, and {s} is standing behind it with the calm of somebody who has done this before noon on purpose. {b} takes the first one and coughs."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "gold shots. kitchen. go" }],
+      "effects": [
+        { "op": "flag", "set": "ss_shots_up" },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "char", "who": "s", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 6 }
+      ]
+    },
+    {
+      "id": "ss_mimosas",
+      "phase": ["morning"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "_note": "The fallback opener. It never says nobody here can make a shot.",
+      "when": { "notFlags": ["ss_shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [35, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} makes mimosas in a mixing bowl with the orange juice that was already open and a bottle of champagne that came as a housewarming present a long time ago. It is ten-fifteen on a Friday. {b} says it counts as breakfast.",
+        "{a} ladles mimosas out of a salad bowl into red cups and hands the first one to {b}. The orange juice expired yesterday. The champagne makes up for it."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "mimosas in a salad bowl on the island. it's a weekday. idc" }],
+      "effects": [
+        { "op": "flag", "set": "ss_shots_up" },
+        { "op": "world", "partyEnergy": 7, "mess": 2 },
+        { "op": "char", "who": "a", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "memory", "text": "{a} made Spirit Splash mimosas in a salad bowl", "who": ["a", "b"], "tags": ["funny", "spirit_splash"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_zip_bags",
+      "phase": ["morning"],
+      "weight": 7,
+      "tags": ["funny", "kitchen"],
+      "_note": "The setup for ss_bag_fails and ss_phone_bare.",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} is at the kitchen island with a box of gallon zip-top bags, sealing phones in one at a time like evidence. 'The pond kills phones. Everybody knows somebody.'"
+      ],
+      "effects": [{ "op": "flag", "set": "ss_bags" }],
+      "choice": {
+        "prompt": "{a} holds out a bag for your phone.",
+        "options": [
+          {
+            "id": "double",
+            "label": "Double-bag it",
+            "tone": "responsible",
+            "narration": "You seal it, then seal that bag inside a second one. {a} nods at the paranoia like it is a credential.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "station",
+            "label": "Take over the bagging station",
+            "tone": "kind",
+            "narration": "You take over: phones, keys, wallets, one vape, and a sandwich somebody insists on bringing. {a} watches the line form behind you and lets you have it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "bare",
+            "label": "Back pocket, no bag. Live a little",
+            "tone": "chaotic",
+            "narration": "You put the phone in your back pocket, naked. {a} looks at you the way people look at a car parked under a tow-away sign.",
+            "effects": [{ "op": "flag", "set": "ss_phone_bare" }, { "op": "char", "who": "p", "mood": "hyped" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_skip_class",
+      "phase": ["morning"],
+      "weight": 6,
+      "tags": ["funny"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} is doing gold face paint in the reflection of the microwave door and asks the kitchen whether anybody actually has class today. Three hands go up. Nobody puts down the face paint."
+      ],
+      "choice": {
+        "prompt": "Your eleven o'clock takes attendance. The pond is at noon.",
+        "options": [
+          {
+            "id": "skip",
+            "label": "Skip it. This is the education",
+            "tone": "hype",
+            "narration": "You mute the class chat and tie on a gold bandana. {a} paints a stripe under each of your eyes to make it official.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 },
+              { "op": "memory", "text": "you skipped class for Spirit Splash", "who": ["p", "a"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "excuse",
+            "label": "Email the professor about a family thing",
+            "tone": "deflect",
+            "narration": "You write two sentences about a family thing. {a} reads it over your shoulder and says the family is the pond.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "char", "who": "p", "mood": "amused" }]
+          },
+          {
+            "id": "counted",
+            "label": "Get counted, then sprint",
+            "tone": "responsible",
+            "narration": "You go to the eleven o'clock in gold face paint, sit in the back row long enough to be marked present, and leave at eleven-twenty. The professor sees all of it and says nothing, which is a kind of blessing.",
+            "effects": [
+              { "op": "char", "who": "p", "energy": -5 },
+              { "op": "memory", "text": "you went to class in gold face paint and left right after attendance to make Spirit Splash", "who": ["p"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_sober_driver",
+      "phase": ["morning"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "_note": "Everyone walks to the pond. The car is for the cooler and anyone who cannot walk home, and whoever has it is stone sober all day.",
+      "roles": {
+        "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } }
+      },
+      "narration": [
+        "{d} is not drinking today and has the car, which makes {d} the official transport for the cooler, the speaker, and anybody who comes out of the pond missing a shoe."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "i have the car and i'm not drinking. parking in garage c. coolers and casualties only, and nobody gets in wet without a towel" }],
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the car" }]
+    },
+    {
+      "id": "ss_face_paint",
+      "phase": ["morning"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} does {b's} face paint at the kitchen island with an eyeliner pencil and a pot of gold cream: a stripe under each eye, and on one cheek a Pegasus that looks more like a goat.",
+        "{a} paints a gold Pegasus on {b's} cheek with great care. It looks like a goat. {b} checks it in the microwave door and says it looks like a goat."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "moment", "caption": "{b's} pegasus, rated: goat", "about": ["b"], "risk": "embarrassing" }
+      ]
+    },
+    {
+      "id": "ss_pond_shoes",
+      "phase": ["morning"],
+      "weight": 5,
+      "tags": ["funny"],
+      "_note": "The setup for ss_lost_shoe_prop and, if the player goes barefoot, ss_hot_pavement.",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} comes downstairs in {a.pond_shoes} and announces that nobody is going into that pond barefoot. There is glass down there, and worse, and nobody wants to find out what worse is."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "pond_shoes", "oneOf": ["the duct-taped running shoes", "the water shoes from a family cruise", "the foam clogs", "the ugliest sneakers in the house", "the dive socks with toes"] }
+      ],
+      "choice": {
+        "prompt": "{a} looks down at your feet.",
+        "options": [
+          {
+            "id": "borrow",
+            "label": "Borrow a spare pair, two sizes too big",
+            "tone": "responsible",
+            "narration": "{a} digs a pair of old sneakers out of the garage, two sizes too big. You lace them as tight as they go and they still sound like boats.",
+            "effects": [{ "op": "prop", "who": "p", "key": "pond_shoes", "value": "the borrowed sneakers" }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "trash",
+            "label": "The sneakers that were going in the trash anyway",
+            "tone": "chill",
+            "narration": "You dig out the sneakers that were already on their way to the trash. Today they get a funeral with honors.",
+            "effects": [{ "op": "prop", "who": "p", "key": "pond_shoes", "value": "the sneakers headed for the trash" }]
+          },
+          {
+            "id": "barefoot",
+            "label": "Barefoot. Feel the pond",
+            "tone": "chaotic",
+            "narration": "You say the pond should be felt. {a} says that is exactly the problem.",
+            "effects": [{ "op": "flag", "set": "ss_barefoot" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_door_dog",
+      "phase": ["morning"],
+      "weight": 3,
+      "tags": ["dog", "warm"],
+      "_note": "The dog stays home today. The promise is kept in ss_dog_duck.",
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} works out from the shoes by the door that everyone is leaving and lies across the doorway like a speed bump. {a} has to promise a duck to get past.",
+        "{pet} sits in front of the door with a look of total betrayal. {a} crouches down and promises, out loud, to bring back a duck."
+      ],
+      "effects": [{ "op": "prop", "who": "a", "key": "dog_promise", "value": "a duck for the dog" }]
+    },
+    {
+      "id": "ss_garage_stoner",
+      "phase": ["morning"],
+      "weight": 3,
+      "tags": ["funny", "garage"],
+      "roles": { "a": { "where": { "tag": "stoner" } }, "b": {} },
+      "narration": [
+        "{a} is in the garage with the door cracked, taking a slow pull off a vape and explaining to {b} that the pond is not a place, it is a state of mind. {b} says it is also a place."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "chill" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ss_bridge_crew",
+      "phase": ["line"],
+      "weight": 5,
+      "tags": ["warm", "crossover"],
+      "roles": {
+        "b": { "who": "bridge", "where": { "present": true } },
+        "x": { "who": "absent", "where": { "group": "dustin_crew" } },
+        "y": { "who": "absent", "where": { "group": "dustin_crew" } }
+      },
+      "narration": [
+        "{b} turns up at the pond wall with {x} and {y} from the other crew, who brought a cooler on wheels and a duck plan of their own.",
+        "{b} shows up on the wall towing {x} and {y}, both already in gold, both already arguing about which side of the pond the ducks drift to."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "brought people. they have a cooler on wheels" }],
+      "effects": [
+        { "op": "arrive", "who": "x" },
+        { "op": "arrive", "who": "y" },
+        { "op": "world", "partyEnergy": 5 }
+      ]
+    },
+    {
+      "id": "ss_the_wall",
+      "phase": ["line"],
+      "weight": 6,
+      "tags": ["hype"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} claims a stretch of the pond wall by sitting on it and refusing to move. {b} is sent to the Student Union for waters and comes back forty minutes later with no waters and three new friends.",
+        "The wall is three deep by eleven. {a} holds the spot on the library side with a towel, a cooler and a look, while {b} sprays everyone within reach with sunscreen."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "we're on the wall, library side. look for the gold umbrella and the smell of sunscreen" }],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "ss_duck_plan",
+      "phase": ["line"],
+      "weight": 5,
+      "tags": ["funny"],
+      "_note": "The plan pays off as an option in ss_duck_fight. Declaring war marks the strategist for ss_duck_war.",
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} explains the duck strategy with a stick in the dirt: go in on the library side, stay low, let the first wave fight over the first ducks, then clean up the stragglers."
+      ],
+      "choice": {
+        "prompt": "{a} needs a partner for this.",
+        "options": [
+          {
+            "id": "commit",
+            "label": "Commit to the plan",
+            "tone": "loyal",
+            "narration": "You study the stick drawing like it is a play call. {a} makes you repeat it back twice.",
+            "effects": [{ "op": "flag", "set": "ss_duck_plan" }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "honest",
+            "label": "Point out the plan is just running",
+            "tone": "honest",
+            "narration": "You point out that the plan is 'run in, grab a duck,' with arrows. {a} says the arrows are the plan.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "char", "who": "a", "mood": "amused" }]
+          },
+          {
+            "id": "war",
+            "label": "Every person for themselves out there",
+            "tone": "chaotic",
+            "narration": "You say it is every person for themselves. {a} wipes out the drawing with one foot and says, 'Then it's war.'",
+            "effects": [{ "op": "prop", "who": "a", "key": "duck_war", "value": "war" }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_pond_lore",
+      "phase": ["line"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} tells {b} that the Reflecting Pond has never been drained, that there is a golf cart at the bottom, and that the ducks are the cleanest thing in it. Two of those are rumors. {b} asks which two.",
+        "{a} explains to {b}, with total confidence, that the pond is fed by a natural spring. It is fed by a pipe. {b} believes every word."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ss_sunscreen",
+      "phase": ["line"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} goes down the wall with a can of spray sunscreen, hitting everyone whether they asked or not. {b} gets a mouthful and will taste coconut until Tuesday."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "ss_greek_wave",
+      "phase": ["line"],
+      "weight": 2,
+      "tags": ["chaos"],
+      "roles": { "a": {} },
+      "narration": [
+        "A wave of matching shirts comes up from the Greek Row side, singing something with a lot of letters in it, and the wall gets three people tighter. {a} ends up in a hedge and takes it personally."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }, { "op": "char", "who": "a", "mood": "annoyed" }]
+    },
+    {
+      "id": "ss_wall_bottle",
+      "phase": ["line"],
+      "weight": 3,
+      "tags": ["drinking"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} has a water bottle that is not water and passes it down the wall. It comes back to {a} empty and somehow warmer, by way of {b}, who will not say how much was left."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    },
+    {
+      "id": "ss_sunglasses",
+      "phase": ["line", "walk_home"],
+      "weight": 2,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true }] }
+      },
+      "narration": [
+        "{a} and {b} are sharing one pair of sunglasses, passing them back and forth every five minutes, and both of them think nobody has noticed."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 }]
+    },
+    {
+      "id": "ss_mascot",
+      "phase": ["line"],
+      "weight": 2,
+      "tags": ["hype"],
+      "roles": { "a": {} },
+      "narration": [
+        "The mascot comes down the wall in full armor, high-fiving, and {a} gets a high five, a fist bump and a helmet tap, and will be talking about it until Thanksgiving."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "hyped" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "ss_countdown",
+      "phase": ["splash"],
+      "weight": 40,
+      "tags": ["hype"],
+      "_note": "Sets ss_in. Every other splash beat asks for it, so this is always the first beat in the water.",
+      "when": { "notFlags": ["ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The countdown starts somewhere near the stage and runs around the wall. Ten. Nine. {a} grabs your wrist.",
+        "Somebody on the stage yells the countdown and a few thousand people yell it back. {a} is next to you on the wall, already bouncing."
+      ],
+      "effects": [{ "op": "flag", "set": "ss_in" }, { "op": "world", "partyEnergy": 12 }],
+      "choice": {
+        "prompt": "Three. Two.",
+        "options": [
+          {
+            "id": "front",
+            "label": "Go in at the front of the wave",
+            "tone": "hype",
+            "narration": "You go in at the front of the wave with {a}. The water is warm, waist-deep, and absolutely not water. Behind you a few thousand people do the same thing.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "moment", "caption": "front of the wave at spirit splash", "about": ["a"], "risk": "hype" },
+              { "op": "memory", "text": "you ran into the Reflecting Pond at the front of the wave with {a}", "who": ["p", "a"], "tags": ["spirit_splash", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "hand",
+            "label": "Go in holding {a's} hand",
+            "tone": "kind",
+            "narration": "You go in hand in hand with {a}, like a wedding, like an evacuation. Neither of you lets go until the water is up to your ribs.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "you ran into the Reflecting Pond holding {a's} hand", "who": ["p", "a"], "tags": ["spirit_splash", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "civilian",
+            "label": "Let the first wave go, then walk in",
+            "tone": "chill",
+            "narration": "You let the first wave break, then walk in slowly, like a person lowering into a hot tub. {a} is already underwater somewhere up ahead.",
+            "effects": [
+              { "op": "char", "who": "p", "mood": "amused" },
+              { "op": "memory", "text": "you walked into the Reflecting Pond like it was a hot tub while everyone else sprinted", "who": ["p"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "cannonball",
+            "label": "Cannonball off the wall",
+            "tone": "chaotic",
+            "narration": "You go off the wall in a cannonball. It is shallower than it looked. You come up laughing, muddy to the elbows, to applause from strangers.",
+            "effects": [
+              { "op": "world", "partyEnergy": 10 },
+              { "op": "char", "who": "p", "mood": "hyped" },
+              { "op": "memory", "text": "you cannonballed off the wall into the Reflecting Pond", "who": ["p", "a"], "tags": ["spirit_splash", "legend", "funny"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_duck_fight",
+      "phase": ["splash"],
+      "weight": 9,
+      "tags": ["chaos"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "A rubber duck surfaces between you and {a}. So does a stranger in a gold cape. The crowd lands on all three of you at once and everybody gets dunked.",
+        "Ducks are raining in from the stage side and the pond becomes a scrum. {a} comes up next to you with mud in one eyebrow, both hands empty, looking for blood."
+      ],
+      "choice": {
+        "prompt": "Your hand closes on something rubber.",
+        "options": [
+          {
+            "id": "trophy",
+            "label": "Hold it up like a trophy",
+            "tone": "hype",
+            "narration": "You come up holding the duck over your head. The cape stranger salutes. {a} says it was a team effort, which it was not.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "duck", "value": "a rubber duck from the pond" },
+              { "op": "moment", "caption": "duck secured", "about": ["a"], "risk": "hype" },
+              { "op": "memory", "text": "you came out of the Reflecting Pond holding a rubber duck over your head", "who": ["p"], "tags": ["spirit_splash", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "give",
+            "label": "Give it to {a}",
+            "tone": "kind",
+            "narration": "You hand {a} the duck. {a} holds it like a newborn and does not put it down for the rest of the day.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "duck", "value": "a rubber duck from the pond" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "you gave {a} the rubber duck you pulled out of the Reflecting Pond", "who": ["p", "a"], "tags": ["spirit_splash", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "throw",
+            "label": "Throw it into the middle and start a riot",
+            "tone": "chaotic",
+            "narration": "You throw the duck into the middle of the pond. Forty people dive for it at once. It is the best thing you have ever started.",
+            "effects": [
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "you threw a rubber duck into the middle of the Reflecting Pond and forty people dove for it", "who": ["p", "a"], "tags": ["spirit_splash", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "plan",
+            "label": "Run the library-side plan",
+            "tone": "loyal",
+            "when": { "flags": ["ss_duck_plan"] },
+            "narration": "You run the plan from the stick drawing: low, slow, stragglers only. It works embarrassingly well. Two ducks, one each, and {a} will not stop saying 'like we drew it.'",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "duck", "value": "a rubber duck from the pond" },
+              { "op": "prop", "who": "a", "key": "duck", "value": "a rubber duck from the pond" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you and {a} ran a duck plan in the Reflecting Pond and it actually worked", "who": ["p", "a"], "tags": ["spirit_splash", "legend"], "weight": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_duck_war",
+      "phase": ["splash"],
+      "weight": 12,
+      "tags": ["funny"],
+      "_note": "The payoff for declaring war in ss_duck_plan: the strategist carries the prop duck_war.",
+      "when": { "flags": ["ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "duck_war" } } },
+      "narration": [
+        "{a} has not forgotten that it is war. {a} comes out of nowhere, takes a duck clean out of a stranger's hand, and holds it up at you across the pond like a severed head."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "duck", "value": "a rubber duck from the pond" },
+        { "op": "char", "who": "a", "mood": "proud" },
+        { "op": "memory", "text": "{a} won the duck war you declared at Spirit Splash", "who": ["p", "a"], "tags": ["spirit_splash", "funny"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ss_two_ducks",
+      "phase": ["splash"],
+      "weight": 4,
+      "tags": ["hype"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "noProp": "duck" }, "pick": { "by": "trait.reckless", "order": "max" } }, "b": {} },
+      "narration": [
+        "{a} surfaces with a duck in each hand and has to fight off three freshmen and, briefly, {b}. {a} keeps both.",
+        "{a} comes up out of a pile of people holding a duck by the neck. {b} is still under the pile, asking for help."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "duck", "value": "a rubber duck from the pond" },
+        { "op": "char", "who": "a", "mood": "proud" },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "ss_bag_fails",
+      "phase": ["splash"],
+      "weight": 5,
+      "tags": ["funny"],
+      "after": "ss_zip_bags",
+      "_note": "The payoff for the bags at the kitchen island.",
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} holds up the zip-top bag from the kitchen island. It is half full of pond water. The phone inside is lit up and asking for a passcode, underwater, like a fish."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a's} phone is in a bag of pond soup. it's still on. it's begging" }],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "sad" },
+        { "op": "memory", "text": "{a's} phone drowned inside a zip-top bag in the Reflecting Pond", "who": ["a", "b"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_phone_bare",
+      "phase": ["splash"],
+      "weight": 15,
+      "tags": ["funny"],
+      "_note": "Only when the player kept the phone out of the bag.",
+      "when": { "flags": ["ss_phone_bare", "ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "The phone in your back pocket buzzes once underwater, one long sad buzz, and then never again. {a} holds a moment of silence that lasts four seconds."
+      ],
+      "effects": [
+        { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+        { "op": "memory", "text": "your phone died in your back pocket in the Reflecting Pond", "who": ["p", "a"], "tags": ["spirit_splash", "funny", "embarrassing"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ss_lost_shoe_prop",
+      "phase": ["splash"],
+      "weight": 6,
+      "tags": ["funny"],
+      "_note": "Only for whoever came down in pond shoes. The one shoe left pays off in ss_one_shoe.",
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "noProp": "one_shoe" } } },
+      "narration": [
+        "{a} comes up from a dive missing one of {a.pond_shoes}. The pond keeps it. The pond keeps everything."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "one_shoe", "value": "one shoe" },
+        { "op": "memory", "text": "{a} lost one of {a.pond_shoes} in the Reflecting Pond", "who": ["a"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_lost_shoe",
+      "phase": ["splash"],
+      "weight": 3,
+      "tags": ["funny"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "noProp": "one_shoe" } } },
+      "narration": [
+        "{a} loses a shoe in the pond and spends ten minutes feeling around for it with one foot, finding two other shoes, neither of them {a's}."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "one_shoe", "value": "one shoe" },
+        { "op": "memory", "text": "{a} lost a shoe in the Reflecting Pond and found two that belonged to strangers", "who": ["a"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_shoulders",
+      "phase": ["splash"],
+      "weight": 5,
+      "tags": ["hype"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": {}, "b": {} },
+      "narration": [
+        "{a} is up on {b's} shoulders in the middle of the pond, waving at the stage like a captured flag. {b} is sinking slowly into the mud."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }],
+      "choice": {
+        "prompt": "{a} points down at you. 'Next.'",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Get up on somebody's shoulders",
+            "tone": "chaotic",
+            "narration": "You get hoisted onto shoulders that were not ready for you. For eleven glorious seconds you are the tallest person in the pond.",
+            "effects": [
+              { "op": "moment", "caption": "eleven seconds of glory", "about": ["a", "b"], "risk": "hype" },
+              { "op": "memory", "text": "you rode on somebody's shoulders in the middle of the Reflecting Pond for eleven seconds", "who": ["p", "a", "b"], "tags": ["spirit_splash", "legend", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "base",
+            "label": "Be the shoulders",
+            "tone": "loyal",
+            "narration": "You crouch, take {a} on your shoulders, and stand up into the sun. {a} screams the fight song at the stage. Your knees file a complaint.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "p", "energy": -8 },
+              { "op": "memory", "text": "you carried {a} on your shoulders through the Reflecting Pond", "who": ["p", "a"], "tags": ["spirit_splash", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "photo",
+            "label": "Get the picture",
+            "tone": "chill",
+            "narration": "You get the picture: {a} up high, arms out, {b} buckling underneath. It is the best photo anyone takes all day.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "moment", "caption": "{a} on {b's} shoulders in the reflecting pond", "about": ["a", "b"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_mouthful",
+      "phase": ["splash"],
+      "weight": 4,
+      "tags": ["funny"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} gets knocked under by a wave of freshmen and comes up with a mouthful of the Reflecting Pond. {b} stops laughing long enough to ask how it tastes. 'Like a penny that knows things.'"
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "annoyed" },
+        { "op": "memory", "text": "{a} swallowed a mouthful of the Reflecting Pond", "who": ["a", "b"], "tags": ["spirit_splash", "funny", "embarrassing"], "weight": 2 },
+        { "op": "rumor", "text": "{a} swallowed half the Reflecting Pond at Spirit Splash", "about": ["a"], "valence": -0.2, "juicy": 1 }
+      ]
+    },
+    {
+      "id": "ss_turtle",
+      "phase": ["splash"],
+      "weight": 2,
+      "tags": ["funny"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": {} },
+      "narration": [
+        "A turtle surfaces next to {a}, takes one look at a few thousand screaming people in black and gold, and goes back under. {a} says it has seen things."
+      ]
+    },
+    {
+      "id": "ss_splash_romance",
+      "phase": ["splash"],
+      "weight": 3,
+      "tags": ["romance"],
+      "when": { "flags": ["ss_in"] },
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true }] }
+      },
+      "narration": [
+        "In the middle of a few thousand people, {a} and {b} are having a splash fight that stopped being a splash fight a while ago. They are standing very close, and neither of them is splashing."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6 },
+        { "op": "rumor", "text": "{a} and {b} were all over each other in the Reflecting Pond", "about": ["a", "b"], "valence": 0.3, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "ss_slow_motion",
+      "phase": ["splash"],
+      "weight": 5,
+      "tags": ["funny"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "tag": "film_buff" } } },
+      "narration": [
+        "{a} stayed on the wall long enough to film the whole first wave in slow motion, phone in a zip-top bag, narrating like a nature documentary. Then {a} hands the phone to a stranger and goes in."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "the migration (slow motion)", "tags": ["spirit_splash"] }]
+    },
+    {
+      "id": "ss_full_length",
+      "phase": ["splash"],
+      "weight": 3,
+      "tags": ["hype"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "tagsAny": ["adventurer", "climber", "outdoorsy"] } } },
+      "narration": [
+        "{a} swims the full length of the pond under the crowd and climbs out on the far wall to applause from people who have no idea who that was."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "proud" },
+        { "op": "memory", "text": "{a} swam the whole length of the Reflecting Pond under the crowd", "who": ["a"], "tags": ["spirit_splash", "legend"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_pit",
+      "phase": ["splash"],
+      "weight": 3,
+      "tags": ["chaos"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "a": { "where": { "tagsAny": ["raver", "concert_goer"] } } },
+      "narration": [
+        "When the band hits the chorus of the fight song, {a} treats it like a drop and opens a circle pit in knee-deep water. It is a terrible idea. It catches on."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 8 }, { "op": "char", "who": "a", "mood": "hyped" }]
+    },
+    {
+      "id": "ss_group_photo",
+      "phase": ["splash", "walk_home"],
+      "weight": 4,
+      "tags": ["warm"],
+      "when": { "flags": ["ss_in"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Everybody drags themselves up onto the wall for a group photo, dripping, and {a} counts down three times because somebody keeps blinking. You are in it, half-blinking."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "the whole crew, soaked, on the wall", "about": ["a"], "risk": "wholesome" },
+        { "op": "memory", "text": "the whole crew took a soaked group photo on the wall of the Reflecting Pond", "who": ["p", "a"], "tags": ["spirit_splash", "warm"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ss_squelch",
+      "phase": ["walk_home"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a's} shoes squelch with every step for a full mile, a sound like stepping on the same small animal over and over. Nobody can stop hearing it."
+      ]
+    },
+    {
+      "id": "ss_car_curb",
+      "phase": ["walk_home"],
+      "weight": 8,
+      "tags": ["ride", "warm"],
+      "_note": "The sober driver from the morning. Ground rule 5: hasProp ride is always a sober driver.",
+      "roles": { "d": { "where": { "hasProp": "ride" } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{d} pulls up at the curb by the Student Union with the windows down and the AC on high, sober as a crossing guard, and collects the cooler, the speaker and {a}, who has decided walking is for other people."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "car's at the union curb. two minutes. towels on the seats or you walk" }],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "ss_one_shoe",
+      "phase": ["walk_home"],
+      "weight": 7,
+      "tags": ["funny", "warm"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "one_shoe" } } },
+      "narration": [
+        "{a} is walking home along Alafaya in one shoe, hopping from shadow to shadow, because the sidewalk is the temperature of a stovetop."
+      ],
+      "choice": {
+        "prompt": "{a} is three shadows behind and losing.",
+        "options": [
+          {
+            "id": "shoes",
+            "label": "Give {a} your shoes and go barefoot",
+            "tone": "kind",
+            "when": { "notFlags": ["ss_barefoot"] },
+            "narration": "You hand over your shoes. {a} tries to refuse, then doesn't. The sidewalk is exactly as hot as it looked.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "char", "who": "p", "energy": -6 },
+              { "op": "memory", "text": "you gave {a} your shoes and walked home barefoot down Alafaya", "who": ["p", "a"], "tags": ["spirit_splash", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "piggyback",
+            "label": "Piggyback {a} to the next shade",
+            "tone": "loyal",
+            "narration": "You piggyback {a} to the next shade, then the next one. It becomes a system. It takes forty minutes.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "p", "energy": -10 },
+              { "op": "memory", "text": "you piggybacked {a} home from Spirit Splash one patch of shade at a time", "who": ["p", "a"], "tags": ["spirit_splash", "warm", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "car",
+            "label": "Order {a} a rideshare",
+            "tone": "responsible",
+            "narration": "You order {a} a car. The driver looks at the wet shorts, then at the seat, and lays down a towel without being asked.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "film",
+            "label": "Film it, with narration",
+            "tone": "petty",
+            "narration": "You film it like a nature documentary: the one-shoed creature crossing the savanna. {a} flips you off in every frame.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 },
+              { "op": "moment", "caption": "{a} crossing alafaya in one shoe", "about": ["a"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_hot_pavement",
+      "phase": ["walk_home"],
+      "weight": 10,
+      "tags": ["funny"],
+      "_note": "Only when the player chose barefoot in ss_pond_shoes.",
+      "when": { "flags": ["ss_barefoot"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Barefoot on Alafaya in the afternoon is a lesson. Every step is a decision. {a} offers to carry your stuff, which does nothing at all for your feet."
+      ],
+      "effects": [
+        { "op": "char", "who": "p", "energy": -6 },
+        { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+        { "op": "memory", "text": "you went into the Reflecting Pond barefoot and walked home that way down Alafaya", "who": ["p"], "tags": ["spirit_splash", "funny"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ss_storm",
+      "phase": ["walk_home"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": { "a": {} },
+      "narration": [
+        "At twenty to three the sky over Alafaya turns purple and it rains so hard the gutters overflow. Nobody runs. Nobody can get any wetter. {a} turns face-up into it and calls it the cleanest anyone has been all day.",
+        "The afternoon storm comes in on schedule: eleven minutes of rain hard enough to bounce off the sidewalk. {a} stands in the middle of it with both arms out, rinsing off the pond."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }, { "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "ss_gas_station",
+      "phase": ["walk_home"],
+      "weight": 3,
+      "tags": ["funny", "warm"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} walks into the gas station on the corner, dripping, buys a bag of ice and a hot dog, and eats the hot dog while holding the ice to the back of {b's} sunburned neck. The clerk does not look up. It is Spirit Splash. The clerk has seen worse."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "ss_charge_on",
+      "phase": ["walk_home"],
+      "weight": 3,
+      "tags": ["hype"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "A car on Alafaya slows down and its whole back seat leans out the window yelling 'Charge On.' {a} yells it back so hard that it cracks into a new octave."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "ss_hose",
+      "phase": ["back_home"],
+      "weight": 8,
+      "tags": ["funny", "host"],
+      "_note": "The host's version. When the player owns the house, ss_hose_yours asks the player instead.",
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": {} },
+      "narration": [
+        "{h} is waiting at the end of the driveway with the garden hose and will not let anybody inside who has not been rinsed. There is no appeal. {a} tries one and gets hosed in the face for it.",
+        "{h} sets up a checkpoint at the end of the driveway: shoes off, hose on, nobody brings the pond into the house. {a} goes through twice, for fun."
+      ],
+      "effects": [{ "op": "world", "mess": -5 }, { "op": "pair", "a": "h", "b": "a", "trust": 1 }]
+    },
+    {
+      "id": "ss_hose_yours",
+      "phase": ["back_home"],
+      "weight": 12,
+      "tags": ["funny", "host"],
+      "when": { "playerIs": "owner" },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "The whole crew is coming up your driveway carrying the Reflecting Pond on their clothes, and the garden hose is right there."
+      ],
+      "choice": {
+        "prompt": "{a} is already reaching for the front door.",
+        "options": [
+          {
+            "id": "rinse",
+            "label": "Rinse everybody at the door, no exceptions",
+            "tone": "responsible",
+            "narration": "You stand at the end of the driveway and hose down every single person, {a} first. Nobody enters the house smelling like the pond. It is a public service.",
+            "effects": [
+              { "op": "world", "mess": -8 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 },
+              { "op": "memory", "text": "you hosed down the whole crew in the driveway after Spirit Splash", "who": ["p", "a"], "tags": ["spirit_splash", "funny", "house"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "let_in",
+            "label": "Let them in. It's just water",
+            "tone": "chill",
+            "narration": "You hold the door open. It is not just water. By three o'clock the couch smells like a duck.",
+            "effects": [{ "op": "world", "mess": 10, "partyEnergy": 3 }]
+          },
+          {
+            "id": "ambush",
+            "label": "Hose {a} first, for the record",
+            "tone": "chaotic",
+            "narration": "You turn the hose on {a} at full pressure before anyone has agreed to anything. {a} grabs the other end. It becomes a war on the front lawn.",
+            "effects": [
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you started a hose war on the front lawn with {a} after Spirit Splash", "who": ["p", "a"], "tags": ["spirit_splash", "funny"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_shower_line",
+      "phase": ["back_home"],
+      "weight": 6,
+      "tags": ["funny", "house"],
+      "_note": "Queues ss_hot_water, which keeps the same person in the shower.",
+      "when": { "playerIs": "resident" },
+      "roles": { "p": { "who": "player" }, "a": {}, "b": {} },
+      "narration": [
+        "Every shower in the house is taken and there is a line of people in the upstairs hallway who smell like a pond. {a} has been in the upstairs one for twenty-two minutes and is, from the sound of it, singing."
+      ],
+      "effects": [{ "op": "queue", "beat": "ss_hot_water", "in": 2 }],
+      "choice": {
+        "prompt": "{b} is next in line, and you are after {b}.",
+        "options": [
+          {
+            "id": "countdown",
+            "label": "Start a countdown through the door",
+            "tone": "petty",
+            "narration": "You knock and start counting down from sixty. {a} comes out at four with conditioner still in, furious and, honestly, clean.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "pair", "a": "p", "b": "b", "trust": 2 }]
+          },
+          {
+            "id": "pool",
+            "label": "Rinse off in the pool instead",
+            "tone": "chill",
+            "narration": "You walk out to the pool deck and get in fully dressed. It counts. The chlorine undoes the pond.",
+            "effects": [
+              { "op": "world", "mess": 2 },
+              { "op": "memory", "text": "you rinsed the Reflecting Pond off in the pool, fully dressed", "who": ["p"], "tags": ["spirit_splash", "pool", "funny"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "give",
+            "label": "Give {b} your spot too",
+            "tone": "kind",
+            "narration": "You wave {b} through and step out of the line. When the hot water runs out later, it does not run out on you.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss_hot_water",
+      "phase": ["back_home"],
+      "weight": 1,
+      "tags": ["funny", "house"],
+      "after": "ss_shower_line",
+      "_note": "Queued by ss_shower_line with the same person still in the shower.",
+      "roles": { "a": {} },
+      "narration": [
+        "The hot water runs out with {a} still in the upstairs shower. The scream carries through the whole house, and {pet} barks back at it from the lanai."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "salty" },
+        { "op": "memory", "text": "the hot water ran out on {a} after Spirit Splash and the whole house heard about it", "who": ["a"], "tags": ["spirit_splash", "funny", "house"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_ducks_island",
+      "phase": ["back_home"],
+      "weight": 5,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": { "where": { "hasProp": "duck" } } },
+      "narration": [
+        "{a} lines up the day's ducks on the kitchen island like trophies, rinsed in the sink, one of them still wearing a strand of pond weed like a scarf."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "the haul", "tags": ["spirit_splash"] }],
+      "effects": [
+        { "op": "memory", "text": "{a} lined up the Spirit Splash ducks on the kitchen island like trophies", "who": ["a"], "tags": ["spirit_splash", "house"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_no_duck",
+      "phase": ["back_home"],
+      "weight": 2,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "duck", "notTag": "quiet" } } },
+      "narration": [
+        "{a} did not come home with a duck and brings it up at intervals for the rest of the afternoon, like a grievance."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "salty" }]
+    },
+    {
+      "id": "ss_your_duck",
+      "phase": ["back_home"],
+      "weight": 6,
+      "tags": ["funny", "kitchen"],
+      "roles": { "p": { "who": "player", "where": { "hasProp": "duck" } }, "a": {} },
+      "narration": [
+        "The duck you came home with is on the kitchen island now, next to the fruit bowl. {a} keeps turning it to face the wall. Somebody keeps turning it back."
+      ],
+      "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+    },
+    {
+      "id": "ss_dog_duck",
+      "phase": ["back_home"],
+      "weight": 6,
+      "tags": ["dog", "warm"],
+      "_note": "The promise made in ss_door_dog.",
+      "roles": { "a": { "where": { "hasProp": "dog_promise" } } },
+      "narration": [
+        "{a} keeps the promise from the doorway: a rubber duck, still smelling like the Reflecting Pond, for {pet}, who carries it out to the lanai and lies down on top of it like an egg."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "happy" },
+        { "op": "pair", "a": "a", "b": "pet", "trust": 5 },
+        { "op": "memory", "text": "{a} brought {pet} a rubber duck home from Spirit Splash", "who": ["a"], "tags": ["spirit_splash", "dog", "warm"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "ss_wet_couch",
+      "phase": ["back_home"],
+      "weight": 3,
+      "tags": ["funny", "living_room"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} sits down on the living room couch in wet shorts before anyone can stop it. The couch is going to smell like this until Thanksgiving."
+      ],
+      "effects": [{ "op": "world", "mess": 5 }]
+    },
+    {
+      "id": "ss_handprint",
+      "phase": ["back_home"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} has a sunburn with a perfect white handprint on the back of one shoulder, from when {b} grabbed hold in the pond, and nobody can look at it without laughing."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "the handprint", "about": ["a", "b"], "risk": "embarrassing" },
+        { "op": "memory", "text": "{a} got a sunburn at Spirit Splash with {b's} handprint in it", "who": ["a", "b"], "tags": ["spirit_splash", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ss_warm_beer",
+      "phase": ["back_home"],
+      "weight": 3,
+      "tags": ["drinking"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} opens the cooler that made the round trip and finds that the ice is now a lukewarm soup with cans floating in it. {a} hands one to {b} anyway. It is still a beer."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 5 },
+        { "op": "char", "who": "b", "drunk": 5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "ss_tailgate_tomorrow",
+      "phase": ["back_home"],
+      "weight": 3,
+      "tags": ["funny"],
+      "_note": "Only in homecoming week: on the rain date there is no game tomorrow.",
+      "when": { "dayTags": ["homecoming"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} reminds everybody, from the couch, that the homecoming game is tomorrow and the tailgate starts at ten. A groan goes through the house like a wave."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "reminder the tailgate is tomorrow at 10. hydrate. sleep. lol" }],
+      "effects": [{ "op": "world", "partyEnergy": -3 }]
+    },
+    {
+      "id": "ss_lanai_nap",
+      "phase": ["back_home"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "By four, {a} and {b} are asleep on the lanai on top of a pile of damp towels, in front of the box fan, like two dogs after the beach."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 10 }, { "op": "char", "who": "b", "energy": 10 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    }
+  ]
+}

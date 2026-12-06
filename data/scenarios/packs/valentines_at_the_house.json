@@ -1,0 +1,2393 @@
+{
+  "_notes": [
+    "Valentine's Day at the house, a Saturday: the house does its own thing. The protected couple tries to have a nice dinner in a house of seven, somebody who lives here gets picked up for a date, and the singles take over the movie room. Everybody ends up at the firepit.",
+    "The protected couple appears only in warm beats about the two of them (val_lanai_setup, val_couple_interrupted, val_couple_joins), and when the player is one of them they get the player versions instead (val_p_dinner_plan, val_p_interrupted), where every option is good.",
+    "The date is a prop: val_date_prep (someone from a class) or val_date_prep_cast (someone in the group the resident is talking to or dating) sets it, the doorbell beat takes them out, val_date_text hears from them at dinner, and val_date_return brings them home.",
+    "A hangout does not drink on its own: the only drinks are the ones beats pour, and none of those roles holds ride.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json, and every tag beat is a bonus on a night that is full without it."
+  ],
+  "id": "valentines_at_the_house",
+  "title": "Valentine's at the house",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "valentine's 💘",
+  "offer": {
+    "tags": [
+      "valentines"
+    ],
+    "weight": 8,
+    "blurbs": [
+      "Nobody at {venue} has plans tonight, except the people who do, and the people who don't have made plans about that.",
+      "The movie room projector is booked for Singles' Night. The lanai table is booked for two. The kitchen is neutral ground.",
+      "Somebody left a forty-count box of candy hearts on the kitchen island like a dare.",
+      "{pet} has a paper heart taped to the collar and has been told to be everybody's valentine."
+    ]
+  },
+  "cast": {
+    "base": "residents",
+    "size": [
+      8,
+      14
+    ],
+    "crossGroup": 0.3,
+    "pet": true
+  },
+  "start": 1080,
+  "energyStart": 40,
+  "phases": [
+    {
+      "id": "getting_ready",
+      "label": "Getting ready",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "It is Valentine's Day at {venue}, and the house has split into camps: a candlelit dinner going up on the lanai, a date getting ready upstairs, and everybody else in the kitchen with a box of wine and opinions.",
+        "Saturday, the fourteenth of February, sixty-eight degrees, and the whole house is pretending it has no plans. Somebody's hair straightener has been on since four."
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Out on the lanai, two candles are fighting the breeze. In the living room, the singles are eating pizza on the floor. The kitchen is the border crossing between them.",
+        "Dinner at {venue} is two dinners: one at a table with a tablecloth, and one on the living room rug, and only one of them has napkins."
+      ]
+    },
+    {
+      "id": "movie_room",
+      "label": "Singles' Night",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Upstairs, the movie room projector is throwing a terrible romance onto the wall, and the couch is full of people heckling it.",
+        "The movie room is dark, the projector fan is whirring, and the singles of the house have built a nest of blankets and bad opinions in front of the screen."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Late in the night everybody ends up at the firepit, couples and singles both, and the night stops being about Valentine's Day at all.",
+        "The garage door is half up, the firepit is going out back, and the box of candy hearts is down to the ones nobody wanted."
+      ]
+    },
+    {
+      "id": "goodnight",
+      "label": "Goodnight",
+      "beats": [
+        1,
+        1
+      ],
+      "minutesPerBeat": 15,
+      "_note": "One slot for whoever is driving home, if the late phase did not get to it.",
+      "narration": [
+        "Midnight at the house, and the night starts packing itself up: camp chairs folded, cups in the trash, keys coming off the hook."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "val_intro",
+    "_note": "Queues the ride while everyone is sober, and the couple dinner the phase text promises (one of the two versions passes its when).",
+    "narration": [
+      "Valentine's Day at {venue}. There is a tablecloth on the lanai table for the first time in history, a box of candy hearts on the kitchen island, and somebody upstairs asking the whole house if this shirt is too much.",
+      "{pet} meets everyone at the front door with a paper heart taped to the collar, already half chewed. It is Valentine's Day at {venue}."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "val_ride_plan",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "val_lanai_setup",
+        "in": 2
+      },
+      {
+        "op": "queue",
+        "beat": "val_p_dinner_plan",
+        "in": 2
+      },
+      {
+        "op": "world",
+        "mess": 2,
+        "partyEnergy": 3
+      }
+    ]
+  },
+  "outro": {
+    "id": "val_outro",
+    "_note": "Describes the house, so it is skipped when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The firepit burns down to orange. The candles on the lanai have melted into the tablecloth, the movie room is a nest of blankets, and there is glitter on every surface of the house. It will be there until May.",
+      "The last camp chair folds up. Upstairs the projector is still showing the menu screen to nobody, and {pet} is asleep in the middle of the living room with a paper heart stuck to one ear."
+    ],
+    "effects": [
+      {
+        "op": "world",
+        "mess": 3
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "val_lanai_setup",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 8,
+      "tags": [
+        "romance",
+        "wholesome",
+        "lanai"
+      ],
+      "_note": "The protected couple only ever appears in warm beats about the two of them. When the player is one of them, val_p_dinner_plan is this beat instead.",
+      "when": {
+        "playerNot": "protected",
+        "notFlags": [
+          "couple_dinner"
+        ]
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "protected": true
+          }
+        },
+        "y": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "x",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{x} and {y} are setting up a table for two on the lanai: an actual tablecloth, two candles from the junk drawer, and a sign taped to the slider that says RESERVED in sharpie. It is the nicest the lanai has ever looked.",
+        "{x} is attempting a recipe with eleven steps in the kitchen, and {y} is reading the steps out loud like a flight checklist. The rest of the house has been told, very nicely, that the kitchen closes at seven."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "couple_dinner"
+        },
+        {
+          "op": "pair",
+          "a": "x",
+          "b": "y",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "val_p_dinner_plan",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 10,
+      "tags": [
+        "romance",
+        "wholesome"
+      ],
+      "_note": "The player is half of the protected couple: every option is a good one.",
+      "when": {
+        "playerIs": "protected",
+        "notFlags": [
+          "couple_dinner"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "p",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} wants tonight to be a real dinner, at the house, in a house that has seven people in it and a {pet.kind}. The plan is on a sticky note on the fridge, and the plan is optimistic."
+      ],
+      "choice": {
+        "prompt": "{a} peels the sticky note off the fridge and hands it to you: 'so. what are we doing.'",
+        "options": [
+          {
+            "id": "cook",
+            "label": "Cook the eleven-step recipe together",
+            "tone": "kind",
+            "narration": "You commit to the recipe with eleven steps. It takes two hours, one small grease fire and a lot of laughing, and it comes out good. Actually good.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "couple_dinner"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "world",
+                "mess": 3
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} cooked an eleven-step Valentine's dinner at the house, grease fire included",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "warm",
+                  "val_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "takeout",
+            "label": "Order from the good Thai place and plate it like you made it",
+            "tone": "chaotic",
+            "narration": "You order from the good Thai place and get everything onto real plates before {a} comes downstairs. {a} takes one bite, says 'this is from the Thai place,' and kisses you anyway.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "couple_dinner"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "roof",
+            "label": "Take dinner up to the roof",
+            "tone": "flirty",
+            "narration": "You carry two plates and a blanket up the stairs and out the hallway window onto the garage roof. {a} follows you out, laughing, to the only table in East Orlando with this view.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "couple_dinner"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} ate Valentine's dinner on the roof",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "roof",
+                  "val_night"
+                ],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_date_prep",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "upstairs",
+        "date"
+      ],
+      "_note": "Somebody who lives here has a date with someone from outside the group. The prop date finds the same person when the doorbell rings (val_date_pickup) and when they text from dinner (val_date_text).",
+      "when": {
+        "notFlags": [
+          "date_night"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "resident",
+          "where": {
+            "single": true,
+            "protected": false
+          }
+        },
+        "b": {},
+        "c": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has a date tonight, an actual date, with someone from a statistics class, and the upstairs bathroom has turned into a pit crew: {b} on hair, {c} on outfit, everybody on opinions.",
+        "{a} is going on a real date tonight with somebody from a Tuesday-Thursday class, and has changed shirts five times. {c} has started rating each one out of ten from the hallway. {b} is ironing, badly."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "date",
+          "value": "out on a date"
+        },
+        {
+          "op": "flag",
+          "set": "date_night"
+        },
+        {
+          "op": "queue",
+          "beat": "val_date_pickup",
+          "in": 2
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        }
+      ]
+    },
+    {
+      "id": "val_date_prep_cast",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 12,
+      "tags": [
+        "romance",
+        "upstairs",
+        "date"
+      ],
+      "_note": "The bonus version: a resident who is talking to or dating someone in the group. It queues the pickup, which keeps both people.",
+      "when": {
+        "notFlags": [
+          "date_night"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "resident",
+          "where": {
+            "protected": false
+          }
+        },
+        "d": {
+          "who": "absent",
+          "where": {
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "talking",
+                "dating"
+              ]
+            }
+          ]
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is going out with {d} tonight, an actual Valentine's date with a reservation, and the house has opinions about it, most of them supportive and all of them loud. {b} has been on outfit duty for forty minutes."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} has a valentine's date with {d} and has changed shirts six times. we are on shirt seven. pray for us"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "date",
+          "value": "out on a date"
+        },
+        {
+          "op": "flag",
+          "set": "date_night"
+        },
+        {
+          "op": "flag",
+          "set": "date_cast"
+        },
+        {
+          "op": "queue",
+          "beat": "val_pickup_cast",
+          "in": 2
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        }
+      ]
+    },
+    {
+      "id": "val_singles_council",
+      "phase": [
+        "getting_ready",
+        "dinner"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "singles"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "single": true,
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          }
+        }
+      },
+      "narration": [
+        "{a} declares Singles' Night: the movie room, nine o'clock, the worst romance movies ever made, mandatory heckling. {b} is already carrying blankets up the stairs.",
+        "{a} calls a meeting of the singles at the kitchen island and lays out the agenda: heart-shaped pizza, box wine, the movie room projector, and a firm policy of no checking anybody's ex's story. {b} seconds the motion."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "singles meeting. movie room. 9pm. bring snacks, blankets and bitterness",
+          "replies": [
+            {
+              "id": "in",
+              "label": "i'm in. i'm bringing the bitterness",
+              "tone": "hype",
+              "effects": [
+                {
+                  "op": "char",
+                  "who": "player",
+                  "mood": "hyped"
+                }
+              ],
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "that's the spirit. bitterness is the main course"
+                }
+              ]
+            },
+            {
+              "id": "emotionally",
+              "label": "can i come if i'm emotionally single",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "everyone is emotionally single in the movie room. that's the rule"
+                }
+              ]
+            },
+            {
+              "id": "snacks",
+              "label": "i'll bring the good snacks. not the gas station ones",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "b",
+                  "text": "finally someone with standards"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "singles_night"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "val_box_wine",
+      "phase": [
+        "getting_ready",
+        "dinner"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "kitchen"
+      ],
+      "_note": "A hangout does not drink on its own: these two drink because this beat says so, and neither holds ride.",
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                35,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} has taken the bag out of the box of wine and is carrying it around the kitchen like a baby, offering it to people for a squeeze. {b} has named it. It is called Gerald.",
+        "The singles' bar is a box of wine on the kitchen island and a sleeve of plastic cups. {a} pours like a bartender at a wedding, and {b} is keeping score of who has had the most, which is {b}."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 10,
+          "mood": "hyped"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 10
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "moment",
+          "caption": "the box wine has a name now",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "val_ride_plan",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 2,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro. Some years nobody volunteers (chance), and val_rideshare_home sends the guests home instead.",
+      "when": {
+        "chance": 0.6
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "resident": false,
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "{d} is driving tonight, says so at the door, and puts the keys on the hook by the front door where everyone can see them. {b} calls a seat home before even sitting down."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "driving tonight, so i'm on seltzer. car leaves around midnight. if you're crying about your ex in my back seat you're paying for gas"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "dd_car"
+        },
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "val_date_pickup",
+      "phase": [
+        "getting_ready",
+        "dinner"
+      ],
+      "weight": 12,
+      "tags": [
+        "funny",
+        "date"
+      ],
+      "_note": "Pays off val_date_prep. The date drives up sober at eight and takes the resident to dinner. A date with someone in the group is val_pickup_cast instead.",
+      "when": {
+        "flags": [
+          "date_night"
+        ],
+        "notFlags": [
+          "date_out",
+          "date_cast"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "hasProp": "date"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The doorbell rings, and every person in the house arrives in the front hallway at the same time. {a's} date is on the porch with gas station flowers, looking at a wall of faces and a {pet.kind}.",
+        "Headlights in the driveway. {a's} date has come to the door like it is 1955, and the whole house is crammed into the front hallway pretending to be busy. {b} is holding a book upside down."
+      ],
+      "choice": {
+        "prompt": "{a} is coming down the stairs, mouthing: 'please. please be normal.'",
+        "options": [
+          {
+            "id": "parent",
+            "label": "Answer the door like a protective parent",
+            "tone": "chaotic",
+            "narration": "You open the door and ask the date, very seriously, what their intentions are and what time {a} will be home. The date answers both questions. {a} will be bringing this up for a year.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "you interrogated {a's} Valentine's date at the front door like a protective parent",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "embarrassing",
+                  "val_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "clear",
+            "label": "Herd everyone out of the hallway",
+            "tone": "kind",
+            "narration": "You herd the whole house back into the kitchen so {a} can have a normal goodbye at the door. {a} squeezes your arm on the way past, which means thank you.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              }
+            ]
+          },
+          {
+            "id": "prom",
+            "label": "Make them pose on the stairs for a photo",
+            "tone": "hype",
+            "narration": "You make {a} and the date pose on the stairs for a photo like it is prom. The date is a good sport about it. The photo is in the group chat inside thirty seconds.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              },
+              {
+                "op": "moment",
+                "caption": "{a}'s Valentine's date, prom photo on the stairs",
+                "about": [
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "flag",
+          "set": "date_out"
+        },
+        {
+          "op": "leave",
+          "who": "a"
+        }
+      ]
+    },
+    {
+      "id": "val_pickup_cast",
+      "weight": 1,
+      "tags": [
+        "romance",
+        "date"
+      ],
+      "_note": "Queued by val_date_prep_cast, which keeps both people. The one from outside drives over sober to pick the resident up, and they leave together.",
+      "when": {
+        "flags": [
+          "date_night",
+          "date_cast"
+        ],
+        "notFlags": [
+          "date_out"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "resident",
+          "where": {
+            "protected": false,
+            "hasProp": "date"
+          }
+        },
+        "d": {
+          "who": "absent",
+          "where": {
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "status": [
+                "talking",
+                "dating"
+              ]
+            }
+          ]
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The doorbell rings and it is {d}, dressed up and holding one grocery-store rose, here to pick {a} up for dinner. The entire house materializes in the front hallway. {b} asks {d} what time {a} will be home, as a joke, mostly."
+      ],
+      "effects": [
+        {
+          "op": "arrive",
+          "who": "d"
+        },
+        {
+          "op": "flag",
+          "set": "date_out"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "d",
+          "trust": 2,
+          "attraction": 4,
+          "attractionBack": 4
+        },
+        {
+          "op": "memory",
+          "text": "{d} picked {a} up for a Valentine's date and the whole house came to the door",
+          "who": [
+            "a",
+            "d"
+          ],
+          "tags": [
+            "romance",
+            "dating",
+            "val_night"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "leave",
+          "who": "a"
+        },
+        {
+          "op": "leave",
+          "who": "d"
+        }
+      ]
+    },
+    {
+      "id": "val_couple_interrupted",
+      "phase": [
+        "dinner"
+      ],
+      "weight": 8,
+      "tags": [
+        "romance",
+        "wholesome",
+        "funny"
+      ],
+      "when": {
+        "playerNot": "protected"
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "protected": true
+          }
+        },
+        "y": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "x",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        },
+        "a": {
+          "where": {
+            "protected": false
+          }
+        }
+      },
+      "narration": [
+        "Out on the lanai, {x} and {y} are having their candlelit dinner, and in the first twenty minutes the slider opens six times. {a} needs the grill tongs, somebody needs ice from the garage, then {a} needs the tongs again. {x} starts charging a toll.",
+        "{x} and {y} are trying to have a romantic dinner in a house of seven, and it is going about as well as expected. {a} walks through for a seltzer, sees the candles, says 'oh, sorry,' and then stays to ask what is for dessert."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "x",
+          "b": "y",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "val_p_interrupted",
+      "phase": [
+        "dinner"
+      ],
+      "weight": 10,
+      "tags": [
+        "romance",
+        "wholesome",
+        "funny"
+      ],
+      "when": {
+        "playerIs": "protected"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "p",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        },
+        "b": {
+          "where": {
+            "protected": false
+          }
+        }
+      },
+      "narration": [
+        "Your candlelit dinner with {a} is on its fourth interruption. {b} has come through the slider for the grill tongs, a seltzer, the grill tongs again, and now just to ask how it is going."
+      ],
+      "choice": {
+        "prompt": "{b} is standing in the doorway holding the tongs. {a} is looking at you across the candles.",
+        "options": [
+          {
+            "id": "chair",
+            "label": "Pull up a chair for {b}: dinner for three",
+            "tone": "kind",
+            "narration": "You pull out a chair. {b} sits down so fast it is clear this was the plan all along, and {a} laughs and goes to get a third plate.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "sign",
+            "label": "Tape a sign to the slider: CLOSED FOR LOVE",
+            "tone": "petty",
+            "narration": "You tape a sign to the slider that says CLOSED FOR LOVE in sharpie. It holds for an hour. It is the best hour of the night.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 1
+              }
+            ]
+          },
+          {
+            "id": "cake",
+            "label": "Hand {b} a slice of cake to go",
+            "tone": "chill",
+            "narration": "You hand {b} the tongs and a slice of cake on a napkin, the universal sign for goodbye. {b} leaves happy. {a} raises a glass to you over the candles.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_heart_pizza",
+      "phase": [
+        "dinner"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "living_room",
+        "singles"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "protected": false
+          }
+        },
+        "b": {
+          "where": {
+            "protected": false
+          }
+        }
+      },
+      "narration": [
+        "The pizza place on Alafaya does heart-shaped pizzas for Valentine's Day. The ones that arrive are ovals. {a} holds one up to the light and says it is anatomically correct, which starts an argument with {b} about hearts that goes on for twenty minutes.",
+        "Singles' dinner is heart-shaped pizza eaten on the living room rug, and {a} is reviewing every slice out loud like a food critic. {b} has given up on plates and is eating straight from the box lid."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "val_candy_hearts",
+      "phase": [
+        "dinner",
+        "movie_room"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "funny",
+        "kitchen"
+      ],
+      "_note": "For a single player. The person standing nearby is someone who could be into them; giving them the heart is the player's choice.",
+      "when": {
+        "playerIs": "single"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "single": true,
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "p",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush",
+                "talking"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:p",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet",
+            "protected": false
+          }
+        }
+      },
+      "narration": [
+        "{b} has invented a game with the box of candy hearts: draw one, and you have to give it to somebody in the room. {b} drew SOULMATE and gave it to a slice of pizza. Now it is your turn, and yours says BE MINE.",
+        "The box of candy hearts on the kitchen island has become a game with rules, enforced by {b}: whatever yours says, you have to give it to somebody here. You drew BE MINE."
+      ],
+      "choice": {
+        "prompt": "{a} is standing right there by the island, pretending not to watch.",
+        "options": [
+          {
+            "id": "give",
+            "label": "Give it to {a}",
+            "tone": "flirty",
+            "narration": "You hand {a} the candy heart. {a} reads it, laughs, eats it, and then, after a second, digs one out of the box and hands it back to you. It says MAYBE.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "attraction": 8,
+                "attractionBack": 8,
+                "trust": 3
+              },
+              {
+                "op": "memory",
+                "text": "you gave {a} a candy heart that said BE MINE, and got one back that said MAYBE",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "val_night"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "rumor",
+                "text": "{p} gave {a} a BE MINE candy heart and got back a MAYBE",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "valence": 0.3,
+                "juicy": 1
+              }
+            ]
+          },
+          {
+            "id": "propose",
+            "label": "Give it to {b}, with a speech",
+            "tone": "chaotic",
+            "narration": "You give it to {b}, with a speech. {b} accepts, drops to one knee on the kitchen tile, and proposes with a ring pop. The kitchen witnesses the union.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "moment",
+                "caption": "a ring pop proposal on the kitchen tile",
+                "about": [
+                  "b"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "eat",
+            "label": "Eat it",
+            "tone": "deflect",
+            "narration": "You eat it. {b} calls it cowardice. {a} laughs a little too hard and goes back to the pizza.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "p",
+                "attraction": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_strawberries",
+      "phase": [
+        "dinner",
+        "movie_room"
+      ],
+      "weight": 4,
+      "tags": [
+        "drama",
+        "kitchen"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "t": {
+          "where": {
+            "trait": {
+              "reckless": [
+                35,
+                100
+              ]
+            }
+          }
+        },
+        "o": {}
+      },
+      "narration": [
+        "The box of chocolate-covered strawberries {o} picked up for tonight is open on the fridge shelf, under a sticky note that says VALENTINE'S. DO NOT TOUCH. NOT KIDDING. There are four left out of twelve, and {t} has chocolate on one thumb."
+      ],
+      "choice": {
+        "prompt": "{t} sees you see it, and puts a chocolate finger to their lips.",
+        "options": [
+          {
+            "id": "replace",
+            "label": "Help {t} replace them before {o} notices",
+            "tone": "responsible",
+            "narration": "You and {t} speed-walk to the gas station on the corner and come back with a box of chocolate-covered pretzels and a cover story. {o} never finds out. {t} owes you forever.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -4
+              }
+            ]
+          },
+          {
+            "id": "tell",
+            "label": "Tell {o}",
+            "tone": "honest",
+            "narration": "You tell {o}. {o} takes it about as well as anybody would, and {t} spends the next hour apologizing in increasingly elaborate ways, including a song.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "o",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "tension": 4
+              },
+              {
+                "op": "pair",
+                "a": "t",
+                "b": "o",
+                "tension": 5
+              },
+              {
+                "op": "world",
+                "drama": 3
+              },
+              {
+                "op": "rumor",
+                "text": "{t} ate {o's} Valentine's strawberries straight out of the fridge",
+                "about": [
+                  "t"
+                ],
+                "valence": -0.3,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "accomplice",
+            "label": "Eat one too: now you're in it together",
+            "tone": "chaotic",
+            "narration": "You take one. Now you are accomplices. {t} closes the box, smooths the sticky note back down, and the two of you agree never to speak of it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "t",
+                "trust": 4
+              },
+              {
+                "op": "prop",
+                "who": "t",
+                "key": "berries",
+                "value": "chocolate on one thumb"
+              },
+              {
+                "op": "prop",
+                "who": "o",
+                "key": "berries_owner",
+                "value": "the strawberries"
+              },
+              {
+                "op": "flag",
+                "set": "berries_secret"
+              },
+              {
+                "op": "queue",
+                "beat": "val_strawberries_found",
+                "in": 4
+              },
+              {
+                "op": "memory",
+                "text": "you and {t} ate {o's} Valentine's strawberries out of the fridge and never told",
+                "who": [
+                  "p",
+                  "t"
+                ],
+                "tags": [
+                  "funny",
+                  "embarrassing",
+                  "val_night"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_strawberries_found",
+      "weight": 1,
+      "tags": [
+        "drama",
+        "funny",
+        "kitchen"
+      ],
+      "_note": "Queued when the player became an accomplice. The props berries and berries_owner keep it to the same two people even if it is drawn instead of queued.",
+      "after": "val_strawberries",
+      "when": {
+        "flags": [
+          "berries_secret"
+        ],
+        "notFlags": [
+          "berries_found"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "t": {
+          "where": {
+            "hasProp": "berries"
+          }
+        },
+        "o": {
+          "where": {
+            "hasProp": "berries_owner"
+          }
+        }
+      },
+      "narration": [
+        "{o} opens the fridge, finds four strawberries out of twelve, and turns around very slowly to face the room. {t} has suddenly become fascinated by the ceiling. Nobody says anything. {o} looks straight at you."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "berries_found"
+        },
+        {
+          "op": "pair",
+          "a": "o",
+          "b": "t",
+          "tension": 3
+        },
+        {
+          "op": "pair",
+          "a": "o",
+          "b": "p",
+          "tension": 2
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "val_cards",
+      "phase": [
+        "dinner",
+        "movie_room"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "social": [
+                40,
+                100
+              ]
+            }
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has made a homemade valentine for every single person at the house, construction paper and an alarming amount of glitter, each one with a specific, devastating roast written inside. {b} reads theirs and has to sit down."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "yours is in your shoe. don't read it in front of people",
+          "replies": [
+            {
+              "id": "read",
+              "label": "reading it out loud right now",
+              "tone": "chaotic",
+              "effects": [
+                {
+                  "op": "world",
+                  "partyEnergy": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "NO. ok fine. it's true though. every word"
+                }
+              ]
+            },
+            {
+              "id": "nice",
+              "label": "this is the nicest thing anyone has done for me",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 4
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "don't make it weird. ok you can make it a little weird"
+                }
+              ]
+            },
+            {
+              "id": "glitter",
+              "label": "the glitter is never coming out of my shoe",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "correct. that's the gift. you'll think of me forever"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "drama": -1,
+          "partyEnergy": 3,
+          "mess": 3
+        },
+        {
+          "op": "moment",
+          "caption": "homemade valentines, glitter everywhere",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "val_movie_vote",
+      "phase": [
+        "movie_room"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "movie_room",
+        "singles"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "single": true
+          }
+        }
+      },
+      "narration": [
+        "The singles of the house have taken over the movie room. {a} has the remote and three options lined up on the projector: the sappiest romance ever made, a horror movie about a haunted honeymoon, or four hours of dog rescue videos."
+      ],
+      "choice": {
+        "prompt": "{a} turns around on the couch: 'you're the tiebreaker.'",
+        "options": [
+          {
+            "id": "sappy",
+            "label": "The sappy romance, for heckling",
+            "tone": "petty",
+            "narration": "You pick the sappy one. Forty minutes in, the heckling is better than the movie, and by the airport scene {a} is crying and denying it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "amused"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "horror",
+            "label": "The haunted honeymoon",
+            "tone": "chaotic",
+            "narration": "You pick the horror movie. Somebody screams at the first jump scare so loudly that the people downstairs come up to check that everyone is alive.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5,
+                "houseHeat": 2
+              }
+            ]
+          },
+          {
+            "id": "dogs",
+            "label": "Four hours of dog rescue videos",
+            "tone": "kind",
+            "narration": "You pick the dog videos. Nobody makes it through the second one without crying, and nobody is embarrassed about it, which is the healthiest anybody in this house has been all year.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": -2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_film_critic",
+      "phase": [
+        "movie_room"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "movie_room"
+      ],
+      "_note": "A tag beat: a bonus when someone tagged film_buff is here.",
+      "roles": {
+        "a": {
+          "where": {
+            "tag": "film_buff"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} pauses the movie every ten minutes to explain the lighting choices in a bad romance to a room that did not ask. {b} throws a pillow. {a} catches it and keeps explaining."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "val_pet_valentine",
+      "phase": [
+        "dinner",
+        "movie_room"
+      ],
+      "weight": 4,
+      "tags": [
+        "pet",
+        "wholesome"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{pet} has been named the official valentine of Singles' Night and has a paper heart taped to the collar. The {pet.kind} takes the job seriously: one lap of the movie room couch, a lick for everyone, and then asleep across three laps.",
+        "{a} has written {pet} a valentine and is reading it out loud to the {pet.kind}, who is listening with total focus because {a} is holding a piece of pizza crust."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "pet",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "drama": -1
+        },
+        {
+          "op": "moment",
+          "caption": "{pet}, everybody's valentine",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "val_date_text",
+      "phase": [
+        "movie_room",
+        "late"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "date",
+        "phone"
+      ],
+      "_note": "The person on the date texts from dinner. The prop date finds them, out of the house.",
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": {
+            "hasProp": "date"
+          }
+        }
+      },
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "date update: they ordered for the table and i'm into it. also this place has a fountain inside. send help or don't",
+          "replies": [
+            {
+              "id": "proud",
+              "label": "proud of you. have fun. text us at midnight",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "ok mom. (will do)"
+                }
+              ]
+            },
+            {
+              "id": "fountain",
+              "label": "is the fountain the date",
+              "tone": "chaotic",
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "the fountain is a strong second date honestly"
+                }
+              ]
+            },
+            {
+              "id": "location",
+              "label": "share your location or we're coming. lovingly",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "shared. please do not actually come"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "val_couple_joins",
+      "phase": [
+        "movie_room",
+        "late"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "wholesome"
+      ],
+      "when": {
+        "flags": [
+          "couple_dinner"
+        ],
+        "playerNot": "protected"
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "protected": true
+          }
+        },
+        "y": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "x",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{x} and {y} give up on the candlelit dinner and come up to the movie room carrying what is left of dessert. Singles' Night votes to let them in, on the condition that they share.",
+        "{x} and {y} finish their dinner on the lanai and come inside holding hands, and the whole house cheers like they just got back from a honeymoon. {y} takes a bow. {x} hands out leftover cake."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "x",
+          "b": "y",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "drama": -2,
+          "partyEnergy": 2
+        },
+        {
+          "op": "memory",
+          "text": "{x} and {y} had a candlelit Valentine's dinner on the lanai and then shared the dessert with the whole house",
+          "who": [
+            "x",
+            "y"
+          ],
+          "tags": [
+            "warm",
+            "val_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "val_lonely",
+      "phase": [
+        "movie_room",
+        "late"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "drama",
+        "pool"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} has gone quiet on the pool deck, scrolling through other people's Valentine's posts. {b} sits down without asking and starts reading the worst captions out loud in a movie trailer voice until {a} is laughing.",
+        "{a} has been off since dinner and finally says why, out by the pool: it is Valentine's Day, there is nobody to text, and it is getting to {a} more than expected. {b} listens to all of it, then says that is the most normal thing in the world, and goes to get two waters."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 5
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "val_date_return",
+      "phase": [
+        "late"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "date"
+      ],
+      "_note": "The person who went out on a date comes home: the prop date finds them, and they arrive back.",
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": {
+            "hasProp": "date",
+            "resident": true
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The front door opens and {a} walks in from the date, and every person at the house pretends they were not waiting up. Nobody is fooled. {b} already has a chair pulled out at the firepit."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "i'm not talking about it. (it was really good)"
+        }
+      ],
+      "effects": [
+        {
+          "op": "arrive",
+          "who": "a"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "happy"
+        },
+        {
+          "op": "memory",
+          "text": "{a} came home from a Valentine's date and refused to talk about it, which means it went well",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance",
+            "val_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "val_toast",
+      "phase": [
+        "late"
+      ],
+      "weight": 8,
+      "tags": [
+        "warm",
+        "firepit"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "The firepit, late, everybody in one ring of camp chairs: couples, singles and a {pet.kind}. {a} raises a can, announces that the night needs a toast, and points the can at you."
+      ],
+      "choice": {
+        "prompt": "Every face around the firepit turns your way.",
+        "options": [
+          {
+            "id": "house",
+            "label": "To the house: everybody's actual valentine",
+            "tone": "kind",
+            "narration": "You toast the house, everybody's actual valentine. The firepit drinks to it, {a} loudest of all.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "drama": -2
+              },
+              {
+                "op": "memory",
+                "text": "you toasted the house as everybody's real valentine at the firepit",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "val_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "single",
+            "label": "To being single and having better snacks",
+            "tone": "hype",
+            "narration": "You toast to being single and having better snacks. The singles stand up to drink to it. The couples drink to it too, a little defensively.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              }
+            ]
+          },
+          {
+            "id": "dates",
+            "label": "To whoever's date is going best right now",
+            "tone": "chaotic",
+            "narration": "You toast to whoever's date is going best right now. Phones come out. Somebody reads a text out loud that should never have been read out loud, and the firepit loses it.",
+            "effects": [
+              {
+                "op": "world",
+                "partyEnergy": 6,
+                "drama": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "val_garage_one",
+      "phase": [
+        "late"
+      ],
+      "weight": 3,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "_note": "A tag beat with val_garage_pass as the plain version. Nobody holding the ride prop smokes.",
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "stoner",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} rolls one in the garage and dedicates it, out loud, to everyone who got left on read today. It goes around slowly. {b} says it is the most romantic thing that has happened all night, and means it."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "val_garage_pass",
+      "phase": [
+        "late"
+      ],
+      "weight": 2,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "The garage door is half up and something is going around the camp chairs, slowly, to the left. {a} holds it through an entire story about a Valentine's Day in middle school, and {b} has to ask for it back twice."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "val_driver_home",
+      "phase": [
+        "late",
+        "goodnight"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "_note": "The driver takes home whoever came from across town; the second role is whoever sees them off, so the beat casts even when the driver is the only guest.",
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, rattles the car keys like an ice cream truck, and everybody who came from across town piles in. {b} sends them off from the driveway with a paper plate of leftover pizza for the road.",
+        "{d} stands up from the firepit and jingles the keys, and the guests who came in {d's} car start their goodbyes, which take twenty minutes. {b} walks them out and waves until the taillights are gone."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "leave",
+          "who": "d"
+        }
+      ]
+    },
+    {
+      "id": "val_rideshare_home",
+      "phase": [
+        "late",
+        "goodnight"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ]
+      },
+      "_note": "Needs only one guest; the second role is whoever waits at the curb.",
+      "roles": {
+        "a": {
+          "where": {
+            "resident": false
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} calls a rideshare home, and {b} waits at the curb until it comes. The driver has a single rose on the dashboard and love songs playing, and {a} sends the group chat a video of it from the back seat captioned 'this is what i get.'"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "leave",
+          "who": "a"
+        }
+      ]
+    },
+    {
+      "id": "val_ride_fallback",
+      "phase": [
+        "late",
+        "goodnight"
+      ],
+      "weight": 0.5,
+      "tags": [
+        "ride"
+      ],
+      "_note": "When neither ride beat could be cast. Its text holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The people heading home sort it out at the front door the usual way, with the one rule nobody breaks: whoever is behind a wheel has not had a drink tonight. {a} waves the last car off from the driveway."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "val_goodnight",
+      "phase": [
+        "goodnight"
+      ],
+      "weight": 1,
+      "tags": [
+        "warm"
+      ],
+      "_note": "The closer for the last slot, once the guests are on their way.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} blows out the last candle on the lanai, and {b} eats the last candy heart in the box without reading it. Valentine's Day is over at the house, and nobody minded it as much as they said they would.",
+        "The firepit is down to coals. {a} and {b} split the last slice of pizza standing at the kitchen island, and agree that next year they are not doing anything either, exactly like this."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    }
+  ]
+}

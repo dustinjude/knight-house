@@ -1,0 +1,2183 @@
+{
+  "_notes": [
+    "Friendsgiving at the house, the Friday before Thanksgiving: a potluck with one oven, the turkey question, the dish somebody clearly bought, going around the table, and the dog under it. Then the food coma, the dishes, and the garage.",
+    "A hangout does not drink on its own: the only drinks are the ones beats pour (the wine opened with a shoe). The ride is still settled early (fg_ride_plan, queued by the intro), and the only roles that drink ask noProp ride.",
+    "Three small things come back later: the turkey (turkey_done or turkey_pink, from the player's call), the store-bought dish (prop dish, then covered or outed), and the going-around (memories tagged fg_thanks, read back in the garage).",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json, and every tag beat is a bonus on a night that is full without it."
+  ],
+  "id": "friendsgiving",
+  "title": "Friendsgiving",
+  "kind": "hangout",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "friendsgiving 🦃",
+  "offer": {
+    "tags": [
+      "friendsgiving"
+    ],
+    "weight": 8,
+    "blurbs": [
+      "The sign-up sheet on the fridge has four kinds of potatoes, two pies and one line that just says 'ice'. Friendsgiving is at {venue}.",
+      "There is one oven at {venue} and nine dishes that need it. Friendsgiving starts at five thirty. Probably.",
+      "Somebody has been sending turkey thermometer facts to the chat since Tuesday. Friendsgiving is tonight.",
+      "{pet} has worked out what today is and has not left the kitchen since noon."
+    ]
+  },
+  "cast": {
+    "base": "residents",
+    "size": [
+      10,
+      16
+    ],
+    "crossGroup": 0.4,
+    "pet": true
+  },
+  "start": 1050,
+  "energyStart": 40,
+  "phases": [
+    {
+      "id": "kitchen",
+      "label": "The kitchen",
+      "beats": [
+        5,
+        6
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "It is seventy-nine degrees on Friendsgiving and the AC is losing a fight with the oven. The kitchen island at {venue} is buried under foil, casserole dishes and a sign-up sheet nobody followed.",
+        "The house smells like butter and panic. There is one oven, everybody needs it, and the turkey has been in it since one o'clock."
+      ]
+    },
+    {
+      "id": "table",
+      "label": "The table",
+      "beats": [
+        5,
+        6
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Dinner is three tables of three different heights pushed together in the living room, twelve chairs that do not match, and enough food for thirty.",
+        "Everybody finds a seat: dining chairs, desk chairs, two camp chairs from the garage and an ottoman. The food goes down the middle, and {pet} goes under the table."
+      ]
+    },
+    {
+      "id": "after",
+      "label": "After dinner",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The food coma arrives on schedule. Half the house is horizontal in the living room, the kitchen looks like a crime scene, and somebody has put on a football game nobody is watching.",
+        "After dinner: the dishes are a problem for later, the pie is a problem for now, and the pool deck is the only place at the house that isn't eighty degrees."
+      ]
+    },
+    {
+      "id": "garage",
+      "label": "Garage",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The night ends in the garage, the way they all do: camp chairs in a circle, the door half up, and plates of leftovers balanced on knees.",
+        "Garage. The door is half up, a box fan is pushing the warm air around, and everybody has brought a fork."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "fg_intro",
+    "_note": "Queues the oven first, the ride while everyone is sober, then the turkey question.",
+    "narration": [
+      "The first guest arrives at half past five with a dish covered in foil and asks where the oven is. Everybody laughs. It is the last time anybody laughs about the oven. Friendsgiving is at {venue}.",
+      "{pet} has been stationed at the kitchen island since noon, watching the oven door like it might open on its own. Friendsgiving is at {venue}."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "fg_oven_war",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "fg_ride_plan",
+        "in": 2
+      },
+      {
+        "op": "queue",
+        "beat": "fg_turkey_question",
+        "in": 3
+      },
+      {
+        "op": "world",
+        "mess": 4,
+        "partyEnergy": 4
+      }
+    ]
+  },
+  "outro": {
+    "id": "fg_outro",
+    "_note": "Describes the house, so it is skipped when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The garage door comes down. Inside, the roasting pan is still soaking, the fridge is packed solid with foil, and {pet} is asleep under the table where the food used to be.",
+      "The last camp chair folds. The kitchen will be a problem in the morning, the leftovers will last until Wednesday, and the house smells like stuffing in every single room."
+    ],
+    "effects": [
+      {
+        "op": "world",
+        "mess": 3
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "fg_oven_war",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 4,
+      "tags": [
+        "drama",
+        "kitchen"
+      ],
+      "_note": "Queued by the intro: the one oven is the first fight of the night.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "who": "resident"
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "There is one oven. {a} needs it at 350 for the stuffing, {b} needs it at 425 for the rolls, the turkey is still in it, and a green bean casserole is waiting on the counter with a look of quiet desperation.",
+        "{a} and {b} are standing in front of the oven with two foil-covered dishes and two different temperatures, negotiating like it is a hostage situation. The turkey has the oven. The turkey is not negotiating."
+      ],
+      "choice": {
+        "prompt": "{a} and {b} both turn to you: 'you decide.'",
+        "options": [
+          {
+            "id": "schedule",
+            "label": "Write an oven schedule on the fridge whiteboard",
+            "tone": "responsible",
+            "narration": "You write an oven schedule on the fridge whiteboard in fifteen-minute blocks. Nobody follows it, everyone respects it, and the rolls come out only slightly burnt.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "drama": -1
+              }
+            ]
+          },
+          {
+            "id": "grill",
+            "label": "Send {b} out to the grill on the lanai",
+            "tone": "chaotic",
+            "narration": "You send {b} out to the grill on the lanai with a tray of rolls. Twenty minutes later {b} comes back with rolls that are somehow smoked, and they are the best thing on the table.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              },
+              {
+                "op": "memory",
+                "text": "{b} cooked the Friendsgiving rolls on the grill because the oven was full, and they were the best thing on the table",
+                "who": [
+                  "b",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "legend",
+                  "fg_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "stuffing",
+            "label": "Side with {a}: stuffing outranks rolls",
+            "tone": "honest",
+            "narration": "You rule that stuffing outranks rolls. {a} wins. {b} puts the rolls in the microwave out of protest, and they come out with the texture of a yoga mat.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "tension": 3
+              },
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "b",
+                "tension": 8
+              },
+              {
+                "op": "flag",
+                "set": "oven_ruling"
+              },
+              {
+                "op": "queue",
+                "beat": "fg_seat_tension",
+                "in": 6
+              },
+              {
+                "op": "memory",
+                "text": "{b} microwaved the Friendsgiving rolls in protest and they came out like a yoga mat",
+                "who": [
+                  "b",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "fg_night"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fg_ride_plan",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 2,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro, before the wine. A hangout does not drink on its own, so the only drinks tonight are the ones the beats pour, and none of them goes to whoever holds ride. Some years nobody volunteers (chance), and fg_rideshare_home takes the guests home instead.",
+      "when": {
+        "chance": 0.6
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "resident": false,
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "{d} is driving tonight, says so at the door, and has brought a bottle of sparkling cider to prove it. {b} calls the passenger seat for a ride home that is six hours and two plates of stuffing away.",
+        "{d} hangs a set of car keys on the hook by the front door like a promise and announces: driving, cider only, three seats home. {b} takes one of the seats before even taking off a jacket."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "i'm driving tonight. cider only. three seats home, first come first served, and i'm not stopping for more pie"
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "d",
+          "key": "ride",
+          "value": "the sober driver"
+        },
+        {
+          "op": "flag",
+          "set": "dd_car"
+        },
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "fg_turkey_question",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 4,
+      "tags": [
+        "drama",
+        "turkey",
+        "kitchen"
+      ],
+      "_note": "Queued by the intro. Every answer sets a turkey flag: fg_turkey_carve pays off turkey_done, fg_turkey_pink pays off turkey_pink. The flags also stop a queued copy from replaying it.",
+      "when": {
+        "notFlags": [
+          "turkey_done",
+          "turkey_pink"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "who": "resident"
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has been in charge of the turkey since one o'clock and has aged five years. The little plastic pop-up timer has popped. The meat thermometer, stuck in the thigh, says 150. {b} says the pop-up timer is a liar and always has been.",
+        "The turkey question, out loud, at the kitchen island: is it done? The pop-up timer says yes. The thermometer says 150. {a} says it looks done. {b} pulls up a food safety chart and reads it out like a verdict."
+      ],
+      "choice": {
+        "prompt": "Everybody is hungry. {a} is looking at you with the carving knife already out.",
+        "options": [
+          {
+            "id": "wait",
+            "label": "Trust the thermometer: twenty more minutes",
+            "tone": "responsible",
+            "narration": "You say twenty more minutes. The kitchen groans like a stadium. Twenty minutes later the thermometer says 165, and {a} pulls out a turkey that belongs on a magazine cover.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "turkey_done"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": -3
+              },
+              {
+                "op": "memory",
+                "text": "{a} pulled a perfect turkey out of the oven at Friendsgiving",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "warm",
+                  "legend",
+                  "fg_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "timer",
+            "label": "Trust the pop-up timer and carve",
+            "tone": "chaotic",
+            "narration": "You say the timer has popped and the timer has never lied. {a} carves. It is gorgeous on the outside. The middle is a different story, and nobody has seen it yet.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "turkey_pink"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          },
+          {
+            "id": "split",
+            "label": "Carve the breast now, put the legs back in",
+            "tone": "honest",
+            "narration": "You say carve the breast now and put the legs back in for twenty. {a} looks at you like you just solved a math problem out loud, and the table gets fed in two waves.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "turkey_done"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fg_bought_dish",
+      "phase": [
+        "kitchen",
+        "table"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "potluck"
+      ],
+      "_note": "The dish is a prop, so the payoffs (fg_bought_praise when the player covers, fg_bought_sticker when the player outs it) find the same person and name the same dish.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "resident": false
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} sets down a dish of {a.dish} with a flourish and says it took all afternoon. The store sticker is still on the bottom of the dish. {b} has seen it, and {b} is looking at you.",
+        "{a} says the {a.dish} is an old family recipe. The grocery receipt is hanging out of {a's} back pocket. {b} sees it at the exact moment you do."
+      ],
+      "choice": {
+        "prompt": "{b} raises an eyebrow at you across the kitchen island.",
+        "options": [
+          {
+            "id": "sticker",
+            "label": "Peel the sticker off and hold it up",
+            "tone": "petty",
+            "narration": "You peel the store sticker off the dish and hold it up to the kitchen like evidence. The room screams. {a} says the recipe is a family secret, and the family is a grocery store.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "bought_outed"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4,
+                "drama": 1
+              },
+              {
+                "op": "rumor",
+                "text": "{a} brought store-bought {a.dish} to Friendsgiving and swore it was homemade",
+                "about": [
+                  "a"
+                ],
+                "valence": -0.1,
+                "juicy": 2
+              },
+              {
+                "op": "memory",
+                "text": "{a} swore the Friendsgiving {a.dish} was homemade and the store sticker was still on the dish",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "embarrassing",
+                  "fg_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "cover",
+            "label": "Say nothing and take a second helping",
+            "tone": "loyal",
+            "narration": "You shake your head at {b} and take a second helping. {a} sees all of it and mouths 'thank you' across the island. {a} owes you now, and you both know it.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "bought_covered"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "recipe",
+            "label": "Ask {a} for the recipe, loudly",
+            "tone": "chaotic",
+            "narration": "You ask {a}, loudly, for the recipe. {a} lists ingredients for a full minute without blinking, including two that are definitely not in it. {b} has to go stand on the lanai.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "bought_covered"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "dish",
+          "oneOf": [
+            "mac and cheese",
+            "sweet potato casserole",
+            "pumpkin pie",
+            "green bean casserole",
+            "mashed potatoes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fg_dish_lineup",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "potluck"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The potluck is in, and it runs the length of the kitchen island: four kinds of potatoes, three pies, a whole bag of rolls, no vegetables at all, and a green bean casserole that is mostly fried onions. {a} calls it balanced. {b} calls it beige.",
+        "{b} brought ice. Only ice. Two bags of it, set down on the kitchen island next to {a's} homemade pie as if they were the same level of contribution. {a} has not stopped looking at the ice."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1,
+          "tension": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_dog_counter",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 3,
+      "tags": [
+        "pet",
+        "funny",
+        "kitchen"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{pet} gets both front paws up on the kitchen counter for exactly one second and comes down with an entire dinner roll. {a} chases the {pet.kind} through the living room and loses. The roll is gone. {pet} looks extremely proud.",
+        "{pet} has been sitting by the oven since the turkey went in, vibrating. When the door opens, {pet} lets out a single, devastating whine, and {a} has to physically carry ninety pounds of {pet.kind} out of the kitchen."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "mess": 3,
+          "partyEnergy": 2
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "pet",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{pet}, unrepentant",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "fg_hot_kitchen",
+      "phase": [
+        "kitchen"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "kitchen"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "It is seventy-nine degrees outside and about ninety in the kitchen. {a} has propped the slider open with a chair and is stirring gravy in front of the box fan from the garage, and {b} keeps bringing ice water like a pit crew.",
+        "The AC is losing a war with the oven. {a} is basting the turkey in a tank top and an apron, and {b} is holding the box fan from the garage at {a} like a cameraman."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "fg_wine_shoe",
+      "phase": [
+        "kitchen",
+        "table"
+      ],
+      "weight": 3,
+      "tags": [
+        "chaos",
+        "funny",
+        "garage"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                45,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "Nobody can find a wine opener. {a} says not to worry, puts the bottle in a sneaker, and starts thumping the sneaker against the garage wall. {b} films the whole thing. On the eleventh hit, the cork comes out a quarter of an inch and the garage goes wild."
+      ],
+      "feed": [
+        {
+          "from": "b",
+          "kind": "story",
+          "caption": "the shoe method. eleven hits. we eat tonight",
+          "tags": [
+            "wine"
+          ],
+          "with": [
+            "a"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 8,
+          "mood": "proud"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 8
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "moment",
+          "caption": "the shoe method: eleven hits, one cork",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "memory",
+          "text": "{a} opened the Friendsgiving wine with a sneaker against the garage wall",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "legend",
+            "fg_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "fg_late_arrival",
+      "phase": [
+        "kitchen",
+        "table"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny"
+      ],
+      "_note": "A walk-in, so not on an invite-only night.",
+      "when": {
+        "notFlags": [
+          "invite_only"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "absent",
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} turns up an hour late holding a bag of ice and a story about traffic on University. The only seat left is the ottoman at the end of the table, a foot lower than everyone else, which makes it the kids' table."
+      ],
+      "effects": [
+        {
+          "op": "arrive",
+          "who": "a"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_table_setup",
+      "phase": [
+        "kitchen",
+        "table"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "living_room"
+      ],
+      "when": {
+        "notFlags": [
+          "table_set"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} and {b} push three tables of three different heights together in the living room and put a tablecloth over the one that is secretly the beer pong table from the garage. It is still a little sticky. Nobody mentions it.",
+        "The table is built out of everything: the dining table, a card table, and the folding table from the garage with a bedsheet over it. {a} and {b} make place cards out of torn cereal boxes and spell three names wrong."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "table_set"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "fg_turkey_carve",
+      "phase": [
+        "table"
+      ],
+      "weight": 10,
+      "tags": [
+        "funny",
+        "turkey"
+      ],
+      "when": {
+        "flags": [
+          "turkey_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} volunteers to carve, produces a bread knife, and goes at the turkey with the confidence of someone who has watched exactly one video about it. It is not pretty, but it is fast, and {b} is right there with a plate for the first slice.",
+        "The turkey comes to the table on a cutting board that is too small for it. {a} carves it standing up, to applause, while {b} narrates in a whisper like it is a nature documentary."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_turkey_pink",
+      "phase": [
+        "table"
+      ],
+      "weight": 10,
+      "tags": [
+        "funny",
+        "turkey"
+      ],
+      "when": {
+        "flags": [
+          "turkey_pink"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} cuts into a thigh at the table and it is very, very pink. The whole table goes quiet. The turkey goes back in the oven, and dinner, for the next forty minutes, is six kinds of potatoes."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "update: the turkey has gone back in. we are eating potatoes. i repeat. we are eating potatoes"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "turkey_done"
+        },
+        {
+          "op": "world",
+          "drama": 1,
+          "partyEnergy": -2
+        },
+        {
+          "op": "memory",
+          "text": "the Friendsgiving turkey went back in the oven halfway through dinner, and dinner was potatoes",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "legend",
+            "fg_night"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_going_around",
+      "phase": [
+        "table"
+      ],
+      "weight": 8,
+      "tags": [
+        "warm",
+        "thanks"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{b} taps a fork on a glass and announces the going-around: one thing each that you are thankful for, no skipping, no jokes. The groans are loud and fake. It goes around. {a} says this house, and means it.",
+        "Going around the table starts as a bit and stops being one around the third person. {a} says something about this year that makes the whole table go quiet. Then it comes around to you."
+      ],
+      "choice": {
+        "prompt": "The table is looking at you. Somebody has stopped chewing.",
+        "options": [
+          {
+            "id": "house",
+            "label": "Say this house, and everybody at this table",
+            "tone": "kind",
+            "narration": "You say this house and the people at this table, and you say it so plainly that {a} has to look at the ceiling for a second.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "world",
+                "drama": -2
+              },
+              {
+                "op": "memory",
+                "text": "you said you were thankful for the house and everyone at the Friendsgiving table, and meant it",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "fg_thanks",
+                  "fg_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "person",
+            "label": "Name {a}, and say exactly why",
+            "tone": "loyal",
+            "narration": "You name {a} and say exactly why, in front of everybody. {a} tries to make a joke about it and can't get it out.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 8
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "happy"
+              },
+              {
+                "op": "memory",
+                "text": "you named {a} at the Friendsgiving table as the thing you were most thankful for",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "fg_thanks",
+                  "fg_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "pants",
+            "label": "Say elastic waistbands",
+            "tone": "deflect",
+            "narration": "You say elastic waistbands. The table laughs, {b} says that is not an answer, and you say it is the most honest answer anybody has given tonight.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "fg_thankful_tears",
+      "phase": [
+        "table"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "thanks"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} gets a turn at the going-around, opens their mouth, and starts crying, which nobody saw coming, least of all {a}. It is about being far from home this year. {b} reaches over and holds {a's} hand until it passes, and the table waits.",
+        "When it is {a's} turn, {a} says, very fast, that this is the first year the holidays have not felt lonely, then stuffs a whole roll in their mouth so nobody can respond. {b} responds anyway, with a hug from the side that nearly tips both chairs."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 5
+        },
+        {
+          "op": "world",
+          "drama": -2
+        },
+        {
+          "op": "memory",
+          "text": "{a} got teary at the Friendsgiving table and {b} held on until it passed",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "warm",
+            "fg_thanks",
+            "fg_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "fg_dog_under_table",
+      "phase": [
+        "table"
+      ],
+      "weight": 7,
+      "tags": [
+        "pet",
+        "warm"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{pet} has been under the table since the food came out, working the room one knee at a time and resting a whole heavy head on each lap in turn. Somebody has been feeding the {pet.kind} turkey. All signs point to {a}.",
+        "Ninety pounds of {pet.kind} is under the dinner table, making the rounds. Down at the far end, {a} is visibly caving. Then a chin lands on your knee."
+      ],
+      "choice": {
+        "prompt": "{pet's} chin is on your knee. The eyes go up.",
+        "options": [
+          {
+            "id": "feed",
+            "label": "Slip {pet} a piece of turkey",
+            "tone": "chaotic",
+            "narration": "You slip {pet} a piece of turkey under the tablecloth. {pet} takes it like a professional, then refuses to leave your knee for the rest of dinner.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "pet",
+                "trust": 6
+              },
+              {
+                "op": "world",
+                "mess": 2
+              }
+            ]
+          },
+          {
+            "id": "firm",
+            "label": "Hold firm: no table food",
+            "tone": "responsible",
+            "narration": "You say no. {pet} lets out the longest sigh in the history of dogs, lies down across your feet, and stays there anyway.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "pet",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "snitch",
+            "label": "Tell the table {a} has been running a turkey operation",
+            "tone": "petty",
+            "narration": "You announce that {a} has been feeding {pet} under the table all night. {a} says you can't prove it, while a {pet.kind} licks gravy off {a's} fingers in full view of everyone.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "{a} got caught feeding {pet} turkey under the Friendsgiving table",
+                "who": [
+                  "a",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "fg_night"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fg_bought_praise",
+      "phase": [
+        "table",
+        "after"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "potluck"
+      ],
+      "_note": "Pays off fg_bought_dish when the player covered for the store-bought dish.",
+      "when": {
+        "flags": [
+          "bought_covered"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "dish"
+          }
+        },
+        "c": {}
+      },
+      "narration": [
+        "Halfway through dinner, {c} goes back for a third helping of {a's} {a.dish} and announces to the whole table that it is the best thing here. {a} accepts the compliment with the calm of a professional.",
+        "{c} asks {a}, in front of everyone, to bring the {a.dish} again next year, and to text over the recipe. {a} says of course, and does not make eye contact with anyone."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "c",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        }
+      ]
+    },
+    {
+      "id": "fg_bought_sticker",
+      "phase": [
+        "table",
+        "after"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "potluck"
+      ],
+      "_note": "Pays off fg_bought_dish when the player outed the store-bought dish.",
+      "when": {
+        "flags": [
+          "bought_outed"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "dish"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Somebody has stuck the store sticker from {a's} {a.dish} to the fridge door like a diploma. {a} walks past it four times and pretends not to see it. {b} has added a gold star."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "the sticker from {a's} homemade {a.dish} is on the fridge now. it lives there. it's part of the house"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 1,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_seat_tension",
+      "phase": [
+        "table"
+      ],
+      "weight": 3,
+      "tags": [
+        "drama"
+      ],
+      "_note": "Queued by the oven ruling, with the same two people, for the first beat at the table: the second push in one night.",
+      "when": {
+        "flags": [
+          "oven_ruling"
+        ],
+        "notFlags": [
+          "seat_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "who": "resident"
+        },
+        "b": {
+          "where": {
+            "resident": false
+          },
+          "rel": [
+            {
+              "with": "a",
+              "tension": [
+                5,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The seating chart, which did not exist, has put {a} next to {b}, two people who are not getting along right now. They pass the gravy with tremendous politeness. Everybody at that end of the table eats very fast.",
+        "{a} asks {b} to pass the cranberry sauce, and {b} passes it so slowly that it becomes a statement. The rest of the table finds the ceiling very interesting."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "seat_done"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2
+        },
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_family_call",
+      "phase": [
+        "table",
+        "after"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "phone"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} steps out onto the lanai to take a call from family back home, who want to know, again, whether {a} is coming home for Thanksgiving next week. When {a} comes back in, {b} has saved the good chair and a plate of pie.",
+        "{a's} phone has been buzzing all dinner with a family group chat full of photos of a different table, two states away. {b} notices, moves over, and takes a selfie with {a} and the turkey to send back."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "fg_food_coma",
+      "phase": [
+        "after"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "living_room"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Half the house is horizontal on the living room floor. {a} has undone a button and is not ashamed. {b} is asleep sitting up, still holding a fork.",
+        "The food coma arrives on schedule. {a} lies on the rug and declares that nobody is allowed to talk about food ever again, then asks {b} if there is more pie."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": -4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_football",
+      "phase": [
+        "after"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "living_room"
+      ],
+      "_note": "A tag beat: a bonus when someone tagged sports_fan is here.",
+      "roles": {
+        "a": {
+          "where": {
+            "tag": "sports_fan"
+          }
+        }
+      },
+      "narration": [
+        "{a} has the game on and is the only person watching it, calling every play out loud to a living room full of people in a food coma. Every so often somebody says 'wow' without opening their eyes."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 1
+        }
+      ]
+    },
+    {
+      "id": "fg_dishes",
+      "phase": [
+        "after"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "kitchen"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "The kitchen is a disaster: every pot in the house, a roasting pan nobody wants to touch, and a sink full of gravy water. {a} is standing at the sink with a sponge."
+      ],
+      "choice": {
+        "prompt": "{a} holds out a dish towel and looks at you.",
+        "options": [
+          {
+            "id": "wash",
+            "label": "Take the sponge: you wash, {a} dries",
+            "tone": "kind",
+            "narration": "You take the sponge. The two of you get through the whole sink in forty minutes and one long conversation, and the roasting pan gets left to soak, which is the law.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "world",
+                "mess": -8
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -5
+              }
+            ]
+          },
+          {
+            "id": "relay",
+            "label": "Turn it into a dish relay, two teams, loser takes out the trash",
+            "tone": "chaotic",
+            "narration": "You declare a dish relay, two teams, loser takes out the trash. It is the most competitive anyone has been all night, and one plate does not survive.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "mess": -6,
+                "partyEnergy": 6
+              },
+              {
+                "op": "moment",
+                "caption": "the dish relay: one plate did not make it",
+                "about": [
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "tomorrow",
+            "label": "Declare the dishes tomorrow's problem",
+            "tone": "chill",
+            "narration": "You say the dishes are a tomorrow problem and hand {a} a slice of pie instead. {a} takes the pie. The sink will be there in the morning, and it will be worse.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "mess": 4
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fg_leftovers",
+      "phase": [
+        "after"
+      ],
+      "weight": 4,
+      "tags": [
+        "drama",
+        "funny",
+        "kitchen"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "petty": [
+                35,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The leftover containers come out and it gets political. {a} has claimed an entire pie, uncut, for later, and {b} is negotiating for half the stuffing with the intensity of a trade deal.",
+        "The fight over leftovers is down to the last container of stuffing. {a} and {b} have their hands on opposite ends of it. The house rules that whoever does the roasting pan gets it. Neither of them lets go."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2,
+          "drama": 1
+        }
+      ]
+    },
+    {
+      "id": "fg_card_game",
+      "phase": [
+        "after"
+      ],
+      "weight": 3,
+      "tags": [
+        "drama",
+        "funny",
+        "living_room"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "petty": [
+                30,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "trait": {
+              "reckless": [
+                30,
+                100
+              ]
+            }
+          }
+        }
+      },
+      "narration": [
+        "After dinner the card game comes out, and by the third round {a} and {b} are accusing each other of cheating in voices that are only partly joking. {a} was cheating. Everybody knows. The game is called on account of feelings."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 4
+        },
+        {
+          "op": "world",
+          "drama": 2,
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "fg_pool_deck",
+      "phase": [
+        "after"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "pool"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                25,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "Out on the pool deck it is finally cool enough to breathe. {a} and {b} sit on the edge of the pool with their feet in the water and pie on paper plates, talking about home.",
+        "The pool light is on and the backyard is quiet for the first time all day. {a} and {b} lie on the loungers with plates on their stomachs, rating every dish on the table out of ten. The stuffing wins."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        }
+      ]
+    },
+    {
+      "id": "fg_driver_home",
+      "phase": [
+        "after",
+        "garage"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ],
+        "clock": [
+          1290,
+          2400
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false,
+            "noProp": "ride"
+          }
+        },
+        "c": {
+          "where": {
+            "resident": false,
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, has been on sparkling cider since half past five for exactly this moment. {b} and {c} get loaded into the car along with three plates of leftovers wrapped in so much foil they look like satellites."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "car's leaving. {b} {c} you have two minutes and you're not bringing the whole pie"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "pair",
+          "a": "c",
+          "b": "d",
+          "trust": 3
+        },
+        {
+          "op": "leave",
+          "who": "b"
+        },
+        {
+          "op": "leave",
+          "who": "c"
+        },
+        {
+          "op": "leave",
+          "who": "d"
+        }
+      ]
+    },
+    {
+      "id": "fg_rideshare_home",
+      "phase": [
+        "after",
+        "garage"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ],
+        "clock": [
+          1290,
+          2400
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "resident": false
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} split a rideshare home and walk out to it carrying leftovers like they just robbed a buffet. The driver eyes the foil and asks if there is any stuffing."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "leave",
+          "who": "a"
+        },
+        {
+          "op": "leave",
+          "who": "b"
+        }
+      ]
+    },
+    {
+      "id": "fg_ride_fallback",
+      "phase": [
+        "garage"
+      ],
+      "weight": 3,
+      "tags": [
+        "ride"
+      ],
+      "_note": "When neither ride beat could be cast. Its text holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The people heading home sort out rides at the front door the usual way: loudly, holding leftovers, and with the one rule nobody breaks. Nobody who has had a glass of wine is behind a wheel. {a} counts the plates going out the door and comes up two short."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_opens",
+      "phase": [
+        "garage"
+      ],
+      "weight": 60,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "when": {
+        "notFlags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "{a} hits the button and the garage door rattles up halfway. Camp chairs come off the wall, and the circle forms with plates of leftovers balanced on every knee.",
+        "The neighbor's porch light clicks on as the garage door goes up. {a} sets out the camp chairs and a box fan, and the circle forms, everyone holding a fork."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_plates",
+      "phase": [
+        "garage"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "It is late, and {a} is eating cold stuffing out of a container with bare fingers in a camp chair, and says it is better than it was at dinner. {b} tries it and agrees, which settles it forever.",
+        "{a} has made a leftover sandwich with everything in it, turkey, stuffing, cranberry, a roll for structure, and is passing it around the circle for one bite each. {b} takes two."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_thanks",
+      "phase": [
+        "garage"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "_note": "Brings back the going-around from dinner (memories tagged fg_thanks).",
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "fg_thanks"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "In the circle {a} brings up the going-around at dinner, and says the part that stuck was that {memory}. Nobody makes a joke about it, which in this garage is the highest honor there is."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "drama": -2
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_recap",
+      "phase": [
+        "garage"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "fg_night"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                35,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The circle reviews Friendsgiving like a panel of judges. {a} and {b} agree that the headline, for the record, is that {memory}.",
+        "{b} says this year will go down as the one where {memory}. {a} wants it in writing on the fridge whiteboard, and gets up to do it."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_dessert",
+      "phase": [
+        "garage"
+      ],
+      "weight": 4,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "_note": "A tag beat with fg_garage_pass as the plain version. Nobody holding the ride prop smokes.",
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "stoner",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} rolls one on the lid of a pie tin and calls it dessert. It goes around the circle slowly while {b} explains that turkey making people sleepy is a myth, then falls asleep in a camp chair, proving nothing."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "fg_garage_pass",
+      "phase": [
+        "garage"
+      ],
+      "weight": 2,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "Something gets passed around the circle, slowly, to the left. {a} holds it for a full story about the turkey, and {b} has to reach across two chairs to get it back."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    }
+  ]
+}

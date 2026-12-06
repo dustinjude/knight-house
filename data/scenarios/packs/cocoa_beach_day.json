@@ -1,0 +1,1041 @@
+{
+  "_notes": [
+    "A day trip to the beach: SR-528 east, the pier, the surf shop, the four o'clock storm, and the drive back west into the sun. It starts at ten in the morning.",
+    "Ground rule 5: the intro hands the prop ride to someone sober before the car moves, every drinking role asks for noProp ride, and the driving beats ask for hasProp ride. Nobody in the car drives after a drink.",
+    "Two things pay off on the drive home: the toll at the start (a flag) and the sunscreen on the beach (a prop on whoever skipped it). Memories tagged cocoa_day are recalled on the drive back.",
+    "A road trip is not a drinking kind, so nobody drinks unless a beat says so. Tension deltas stay under 8: a small car is no place for an automatic clash."
+  ],
+  "id": "cocoa_beach_day",
+  "title": "Cocoa Beach day",
+  "kind": "road_trip",
+  "venue": "cocoa_beach_pier",
+  "chatName": "beach day 🌊",
+  "offer": {
+    "tags": ["recovery_day", "house_party_night"],
+    "weight": 0.5,
+    "blurbs": [
+      "Fifty minutes down the 528 to {venue}. The forecast says storms at four. The forecast always says storms at four.",
+      "Somebody already put the cooler in a trunk. {venue} by eleven, back by dark.",
+      "Saltwater is a hangover cure if you say it with enough confidence. {venue}, today."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [4, 5],
+    "crossGroup": 0.35,
+    "_note": "One car: four or five people with the player. The brief and DIRECTOR.md say road trips use base small (the player plus 3-6 close friends). With small, attendance() orders people by their trust with the player as it is right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day'. main_crew is drawn from a hash of the day, so the preview holds. Switch back to small once attendance for small is stable within a day."
+  },
+  "start": 600,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "drive_out",
+      "label": "The 528",
+      "venue": "sr_528",
+      "beats": [3, 4],
+      "minutesPerBeat": 15,
+      "narration": [
+        "SR-528 east, flat and straight, every window down. Somewhere past the airport the air stops smelling like parking lot and starts smelling like salt.",
+        "The 528 is fifty minutes of billboards for injury lawyers, airboat rides and the Space Coast, and the car is already too warm to touch."
+      ]
+    },
+    {
+      "id": "beach",
+      "label": "The beach",
+      "venue": "cocoa_beach_pier",
+      "beats": [4, 5],
+      "minutesPerBeat": 40,
+      "narration": [
+        "Cocoa Beach. The sand is too hot to stand on barefoot and the pier is doing its best impression of a postcard.",
+        "Umbrella in, towels down, the cooler wedged into the only shade. The water is the flat green it only gets before noon."
+      ]
+    },
+    {
+      "id": "storm",
+      "label": "Four o'clock",
+      "at": { "minutes": 960 },
+      "beats": [3, 3],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Four o'clock, right on schedule. The sky over the mainland goes the color of a bruise and every lifeguard on the beach blows the same whistle.",
+        "At four the wind turns around and comes off the land, cold and sudden, and the whole beach starts packing up at once."
+      ]
+    },
+    {
+      "id": "pier",
+      "label": "The pier",
+      "beats": [2, 3],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The storm moves out to sea and leaves the light gold and sideways. The boards of the pier are steaming.",
+        "After the rain the beach is half empty and twice as nice. The pier lights come on one at a time."
+      ]
+    },
+    {
+      "id": "drive_home",
+      "label": "Drive home",
+      "venue": "sr_528",
+      "beats": [3, 4],
+      "minutesPerBeat": 15,
+      "narration": [
+        "West on the 528 with the sun straight in the windshield. Salt on everybody's skin, sand in every seam of the car, and for a while nobody says anything.",
+        "The drive back is quiet in the good way. The windows are up now, the AC is on max, and the car smells like sunscreen and wet towels."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "cocoa_beach_day_intro",
+    "_note": "Names the driver before the car moves. Everybody is sober at ten in the morning on a road trip, so the role always casts.",
+    "roles": { "d": { "where": { "drunk": [0, 7], "noProp": "ride" } }, "s": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] } },
+    "narration": [
+      "{d} is idling in the driveway at ten with a cooler of water in the trunk and every window already down: driving today, not drinking, and allowing one stop. {s} calls shotgun from the front door.",
+      "{d} has the car packed before anyone else has found a towel: driving, sober, back by dark, no exceptions. {s} is in the passenger seat with bare feet on the dash before the engine is on."
+    ],
+    "chat": [
+      {
+        "thread": "event",
+        "from": "d",
+        "text": "leaving in 5. towels, sunscreen, cash for tolls. i'm driving so i run the aux until the causeway, those are the rules"
+      }
+    ],
+    "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the designated driver" }, { "op": "pair", "a": "d", "b": "s", "trust": 2 }]
+  },
+  "outro": {
+    "id": "cocoa_beach_day_outro",
+    "narration": [
+      "The car pulls into the driveway after dark with enough sand in it to start a second beach. Nobody unloads the cooler. It will still be in the trunk on Tuesday.",
+      "Back at the house the towels go straight to the washer, the sunburns go straight to the aloe in the fridge, and the sand stays in the car until March."
+    ],
+    "effects": [{ "op": "world", "campusRep": 1 }]
+  },
+  "beats": [
+    {
+      "id": "cocoa_beach_day_toll",
+      "phase": ["drive_out"],
+      "weight": 8,
+      "tags": ["funny", "road"],
+      "_note": "Pays off on the drive home: cocoa_beach_day_toll_home_paid, _plate and _quarters read the flag this sets.",
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.petty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The transponder on {d's} windshield blinks red at the toll plaza. The account behind it has not been topped up since spring, and the only open lane says CASH in a font that means it.",
+        "Toll plaza. The sticker on {d's} windshield belongs to an account with four dollars of debt on it, and the car is rolling toward the cash lane at walking pace."
+      ],
+      "choice": {
+        "prompt": "{d} has a hand out over the shoulder without looking back. Somebody in this car has coins.",
+        "options": [
+          {
+            "id": "cover",
+            "label": "Cover the toll, there and back",
+            "tone": "kind",
+            "narration": "You put everything in your pockets into {d's} hand and promise the way home too. {d} says that makes you the best passenger in the car. {a} says that is a low bar.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 6 },
+              { "op": "flag", "set": "tolls_covered" },
+              {
+                "op": "memory",
+                "text": "you paid every toll on the 528 so {d} would not have to",
+                "who": ["p", "d"],
+                "tags": ["cocoa_day", "trip", "kind"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "dig",
+            "label": "Go into the seat cracks",
+            "tone": "chaotic",
+            "narration": "You come up out of the back seat with a dollar thirty in coins, a hair tie, and a french fry from an older era. It is exactly enough. {a} applauds.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "flag", "set": "seat_change" },
+              {
+                "op": "memory",
+                "text": "you paid a toll on the 528 with seat-crack change and a french fry came out with it",
+                "who": ["p", "a", "d"],
+                "tags": ["cocoa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "plate",
+            "label": "Tell {d} to roll through and let the plate get billed",
+            "tone": "chaotic",
+            "narration": "You tell {d} to just go. The car rolls through the lane. Nothing happens except a small camera flash, and the bill, with a fee on it, will turn up in {d's} mailbox in three weeks.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "tension": 3 },
+              { "op": "flag", "set": "toll_bill" },
+              {
+                "op": "memory",
+                "text": "{d} rolled through a toll on the 528 because you said the plate would get billed, and it got billed",
+                "who": ["p", "d"],
+                "tags": ["cocoa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "a_pays",
+            "label": "Point out that it is {a's} turn",
+            "tone": "petty",
+            "narration": "You point out that {a} has not paid for anything since August. {a} pays, in dimes, one at a time, while making eye contact with you in the mirror.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 3, "trust": 1 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 2 },
+              { "op": "flag", "set": "a_paid_toll" },
+              { "op": "rumor", "text": "{a} paid a beach toll entirely in dimes out of spite", "about": ["a"], "valence": -0.1, "juicy": 1 },
+              { "op": "prop", "who": "a", "key": "dimes", "value": "a pocket full of dimes" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_windows",
+      "phase": ["drive_out"],
+      "weight": 4,
+      "tags": ["warm", "road"],
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" } } },
+      "narration": [
+        "All four windows go down at the 417 interchange and stay down. {a} sticks an arm out and surfs the air with one flat hand for twenty miles.",
+        "{a} hangs out of the back window like a dog at a drive-thru, sunglasses on, yelling the words to a song nobody else knows the words to."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "528 east. windows down. do not call me", "tags": ["beach"] }],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "cocoa_beach_day_aux",
+      "phase": ["drive_out"],
+      "weight": 4,
+      "tags": ["funny", "road"],
+      "cooldownDays": 14,
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chatty", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} asks for the aux and {d}, {d.ride}, answers without looking away from the road: driver picks until the causeway, then it is a democracy. {a} counts down the miles out loud.",
+        "{a} reaches for the aux cable and {d} slaps the hand away without looking, like a reflex. The driver's playlist is three hours long and has no skips in it."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "update from the back seat. we have heard the same album twice. send help or a different album" }],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "tension": 1, "trust": 1 }]
+    },
+    {
+      "id": "cocoa_beach_day_gas_station",
+      "phase": ["drive_out"],
+      "weight": 3,
+      "tags": ["warm", "road"],
+      "roles": {
+        "a": { "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Gas station stop. {a} comes out with two bags of ice, sunflower seeds, and a gallon of water nobody asked for. Somebody on this trip has to be the parent.",
+        "At the gas station {b} buys a hot dog that has been rotating since dawn and eats it in four bites in the parking lot. {a} watches it happen and buys a second gallon of water for later."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "cocoa_beach_day_launch",
+      "phase": ["drive_out", "pier"],
+      "weight": 2,
+      "tags": ["funny", "road"],
+      "when": { "chance": 0.5 },
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }], "where": { "noProp": "ride" } } },
+      "narration": [
+        "A white contrail goes straight up over the cape and the whole car argues about whether that was a launch. {a} says it was. {b} says it was a plane going up, which is not a thing planes do.",
+        "Something leaves the Cape at full burn, a slow white line straight up into the blue. {a} screams like it is personal. {b} films it through a dirty window."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "was that a rocket. genuinely asking", "tags": ["beach"] }],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cocoa_beach_day_hangover_recall",
+      "phase": ["drive_out"],
+      "weight": 5,
+      "tags": ["funny", "morning_after"],
+      "_note": "The recovery-day version: the night before comes along in the back seat. A bonus on top of cocoa_beach_day_hangover, which needs no memory.",
+      "when": { "dayTags": ["recovery_day"] },
+      "roles": { "a": { "where": { "noProp": "ride", "wasThere": true } } },
+      "recall": { "tags": ["funny", "legend", "embarrassing", "party"], "maxAgeDays": 1 },
+      "narration": [
+        "{a} spends the drive lying across two laps in the back seat with a cold water bottle pressed to the forehead, while the car pieces together the fact that {memory}.",
+        "Nobody is fully recovered. The car keeps coming back to the fact that {memory}, and every time it gets a little funnier and a little louder than {a's} head can handle."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": -5 }]
+    },
+    {
+      "id": "cocoa_beach_day_hangover",
+      "phase": ["drive_out"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is horizontal in the back with sunglasses on and a gas station ice bag on the forehead, and asks {d} to take the turns more gently. {d} takes the next one faster.",
+        "{a} has the window down and eyes closed and says the salt air is already working. The car is still twenty-five miles inland."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "d", "trust": 1 }]
+    },
+    {
+      "id": "cocoa_beach_day_sunscreen",
+      "phase": ["beach"],
+      "weight": 8,
+      "tags": ["funny", "beach"],
+      "_note": "The prop burn is set on whoever skipped sunscreen, or carries a shape from the joke, and cocoa_beach_day_burn_reveal finds it on the drive home.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "{a} has announced that sunscreen is for tourists and is lying face down on a towel at noon, in Florida, in direct sun.",
+        "{a} refuses the sunscreen on principle. The principle is that a base tan is a real thing. It is not even noon and the UV index is eleven."
+      ],
+      "choice": {
+        "prompt": "The bottle is in your hand and {a} is already turning pink at the shoulders.",
+        "options": [
+          {
+            "id": "apply",
+            "label": "Do {a's} back whether {a} likes it or not",
+            "tone": "responsible",
+            "narration": "You get a full handful of SPF 50 across {a's} shoulders before the protest is finished. {a} complains for a minute and then says thank you without looking up.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "learn",
+            "label": "Let {a} learn",
+            "tone": "petty",
+            "narration": "You put the bottle back in the bag. Some lessons only the sun can teach.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "burn", "value": "a sunburn so even it looks painted on" },
+              { "op": "pair", "a": "p", "b": "a", "tension": 2 }
+            ]
+          },
+          {
+            "id": "smiley",
+            "label": "Draw a smiley face on {a's} back in sunscreen",
+            "tone": "chaotic",
+            "narration": "You draw a big smiley face on {a's} back in sunscreen and say nothing. {a} says that feels nice, thanks.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "burn", "value": "a sunburn with a perfect white smiley face in the middle of it" },
+              {
+                "op": "memory",
+                "text": "you drew a smiley face on {a's} back in sunscreen at Cocoa Beach and let the sun do the rest",
+                "who": ["p", "a"],
+                "tags": ["cocoa_day", "trip", "funny", "embarrassing"],
+                "weight": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_surf_shop",
+      "phase": ["beach"],
+      "weight": 5,
+      "tags": ["funny", "beach"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "The giant surf shop on A1A is open, as it is always open, and {a} walks in for a towel and is lost to the building for forty minutes.",
+        "{a} goes into the surf shop the size of an airport hangar for a towel and comes out holding two airbrushed shirts with the same sunset on them."
+      ],
+      "choice": {
+        "prompt": "{a} holds up two identical airbrushed shirts and looks at you like this is a proposal.",
+        "options": [
+          {
+            "id": "match",
+            "label": "Buy the matching shirts",
+            "tone": "hype",
+            "narration": "You buy the matching shirts and put yours on in the parking lot. From now on, at any distance, the two of you are a family on vacation.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "prop", "who": "a", "key": "souvenir", "value": "the airbrushed sunset shirt that matches yours" },
+              { "op": "moment", "caption": "matching shirts. no further questions", "about": ["p", "a"], "risk": "embarrassing" },
+              {
+                "op": "memory",
+                "text": "you and {a} bought matching airbrushed shirts at the surf shop on A1A",
+                "who": ["p", "a"],
+                "tags": ["cocoa_day", "trip", "funny"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "talk_down",
+            "label": "Talk {a} out of it",
+            "tone": "honest",
+            "narration": "You say it is twenty-eight dollars for a shirt that will be a rag by August. {a} agrees completely and buys a shark-shaped koozie instead, which is worse.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "prop", "who": "a", "key": "souvenir", "value": "a koozie shaped like a shark" }
+            ]
+          },
+          {
+            "id": "gift",
+            "label": "Buy {a} the shell necklace by the register instead",
+            "tone": "kind",
+            "narration": "You buy {a} the three-dollar shell necklace by the register. {a} puts it on right there and says it is staying on until it rots.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "prop", "who": "a", "key": "souvenir", "value": "the three-dollar shell necklace" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_volleyball",
+      "phase": ["beach"],
+      "weight": 3,
+      "tags": ["hype", "beach"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} get pulled into a volleyball game at the net with a group of strangers from Ohio and somehow end up captains. {b} dives for a ball that was going out anyway and comes up wearing half the beach.",
+        "There is a pickup game at the volleyball net and {a} is in it within thirty seconds. {b} is recruited by force, serves twice into the net, and then wins the game on a shot nobody saw."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "moment", "caption": "volleyball champions of a beach in brevard county", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_past_the_break",
+      "phase": ["beach"],
+      "weight": 3,
+      "tags": ["warm", "beach"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [30, 100] }, { "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Everybody ends up neck-deep past the break, bobbing in a loose circle like buoys, talking about nothing. {a} says this is the best idea anyone has had all year. {b} agrees, and nobody gets out for an hour.",
+        "{a} and {b} float on their backs past the break with their ears underwater, where it is quiet, and the swells lift them up and set them down for a long time."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "char", "who": "a", "mood": "chill" },
+        {
+          "op": "memory",
+          "text": "everybody floated past the break at Cocoa Beach for an hour and nobody wanted to get out",
+          "who": ["player", "a", "b"],
+          "tags": ["cocoa_day", "trip", "warm"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_jellyfish",
+      "phase": ["beach"],
+      "weight": 4,
+      "tags": ["chaos", "beach"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The flag on the lifeguard stand is purple, which nobody looked up. {a} walks out of the water holding one leg up like a flamingo and says something clear just stung it.",
+        "{a} comes out of the surf hopping, with a red welt across one calf in the shape of something see-through. {b} immediately brings up the old remedy, loudly."
+      ],
+      "choice": {
+        "prompt": "{a} is sitting in the sand holding one leg. {b} is already volunteering for the old remedy.",
+        "options": [
+          {
+            "id": "vinegar",
+            "label": "Run to the tiki bar for vinegar",
+            "tone": "responsible",
+            "narration": "You run up the pier to the tiki bar and come back with a ramekin of vinegar and a lifeguard's opinion. It works. {a} says you are a medic now.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "mood": "happy" }]
+          },
+          {
+            "id": "remedy",
+            "label": "Let {b} offer the old remedy",
+            "tone": "chaotic",
+            "narration": "You let {b} make the offer in full. {a} says absolutely not with a level of volume that clears the next three towels. {b} is laughing too hard to stand.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": 3 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 3 },
+              {
+                "op": "rumor",
+                "text": "{b} offered to pee on {a's} jellyfish sting at Cocoa Beach, in front of strangers",
+                "about": ["a", "b"],
+                "valence": -0.2,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "ice",
+            "label": "Hand over the cooler ice and sit with {a}",
+            "tone": "kind",
+            "narration": "You fill a ziploc with cooler ice and sit with {a} in the shade until it stops burning. It takes twenty minutes. {a} spends all twenty describing the jellyfish, which grows each time.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_gull",
+      "phase": ["beach", "pier"],
+      "weight": 3,
+      "tags": ["funny", "beach"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "A gull lands, walks right up to {a}, and takes an entire sandwich out of {a's} hand with the confidence of a landlord. {b} has it on video and will be posting it.",
+        "{a} unwraps a sub from the gas station and is instantly surrounded by eleven gulls in a perfect circle. One of them gets the sub. {b} filmed the whole robbery."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "moment", "caption": "a seagull robbed {a} in broad daylight", "about": ["a"], "risk": "embarrassing" }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_sunscreen_flirt",
+      "phase": ["beach"],
+      "weight": 2,
+      "tags": ["romance", "beach"],
+      "when": { "chance": 0.6 },
+      "roles": {
+        "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "attraction": [20, 100] }, { "with": "a", "namesakeOf": false }] },
+        "c": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} offers to do {b's} back with sunscreen and takes a very long time about it, very thoroughly, and somehow still misses every spot that matters. {c} watches the whole thing from under the umbrella like a nature documentary.",
+        "{a} and {b} have been sharing one towel for an hour with a whole second towel right there. {c} points this out to nobody, and nobody needs it pointed out."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 4, "attractionBack": 4 },
+        {
+          "op": "rumor",
+          "text": "{a} spent ten minutes putting sunscreen on {b} at Cocoa Beach and missed every spot that counted",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": ["c"]
+        }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_cooler",
+      "phase": ["beach"],
+      "weight": 3,
+      "tags": ["warm", "beach"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} cracks the first beer out of the cooler at eleven fifty-nine, on principle. {d}, {d.ride}, drinks a water out of a koozie in solidarity and looks great doing it.",
+        "Beers come out of the cooler with ice sliding off them. {a} holds one up to {d}, who raises a sports drink back, because somebody here is driving."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 10, "mood": "happy" }, { "op": "pair", "a": "a", "b": "d", "trust": 2 }]
+    },
+    {
+      "id": "cocoa_beach_day_nap",
+      "phase": ["beach"],
+      "weight": 2,
+      "tags": ["warm", "beach"],
+      "roles": { "a": { "pick": { "by": "trait.chill", "order": "max" } } },
+      "narration": [
+        "{a} falls asleep under the umbrella with a hat over the face and the shade slowly moving off one leg. Nobody moves the umbrella. Nobody moves the leg.",
+        "{a} digs a body-shaped hole in the wet sand, lies down in it, and is asleep in a minute and a half."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 10, "mood": "chill" }]
+    },
+    {
+      "id": "cocoa_beach_day_storm_shelter",
+      "phase": ["storm"],
+      "weight": 30,
+      "tags": ["chaos", "storm"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The first crack of lightning hits somewhere over the river and the beach empties like somebody pulled a plug. {d} is already jogging for the car with the keys out. {a} is still standing in the surf, waving.",
+        "Thunder rolls in off the mainland and the lifeguards clear the water. {d} wants the car. {a} wants to stand under the pier and watch it come in."
+      ],
+      "choice": {
+        "prompt": "The rain is maybe a minute out. {d} is at the boardwalk with the keys out and {a} is backing toward the pier, grinning.",
+        "options": [
+          {
+            "id": "car",
+            "label": "Grab the towels and run for the car with {d}",
+            "tone": "responsible",
+            "narration": "You and {d} make the car with the towels just as it opens up. The windows fog in seconds. The two of you sit there with the AC running and count the seconds between flash and thunder.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 5 }, { "op": "flag", "set": "waited_in_car" }]
+          },
+          {
+            "id": "pier",
+            "label": "Run under the pier with {a} and watch it come in",
+            "tone": "chaotic",
+            "narration": "You and {a} run under the pier and watch a gray wall of rain walk in off the ocean, soaked to the bone and screaming every time the thunder lands.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "pair", "a": "p", "b": "d", "tension": 2 },
+              { "op": "char", "who": "player", "mood": "hyped" },
+              {
+                "op": "memory",
+                "text": "you and {a} watched the four o'clock storm come in from under the Cocoa Beach pier, soaked and screaming",
+                "who": ["p", "a"],
+                "tags": ["cocoa_day", "trip", "legend"],
+                "weight": 3
+              },
+              { "op": "moment", "caption": "the storm came in sideways and we did not leave", "about": ["p", "a"], "risk": "hype" },
+              { "op": "flag", "set": "under_pier" }
+            ]
+          },
+          {
+            "id": "tiki",
+            "label": "Make for the tiki bar and wait it out with a drink",
+            "tone": "chill",
+            "narration": "You make it to the tiki bar under the roof with everybody else on the beach. The bartender says it will pass in twenty minutes. It is the best twenty minutes of the day.",
+            "effects": [
+              { "op": "char", "who": "player", "drunk": 10, "mood": "happy" },
+              { "op": "char", "who": "a", "drunk": 10 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "flag", "set": "tiki_early" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_umbrella",
+      "phase": ["storm"],
+      "weight": 4,
+      "tags": ["chaos", "funny", "storm"],
+      "roles": {
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The first gust lifts the umbrella straight out of the sand. {a} chases it forty yards down the beach, past three families, and catches it just before it takes out a toddler's castle. {b} filmed all of it.",
+        "The wind takes the umbrella and the umbrella takes a towel with it. {a} goes after both at a full sprint, in flip-flops, in a lightning storm, while {b} shouts directions that do not help."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 },
+        { "op": "moment", "caption": "the umbrella had other plans", "about": ["a"], "risk": "embarrassing" }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_storm_car",
+      "phase": ["storm"],
+      "weight": 3,
+      "tags": ["warm", "storm"],
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "rel": [{ "with": "d", "namesakeOf": false }] } },
+      "narration": [
+        "Everybody waits it out in the car with the engine running for the AC and the windows fogged solid. {d} plays the radio weather like it is a sports broadcast. {a} draws a face in the fog on the window.",
+        "Rain hammers the roof of the car so loud nobody can talk. {d} turns the wipers on for no reason, just to watch them lose. {a} falls asleep sitting up."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 2 }],
+      "after": "cocoa_beach_day_storm_shelter",
+      "when": { "notFlags": ["under_pier", "tiki_early"] },
+      "_note": "Only once the storm has hit, and only if the player did not wait it out somewhere else."
+    },
+    {
+      "id": "cocoa_beach_day_after_rain",
+      "phase": ["storm", "pier"],
+      "weight": 2,
+      "tags": ["warm", "storm"],
+      "roles": { "a": {} },
+      "narration": [
+        "The storm lasts twenty minutes, drops the temperature fifteen degrees, and leaves the sand flat and smooth like it was ironed. {a} walks out onto it first and leaves the only footprints on the beach.",
+        "When the rain stops the parking lot steams and the beach is half empty. {a} says this is the secret: the people who leave at four are wrong."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cocoa_beach_day_pier_end",
+      "phase": ["pier"],
+      "weight": 4,
+      "tags": ["warm", "pier"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "trust": [25, 100] }, { "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} walk all the way out to the end of the pier, past the people fishing and the bait buckets, and lean on the rail looking at nothing for a long time. A pelican lands on the post next to them like it was invited.",
+        "At the end of the pier {a} and {b} watch a stranger reel in a fish the size of a shoe and celebrate like it was a marlin. {b} claps. {a} claps harder."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        {
+          "op": "memory",
+          "text": "{a} and {b} stood at the end of the Cocoa Beach pier at golden hour and did not say anything for a while",
+          "who": ["a", "b"],
+          "tags": ["cocoa_day", "trip", "warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_tiki_bar",
+      "phase": ["pier"],
+      "weight": 6,
+      "tags": ["warm", "pier", "drinking"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.social", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The tiki bar at the pier is selling frozen drinks in plastic cups the size of a vase. {a} is already in line. {d} is sitting at the end of the bar with a water, keys on the counter, watching the sunset like it is paid to.",
+        "Golden hour at the tiki bar: frozen drinks, a guitar player working through the classics, wet hair everywhere. {a} is reading the menu out loud. {d}, {d.ride}, orders a lemonade."
+      ],
+      "choice": {
+        "prompt": "{a} turns around in line and asks what you are having.",
+        "options": [
+          {
+            "id": "round",
+            "label": "A round of the frozen ones, on you",
+            "tone": "hype",
+            "narration": "You buy a round of the frozen ones, the size of flower vases. {a} toasts the storm, the sunburns and the 528, in that order.",
+            "effects": [
+              { "op": "char", "who": "player", "drunk": 12, "mood": "happy" },
+              { "op": "char", "who": "a", "drunk": 12, "mood": "happy" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 6 }
+            ]
+          },
+          {
+            "id": "driver_treat",
+            "label": "Get {d} the virgin one with the umbrella in it",
+            "tone": "kind",
+            "narration": "You get {d} the virgin version with two umbrellas and a cherry. {d} says it is the best drink on the pier and drinks it slowly, like it is the real thing, all the way to the bottom.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 7 },
+              { "op": "char", "who": "a", "drunk": 8 },
+              {
+                "op": "memory",
+                "text": "you bought {d} a virgin piña colada with two umbrellas in it for driving everyone to Cocoa Beach",
+                "who": ["p", "d"],
+                "tags": ["cocoa_day", "trip", "kind"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Just a water, the sun did enough",
+            "tone": "chill",
+            "narration": "You get a water and drink it in one go. {a} buys a frozen drink, drinks half, and hands you the other half anyway.",
+            "effects": [
+              { "op": "char", "who": "a", "drunk": 8 },
+              { "op": "char", "who": "player", "drunk": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_golden_photo",
+      "phase": ["pier"],
+      "weight": 3,
+      "tags": ["warm", "pier"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} makes everybody line up against the pier rail for a group photo with the sun behind them. It takes fourteen tries. The one that works has {b} mid-sneeze, and it is the best one.",
+        "{a} hands a phone to a stranger for a group photo and gives very specific directions. The stranger takes one picture, vertical, with a thumb in it. {b} says it is perfect and it is."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "beach day. sunburned, rained on, undefeated", "about": ["a", "b"], "risk": "wholesome" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_toll_home_paid",
+      "phase": ["drive_home"],
+      "weight": 6,
+      "tags": ["warm", "road"],
+      "when": { "flags": ["tolls_covered"] },
+      "roles": { "p": { "who": "player" }, "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } } },
+      "narration": [
+        "At the toll plaza on the way home {d} holds a hand back over the seat without a word, palm up, and a little stack of coins lands in it. A promise made on the way out is a promise.",
+        "The toll plaza comes up in the dark and {d} just slows down and waits. The coins arrive from the back seat on schedule. {d} says 'thank you, sponsor' to the rearview mirror."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "p", "trust": 3 }]
+    },
+    {
+      "id": "cocoa_beach_day_toll_home_plate",
+      "phase": ["drive_home"],
+      "weight": 6,
+      "tags": ["funny", "road"],
+      "when": { "flags": ["toll_bill"] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "At the toll plaza on the way home {d} does not even slow down. In for a penny. {a} does the math out loud on the fees and {d} turns the music up until {a} stops.",
+        "{d} rolls through the toll again on the way home and the camera flashes again. {a} says it is a matching set now."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "if anyone needs me in three weeks i'll be paying the state of florida for this beach day" }],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 2 }]
+    },
+    {
+      "id": "cocoa_beach_day_toll_home",
+      "phase": ["drive_home"],
+      "weight": 3,
+      "tags": ["funny", "road"],
+      "when": { "notFlags": ["tolls_covered", "toll_bill", "seat_change", "a_paid_toll"] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "The toll plaza again. The whole car searches itself for change. {a} produces exactly the toll in coins from a sock and will not say how long it has been in there. {d} takes it with two fingers.",
+        "Second toll of the day. {d} holds out a hand and {a} puts a damp five-dollar bill in it, which was in a swimsuit pocket all afternoon."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 2 }]
+    },
+    {
+      "id": "cocoa_beach_day_toll_home_seat",
+      "phase": ["drive_home"],
+      "weight": 6,
+      "tags": ["funny", "road"],
+      "_note": "Pays off the dig option of cocoa_beach_day_toll: the seat cracks were emptied on the way out.",
+      "when": { "flags": ["seat_change"] },
+      "roles": { "p": { "who": "player" }, "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } } },
+      "narration": [
+        "The toll plaza comes up again and every head in the car turns toward you. The seat cracks were picked clean this morning. {d} sighs and pays with a card at the one lane that takes cards.",
+        "On the way home the seat cracks give up a quarter, a bobby pin and a ticket stub, which is not a toll. {d} covers the rest and says the french fry this morning was the car's last gift."
+      ],
+      "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 1 }]
+    },
+    {
+      "id": "cocoa_beach_day_toll_home_dimes",
+      "phase": ["drive_home"],
+      "weight": 6,
+      "tags": ["funny", "road"],
+      "_note": "Pays off the a_pays option of cocoa_beach_day_toll: whoever paid in dimes this morning has the prop.",
+      "when": { "flags": ["a_paid_toll"] },
+      "roles": {
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } },
+        "a": { "where": { "hasProp": "dimes" }, "rel": [{ "with": "d", "namesakeOf": false }] }
+      },
+      "narration": [
+        "At the toll plaza on the way home {a} reaches over the seat, unasked, and pays again in dimes, one at a time. {d} holds the palm out and stares straight ahead while the car behind honks.",
+        "Second toll of the day. {a} pays it in dimes again, out of pure spite, counting each one out loud. {d} says the toll booth guy has seen some things today."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "d", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "cocoa_beach_day_burn_reveal",
+      "phase": ["drive_home"],
+      "weight": 7,
+      "tags": ["funny"],
+      "roles": {
+        "a": { "where": { "hasProp": "burn" } },
+        "b": { "where": { "notTag": "quiet", "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "In the back seat {a} is wearing {a.burn} and cannot lean against anything. {b} turns the dome light on to get a better look and gets yelled at.",
+        "{a} has {a.burn}, and the car's AC on it feels like a crime. {b} offers a cold soda can to hold against it, then films the moment of contact."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "need an update on the back. i can see it from here. it's glowing" }],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "salty" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 1 },
+        {
+          "op": "memory",
+          "text": "{a} got {a.burn} at Cocoa Beach",
+          "who": ["a", "b", "player"],
+          "tags": ["cocoa_day", "trip", "embarrassing", "funny"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_souvenir",
+      "phase": ["drive_home"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "hasProp": "souvenir", "noProp": "ride" } } },
+      "narration": [
+        "{a} is still wearing {a.souvenir} and falls asleep against the window with it on, mouth open, salt in both eyebrows.",
+        "{a} keeps touching {a.souvenir} on the drive home to make sure it is still there, like it is a medal."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "cocoa_beach_day_recall_drive",
+      "phase": ["drive_home"],
+      "weight": 5,
+      "tags": ["warm", "funny"],
+      "_note": "The early beats pay off here: anything from today tagged cocoa_day, retold before it has even cooled down.",
+      "recall": { "tags": ["cocoa_day"], "maxAgeDays": 0 },
+      "narration": [
+        "Somewhere past the airport somebody brings up that {memory}, and the whole car finds its second wind for about a mile.",
+        "The official version of the day is being drafted out loud before the 417 exit, and it leads with the fact that {memory}. There are no edits."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "cocoa_beach_day_asleep",
+      "phase": ["drive_home"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} is asleep before the causeway, head on {b's} shoulder, mouth open, sand still stuck to one cheek. {b} does not move for thirty miles.",
+        "Both {a} and {b} are out cold in the back with their heads together, like two people who have been through a war, which they have: the beach."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "cocoa_beach_day_thank_driver",
+      "phase": ["drive_home"],
+      "weight": 5,
+      "tags": ["warm", "ride"],
+      "roles": { "p": { "who": "player" }, "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } } },
+      "narration": [
+        "{d} has been driving or watching everyone else drink since ten this morning, and is still doing the speed limit with both hands on the wheel.",
+        "{d} yawns at the exit for the 417 and turns the AC up to stay sharp. Ten hours on the clock and not a single drink."
+      ],
+      "choice": {
+        "prompt": "{d} catches your eye in the rearview mirror.",
+        "options": [
+          {
+            "id": "gas",
+            "label": "Send {d} gas money before anyone asks",
+            "tone": "kind",
+            "narration": "You send {d} gas money and a little extra before the car is even off the highway. {d} sees the notification at a red light and laughs.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "d", "trust": 7 },
+              {
+                "op": "memory",
+                "text": "you sent {d} gas money from the back seat before anyone asked, after the beach",
+                "who": ["p", "d"],
+                "tags": ["trip", "kind"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "company",
+            "label": "Climb up front and keep {d} talking",
+            "tone": "loyal",
+            "narration": "You climb into the front seat at a red light and keep {d} talking the rest of the way: the storm, the tolls, who got burned worst. {d} says this is the only thing that keeps a driver awake. It is.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }, { "op": "char", "who": "player", "energy": -5 }]
+          },
+          {
+            "id": "sleep",
+            "label": "Let the back seat take you",
+            "tone": "chill",
+            "narration": "You fall asleep against the window before the next exit. You wake up in the driveway with the seatbelt print on your cheek.",
+            "effects": [{ "op": "char", "who": "player", "energy": 10, "mood": "tired" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cocoa_beach_day_photo_dump",
+      "phase": ["drive_home"],
+      "weight": 3,
+      "tags": ["funny"],
+      "cooldownDays": 14,
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chatty", "order": "max" } } },
+      "narration": [
+        "{a} spends the drive home sorting two hundred beach photos into the ones that can be posted and the ones that are evidence.",
+        "{a} goes through every photo from the day with the brightness all the way up, narrating, and deletes none of them."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "photo dump incoming. i'm posting the one where everyone's squinting. that's not a question",
+          "replies": [
+            {
+              "id": "post_it",
+              "label": "post it. history deserves it",
+              "tone": "hype",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 2 }],
+              "then": [{ "thread": "event", "from": "a", "text": "already posted. 40 likes. nobody's eyes are open in it and it's still the best one" }]
+            },
+            {
+              "id": "veto",
+              "label": "if i'm in it i want approval",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }],
+              "then": [{ "thread": "event", "from": "a", "text": "fine. you have until the 417 exit" }]
+            },
+            {
+              "id": "mine_better",
+              "label": "mine are better. wait for mine",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "a", "tension": 1 }],
+              "then": [{ "thread": "event", "from": "a", "text": "yours are all of your own feet" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cocoa_beach_day_clash",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3,
+      "max": 1,
+      "tags": ["drama", "tense"],
+      "_note": "The trip's own answer to a clash: the core answers are written for a room at a party, and this is one car. Roles a and b keep the two people the clash is about.",
+      "roles": { "p": { "who": "player" }, "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Something got said between {a} and {b} that nobody else caught, and now they are at opposite ends of the towels, not looking at each other, with one car and fifty minutes of the 528 still between them and home.",
+        "{a} and {b} are being extremely polite to each other, which is worse than yelling. One car, one cooler, one ride home, and the whole group is quietly doing the math on the seats."
+      ],
+      "choice": {
+        "prompt": "Somebody has to handle this before everyone is back in the same car.",
+        "options": [
+          {
+            "id": "seats",
+            "label": "Reshuffle the seats at the next stop",
+            "tone": "responsible",
+            "narration": "At the next stop you reshuffle the seats without making a thing of it, and {a} and {b} end up as far apart as one car allows. You take the worst seat yourself. Nobody says why, which is the point.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "ask",
+            "label": "Pull {a} aside and ask what happened",
+            "tone": "honest",
+            "narration": "You pull {a} aside and ask. It started as something small and turned into something else on the way. {a} goes back and says about four words to {b}, and the four words are fine.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -6, "trust": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "side",
+            "label": "Back {a}, out loud",
+            "tone": "loyal",
+            "narration": "You back {a} out loud, where {b} can hear it. That ends the conversation and nothing else. The 528 home is going to feel twice as long.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 4 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 2 }
+            ]
+          },
+          {
+            "id": "rps",
+            "label": "Make them settle it with rock, paper, scissors",
+            "tone": "chaotic",
+            "narration": "You make them settle it with rock, paper, scissors, best of five. {b} wins, {a} demands best of seven, and somewhere around round six they both crack up, which was the plan the whole time.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4, "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}

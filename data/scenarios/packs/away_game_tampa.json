@@ -1,0 +1,1454 @@
+{
+  "_notes": [
+    "The away game in Tampa: two cars west on I-4 in the early afternoon, the convoy and the car that gets separated, a parking-lot tailgate out of two trunks, the visitor section in a corner of the upper deck, the result, and the drive back east in the dark.",
+    "Offered only on the away game date: offer.tags carries home_game as well so the simulator can play it on home game Saturdays too (it plays a pack on the days its offer tags are on the calendar, and one date cannot give the ten runs content.test asks for), and offer.when.dayTags keeps it off the menu on every day but the away one. Nothing in the text depends on the date.",
+    "Ground rule 5: the intro casts both drivers at one in the afternoon, while everyone is sober, and gives each the prop ride (the lead car's driver also gets lead, the second car's driver second). The car choice puts the prop pdriver on the driver of the player's car, so the beats inside the player's car know who is at the wheel. A road trip does not drink by itself, so the drinking is in the beats, and only roles with noProp ride are handed one. The player can take the wheel for the last hour only while the player is sober.",
+    "The skeleton is queued and the phases have fixed lengths so each queued beat lands where it belongs: the car choice on beat 1, the split on beat 4, the reunion on beat 6 (the first beat in the lot), the visitor section on beat 10 (kickoff), the result on beat 14 (the final), and from the result the lot exit, the tired driver, the two cars home and the garage. Nobody named; every tag beat is a bonus."
+  ],
+  "id": "away_game_tampa",
+  "title": "Away game in Tampa",
+  "kind": "road_trip",
+  "venue": "tampa_away_stadium",
+  "hosted": false,
+  "chatName": "tampa or bust 🚗",
+  "offer": {
+    "tags": ["away_game", "home_game"],
+    "when": { "dayTags": ["away_game"] },
+    "weight": 6,
+    "blurbs": [
+      "The away game in Tampa. Two cars, two sober drivers, ninety minutes of I-4 each way.",
+      "Road game. The visitor section in Tampa needs bodies in black and gold, and two cars leave the driveway at one.",
+      "Tampa for the away game: a tailgate out of two trunks, the visitor section, and the long drive back."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [5, 9],
+    "crossGroup": 0.3,
+    "pet": false,
+    "_note": "A road trip would use base small, but with small the preview of who is going moves during the day whenever trust moves, and e2e-year.test.mjs fails on 'the menu and who is going hold all day' (see the note in pirate_parade_tampa). main_crew at 5-9 holds all day and fills two cars."
+  },
+  "start": 780,
+  "energyStart": 50,
+  "phases": [
+    {
+      "id": "convoy",
+      "label": "The convoy",
+      "venue": "knight_house",
+      "beats": [2, 2],
+      "minutesPerBeat": 20,
+      "narration": [
+        "One in the afternoon, two cars in the driveway, both with gas, both with a case of water in the back seat. Tampa is ninety minutes west on I-4 if nothing goes wrong, and something always goes wrong on I-4.",
+        "The away game. Two cars are pointed at the street with the trunks open, and a pile of black and gold on the hood of one of them is waiting to be sorted into who rides where."
+      ]
+    },
+    {
+      "id": "i4_west",
+      "label": "I-4 west",
+      "venue": "i4_west",
+      "at": { "minutes": 840 },
+      "beats": [3, 3],
+      "minutesPerBeat": 25,
+      "narration": [
+        "I-4 west, two cars, one behind the other, past the theme park exits and the billboards for injury lawyers, at whatever speed the traffic allows, which is sometimes zero.",
+        "The convoy merges onto I-4 west at two. The lead car has the snacks, the second car has the speaker, and both have opinions about the other one's lane changes."
+      ]
+    },
+    {
+      "id": "lot",
+      "label": "The lot",
+      "venue": "tampa_away_stadium",
+      "at": { "minutes": 975 },
+      "beats": [4, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The parking lot outside the stadium in Tampa: a sea of the home side's colors, and in one corner, around two cars with their trunks open, a small, loud island of black and gold.",
+        "Tampa, a quarter past four, ninety-one degrees and humid enough to drink. Two trunks open side by side in the lot and the away tailgate begins. It is small. It makes up for it."
+      ]
+    },
+    {
+      "id": "visitor_section",
+      "label": "Visitor section",
+      "at": { "minutes": 1140 },
+      "beats": [4, 4],
+      "minutesPerBeat": 40,
+      "narration": [
+        "The visitor section is a wedge of black and gold in a corner of the upper deck, a few hundred people surrounded by sixty thousand who would like them to leave. Kickoff.",
+        "Up in the visitor section the seats are bad, the view is great, and every person in black and gold is standing. At the far end of the stadium there is a full-size pirate ship, and nobody has explained it."
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Final",
+      "beats": [1, 1],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The last minutes. The visitor section is standing on the seats, and the home crowd has gone quiet in the way that means it could still go either way.",
+        "Fourth quarter on the road. Sixty thousand people are yelling at the field and a few hundred in one corner are yelling louder."
+      ]
+    },
+    {
+      "id": "drive_back",
+      "label": "The drive back",
+      "venue": "i4_west",
+      "at": { "minutes": 1380 },
+      "beats": [4, 4],
+      "minutesPerBeat": 25,
+      "narration": [
+        "I-4 east at eleven at night: trucks, construction barrels, and two cars with black and gold flags out the windows, one behind the other this time.",
+        "The drive back. Ninety minutes of dark highway between the stadium and home, with the lead car's hazards on now and then for reasons nobody can explain."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "venue": "knight_house",
+      "at": { "minutes": 1530 },
+      "beats": [3, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The driveway at half past one, both cars, engines ticking as they cool. Everybody gets out slowly, like astronauts back from a long mission.",
+        "Home, at last, with lovebugs on both front bumpers and a parking stub from Tampa on every dashboard."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "away_game_tampa_intro",
+    "_note": "Casts both drivers while everyone is sober and says so out loud. Queues the skeleton: the car choice, the split (one of three, by which car the player chose), the reunion in the lot, the visitor section at kickoff, and the result on the final beat (the win rolls its chance first, the loss takes the rest).",
+    "roles": {
+      "d": { "where": { "drunk": [0, 7], "noProp": "ride" }, "pick": { "by": "trait.loyalty", "order": "max" } },
+      "e": { "where": { "drunk": [0, 7], "noProp": "ride" } }
+    },
+    "narration": [
+      "Two drivers today: {d} has the lead car and {e} has the second one, and both have sworn off everything but water until the cars are back in this driveway tonight. Ninety minutes to Tampa, a football game, and ninety minutes back.",
+      "{d} and {e} stand in the driveway with car keys and a case of water each: the two sober drivers for the away game, there and back. Everybody else is negotiating seats like it is a hostage situation."
+    ],
+    "chat": [
+      { "thread": "event", "from": "d", "text": "lead car leaves at 1:15. i'm driving and i'm dry. {e} has car two. tampa or bust" }
+    ],
+    "effects": [
+      { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" },
+      { "op": "prop", "who": "d", "key": "lead", "value": "the lead car" },
+      { "op": "prop", "who": "e", "key": "ride", "value": "driving the second car" },
+      { "op": "prop", "who": "e", "key": "second", "value": "the second car" },
+      { "op": "pair", "a": "d", "b": "e", "trust": 2 },
+      { "op": "queue", "beat": "away_cars", "in": 1 },
+      { "op": "queue", "beat": "away_split_lead", "in": 4 },
+      { "op": "queue", "beat": "away_split_second", "in": 4 },
+      { "op": "queue", "beat": "away_split_neutral", "in": 4 },
+      { "op": "queue", "beat": "away_reunion", "in": 6 },
+      { "op": "queue", "beat": "away_visitor_section", "in": 10 },
+      { "op": "queue", "beat": "away_result_win", "in": 14 },
+      { "op": "queue", "beat": "away_result_loss", "in": 14 }
+    ]
+  },
+  "outro": {
+    "id": "away_game_tampa_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "By two the house is dark except for the porch light. Both cars sit in the driveway with lovebugs on the bumpers, and under the seats there is enough black and gold to start a second tailgate.",
+      "The house goes quiet a little after two. Somebody's flag is still hanging out of a car window in the driveway, and it will be there in the morning, a little damp, still flying."
+    ],
+    "effects": [{ "op": "world", "mess": 3, "campusRep": 1 }]
+  },
+  "beats": [
+    {
+      "id": "away_cars",
+      "phase": ["convoy"],
+      "weight": 2,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the intro for beat 1. The player picks a car; the driver of that car gets the prop pdriver, which the beats inside the car read.",
+      "when": { "notFlags": ["cars_picked"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "lead" } },
+        "e": { "where": { "hasProp": "second" } },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "{d} has the lead car, a printed map nobody asked for, and a rule about snacks. {e} has the second car, the better speaker, and no rules at all. {a} stands between the two cars making a list of pros and cons out loud.",
+        "The seating chart is being argued in the driveway. {d's} car has air conditioning that works; {e's} car has a speaker that works. {a} says that is the whole choice and it is not close, and will not say which way."
+      ],
+      "effects": [{ "op": "flag", "set": "cars_picked" }],
+      "choice": {
+        "prompt": "Two cars, one decision. Where are you riding?",
+        "options": [
+          {
+            "id": "lead",
+            "label": "Lead car with {d}",
+            "tone": "loyal",
+            "narration": "You take the back seat of {d's} car, behind the snacks. {d} hands you the printed map and makes you navigator, which is a title and not a job.",
+            "effects": [
+              { "op": "flag", "set": "p_car1" },
+              { "op": "prop", "who": "d", "key": "pdriver", "value": "driving your car" },
+              { "op": "pair", "a": "p", "b": "d", "trust": 3 }
+            ]
+          },
+          {
+            "id": "second",
+            "label": "Second car with {e}, for the speaker",
+            "tone": "hype",
+            "narration": "You climb into {e's} car and the speaker is already on. {e} says the second car is the fun car, and the lead car is for people who read instructions.",
+            "effects": [
+              { "op": "flag", "set": "p_car2" },
+              { "op": "prop", "who": "e", "key": "pdriver", "value": "driving your car" },
+              { "op": "pair", "a": "p", "b": "e", "trust": 3 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "shotgun",
+            "label": "Call shotgun in the lead car, loudly",
+            "tone": "chaotic",
+            "narration": "You call shotgun so loudly that a dog two houses down answers. It holds. {a} disputes it all the way to the on-ramp and loses on every point.",
+            "effects": [
+              { "op": "flag", "set": "p_car1" },
+              { "op": "prop", "who": "d", "key": "pdriver", "value": "driving your car" },
+              { "op": "pair", "a": "p", "b": "d", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_packing",
+      "phase": ["convoy"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} packs the trunks like a game of Tetris played by someone who hates Tetris: two coolers, four chairs, one folding table, and a bag of oranges from somebody's grandparent that has to come because it was a gift.",
+        "{b} brought a flag for each car, a cooler for each car, and a folding table that does not fit in either car. {a} makes it fit by taking out a seat's worth of dignity."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "away_car_flags",
+      "phase": ["convoy"],
+      "weight": 4,
+      "tags": ["hype"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} clips a black and gold flag onto a window of each car. By the end of the street one has already blown off, and {b} runs back for it in socks.",
+        "{b} writes CHARGE ON on the back windshield of both cars in window marker. {a} adds a lightning bolt to each one, and then, to the lead car only, a small drawing that has to be wiped off before the highway."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "away_aux_rules",
+      "phase": ["convoy"],
+      "weight": 4,
+      "tags": ["funny", "car"],
+      "roles": {
+        "c": { "where": { "hasProp": "pdriver" } },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "{c} lays down the rules of the car before the engine is on: the driver picks the music, shotgun holds the snacks, and nobody says 'are we there yet' before Lakeland. {a} says 'are we there yet' immediately.",
+        "{c} adjusts the mirrors, all three, with the seriousness of a pilot. {a} asks for the aux and is told, kindly, that the aux is earned, not given."
+      ],
+      "effects": [{ "op": "pair", "a": "c", "b": "a", "trust": 1, "tension": 1 }]
+    },
+    {
+      "id": "away_recall",
+      "phase": ["convoy", "i4_west"],
+      "weight": 4,
+      "cooldownDays": 6,
+      "tags": ["recall", "warm"],
+      "_note": "Pays off an earlier game day. A memory reads after 'the time', so it stays in narration.",
+      "recall": { "role": "a", "tags": ["tailgate"], "minAgeDays": 2 },
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} says no away game can top the time {memory}, and {b} says that is exactly the kind of thing people say right before an away game tops it.",
+        "{a} is telling {b} about the time {memory}. {b} has heard it before and lets it run anyway: it is a long drive."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "away_theme_park_traffic",
+      "phase": ["i4_west"],
+      "weight": 5,
+      "tags": ["funny", "car"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": {} },
+      "narration": [
+        "Traffic stops dead by the theme park exits, where it always stops, for reasons that have never been explained. {a} rolls the window down and waves at a minivan full of children in mouse ears, who wave back with frightening enthusiasm.",
+        "Twenty minutes at a dead stop under a billboard for a personal injury lawyer. {a} memorizes the phone number and sings it, to a tune, until {b} begs."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "away_lovebugs",
+      "phase": ["i4_west", "drive_back"],
+      "weight": 4,
+      "tags": ["funny", "car"],
+      "roles": {
+        "c": { "where": { "hasProp": "pdriver" } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "Lovebug season. The windshield turns into a crime scene a mile at a time, and {c} runs the wipers and the washer fluid on a loop that only makes it worse. {a} reads out loud that they fly attached in pairs, which nobody wanted to know at that volume.",
+        "A cloud of lovebugs hits the windshield like a hailstorm. {c} says nothing, just turns the wipers up one notch and keeps driving with the calm of someone who has seen this every September of their life. {a} screams once, briefly."
+      ],
+      "effects": [{ "op": "pair", "a": "c", "b": "a", "trust": 1 }]
+    },
+    {
+      "id": "away_gas_station",
+      "phase": ["i4_west"],
+      "weight": 6,
+      "tags": ["funny", "car"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } },
+        "c": { "where": { "hasProp": "pdriver" } }
+      },
+      "narration": [
+        "Gas stop halfway. Both cars pull up to the same pump island and the crews mix in the store: {a} comes out of the aisle with flamingo sunglasses and a gallon of sweet tea, and the clerk asks if everyone is going to the game, in a tone.",
+        "The gas station at the halfway exit has forty pumps, a wall of jerky and a rack of sunglasses shaped like flamingos. {a} is wearing a pair before the tank is full, and holding up a second pair."
+      ],
+      "choice": {
+        "prompt": "{a} holds the second pair of flamingo sunglasses out to you, eyebrows up.",
+        "options": [
+          {
+            "id": "flamingos",
+            "label": "Matching flamingos, obviously",
+            "tone": "hype",
+            "narration": "You and {a} wear matching flamingo sunglasses for the rest of the day, including in the stadium, including after dark.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "moment", "caption": "{player} and {a} in matching flamingo sunglasses at a gas station off I-4. no notes", "about": ["p", "a"], "risk": "wholesome" }
+            ]
+          },
+          {
+            "id": "peanuts",
+            "label": "Buy boiled peanuts for the car instead",
+            "tone": "chaotic",
+            "narration": "You buy a quart of boiled peanuts for the car. The car will smell like boiled peanuts until Thanksgiving, and {c} makes sure you know it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "tension": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "drivers",
+            "label": "Buy the drivers the big cold brew",
+            "tone": "kind",
+            "narration": "You buy both drivers the biggest cold brew in the store. {c} accepts it like a medal.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "c", "trust": 4 },
+              { "op": "char", "who": "c", "mood": "happy" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_backseat_confessional",
+      "phase": ["i4_west", "drive_back"],
+      "weight": 5,
+      "tags": ["warm", "car"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } }
+      },
+      "narration": [
+        "Somewhere past the county line the back seat turns into a confessional. {a} admits to never once reading a syllabus past the first page, in four years, and then looks right at you.",
+        "Long drives make people honest. {a} has just confessed to crying at a car commercial last week, a long one, about a dog, and now it is somebody else's turn."
+      ],
+      "choice": {
+        "prompt": "Your turn.",
+        "options": [
+          {
+            "id": "real",
+            "label": "Confess something real",
+            "tone": "honest",
+            "narration": "You confess something real, a small true thing you have never said out loud. {a} does not laugh. {a} just nods and says 'yeah,' and the car is quiet for a mile in a good way.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "fake",
+            "label": "Confess something fake and enormous",
+            "tone": "chaotic",
+            "narration": "You confess, with a straight face, to having once been briefly famous in Portugal. The story has details. {a} believes it until Lakeland.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "pass",
+            "label": "Plead the fifth",
+            "tone": "deflect",
+            "narration": "You plead the fifth. {a} says that is a confession in itself, and spends the next ten miles guessing.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_convoy_signals",
+      "phase": ["i4_west"],
+      "weight": 4,
+      "tags": ["funny", "car"],
+      "roles": { "e": { "where": { "hasProp": "second", "drunk": [0, 7] } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The two cars have developed a language: one honk for snacks, two for a bathroom, the hazards for 'look at that billboard.' {e}, {e.ride}, puts the hazards on four times in ten miles. {a} keeps a tally on the back of a receipt.",
+        "Car two pulls up alongside car one in the next lane and {a} holds a sign up to the window, written on the back of a pizza box: ARE WE THERE YET. {e}, {e.ride}, keeps both hands on the wheel and a perfectly straight face."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "away_split_lead",
+      "phase": ["i4_west"],
+      "weight": 1,
+      "tags": ["drama", "car"],
+      "_note": "Queued by the intro for beat 4: the split, seen from the lead car.",
+      "when": { "flags": ["p_car1"], "notFlags": ["split"] },
+      "roles": {
+        "p": { "who": "player" },
+        "d": { "where": { "hasProp": "lead" } },
+        "e": { "where": { "hasProp": "second" } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "Somewhere past the Polk Parkway, {d} checks the mirror, then checks it again. The second car is gone: not behind, not ahead, gone. The last anyone saw of {e} was a turn signal and a look of total confidence.",
+        "{a} turns around in the seat to wave at car two and there is no car two. There is a truck full of watermelons. {d} says {e} was right there a minute ago, which is what everyone says."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "car one to car two. where are you. you were RIGHT behind us" }
+      ],
+      "effects": [{ "op": "flag", "set": "split" }],
+      "choice": {
+        "prompt": "{d} wants a decision before the next exit.",
+        "options": [
+          {
+            "id": "wait",
+            "label": "Pull off and wait for them",
+            "tone": "loyal",
+            "narration": "You get {d} to pull off and wait at a gas station by the exit. Twenty-five minutes later the second car pulls in from entirely the wrong direction, honking, with {e} waving like an astronaut back from orbit.",
+            "effects": [
+              { "op": "flag", "set": "reunited" },
+              { "op": "pair", "a": "p", "b": "e", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 1 }
+            ]
+          },
+          {
+            "id": "push",
+            "label": "Keep going and save them a spot",
+            "tone": "responsible",
+            "narration": "You tell {d} to keep going: somebody has to claim a spot in the lot, and the second car has a phone and a sober adult at the wheel. {d} drives on and checks the mirror every thirty seconds anyway.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 2 }]
+          },
+          {
+            "id": "call",
+            "label": "Call the second car and talk them back",
+            "tone": "kind",
+            "narration": "You call the second car and somebody in the back seat answers on speaker. You navigate them back to I-4 by describing landmarks, badly: a cow, another cow, a very large church.",
+            "effects": [{ "op": "pair", "a": "p", "b": "e", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_split_second",
+      "phase": ["i4_west"],
+      "weight": 1,
+      "tags": ["drama", "car"],
+      "_note": "Queued by the intro for beat 4: the split, seen from the second car, which is the one that gets lost.",
+      "when": { "flags": ["p_car2"], "notFlags": ["split"] },
+      "roles": {
+        "p": { "who": "player" },
+        "e": { "where": { "hasProp": "second" } },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{e} takes an exit with total confidence. It is the wrong exit. The lead car sails on down I-4 and out of sight, and the second car is now on a two-lane road between two cow pastures, with {a} reading the map on a phone held upside down.",
+        "One missed lane change and the convoy is over: the lead car stays on I-4 and the second car is on the Polk Parkway, paying a toll nobody planned for. {e} says it is a shortcut. {a} asks to what."
+      ],
+      "effects": [{ "op": "flag", "set": "split" }],
+      "choice": {
+        "prompt": "{e} needs a navigator, and it is not going to be {a}.",
+        "options": [
+          {
+            "id": "navigate",
+            "label": "Take the phone and navigate",
+            "tone": "responsible",
+            "narration": "You take the phone from {a}, turn it the right way up, and get the car back to I-4 in nine minutes, past a farm stand, two churches and a cow that watches the whole thing. {e} names you co-pilot of the year.",
+            "effects": [{ "op": "pair", "a": "p", "b": "e", "trust": 4 }]
+          },
+          {
+            "id": "scenic",
+            "label": "Call it the scenic route and turn the music up",
+            "tone": "chill",
+            "narration": "You declare it the scenic route and turn the music up. The back roads take forty minutes longer and include a truck selling boiled peanuts out of the bed, which turns out to be the best part of the drive.",
+            "effects": [
+              { "op": "flag", "set": "scenic" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "pair", "a": "p", "b": "e", "trust": 2 },
+              { "op": "world", "partyEnergy": 3 }
+            ]
+          },
+          {
+            "id": "text",
+            "label": "Text the lead car to wait",
+            "tone": "honest",
+            "narration": "You text the lead car to wait. The lead car does not wait. The lead car sends back a photo of the stadium. {a} reads it out loud as a declaration of war.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_split_neutral",
+      "phase": ["i4_west"],
+      "weight": 1,
+      "tags": ["drama", "car"],
+      "_note": "Queued by the intro behind the other two splits: tells the split when nobody picked a car.",
+      "when": { "notFlags": ["split"] },
+      "roles": { "d": { "where": { "hasProp": "lead" } }, "e": { "where": { "hasProp": "second" } } },
+      "narration": [
+        "Somewhere past Lakeland the convoy turns into two separate trips: {e} takes an exit that was not on anyone's plan, and the second car vanishes into Polk County while {d} keeps going west, checking the mirror."
+      ],
+      "effects": [{ "op": "flag", "set": "split" }]
+    },
+    {
+      "id": "away_reunion",
+      "phase": ["lot"],
+      "weight": 1,
+      "tags": ["funny", "car"],
+      "_note": "Queued by the intro for beat 6, the first beat in the lot. Drops when the cars already found each other on the road.",
+      "when": { "flags": ["split"], "notFlags": ["reunited"] },
+      "roles": { "d": { "where": { "hasProp": "lead" } }, "e": { "where": { "hasProp": "second" } }, "a": {} },
+      "narration": [
+        "The second car pulls into the lot forty minutes after the first, horn going, all four windows down. {e} gets out and announces that the shortcut was a choice. {d} has been holding the space next to the lead car with two folding chairs and a cooler the whole time.",
+        "Here comes the second car, the long way, with {e} at the wheel looking like nothing happened. {a} runs out into the parking lane to hug the car, then the people in it."
+      ],
+      "effects": [{ "op": "flag", "set": "reunited" }, { "op": "pair", "a": "d", "b": "e", "trust": 2 }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "away_trunk_tailgate",
+      "phase": ["lot"],
+      "weight": 8,
+      "tags": ["hype", "drinking"],
+      "_note": "A road trip does not drink by itself; this is where the drinking starts, for roles that are not driving.",
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "The away tailgate is two open trunks, one folding table and a cooler, wedged between a truck flying the home side's flag and a family that has been grilling since ten. {a} hands out the first cold ones; {b} puts a speaker on the roof of a car.",
+        "Two trunks, two coolers, one table, and a tiny black and gold island in a lot full of the other colors. {a} is already pouring, and {b} has hung a flag off a side mirror like it is claiming land."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 10 },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "world", "partyEnergy": 6 }
+      ],
+      "choice": {
+        "prompt": "{a} holds out a can to you.",
+        "options": [
+          {
+            "id": "crack",
+            "label": "Crack it",
+            "tone": "hype",
+            "narration": "You crack it and touch cans with {a} over the cooler. It is ninety-one degrees and it is the best beer you have ever had.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 10 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "shotgun",
+            "label": "Shotgun it with {a}",
+            "tone": "chaotic",
+            "narration": "You and {a} shotgun against each other on the tailgate. The family grilling next door counts it down for you, and cheers, and offers a hot dog to the winner.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 16 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "moment", "caption": "away game shotgun race in a parking lot in tampa. the home fans counted us down", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Water first. It's ninety-one degrees.",
+            "tone": "responsible",
+            "narration": "You take a water first, then another. {a} calls you a professional, which you are, and puts the can in the cooler with your name written on it in marker.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_home_fans",
+      "phase": ["lot"],
+      "weight": 6,
+      "tags": ["rival", "funny"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The truck in the next row belongs to home fans with a whole roasted pig and a hand-painted sign that says VISITORS PAY IN DIGNITY. They have noticed the black and gold.",
+        "A tent full of home fans across the lane has been staring for twenty minutes, and now one of them is walking over with a paper plate and a grin that could go either way. {a} stands up, just in case."
+      ],
+      "choice": {
+        "prompt": "The plate is for you.",
+        "options": [
+          {
+            "id": "eat",
+            "label": "Accept the pig as a peace offering",
+            "tone": "kind",
+            "narration": "You accept the plate and shake hands across enemy lines. It is the best thing you have eaten all month. {a} says it is a trick, then eats two plates.",
+            "effects": [
+              { "op": "flag", "set": "home_friends" },
+              { "op": "world", "campusRep": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 }
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Talk trash back, with respect",
+            "tone": "petty",
+            "narration": "You talk trash back, respectfully, about their secondary and their grilling technique. They laugh, and ten minutes later a plate of pig arrives anyway, with a note on it: RESPECT.",
+            "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "trade",
+            "label": "Trade them a bag of oranges from the trunk",
+            "tone": "chaotic",
+            "narration": "You trade a bag of oranges from the trunk for a plate of pig. The oranges are a hit. A deal is a deal, and by kickoff the home fans are calling the crew 'the orange people.'",
+            "effects": [
+              { "op": "flag", "set": "home_friends" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 1 },
+              { "op": "world", "partyEnergy": 4, "campusRep": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_drivers_corner",
+      "phase": ["lot"],
+      "weight": 5,
+      "tags": ["warm", "ride"],
+      "roles": {
+        "d": { "where": { "hasProp": "lead", "drunk": [0, 7] } },
+        "e": { "where": { "hasProp": "second", "drunk": [0, 7] } }
+      },
+      "narration": [
+        "{d} and {e} have set up their own corner of the tailgate: two chairs, a cooler of water and electrolyte powder, and a strict policy of being thanked. Both sober, both bored, and the two most important people in the parking lot.",
+        "The drivers' corner, as {e} has labeled it on a paper plate: {d} and {e} in two camp chairs with sparkling water, rating everyone else's shotgun technique out of ten like judges."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "e", "trust": 3 }, { "op": "char", "who": "d", "mood": "amused" }]
+    },
+    {
+      "id": "away_tampa_alumni",
+      "phase": ["lot"],
+      "weight": 5,
+      "tags": ["funny", "alumni"],
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "A cluster of alumni who live in Tampa now has found the black and gold island: three of them, in polos, with a cooler that cost more than {a's} car. They adopt the crew on sight and start handing out drinks.",
+        "An alum from the class of 2009 walks the whole lot looking for black and gold and finds it here, and nearly cries, and hands {a} a cold one from a very expensive cooler. {b} gets a business card and a speech about networking."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 8 }, { "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "away_heat",
+      "phase": ["lot"],
+      "weight": 4,
+      "tags": ["heat", "warm"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Ninety-one degrees and the humidity of a mouth. {a} is lying under the open trunk lid for the shade, which is about the size of a dinner plate. {b} brings a bag of ice and puts it everywhere.",
+        "The sun in a Tampa parking lot in September does not set, it just leans. {b} rigs a beach towel between two side mirrors and {a} sits under it like royalty."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "energy": -4 }]
+    },
+    {
+      "id": "away_storm_watch",
+      "phase": ["lot"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": {} },
+      "narration": [
+        "A thunderhead stacks up over the bay, black underneath, and {a} keeps checking the radar like the captain of a ship. It never comes. The sky turns orange instead, and for a second the whole lot stops to look at it."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "away_visitor_section",
+      "phase": ["visitor_section"],
+      "weight": 1,
+      "tags": ["hype"],
+      "_note": "Queued by the intro for beat 10, kickoff. The clock keeps it inside the stadium if the queue runs late.",
+      "when": { "notFlags": ["in_section"], "clock": [1140, 1310] },
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" } },
+        "b": {}
+      },
+      "narration": [
+        "The visitor section is a corner of the upper deck: four hundred people in black and gold under one light tower, with the home crowd below them on three sides. {a} starts the chant before kickoff, the corner picks it up, and for one beautiful second it is the only sound in the building.",
+        "Kickoff, and the visitor section is a corner of the upper deck that is louder than it has any right to be. {a} is standing on the seat already. {b} is holding a flag that is not technically allowed in the stadium and is going to stay that way."
+      ],
+      "effects": [{ "op": "flag", "set": "in_section" }, { "op": "world", "partyEnergy": 8 }],
+      "choice": {
+        "prompt": "{a} is up on the seat, hand out to you.",
+        "options": [
+          {
+            "id": "stand",
+            "label": "Up on the seat next to {a}",
+            "tone": "hype",
+            "narration": "You get up on the seat next to {a} and stay there for four quarters. By the second quarter the row behind you has given up and climbed up too.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "names",
+            "label": "Learn everyone's name in the row",
+            "tone": "kind",
+            "narration": "You learn the names of everyone in the row: a retired couple who have driven to every away game since 1999, a sophomore alone with a flag, and a family of five in matching jerseys. By halftime you are all one row.",
+            "effects": [{ "op": "world", "campusRep": 2 }, { "op": "pair", "a": "p", "b": "b", "trust": 2 }]
+          },
+          {
+            "id": "voice",
+            "label": "Save your voice for the fourth quarter",
+            "tone": "chill",
+            "narration": "You save your voice for the fourth quarter, and {a} spends the first three yelling enough for both of you.",
+            "effects": [{ "op": "char", "who": "p", "energy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_pirate_ship",
+      "phase": ["visitor_section"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "At the far end of the stadium there is a full-size pirate ship, and every time the home team scores it fires its cannons. {a} says it is the strangest thing ever to happen at a college football game. {b} has started booing the ship separately from the team.",
+        "It is a very strange thing to watch college football next to a full-size pirate ship. {a} keeps waiting for someone to explain it, and nobody does, and by the third quarter {b} has given the ship a name."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "away_heckled",
+      "phase": ["visitor_section"],
+      "weight": 6,
+      "tags": ["rival", "drama"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.petty", "order": "max" } }
+      },
+      "narration": [
+        "Two rows down, at the edge of the visitor section, a home fan has turned around to face the corner and has been heckling it since the first quarter, specifically about the color gold. {a} is taking it personally.",
+        "A home fan in the row below the visitor section has a foam finger and a lot to say about everyone's outfits. {a} has been listening for a whole quarter and has turned a color."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you for backup.",
+        "options": [
+          {
+            "id": "back",
+            "label": "Heckle back, with craft",
+            "tone": "petty",
+            "narration": "You heckle back with real craft: the foam finger, the spelling on the foam finger, the fact of the foam finger. The visitor section applauds. The foam finger goes down.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "high_five",
+            "label": "Kill it with kindness: offer a high five",
+            "tone": "kind",
+            "narration": "You lean over the rail and offer a high five. They stare at the hand for a long second and then slap it. Now the two of you are friends and the heckling is aimed at their own offense.",
+            "effects": [{ "op": "world", "campusRep": 2 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          },
+          {
+            "id": "let_a",
+            "label": "Let {a} handle it",
+            "tone": "chaotic",
+            "narration": "{a} handles it by singing the fight song at them, slowly, with eye contact, every verse. They move seats.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "moment", "caption": "{a} sang the fight song at a heckler with full eye contact until they moved seats", "about": ["a"], "risk": "hype" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_section_bond",
+      "phase": ["visitor_section"],
+      "weight": 5,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "By the second quarter the visitor section has become a small town. {a} has been given a nickname by strangers in row twelve, and {b} has traded hats with a band alum who drove down from Ocala.",
+        "Everyone in the visitor section is everyone's friend tonight. {a} is in a group photo with forty strangers, and {b} has been handed somebody's toddler to hold for one touchdown, and handed back."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4, "campusRep": 1 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "away_concession",
+      "phase": ["visitor_section"],
+      "weight": 4,
+      "tags": ["funny", "drinking"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": {} },
+      "narration": [
+        "The concession line on the visitor side is forty minutes long and sells one kind of beer. {a} calls it psychological warfare and buys four. {b} misses a whole drive holding the tray.",
+        "{a} comes back from the concourse with a pretzel the size of a steering wheel and two beers, and tells {b} that nobody up here is going to share either one, which is a lie."
+      ],
+      "effects": [{ "op": "char", "who": "a", "drunk": 8 }, { "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "away_rain_delay",
+      "phase": ["visitor_section"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Lightning over the bay and the game goes into a delay. Everyone in the upper deck gets herded into the concourse, and {a} and {b} spend forty minutes sitting on the concrete under a speaker, playing a game of twenty questions that goes nowhere and is perfect."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "away_tv_watcher",
+      "phase": ["visitor_section"],
+      "weight": 4,
+      "cooldownDays": 13,
+      "tags": ["chat", "funny"],
+      "roles": { "x": { "who": "absent" }, "a": {} },
+      "narration": [
+        "Back in Orlando, {x} is watching on a laptop and narrating every camera angle into the group chat."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "x",
+          "text": "watching from the couch. the broadcast just panned the visitor section and {a} was eating a pretzel with both hands",
+          "replies": [
+            { "id": "pretzel", "label": "that was a strategic pretzel", "tone": "deflect", "then": [{ "thread": "crew", "from": "x", "text": "it was on national tv. the strategy is out" }] },
+            { "id": "come", "label": "you're coming to the next one", "tone": "loyal", "effects": [{ "op": "pair", "a": "player", "b": "x", "trust": 2 }], "then": [{ "thread": "crew", "from": "x", "text": "i'm coming to the next one. save me a flamingo" }] },
+            { "id": "loud", "label": "can you hear us on tv", "tone": "hype", "then": [{ "thread": "crew", "from": "x", "text": "you are a whisper. a beautiful whisper. keep going" }] }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "away_result_win",
+      "phase": [
+        "final",
+        "drive_back"
+      ],
+      "weight": 50,
+      "tags": [
+        "hype",
+        "result"
+      ],
+      "_note": "Queued by the intro for beat 14, the final, ahead of the loss. A ripple answer can push it a beat later, so its text says how it ended and not where everyone is now. Queues the rest of the night.",
+      "when": {
+        "notFlags": [
+          "result_in"
+        ],
+        "chance": 0.45
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "It ends as a win, a road win, on a fourth-down stop at the goal line. The visitor section loses its mind in a corner of a silent stadium, and {a} hugs {b} so hard that a hat goes over the railing.",
+        "Win. On the road. The home crowd is filing out before the last kneel, and the few hundred in black and gold stay to sing the fight song to an emptying stadium. {a} conducts.",
+        "It ends as a win: a field goal from forty-eight yards as time runs out, straight through. Sixty thousand people go quiet and one corner of the upper deck goes feral. {a} ends up on {b's} shoulders, briefly, by mutual mistake."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "won"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 15,
+          "campusRep": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        },
+        {
+          "op": "memory",
+          "text": "the team won the away game in Tampa and {a} and {b} were in the visitor section for it",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "tailgate",
+            "gameday",
+            "win",
+            "road_trip"
+          ],
+          "weight": 2
+        },
+        {
+          "op": "moment",
+          "caption": "ROAD WIN. the visitor section was louder than the whole stadium",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "queue",
+          "beat": "away_lot_exit",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "away_take_wheel",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "away_tired_driver",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "away_home_player_drove",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_home_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_ride_fallback",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_garage_short",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "away_result_loss",
+      "phase": [
+        "final",
+        "drive_back"
+      ],
+      "weight": 50,
+      "tags": [
+        "warm",
+        "result"
+      ],
+      "_note": "Queued by the intro behind the win: plays when the win's chance does not come up.",
+      "when": {
+        "notFlags": [
+          "result_in"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "It ends as a loss. The home crowd sings its song all the way through, and the visitor section stands and takes it, because that is the deal for anyone who travels. {a} claps for the team as they walk off anyway.",
+        "Loss. A late interception and that is the game. The stadium is very happy to see the visitors leave and says so, at volume. {a} and {b} sit down for the first time in four hours.",
+        "It ends as a loss, close enough to hurt. {a} stays in the seat until the field is empty and the light tower over the visitor section switches off, and {b} stays too, without a word."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "lost"
+        },
+        {
+          "op": "flag",
+          "set": "result_in"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} drove to Tampa for the away game and stayed in the visitor section to the end of a loss",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "tailgate",
+            "gameday",
+            "road_trip"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "queue",
+          "beat": "away_lot_exit",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "away_take_wheel",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "away_tired_driver",
+          "in": 3
+        },
+        {
+          "op": "queue",
+          "beat": "away_home_player_drove",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_home_arrival",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_ride_fallback",
+          "in": 5
+        },
+        {
+          "op": "queue",
+          "beat": "away_garage_short",
+          "in": 7
+        }
+      ]
+    },
+    {
+      "id": "away_lot_exit",
+      "phase": ["drive_back"],
+      "weight": 6,
+      "tags": ["funny", "car"],
+      "_note": "Queued by the result for the first beat of the drive back.",
+      "when": { "notFlags": ["exited"] },
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "Getting out of the lot takes fifty minutes: sixty thousand people, four exits, and one parking attendant waving a light stick in a pattern that means nothing. {d}, {d.ride}, inches forward with the patience of a saint while {a} narrates the progress like a nature documentary.",
+        "Out of the lot, onto the interstate, and straight through the interchange downtown that everyone in Tampa calls Malfunction Junction, for reasons that become clear in about four seconds. {d}, {d.ride}, does not say a single word until it is over. {a} applauds."
+      ],
+      "effects": [{ "op": "flag", "set": "exited" }, { "op": "pair", "a": "a", "b": "d", "trust": 2 }]
+    },
+    {
+      "id": "away_win_drive",
+      "phase": ["drive_back"],
+      "weight": 7,
+      "tags": ["hype", "car"],
+      "when": { "flags": ["won"] },
+      "roles": { "a": { "where": { "noProp": "ride", "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "On I-4 east the flags are back out the windows, and every car with a black and gold decal honks, and both cars honk back, all the way to the county line. {a} replays the last play on a phone at full volume for the fourteenth time.",
+        "The drive home after a road win is a parade at seventy miles an hour. {a} leads the car in the fight song, and then the fight song again, and then the fight song a third time, slower, and {b} harmonizes."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "away_loss_drive",
+      "phase": ["drive_back"],
+      "weight": 7,
+      "tags": ["warm", "car"],
+      "when": { "flags": ["lost"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The drive back after a road loss is quiet: the radio low, the flags folded on the dashboard. {a} says the only thing worse than losing is losing ninety minutes from home, and nobody argues.",
+        "Nobody says the score on the drive home. {a} passes the last of the snacks back without being asked, and {b} picks the music, all slow songs, and for once nobody fights for the aux."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "away_tired_driver",
+      "phase": [
+        "drive_back"
+      ],
+      "weight": 5,
+      "tags": [
+        "warm",
+        "ride"
+      ],
+      "_note": "Queued by the result for the third beat of the drive back, behind away_take_wheel: when the player is sober the keys are offered, otherwise the car keeps its driver awake. They share the flag tired, so only one plays.",
+      "when": {
+        "notFlags": [
+          "tired"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "c": {
+          "where": {
+            "hasProp": "pdriver",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        }
+      },
+      "narration": [
+        "Somewhere past Lakeland, at midnight, {c} yawns the kind of yawn that makes everybody in the car sit up. {c} is fine. {c} says so twice.",
+        "The dashboard clock says midnight and {c} has started rolling the window down for the cold air every few minutes, which is how everyone knows."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "tired"
+        }
+      ],
+      "choice": {
+        "prompt": "Somebody in the car has to say something.",
+        "options": [
+          {
+            "id": "coffee",
+            "label": "Call a stop for coffee at the next exit",
+            "tone": "responsible",
+            "narration": "You call a stop at the next exit. Twenty minutes at a gas station under fluorescent lights, a coffee for {c}, a walk around the parking lot, and {c} is wide awake again and slightly annoyed about it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "c",
+                "energy": 10
+              }
+            ]
+          },
+          {
+            "id": "dj",
+            "label": "Become the most annoying DJ in Florida",
+            "tone": "chaotic",
+            "narration": "You take the aux and play only songs with a key change, loud, and make the whole car sing the last chorus. {c} is wide awake out of pure spite by the second song.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "talk",
+            "label": "Move up front and talk {c} home",
+            "tone": "loyal",
+            "narration": "You move up front and keep {c} talking: worst teacher, best dog, the plan for after graduation. The last hour goes by like ten minutes.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 5
+              },
+              {
+                "op": "memory",
+                "text": "you kept {c} talking the whole drive home from Tampa so {c} would stay awake at the wheel",
+                "who": [
+                  "p",
+                  "c"
+                ],
+                "tags": [
+                  "warm",
+                  "road_trip"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_take_wheel",
+      "phase": [
+        "drive_back"
+      ],
+      "weight": 6,
+      "tags": [
+        "warm",
+        "ride"
+      ],
+      "_note": "Queued by the result for the third beat of the drive back, ahead of away_tired_driver, and drawable. Only while the player is sober: the player role asks for it, and the engine would refuse the ride prop over SOBER_MAX anyway.",
+      "when": {
+        "notFlags": [
+          "tired"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "c": {
+          "where": {
+            "hasProp": "pdriver",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        }
+      },
+      "narration": [
+        "At the gas stop outside Lakeland {c} hands the keys across the roof of the car and asks, sincerely, whether anyone in this car has had nothing to drink tonight. You have not had a drop.",
+        "{c} has been driving since one in the afternoon and says so, at a red light at the bottom of an off-ramp, to the car in general. Then {c} looks around the car for anyone who has not had a drink tonight, and lands on you."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "tired"
+        }
+      ],
+      "choice": {
+        "prompt": "{c} is holding out the keys.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the wheel for the last hour",
+            "tone": "loyal",
+            "narration": "You take the keys. {c} is asleep in the passenger seat before the on-ramp, mouth open, and you drive the last hour of I-4 at exactly the speed limit, which turns out to be very stressful.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "ride",
+                "value": "taking the wheel for the last hour"
+              },
+              {
+                "op": "flag",
+                "set": "took_wheel"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 6
+              },
+              {
+                "op": "memory",
+                "text": "you drove the last hour home from the away game in Tampa so {c} could sleep",
+                "who": [
+                  "p",
+                  "c"
+                ],
+                "tags": [
+                  "warm",
+                  "road_trip"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "coffee",
+            "label": "Buy {c} the biggest coffee in Polk County instead",
+            "tone": "kind",
+            "narration": "You buy {c} the biggest coffee in Polk County and a bag of sunflower seeds for the hands. {c} drives the rest of the way home wide awake and talking about seeds.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "c",
+                "energy": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "away_drive_thru",
+      "phase": ["drive_back"],
+      "weight": 5,
+      "tags": ["funny", "car"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "The drive-thru in Lakeland at midnight. {a} orders for the whole car in one breath like an auctioneer, and the speaker crackles back: 'one more time, from the top.' {b} starts over.",
+        "Midnight fries from a drive-thru off the interstate, eaten in the car at the far end of the parking lot. {a} says this is the best meal of the season, and {b} says that is the second time {a} has said that today."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "char", "who": "a", "energy": 3 }]
+    },
+    {
+      "id": "away_sleepers",
+      "phase": ["drive_back"],
+      "weight": 4,
+      "tags": ["warm", "car"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "By the halfway point the back seat is asleep: {a} against the window, {b} against {a}, and somebody's flag over both of them like a blanket.",
+        "{a} falls asleep sitting straight up with a hand still in the fries, and {b} takes a picture, and then falls asleep too, holding the phone."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "mood": "tired" },
+        { "op": "moment", "caption": "back seat casualties, I-4 east, 12:40am", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "away_home_player_drove",
+      "phase": ["home"],
+      "weight": 1,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the result for the first beat at home, ahead of away_home_arrival: when the player took the wheel for the last hour.",
+      "when": { "flags": ["took_wheel"], "notFlags": ["ride_home"] },
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "ride" } },
+        "c": { "where": { "hasProp": "pdriver" } },
+        "d": { "where": { "hasProp": "ride", "noProp": "pdriver" } }
+      },
+      "narration": [
+        "You pull into the driveway at half past one with {c} still asleep in the passenger seat, and the other car pulls in right behind with {d}, {d.ride}, at the wheel. You turn off the engine and sit for a second in the quiet."
+      ],
+      "effects": [
+        { "op": "flag", "set": "ride_home" },
+        { "op": "pair", "a": "p", "b": "c", "trust": 2 }
+      ]
+    },
+    {
+      "id": "away_home_arrival",
+      "phase": ["home"],
+      "weight": 12,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the result for the first beat at home: the two cars, both sober drivers, back in the driveway.",
+      "when": { "notFlags": ["ride_home"] },
+      "roles": {
+        "d": { "where": { "hasProp": "lead", "drunk": [0, 7] } },
+        "e": { "where": { "hasProp": "second", "drunk": [0, 7] } }
+      },
+      "narration": [
+        "The lead car pulls into the driveway at half past one with {d}, {d.ride}, at the wheel, and the second car pulls in nine seconds behind it, because {e} refused to be second twice in one day.",
+        "Both cars, home. {d} turns off the engine and rests both hands on the wheel for a moment, and in the other car {e}, {e.ride}, does exactly the same thing. Three hundred miles of water and I-4."
+      ],
+      "effects": [
+        { "op": "flag", "set": "ride_home" },
+        { "op": "pair", "a": "d", "b": "e", "trust": 3 },
+        { "op": "memory", "text": "{d} and {e} drove to Tampa and back sober so everyone could go to the away game", "who": ["d", "e"], "tags": ["warm", "road_trip", "gameday"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "away_ride_fallback",
+      "phase": ["home"],
+      "weight": 1,
+      "tags": ["ride"],
+      "_note": "The net under the ride home, queued behind the two arrivals: says how everyone got back when neither could be cast.",
+      "when": { "notFlags": ["ride_home"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Both cars make it back to the driveway at half past one, the drivers stone sober and everyone else asleep. {a} has to be woken up and told, twice, that this is the stop."
+      ],
+      "effects": [{ "op": "flag", "set": "ride_home" }]
+    },
+    {
+      "id": "away_split_story",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["funny"],
+      "when": { "flags": ["split"] },
+      "roles": { "e": { "where": { "hasProp": "second" } }, "a": {} },
+      "narration": [
+        "In the kitchen {e} is telling the story of the wrong exit to anyone who will listen, and the story has grown: there are now three cows, a farm stand and a near miss with a tractor. {a} was there and says it was one cow.",
+        "{a} draws the second car's route to Tampa on the fridge whiteboard. It looks like a signature. {e} signs under it, with dignity."
+      ],
+      "effects": [{ "op": "pair", "a": "e", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "away_photo_dump",
+      "phase": ["home"],
+      "weight": 5,
+      "tags": ["chat", "funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} is sitting on the kitchen floor sorting the day's photos and laughing at every third one."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "photo dump from tampa: 41 pictures, 30 blurry, 6 of a pirate ship, 0 of the actual game",
+          "replies": [
+            { "id": "ship", "label": "the pirate ship deserved it", "tone": "hype", "then": [{ "thread": "event", "from": "a", "text": "the pirate ship is the mvp. no further questions" }] },
+            { "id": "blurry", "label": "the blurry ones are the best ones", "tone": "kind", "effects": [{ "op": "pair", "a": "player", "b": "a", "trust": 1 }], "then": [{ "thread": "event", "from": "a", "text": "that's what i said. art" }] }
+          ]
+        }
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "away_garage_short",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["warm", "garage"],
+      "_note": "Queued by the result for the last beat of the night.",
+      "when": { "notFlags": ["closed"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet", "noProp": "ride" } } },
+      "narration": [
+        "The garage, for ten minutes, because nobody can stay up longer than that. {a} cracks the last can from the cooler, which is warm, and asks the only question left: worth it?",
+        "Everyone ends up in the garage for one last sit-down before bed, still in black and gold, too tired to talk. {a} breaks the silence with a question for you."
+      ],
+      "effects": [{ "op": "flag", "set": "closed" }],
+      "choice": {
+        "prompt": "{a} wants to know: was it worth it?",
+        "options": [
+          {
+            "id": "worth",
+            "label": "Every mile",
+            "tone": "loyal",
+            "narration": "You say every mile, and mean it. {a} raises the warm can to that, and the garage agrees, one by one, from the floor.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "sleep",
+            "label": "Ask again after I sleep",
+            "tone": "honest",
+            "narration": "You say to ask again after eleven hours of sleep. {a} says that is a yes, and that you know it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "next",
+            "label": "Already planning the next road game",
+            "tone": "hype",
+            "narration": "You are already planning the next road game, out loud, with a budget. {a} is in. The garage is in. The drivers, from inside the house, are not consulted.",
+            "effects": [{ "op": "world", "partyEnergy": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    }
+  ]
+}

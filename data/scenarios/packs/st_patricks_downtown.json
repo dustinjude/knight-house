@@ -1,0 +1,2462 @@
+{
+  "_notes": [
+    "St. Patrick's Day downtown: green everything. A pregame at the house, the ride in, the block party at Wall St. Plaza, Orange Ave and a walk to Lake Eola, the ride home, and the garage.",
+    "The ride is settled before the first drink (stp_ride_plan, queued by the intro): the player drives (p_driving, and every player drink option hides), {d} drives, or everybody rideshares. The ride home has one beat per answer and a fallback.",
+    "Props: outfit (stp_outfit, read by stp_outfit_famous) and irish (stp_irish_claim, read by stp_bagpipes_irish). The outfit is its own key so nothing reads it as a costume.",
+    "Every role handed a drink or a joint asks noProp ride. Nobody is named in this file; tag beats are bonuses with plain versions next to them."
+  ],
+  "id": "st_patricks_downtown",
+  "title": "St. Patrick's Day downtown",
+  "kind": "holiday",
+  "venue": "knight_house",
+  "chatName": "st paddy's 🍀",
+  "offer": {
+    "tags": [
+      "st_patricks"
+    ],
+    "weight": 8,
+    "blurbs": [
+      "Wall St. Plaza is throwing its St. Patrick's block party, and everything downtown is green, the beer included.",
+      "Green shirts on, pregame at {venue}, then downtown to the block party. Nobody gets pinched.",
+      "There is a bagpiper on the corner of Orange and Wall and a bottle of green food coloring on the kitchen island."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [
+      8,
+      14
+    ],
+    "crossGroup": 0.35,
+    "pet": false
+  },
+  "start": 1080,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "pregame",
+      "label": "Pregame",
+      "beats": [
+        5,
+        5
+      ],
+      "minutesPerBeat": 15,
+      "venue": "knight_house",
+      "narration": [
+        "Everyone at {venue} is wearing green, some of it on purpose. The kitchen island is covered in green cups and the speaker is playing a fiddle remix of something that should not have one.",
+        "St. Patrick's Day at {venue}: a cooler of beer, a bottle of green food coloring, and a strict policy at the front door."
+      ]
+    },
+    {
+      "id": "ride",
+      "label": "The ride in",
+      "beats": [
+        2,
+        2
+      ],
+      "minutesPerBeat": 15,
+      "venue": "car_ride",
+      "narration": [
+        "Into the cars, everybody green, and west on the 408 toward downtown with the windows down.",
+        "The cars pull out of the driveway at half past seven, packed with green shirts."
+      ]
+    },
+    {
+      "id": "block_party",
+      "label": "Wall St.",
+      "beats": [
+        5,
+        6
+      ],
+      "minutesPerBeat": 20,
+      "venue": "wall_st_plaza",
+      "narration": [
+        "Wall St. Plaza is a sea of green: green beer, green wigs, green balloons tied to every railing, and a band on the street stage playing fiddle songs at punk speed.",
+        "The block party has taken over the whole of Wall St., and the plaza smells like spilled beer and funnel cake. Somebody is selling glow shamrocks out of a backpack."
+      ]
+    },
+    {
+      "id": "orange_ave",
+      "label": "Orange Ave",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 20,
+      "venue": "orange_ave",
+      "narration": [
+        "The party spills out onto Orange: every bar has a line, every line is green, and the crosswalk signals mean nothing.",
+        "Orange Ave at ten on St. Patrick's Day: shamrock headbands in the gutter, a bagpiper on the corner and a pizza window doing the business of its life."
+      ]
+    },
+    {
+      "id": "ride_home",
+      "label": "The ride home",
+      "beats": [
+        2,
+        3
+      ],
+      "minutesPerBeat": 10,
+      "venue": "car_ride",
+      "narration": [
+        "Downtown lets go of everybody at once, and the ride home starts in a sea of brake lights and green.",
+        "Back to the cars, or the rideshare pickup on the corner, everybody a little greener than they left."
+      ]
+    },
+    {
+      "id": "garage",
+      "label": "Garage circle",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "venue": "knight_house",
+      "narration": [
+        "Back at {venue} it is quiet, the kitchen still has green cups in it, and nobody wants to go inside yet."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "stp_intro",
+    "_note": "Queues the ride question before anyone drinks, and the line at the block party for the first beat downtown.",
+    "narration": [
+      "St. Patrick's Day. The whole house is in green, a bottle of food coloring is sitting next to the beer, and downtown has been green since noon.",
+      "Everyone shows up at {venue} in green, or something close to green, or one sock that is technically green. Downtown is waiting."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "stp_ride_plan",
+        "in": 1
+      },
+      {
+        "op": "queue",
+        "beat": "stp_cover_line",
+        "in": 8
+      },
+      {
+        "op": "world",
+        "partyEnergy": 4
+      }
+    ]
+  },
+  "outro": {
+    "id": "stp_outro",
+    "_note": "Describes the house, so it is skipped when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The garage door comes down. There are green cups on every flat surface of the house, a green ring in the kitchen sink, and a shamrock drawn on somebody's face that will be there for days.",
+      "The last of the circle goes inside. In the morning the kitchen sink will be green, the trash will be green, and so will everyone's teeth."
+    ],
+    "effects": [
+      {
+        "op": "world",
+        "mess": 4
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "stp_ride_plan",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 2,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro as the first beat, before anyone has had a drink. The driver is cast sober and never the shot maker. Every player drink option tonight is hidden by the flag p_driving.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "d": {
+          "where": {
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is at the kitchen island doing the math on St. Patrick's Day downtown: event parking, surge pricing, a ride home at midnight. The numbers are bad. Everyone looks at whoever is not holding a green drink yet.",
+        "Before anything green gets poured, {a} asks the question nobody wants: who is driving downtown, and who is driving back. The kitchen gets very interested in its phones."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "before anyone turns green. how are we getting downtown and how are we getting back"
+        }
+      ],
+      "choice": {
+        "prompt": "{d} has not touched a cup yet. Neither have you.",
+        "options": [
+          {
+            "id": "drive",
+            "label": "Take the keys: you're driving tonight",
+            "tone": "responsible",
+            "narration": "You put your keys on a belt loop and crack a seltzer. {a} pours it into a green cup for you so you match.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "a",
+                "text": "{player} is driving. everyone say thank you now and again at midnight"
+              }
+            ],
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "ride",
+                "value": "the sober driver"
+              },
+              {
+                "op": "flag",
+                "set": "dd_car"
+              },
+              {
+                "op": "flag",
+                "set": "p_driving"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "nominate",
+            "label": "Nominate {d}",
+            "tone": "honest",
+            "narration": "You point at {d}. {d} looks at the cooler of green beer, then at the keys, and sighs like a parent at a water park.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "d",
+                "text": "fine. i'm driving. driver picks the music. anyone who throws up green in my car is walking home on the 408"
+              }
+            ],
+            "effects": [
+              {
+                "op": "prop",
+                "who": "d",
+                "key": "ride",
+                "value": "the sober driver"
+              },
+              {
+                "op": "flag",
+                "set": "dd_car"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 2,
+                "tension": 2
+              },
+              {
+                "op": "pair",
+                "a": "d",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "rideshare",
+            "label": "Everyone splits rideshares, both ways",
+            "tone": "chill",
+            "narration": "You vote rideshares. {a} opens a calculator and starts dividing a holiday surge price by a number of people, which is how you know it is serious.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "a",
+                "text": "ok it's like 35 each way per car if we split. cars at 7:30. nobody drives. nobody argues"
+              }
+            ],
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rideshare"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_green_check",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 10,
+      "tags": [
+        "funny",
+        "kitchen"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has appointed themselves the green police and is working the front door with a green sharpie. Anybody not wearing green gets a shamrock drawn on their face. {b} already has two."
+      ],
+      "choice": {
+        "prompt": "{a} uncaps the sharpie and looks you up and down for green.",
+        "options": [
+          {
+            "id": "cheek",
+            "label": "Offer a cheek: shamrock me",
+            "tone": "hype",
+            "narration": "You offer a cheek. {a} draws a shamrock on it with the concentration of a surgeon, then adds a second one, smaller, for luck. It is permanent marker. It is not coming off this week.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              },
+              {
+                "op": "memory",
+                "text": "{a} drew a permanent marker shamrock on your face at the door before St. Patrick's Day downtown",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "stp_night"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "hidden",
+            "label": "Insist you're wearing green where nobody can see it",
+            "tone": "chaotic",
+            "narration": "You insist you are wearing green where nobody can see it. {a} demands proof. {b} says absolutely not. The green police lets it go, on probation.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          },
+          {
+            "id": "closet",
+            "label": "Raid {b's} closet for anything green",
+            "tone": "kind",
+            "narration": "You raid {b's} closet with {b} narrating the history of every green shirt in it. You come out in one that says 5K FUN RUN 2019, and {a} waves you through.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_outfit",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "outfit"
+      ],
+      "_note": "Sets the prop outfit, which stp_outfit_famous reads downtown. Its own key, so no other pack mistakes it for a costume.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "outfit",
+          "oneOf": [
+            "a full leprechaun suit with the hat and the beard",
+            "a green tutu and a shirt that says IRISH-ISH",
+            "a shamrock headband with antennae that bob",
+            "a green velvet tuxedo from a costume store",
+            "green overalls and a top hat with a buckle"
+          ]
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ],
+      "narration": [
+        "Everybody else went with a green shirt. {a} went with {a.outfit}, and comes down the stairs to a standing ovation from the kitchen. {b} is already filming.",
+        "{a} walks into the kitchen in {a.outfit} and acts like it is a normal amount of effort. {b} asks how long the look took. {a} says a week, and is not joking."
+      ]
+    },
+    {
+      "id": "stp_irish_claim",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny"
+      ],
+      "_note": "Sets the prop irish, which the bagpipes pay off downtown (stp_bagpipes_irish).",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "irish",
+          "value": "one-sixteenth Irish, allegedly"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1,
+          "tension": 1
+        }
+      ],
+      "narration": [
+        "{a} announces to the kitchen that this is a sacred day, actually, because a mail-in DNA kit came back one-sixteenth Irish. {b} points out that it also came back one-eighth Portuguese and nobody heard about that on Portugal Day.",
+        "{a} has been one-sixteenth Irish for exactly one day a year for as long as anyone at the house can remember, and today is the day. {b} asks for the paperwork. {a} says the paperwork is in the blood."
+      ]
+    },
+    {
+      "id": "stp_green_beer",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 7,
+      "tags": [
+        "chaos",
+        "kitchen"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                30,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} is turning a 30-rack of cheap beer green one can at a time with a bottle of food coloring and an eyedropper, which is somehow worse than doing it in a pitcher. {b} is on quality control and is very thorough.",
+        "{a} squeezes half a bottle of green food coloring into a pitcher of cheap beer and stirs it with a spatula. The beer is now a color that does not exist in nature. {b} drinks the first one and declares it Irish."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 8,
+          "mood": "hyped"
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 8
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4,
+          "mess": 3
+        },
+        {
+          "op": "moment",
+          "caption": "green beer, made with an eyedropper",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "stp_shots_green",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 6,
+      "tags": [
+        "chaos",
+        "kitchen",
+        "shots"
+      ],
+      "_note": "A tag beat. stp_shots_improvised is the same moment without the shot maker.",
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} lines up a row of shot glasses along the kitchen island, fills them with something green from the back of the freezer, and slides the first one to {a} without a word. That is the starting gun."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "s",
+          "drunk": 10
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 10,
+          "mood": "hyped"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "flag",
+          "set": "shots_done"
+        }
+      ]
+    },
+    {
+      "id": "stp_shots_improvised",
+      "phase": [
+        "pregame"
+      ],
+      "weight": 4,
+      "tags": [
+        "chaos",
+        "kitchen",
+        "shots"
+      ],
+      "when": {
+        "notFlags": [
+          "shots_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                40,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} finds a bottle of something green in the back of the liquor cabinet that has no label and possibly no expiration date, and pours it into paper cups. {b} smells it, says it smells like mouthwash, and drinks it anyway."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 10
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 8
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "flag",
+          "set": "shots_done"
+        }
+      ]
+    },
+    {
+      "id": "stp_ride_dd",
+      "phase": [
+        "ride"
+      ],
+      "weight": 10,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "p_driving"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, has the aux and a no-singing rule that lasts until the 408 on-ramp. {a} starts singing at the on-ramp.",
+        "{d} drives with both hands on the wheel and a seltzer in the cupholder, the only sober person in a car full of green. {a} keeps asking to change the music and keeps getting told no."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "a",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_ride_p",
+      "phase": [
+        "ride"
+      ],
+      "weight": 10,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "p_driving"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} has called shotgun and is reading the directions out loud, about two seconds behind the phone that is also reading the directions out loud. Every car on the 408 has somebody in green in it."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_ride_rideshare",
+      "phase": [
+        "ride"
+      ],
+      "weight": 10,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "rideshare"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The rideshare driver has a shamrock air freshener, a leprechaun hat on the dashboard and a question for the car: is everybody Irish? {a} says yes for all of them.",
+        "Two rideshares downtown, five minutes apart. The one {a} is in has a driver who has been doing St. Patrick's pickups since noon and has opinions about each of them."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_ride_parking",
+      "phase": [
+        "ride"
+      ],
+      "weight": 6,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Every parking lot downtown has a guy in a lawn chair with a cardboard sign that says EVENT PARKING $40. {a} offers to split it, then reveals a total cash supply of six dollars and a gum wrapper."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 1
+        }
+      ]
+    },
+    {
+      "id": "stp_ride_traffic",
+      "phase": [
+        "ride"
+      ],
+      "weight": 3,
+      "tags": [
+        "ride"
+      ],
+      "_note": "Holds for any ride: the car, the sober driver or a rideshare.",
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "The 408 into downtown is bumper to bumper with cars full of people in green. {a} and {b} rate the outfits in the next lane through the window, out of ten, with commentary."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "stp_cover_line",
+      "phase": [
+        "block_party"
+      ],
+      "weight": 6,
+      "tags": [
+        "bar",
+        "line"
+      ],
+      "_note": "Queued by the intro to land on the first beat downtown (five pregame beats and two in the car), and drawn by weight if anything pushes it.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The line for the Wall St. Plaza block party wraps around the corner, everybody in it is green, and the cover went up five dollars while {a} was in it. A guy in a kilt is selling glow shamrocks out of a backpack."
+      ],
+      "choice": {
+        "prompt": "The bouncer is waving people in four at a time. {a} is counting cash and coming up short.",
+        "options": [
+          {
+            "id": "cover",
+            "label": "Cover {a's} cover",
+            "tone": "kind",
+            "narration": "You pay for {a} without making it a thing. {a} makes it a thing, loudly, and buys you the first drink inside.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              }
+            ]
+          },
+          {
+            "id": "talk",
+            "label": "Tell the bouncer it's {b's} birthday",
+            "tone": "chaotic",
+            "narration": "You tell the bouncer it is {b's} birthday. {b} commits to the bit so hard, including a birthday speech nobody asked for, that the bouncer laughs and lets the whole group in for free. It is not {b's} birthday.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "you got the whole group into the Wall St. Plaza block party for free by telling the bouncer it was {b's} birthday",
+                "who": [
+                  "p",
+                  "b"
+                ],
+                "tags": [
+                  "funny",
+                  "stp_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "lake",
+            "label": "Skip the line: walk to Lake Eola and come back later",
+            "tone": "chill",
+            "narration": "You peel off from the line with {a} and walk the few blocks to Lake Eola. The fountain is lit green tonight, the swans are asleep, and for twenty minutes it is quiet enough to hear yourselves.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "flag",
+                "set": "lake_walk"
+              },
+              {
+                "op": "world",
+                "partyEnergy": -2
+              },
+              {
+                "op": "memory",
+                "text": "you skipped the line on St. Patrick's Day and walked to Lake Eola with {a} to look at the fountain lit green",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "stp_night"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_green_pitcher",
+      "phase": [
+        "block_party"
+      ],
+      "weight": 8,
+      "tags": [
+        "chaos",
+        "bar"
+      ],
+      "_note": "The player's drink options hide when the player is driving; the other two always show.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                30,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "The patio bar at Wall St. is selling green beer by the pitcher, and {a} comes back from it with two. {b} is assigned to cups.",
+        "{a} slams a pitcher of green beer on the picnic table hard enough to slosh, and announces a chug race. {b} is already holding the stopwatch."
+      ],
+      "choice": {
+        "prompt": "{a} is pouring, and the first cup is pointed at you.",
+        "options": [
+          {
+            "id": "race",
+            "label": "Chug race {a}",
+            "tone": "hype",
+            "when": {
+              "notFlags": [
+                "p_driving"
+              ]
+            },
+            "narration": "You and {a} go cup to cup while {b} counts down. It is close. Somebody at the next table films it. Both of your mouths are bright green for the rest of the night.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 15
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 15,
+                "mood": "hyped"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} had a green beer chug race on the patio at Wall St. Plaza",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "party",
+                  "stp_night"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "sip",
+            "label": "Take one cup and make it last",
+            "tone": "chill",
+            "when": {
+              "notFlags": [
+                "p_driving"
+              ]
+            },
+            "narration": "You take one cup and nurse it for an hour, which in this crowd counts as a personality. {a} calls you the designated adult.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "drunk": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "referee",
+            "label": "Referee the race between {a} and {b}",
+            "tone": "chaotic",
+            "narration": "You referee. {a} and {b} go cup to cup and it is too close to call, so you call it a tie, and both of them are furious with you. It is the right call.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": 12
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": 12
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Come back with waters for the table",
+            "tone": "responsible",
+            "narration": "You come back from the bar with a stack of water cups, and the table groans and then drinks every one of them. {b} says thank you twice.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": -5
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "drunk": -5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_outfit_famous",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 9,
+      "tags": [
+        "funny",
+        "outfit"
+      ],
+      "_note": "Pays off stp_outfit.",
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "outfit"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a}, in {a.outfit}, has been stopped for photos by eleven strangers, a bachelorette party and one cop. {b} has started charging a dollar a picture and has made nine dollars.",
+        "Somebody on the plaza has decided {a}, in {a.outfit}, is the mascot of the whole block party, and now there is a small crowd chanting {a's} name, which they learned four minutes ago."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 4
+        },
+        {
+          "op": "memory",
+          "text": "{a} wore {a.outfit} downtown on St. Patrick's Day and became the mascot of the block party",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "stp_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "stp_bagpipes_irish",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 9,
+      "tags": [
+        "funny",
+        "music"
+      ],
+      "_note": "Pays off stp_irish_claim: the same person, whoever it was.",
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "irish"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The bagpiper on the corner of Orange and Wall starts a slow one, and {a}, {a.irish}, is standing in front of the bagpipes with one hand on the chest and tears in both eyes. {b} has never been more embarrassed to know somebody."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "sad"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{a} crying at the bagpipes, one-sixteenth Irish, allegedly",
+          "about": [
+            "a"
+          ],
+          "risk": "embarrassing"
+        }
+      ]
+    },
+    {
+      "id": "stp_bagpipes",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "music"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "reckless": [
+                30,
+                100
+              ]
+            }
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The bagpiper on the corner of Orange and Wall is playing the one song every bagpiper knows, for the fourth time. {a} tries to dance to it. Nobody can dance to it. {b} joins in anyway.",
+        "The bagpiper on the corner takes requests, and {a} requests something with a beat. The bagpiper plays the same song as before, slower, while making eye contact with {a}. {b} tips five dollars for the disrespect."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "stp_dance_school",
+      "phase": [
+        "block_party"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "reckless": [
+                25,
+                100
+              ]
+            }
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "An Irish dance school is performing on the street stage: twelve kids in curly wigs, arms pinned at their sides, legs going like sewing machines. {a} tries it on the plaza afterward and pulls something in a calf. {b} calls for a medic, who is just {b}."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "energy": -6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "stp_balcony",
+      "phase": [
+        "block_party"
+      ],
+      "weight": 6,
+      "tags": [
+        "romance",
+        "flirty",
+        "balcony"
+      ],
+      "_note": "A single player and someone who could be into them, on the upstairs balcony. What happens next is the player's choice.",
+      "when": {
+        "playerIs": "single"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "single": true,
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "p",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush",
+                "talking"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Up on the balcony over the plaza, the whole block party is a sea of green below, and {a} is leaning on the rail beside you with a green cup and a green mouth."
+      ],
+      "choice": {
+        "prompt": "{a} turns from the rail: 'you have green on your teeth, by the way.'",
+        "options": [
+          {
+            "id": "teeth",
+            "label": "Show {a} your worst green grin",
+            "tone": "flirty",
+            "narration": "You give {a} the full green grin. {a} gives one back, worse, and both of you laugh until the people next to you move down the rail. {a} does not move down the rail.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "attraction": 7,
+                "attractionBack": 7,
+                "trust": 2
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} traded green-toothed grins on the balcony over the St. Patrick's block party",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "stp_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "label": "Wipe the green off {a's} cheek",
+            "tone": "flirty",
+            "narration": "You reach over and wipe a smudge of green off {a's} cheek with a thumb. {a} goes quiet for a second, then says thanks in a voice that is not entirely normal.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "attraction": 9,
+                "attractionBack": 6
+              },
+              {
+                "op": "rumor",
+                "text": "{p} and {a} were up on the balcony at Wall St. getting very close",
+                "about": [
+                  "p",
+                  "a"
+                ],
+                "valence": 0.3,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "point",
+            "label": "Point down at the bagpiper",
+            "tone": "deflect",
+            "narration": "You point down at the bagpiper. {a} looks, nods, and watches the bagpiper with you for a while. It is fine. It is a perfectly fine view.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_ta",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "campus"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} locks eyes across the crowd with the TA from an 8 am lab, who is wearing a shamrock headband and holding a drink in each hand. The TA raises one. {a} raises one back. {b} witnesses it. This will never be mentioned in lab."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "amused"
+        }
+      ]
+    },
+    {
+      "id": "stp_lost",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "phone"
+      ],
+      "_note": "Chat only: someone is lost in the crowd.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "where is everyone. i'm by the green thing",
+          "replies": [
+            {
+              "id": "caps",
+              "label": "EVERYTHING IS GREEN",
+              "tone": "chaotic",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "ok fair. i'm by the green thing with a bagpipe"
+                }
+              ]
+            },
+            {
+              "id": "describe",
+              "label": "describe one thing near you that is not green",
+              "tone": "honest",
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "a",
+                  "text": "a cop. no wait the cop has a shamrock hat. nothing. there is nothing"
+                }
+              ]
+            },
+            {
+              "id": "stay",
+              "label": "stay there. share your location. coming to you",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 4
+                }
+              ],
+              "then": [
+                {
+                  "thread": "event",
+                  "from": "b",
+                  "text": "found them. they were behind us the whole time"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stp_green_tongues",
+      "phase": [
+        "block_party",
+        "orange_ave"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "feed"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} and {b} compare tongues under a streetlight to see whose is greener. It is a tie. It goes on the internet."
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "story",
+          "caption": "tongue check 🍀",
+          "with": [
+            "b"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "moment",
+          "caption": "a green tongue check under a streetlight",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "stp_pizza_window",
+      "phase": [
+        "orange_ave"
+      ],
+      "weight": 7,
+      "tags": [
+        "food"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The pizza window on Orange has a line of forty people in green. {a} orders a slice the size of a laptop, eats it standing on the curb, and says it is the best thing that has happened in a year. {b} agrees with a mouthful.",
+        "{a} has gotten to the front of the pizza window and forgotten every word in English. {b} orders for both of them like a parent at a drive-thru."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": -4,
+          "energy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_swan",
+      "phase": [
+        "orange_ave"
+      ],
+      "weight": 6,
+      "tags": [
+        "chaos",
+        "lake_eola"
+      ],
+      "_note": "The walk to Lake Eola. The swan is fine in every option. Skipped when the player already walked there from the line.",
+      "when": {
+        "notFlags": [
+          "lake_walk"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "The group wanders a few blocks over to Lake Eola to look at the fountain, which is lit green tonight. A swan has come up out of the water and is standing in the middle of the path, looking at {a} like it knows something."
+      ],
+      "choice": {
+        "prompt": "{a} crouches down and holds out a hand to the swan: 'it likes me.'",
+        "options": [
+          {
+            "id": "pull",
+            "label": "Pull {a} back by the hood",
+            "tone": "responsible",
+            "narration": "You pull {a} back by the hood one second before the swan opens its wings. The swan hisses at the whole group and wins. Everybody walks back to Orange the long way.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1
+              }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film it",
+            "tone": "chaotic",
+            "narration": "You film it. The swan hisses, {a} screams in a register nobody has heard before, and the video ends with {b} running in the wrong direction. {a} is already asking you to delete it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2,
+                "trust": 1
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              },
+              {
+                "op": "moment",
+                "caption": "{a} vs. a Lake Eola swan",
+                "about": [
+                  "a",
+                  "b"
+                ],
+                "risk": "embarrassing"
+              },
+              {
+                "op": "memory",
+                "text": "you filmed {a} getting hissed off the path by a Lake Eola swan on St. Patrick's Day",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "funny",
+                  "embarrassing",
+                  "stp_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "negotiate",
+            "label": "Talk to the swan, calmly",
+            "tone": "kind",
+            "narration": "You talk to the swan in a calm, respectful voice about how nobody here wants any trouble. The swan considers this and walks back into the lake. {a} says you have a gift.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_spring_break",
+      "phase": [
+        "orange_ave"
+      ],
+      "weight": 4,
+      "tags": [
+        "drama",
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} declares, for the third time tonight, that this is spring break now, because the real spring break trip died in the group chat when nobody would put down a deposit. {b} was one of the people who did not put down a deposit, and is very quiet."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 2
+        },
+        {
+          "op": "world",
+          "drama": 1
+        }
+      ]
+    },
+    {
+      "id": "stp_shoe",
+      "phase": [
+        "orange_ave"
+      ],
+      "weight": 4,
+      "tags": [
+        "chaos"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} loses a shoe in the crowd on Orange and gets it back four minutes later from a stranger in a leprechaun hat, who hands it over without a word and disappears. {b} says that was the actual leprechaun."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_home_dd",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "p_driving",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, pulls the car out of the forty-dollar lot with every window down. {a} is asleep in the back before the 408, head against the glass, a green handprint on one cheek from somebody's high five.",
+        "{d} drives everybody home at exactly the speed limit, stone sober since breakfast. {a} tells {d} from the back seat that {d} is the real saint tonight, and means it."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "d",
+          "b": "a",
+          "trust": 4
+        }
+      ]
+    },
+    {
+      "id": "stp_home_p",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "p_driving"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "hasProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} is in the passenger seat on the drive home, telling you about every green thing downtown at a volume meant for a stadium. Somewhere on the 408 {a} stops mid-sentence and falls asleep holding a slice of pizza."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 4
+        }
+      ]
+    },
+    {
+      "id": "stp_home_rideshare",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Surge pricing on St. Patrick's night is a crime, and {b} pays it anyway. The rideshare driver lays a towel over the back seat before anybody gets in, takes one look at {a}, and lays down a second towel."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "the ride home was 71 dollars. i'm requesting money from every one of you and i'm not sorry"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_home_p_drank",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 30,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The player said they would drive and then had a drink somewhere tonight (a romance beat, say), which took the ride prop away. The car stays downtown.",
+      "when": {
+        "flags": [
+          "p_driving"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Your car spends the night in the forty-dollar lot. The rule nobody breaks is that whoever is behind a wheel has not had a drink, so {a} books two rideshares home and promises to drive you back for the car in the morning."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_home_fallback",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 0.5,
+      "tags": [
+        "ride"
+      ],
+      "_note": "When none of the ride beats can be cast: a low weight, so it never beats a ride beat that could play. Its text holds for any ride.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Getting everybody home takes two cars and a group chat headcount, with the one rule nobody breaks: whoever is behind a wheel has not had a drink tonight. {a} counts heads twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "stp_home_late",
+      "phase": [
+        "garage"
+      ],
+      "weight": 50,
+      "tags": [
+        "ride"
+      ],
+      "_note": "When the ride home went by without a ride beat (the romance overlay can take every slot), the first beat back at the house says how everyone got there.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The last car pulls into the driveway at the house, and the one rule held all night: whoever drove home had not had a drink. {a} counts heads on the lawn twice to be sure."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "stp_home_highway",
+      "phase": [
+        "ride_home"
+      ],
+      "weight": 3,
+      "tags": [
+        "ride",
+        "chill"
+      ],
+      "_note": "Holds for any ride home, after the beat that says who drove.",
+      "when": {
+        "flags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Downtown is a green glow in the back window, then it is gone. {a} and {b} split the last of a bag of gas station chips in the back seat and say nothing for ten whole minutes."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_garage_opens",
+      "phase": [
+        "garage"
+      ],
+      "weight": 60,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "when": {
+        "notFlags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Back at the house, the garage door goes up, the camp chairs come out, and the circle sits down in a ring of green shirts that have been through something. {a} gets the fan going.",
+        "Nobody is ready to sleep. {a} rolls the garage door up halfway and drags out the cooler, and the circle forms the way it always does, still in green."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -3
+        }
+      ]
+    },
+    {
+      "id": "stp_garage_recap",
+      "phase": [
+        "garage"
+      ],
+      "weight": 8,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "stp_night"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The circle reviews the night like a panel of judges. {a} and {b} agree the headline, for the record, is that {memory}.",
+        "{b} says tonight will go down as the one where {memory}. {a} wants it on the fridge whiteboard and goes inside to write it."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "stp_garage_toast",
+      "phase": [
+        "garage"
+      ],
+      "weight": 8,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} stands up in the circle, raises a can and demands an Irish blessing to close out the night, and then admits not knowing a single one. Every face turns toward you."
+      ],
+      "choice": {
+        "prompt": "{a} points the can at you: 'you. bless us.'",
+        "options": [
+          {
+            "id": "invent",
+            "label": "Make up an Irish blessing on the spot",
+            "tone": "hype",
+            "narration": "You make one up on the spot: may your ride home be cheap, your hangover short and your shamrock wash off before anybody's grandmother sees it. The circle drinks to it like it is scripture.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "you made up an Irish blessing in the garage after St. Patrick's Day downtown",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "warm"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "driver",
+            "label": "Bless the sober driver",
+            "tone": "kind",
+            "when": {
+              "flags": [
+                "dd_car"
+              ],
+              "notFlags": [
+                "p_driving"
+              ]
+            },
+            "narration": "You raise a can to the sober driver, who got everybody downtown and back on seltzer and patience. The circle stands up for it. The driver pretends not to be moved.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "drama": -2
+              }
+            ]
+          },
+          {
+            "id": "wifi",
+            "label": "Bless the house wifi, the only thing that stayed up all night",
+            "tone": "chaotic",
+            "narration": "You bless the house wifi, which nobody saw coming. {a} adds the cooler. Someone else blesses the garage fan. It turns into twenty minutes of blessing appliances.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stp_garage_dye",
+      "phase": [
+        "garage"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "drunk",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} looks in the side mirror of the car in the garage and finds that the green beer has dyed teeth, tongue and both lips a color that will not come off for days. {b} reads the food coloring bottle out loud: it does not say."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "anxious"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 1
+        }
+      ]
+    },
+    {
+      "id": "stp_garage_one",
+      "phase": [
+        "garage"
+      ],
+      "weight": 4,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "_note": "A tag beat with stp_garage_pass as the plain version. Nobody holding ride smokes.",
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "stoner",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} rolls one, holds it up to the garage light and calls it the only green thing tonight that was not dyed. It goes around to the left. {b} agrees that it is a fair point."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "stp_garage_pass",
+      "phase": [
+        "garage"
+      ],
+      "weight": 3,
+      "tags": [
+        "chill",
+        "garage"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "Something is going around the circle, slowly, to the left. {a} holds it through an entire story about a cousin in Boston who is actually Irish, and {b} has to ask for it back."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    }
+  ]
+}

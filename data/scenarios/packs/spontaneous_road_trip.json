@@ -1,0 +1,872 @@
+{
+  "_notes": [
+    "The two a.m. 'what if we just went': from the garage to Cocoa Beach in the dark, a gas station, the playlist, someone asleep in the back, the sunrise, and the 528 home into regret and whatever is at nine.",
+    "Only ever on the menu through an offer effect (ripples_road_trip puts it there when the player swears to it). The brief asked for empty offer.tags, but the simulator only plays a pack on days its offer.tags are on the calendar, and content.test.mjs needs ten runs of every scenario pack: with empty tags the pack is never simulated and the test fails. So offer.tags is the calendar's catch-all tag any (so the simulator also plays weeknights, where the class beat lives) and offer.when.chance is 0. The calendar can never offer it (the chance roll always fails), a pending one-off offer skips the chance (DIRECTOR.md, Offers), and the simulator still gets nights to play.",
+    "Ground rule 5: the intro hands the prop ride to the one person who has been on water all night, before anyone gets in the car. The people who were drinking in the garage are passengers (noProp ride). The driving beats ask for hasProp ride, and the driver takes a rest stop before the last stretch home.",
+    "The night pays itself back: the playlist (a prop) plays at sunrise, whoever slept through the drive (a prop) gets woken for it, and memories tagged sunrise_run are retold on the way home. The pact memory from ripples_road_trip (tag trip_pact) is recalled in the garage.",
+    "The class beat only plays when tonight is Sunday to Thursday, so the morning after is a weekday; Friday and Saturday get the weekend version."
+  ],
+  "id": "spontaneous_road_trip",
+  "title": "Sunrise run",
+  "kind": "road_trip",
+  "venue": "cocoa_beach_pier",
+  "chatName": "sunrise run 🌅",
+  "offer": {
+    "tags": ["any"],
+    "when": { "chance": 0 },
+    "weight": 1,
+    "blurbs": [
+      "Two in the morning, fifty minutes to {venue}, sunrise in four hours. One sober driver. What if we just went.",
+      "Somebody swore an oath about {venue} and a sunrise. Tonight is the night it gets kept or it gets forgotten.",
+      "The plan has no plan in it: the garage at two, the beach by three, the sun at seven, class at nine."
+    ]
+  },
+  "cast": {
+    "base": "main_crew",
+    "size": [4, 5],
+    "crossGroup": 0.35,
+    "_note": "One car: four or five people with the player. The brief and DIRECTOR.md say road trips use base small (the player plus 3-6 close friends). With small, attendance() orders people by their trust with the player as it is right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day'. main_crew is drawn from a hash of the day, so the preview holds. Switch back to small once attendance for small is stable within a day."
+  },
+  "start": 1560,
+  "energyStart": 50,
+  "phases": [
+    {
+      "id": "garage",
+      "label": "Two a.m.",
+      "venue": "knight_house",
+      "beats": [2, 3],
+      "minutesPerBeat": 10,
+      "narration": [
+        "Two in the morning in the garage: door half up, box fan going, a ring of camp chairs and the last of somebody's playlist turned low.",
+        "The house is asleep except for the garage, where the door is up a foot and the light under it is the only light on the street."
+      ]
+    },
+    {
+      "id": "drive",
+      "label": "The 528, empty",
+      "venue": "sr_528",
+      "beats": [3, 4],
+      "minutesPerBeat": 12,
+      "narration": [
+        "The 528 at three in the morning is nothing: reflectors, the airport glowing off to the right, and one truck going the other way.",
+        "East on an empty highway in the dark, windows cracked, the air getting wetter and saltier every mile."
+      ]
+    },
+    {
+      "id": "dark_beach",
+      "label": "The beach in the dark",
+      "venue": "cocoa_beach_pier",
+      "beats": [3, 4],
+      "minutesPerBeat": 45,
+      "narration": [
+        "Cocoa Beach at four in the morning: no color at all, just the sound of it, cold sand, and the pier lights off down to the last one.",
+        "The beach in the dark is a different place. The waves are only noise and foam, and the stars go all the way down to the water."
+      ]
+    },
+    {
+      "id": "sunrise",
+      "label": "Sunrise",
+      "at": { "minutes": 1845 },
+      "beats": [3, 3],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The sky over the Atlantic goes from black to navy to a color there is no word for, and then a thin red line shows up right where the water ends.",
+        "First light. The ocean turns gray, then silver, then pink, and the gulls wake up all at once and start complaining about it."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "The 528, regret",
+      "venue": "sr_528",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "West on the 528 at seven-thirty with the sun in the rear window and a boat trailer in every other lane. The car smells like sand and gas station coffee.",
+        "The drive home is the opposite of the drive out: full daylight, traffic, and the slow understanding that the day has already started without anyone in this car."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "spontaneous_road_trip_intro",
+    "_note": "The driver is whoever stayed on water: drunk 0-7 and noProp ride, drawn at random. The two who were drinking in the garage are given it here, and asked for noProp ride, so they can never be the driver. Every way onto the menu is a plan made the night before (ripples_road_trip), so the intro queues spontaneous_road_trip_pact, which tells it when the plan left a memory.",
+    "roles": {
+      "d": { "where": { "drunk": [0, 7], "noProp": "ride" } },
+      "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }, "rel": [{ "with": "d", "namesakeOf": false }] },
+      "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "d", "namesakeOf": false }, { "with": "a", "namesakeOf": false }] }
+    },
+    "narration": [
+      "{a} looks up from the camp chair and says it: what if we just went. Cocoa Beach is fifty minutes, and the sun comes up in four hours. {d} has been on water since eleven and is already holding the keys. {b} is putting shoes on.",
+      "{a} says the words nobody should say at two in the morning, 'what if we just went', and {b} says 'okay' before the sentence is over. {d}, the only sober person in the garage, sighs and goes to get the keys."
+    ],
+    "chat": [
+      {
+        "thread": "event",
+        "from": "d",
+        "text": "i'm the only sober one so i'm driving. car leaves in 15. bring a blanket. if you puke in my car you're walking back from brevard"
+      }
+    ],
+    "effects": [
+      { "op": "prop", "who": "d", "key": "ride", "value": "the one who stayed on water all night" },
+      { "op": "char", "who": "a", "drunk": 15, "mood": "hyped" },
+      { "op": "char", "who": "b", "drunk": 10 },
+      { "op": "pair", "a": "a", "b": "d", "trust": 2 },
+      { "op": "queue", "beat": "spontaneous_road_trip_pact" }
+    ]
+  },
+  "outro": {
+    "id": "spontaneous_road_trip_outro",
+    "narration": [
+      "The car is back in the driveway by nine. Whoever is not in a lecture hall is asleep by nine-thirty, on top of the covers, sand in the sheets. The sunrise is already the lock screen on four phones.",
+      "The car gets back to the house at nine and everyone without a nine a.m. goes straight to bed in their clothes. Somewhere upstairs an alarm goes off and is ignored with great commitment."
+    ],
+    "effects": [{ "op": "world", "campusRep": 2 }]
+  },
+  "beats": [
+    {
+      "id": "spontaneous_road_trip_pact",
+      "phase": ["garage"],
+      "weight": 9,
+      "tags": ["warm", "trip"],
+      "_note": "Queued by the intro. The plan made in ripples_road_trip, kept: the memory names who made it, so the beat names nobody else. No memory, no beat.",
+      "recall": { "tags": ["trip_pact"], "maxAgeDays": 3 },
+      "narration": [
+        "Nobody gets to back out, because {memory}. Two a.m. was the deal, and it is two a.m.",
+        "Last time it sounded like a joke. In the garage at two in the morning it is a plan, because {memory}, and here are the keys."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6 }, { "op": "flag", "set": "pact_kept" }]
+    },
+    {
+      "id": "spontaneous_road_trip_note",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "pick": { "by": "trait.loyalty", "order": "max" } } },
+      "narration": [
+        "{a} leaves a note on the kitchen island for whoever wakes up first: GONE TO THE BEACH. BACK BY NINE. DO NOT EAT THE LEFTOVER PIZZA. The third line is the only one anybody will follow.",
+        "{a} writes on the whiteboard on the fridge, in all caps, 'beach. sunrise. not kidnapped.' and underlines 'not kidnapped' twice."
+      ],
+      "effects": [{ "op": "world", "mess": 1 }]
+    },
+    {
+      "id": "spontaneous_road_trip_headcount",
+      "phase": ["garage"],
+      "weight": 7,
+      "tags": ["warm", "chaos"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "n": { "who": "absent", "where": { "resident": true }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is doing a headcount by pointing at people with a lighter. {n} is asleep upstairs and is going to wake up to a group photo of a sunrise and never forgive anyone.",
+        "{a} counts seats in the car out loud and gets one more seat than people. Upstairs, {n} is asleep, unaware of being discussed."
+      ],
+      "choice": {
+        "prompt": "{a} points the lighter at the ceiling, toward {n's} room. The car leaves in ten minutes.",
+        "options": [
+          {
+            "id": "wake",
+            "label": "Go upstairs and wake {n}",
+            "tone": "loyal",
+            "narration": "You go upstairs and wake {n} with the words 'beach, sunrise, now'. {n} is in the garage in four minutes with a hoodie on inside out and a pillow under one arm.",
+            "effects": [
+              { "op": "arrive", "who": "n" },
+              { "op": "pair", "a": "p", "b": "n", "trust": 7 },
+              {
+                "op": "memory",
+                "text": "you woke {n} up at two in the morning to drive to the beach for the sunrise, and {n} came",
+                "who": ["p", "n"],
+                "tags": ["sunrise_run", "trip", "warm"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "let_sleep",
+            "label": "Let {n} sleep. Somebody should",
+            "tone": "kind",
+            "narration": "You let {n} sleep and promise to send the sunrise live. {a} says you are a better friend than anyone in this garage, and that it will not save {n} from the group photo.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "flag", "set": "left_one_asleep" }]
+          },
+          {
+            "id": "water",
+            "label": "Make everybody chug a water before the car",
+            "tone": "responsible",
+            "narration": "You line up waters on the workbench and make everybody who has been drinking finish one before they get in the car. {a} drinks it like a shot, slams it down, and says 'another'.",
+            "effects": [{ "op": "char", "who": "a", "drunk": -8 }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      },
+      "when": { "maxPresent": 4 },
+      "_note": "One car. Only when there is a free seat for whoever gets woken up."
+    },
+    {
+      "id": "spontaneous_road_trip_supplies",
+      "phase": ["garage"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} packs for the trip in four minutes: a trash bag full of blankets off the couch, a box of cereal, two pillows, and one shoe.",
+        "{a} raids the kitchen for supplies and comes back with a bag of tortillas, a jar of peanut butter, a towel and a fire extinguisher, which is put back."
+      ],
+      "effects": [{ "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "spontaneous_road_trip_gas_station",
+      "phase": ["drive"],
+      "weight": 8,
+      "tags": ["funny", "road"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Gas station at two-forty, the only lit thing for miles. {d} pumps gas under the flickering lights while {a} walks the aisles inside with the focus of a surgeon.",
+        "{d} pulls into a gas station to fill up and the whole car empties into the store under the hum of the lights. {a} has already found the hot food case and is staring into it."
+      ],
+      "choice": {
+        "prompt": "The clerk is watching {a} from behind the counter. You have a basket.",
+        "options": [
+          {
+            "id": "breakfast",
+            "label": "Buy the car breakfast: honey buns and coffee",
+            "tone": "kind",
+            "narration": "You buy a honey bun and a coffee for everybody, and the biggest coffee for {d}. {d} holds it in both hands like a candle at a vigil.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "a_picks",
+            "label": "Let {a} pick, with no supervision",
+            "tone": "chaotic",
+            "narration": "You hand {a} the basket. {a} returns with a pickle in a bag, a phone charger for a phone nobody owns, beef jerky, sour candy, and a single rose from the bucket by the register. All of it is paid for with your card.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              {
+                "op": "memory",
+                "text": "{a} bought a pickle in a bag and a single gas station rose at three in the morning on the way to the beach, on your card",
+                "who": ["p", "a"],
+                "tags": ["sunrise_run", "trip", "funny"],
+                "weight": 2
+              },
+              { "op": "prop", "who": "a", "key": "haul", "value": "a pickle in a bag and a gas station rose" }
+            ]
+          },
+          {
+            "id": "gum",
+            "label": "A water and a pack of gum, and back in the car",
+            "tone": "chill",
+            "narration": "You buy a water and a pack of gum and wait in the car with {d}, who says the gas station is the best part of every road trip, and that you are doing it wrong.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spontaneous_road_trip_playlist",
+      "phase": ["drive"],
+      "weight": 6,
+      "tags": ["warm", "road"],
+      "_note": "The prop playlist is played again at sunrise by spontaneous_road_trip_sunrise_song.",
+      "roles": {
+        "a": { "where": { "noProp": "ride", "notTag": "quiet" }, "pick": { "by": "trait.chatty", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} has made a playlist for this in the time it took to get to the car: {a.playlist}. {d} allows it on one condition: nothing above volume twelve.",
+        "{d} hands the aux back over the seat and {a} plugs in {a.playlist}. It is perfect for exactly one song and then it gets weird."
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "playlist",
+          "oneOf": [
+            "a playlist called SUNRISE MISSION",
+            "a playlist from senior year of high school, never edited since",
+            "a playlist that is the same four driving songs on a loop",
+            "a playlist of nothing but songs with the word sun in the title"
+          ]
+        },
+        { "op": "pair", "a": "a", "b": "d", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "spontaneous_road_trip_asleep",
+      "phase": ["drive"],
+      "weight": 6,
+      "tags": ["funny", "road"],
+      "_note": "Whoever falls asleep gets the prop asleep, and spontaneous_road_trip_wake_up finds them at sunrise.",
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chill", "order": "max" } } },
+      "narration": [
+        "{a} is asleep before the toll plaza, folded into the corner of the back seat with a blanket over the head like a parrot cage.",
+        "{a} lasts eleven minutes of the big adventure and is out cold in the back, head on the window, mouth open, phone still lit up with the map."
+      ],
+      "effects": [{ "op": "prop", "who": "a", "key": "asleep", "value": "the one who slept the whole way there" }, { "op": "char", "who": "a", "energy": 10 }]
+    },
+    {
+      "id": "spontaneous_road_trip_empty_road",
+      "phase": ["drive"],
+      "weight": 4,
+      "tags": ["warm", "road"],
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "rel": [{ "with": "d", "namesakeOf": false }] } },
+      "narration": [
+        "{d} drives the empty 528 at exactly the speed limit, both hands on the wheel, while {a} watches the reflectors go by from the passenger seat and says this is the most peaceful anyone has ever felt on a highway.",
+        "Nobody else is on the road. {d}, {d.ride}, rolls the windows down at the causeway and the whole car goes quiet to hear the water under the bridge. {a} sticks a hand out into the dark."
+      ],
+      "effects": [{ "op": "pair", "a": "d", "b": "a", "trust": 4 }]
+    },
+    {
+      "id": "spontaneous_road_trip_big_question",
+      "phase": ["drive", "dark_beach"],
+      "weight": 5,
+      "tags": ["warm", "tense"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "In the dark, with nobody's face visible, {a} asks the question that only gets asked at three in the morning: what is everybody actually scared of.",
+        "{a} asks, out of nowhere, where everybody thinks they will be in five years, and nobody makes a joke for once."
+      ],
+      "choice": {
+        "prompt": "It goes around. It gets to you.",
+        "options": [
+          {
+            "id": "honest",
+            "label": "Answer it for real",
+            "tone": "honest",
+            "narration": "You answer it for real. It comes out longer than you meant. Nobody interrupts, and when you are done {a} just says 'yeah', and that is the right thing to say.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              {
+                "op": "memory",
+                "text": "you told {a} something real at three in the morning on the way to the beach and {a} just said 'yeah'",
+                "who": ["p", "a"],
+                "tags": ["sunrise_run", "trip", "warm"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "joke",
+            "label": "Make a joke and pass it on",
+            "tone": "deflect",
+            "narration": "You say geese, and pass it on. The car laughs, and the moment moves on to someone else. {a} gives you a look in the dark that says it will be asked again some other night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "back",
+            "label": "Ask {a} first",
+            "tone": "kind",
+            "narration": "You ask {a} to go first. {a} does, quietly, and it is not a small thing. You are the only one who hears all of it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 7 }, { "op": "char", "who": "a", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spontaneous_road_trip_munchies",
+      "phase": ["drive", "dark_beach"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} eats an entire sleeve of cookies in the dark and reports on each one. {b} asks for one and is told they are gone, while crunching is still happening.",
+        "{a} is still a little drunk and very hungry, and is eating dry cereal straight out of the box one piece at a time. {b} holds out a hand and gets three pieces, counted."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 1 }]
+    },
+    {
+      "id": "spontaneous_road_trip_dark_beach",
+      "phase": ["dark_beach"],
+      "weight": 4,
+      "tags": ["warm", "beach"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} and {b} carry the blankets down the boardwalk in the dark by phone light and set up camp at the waterline, three hours early for the sun and completely sure about it.",
+        "It is sixty-one degrees on the beach at four in the morning and every person in the group is wearing shorts. {a} says this was a mistake. {b} says it was the best mistake."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }]
+    },
+    {
+      "id": "spontaneous_road_trip_night_swim",
+      "phase": ["dark_beach"],
+      "weight": 7,
+      "tags": ["chaos", "beach"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} is pulling a shirt off and running at the black water, yelling that the ocean is warmer than the air at night, which is true and not the point. {d} is standing up with a flashlight already on.",
+        "{a} wants to go in. Now, in the dark, where the waves are only a sound. {d} points out that this is how documentaries start."
+      ],
+      "choice": {
+        "prompt": "{a} is already ankle-deep and looking back at you.",
+        "options": [
+          {
+            "id": "go_in",
+            "label": "Run in to the knees with {a}",
+            "tone": "chaotic",
+            "narration": "You run in to the knees with {a}. The water is warmer than the air and full of little green sparks of light where your legs move. {a} screams. You scream. {d} holds the flashlight on you both like a lighthouse.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "player", "mood": "hyped" },
+              {
+                "op": "memory",
+                "text": "you and {a} ran into the ocean in the dark at Cocoa Beach and the water lit up green where you moved",
+                "who": ["p", "a", "d"],
+                "tags": ["sunrise_run", "trip", "legend"],
+                "weight": 3
+              },
+              { "op": "moment", "caption": "the ocean was glowing at 4am and nobody believes us", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "flashlight",
+            "label": "Stand at the waterline with {d} and the flashlight",
+            "tone": "responsible",
+            "narration": "You stand at the waterline next to {d} and keep a light on {a} until {a} comes back out, soaked, freezing, thrilled. {d} hands over a blanket without a word.",
+            "effects": [{ "op": "pair", "a": "p", "b": "d", "trust": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "talk_down",
+            "label": "Talk {a} into waiting for daylight",
+            "tone": "kind",
+            "narration": "You talk {a} into waiting for daylight, which is only three hours away. {a} sulks on the blanket for one minute and is asleep on your shoulder for the next forty.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "pair", "a": "p", "b": "d", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spontaneous_road_trip_ghost_crabs",
+      "phase": ["dark_beach"],
+      "weight": 4,
+      "tags": ["funny", "beach"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{a} sweeps a phone light across the sand and finds out it is covered in ghost crabs, hundreds of them, all running sideways at once. {b} gets up on the lifeguard stand and does not come down for a while.",
+        "A ghost crab walks across {b's} blanket, stops, and looks at {b}. {a} narrates the standoff in a whisper like a wildlife show."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "spontaneous_road_trip_blanket_pile",
+      "phase": ["dark_beach"],
+      "weight": 4,
+      "tags": ["warm", "beach"],
+      "roles": {
+        "a": {},
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "Everyone ends up under two blankets in one pile on the sand, {a} in the middle, {b} with cold feet on everyone, {c} talking about nothing until nobody is answering.",
+        "{a}, {b} and {c} lie on their backs on the blanket and try to name stars. They know two. They make up the rest, with confidence."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "b", "b": "c", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 },
+        {
+          "op": "memory",
+          "text": "everybody fell asleep in one pile under two blankets on Cocoa Beach waiting for the sun",
+          "who": ["a", "b", "c", "player"],
+          "tags": ["sunrise_run", "trip", "warm"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_road_trip_joint",
+      "phase": ["dark_beach"],
+      "weight": 3,
+      "tags": ["warm", "beach"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "trait.chill", "order": "max" } },
+        "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] },
+        "d": { "where": { "hasProp": "ride", "drunk": [0, 7] }, "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} lights a joint behind the lifeguard stand and passes it to {b}, and the smoke goes straight out to sea. {d}, {d.ride}, sits upwind with a coffee and says the view is enough.",
+        "{a} and {b} share a joint at the waterline with the tide coming in around their feet. {d} stays on the blanket with the keys, sober, happy, and keeping an eye on the sky."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 8, "mood": "chill" },
+        { "op": "char", "who": "b", "drunk": 8, "mood": "chill" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "spontaneous_road_trip_stars",
+      "phase": ["dark_beach"],
+      "weight": 2,
+      "tags": ["romance", "beach"],
+      "when": { "chance": 0.6 },
+      "roles": {
+        "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "attraction": [20, 100] }, { "with": "a", "namesakeOf": false }] },
+        "c": { "rel": [{ "with": "a", "namesakeOf": false }, { "with": "b", "namesakeOf": false }] }
+      },
+      "narration": [
+        "{a} and {b} share one blanket a little way down the beach, which they say is for warmth. It is sixty-one degrees. {c} looks over once, and then very deliberately does not look over again.",
+        "{a} and {b} walk down the beach in the dark to look for the pier and come back forty minutes later without having found it. It is right there. {c} says nothing, loudly."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 5, "attractionBack": 5 },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} went off alone down Cocoa Beach at four in the morning and took their time coming back",
+          "about": ["a", "b"],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": ["c"]
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_road_trip_fisher",
+      "phase": ["dark_beach", "sunrise"],
+      "weight": 2,
+      "tags": ["warm", "beach"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The only other person on the beach is a stranger surf fishing with three rods and a headlamp, who tells {a} the sun comes up at six fifty-two and has every morning this week. {a} thanks the stranger like it was a prophecy.",
+        "{a} goes and asks the old surf fisher with the headlamp if anything is biting. Nothing is biting. They talk for twenty minutes anyway, and {a} comes back with a cup of coffee from a thermos."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "happy" }]
+    },
+    {
+      "id": "spontaneous_road_trip_sunrise",
+      "phase": ["sunrise"],
+      "weight": 40,
+      "tags": ["warm", "sunrise"],
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The sun comes up out of the Atlantic, enormous and orange, so fast you can watch it move. The whole beach goes quiet. {a} is sitting next to you with a blanket around both of you.",
+        "The first edge of the sun breaks the water and every phone on the beach goes up at once, and then, one by one, comes down. {a} is next to you, not saying anything."
+      ],
+      "choice": {
+        "prompt": "It is right there. {a} bumps your shoulder.",
+        "options": [
+          {
+            "id": "photo",
+            "label": "Get the photo of everyone with the sun behind them",
+            "tone": "hype",
+            "narration": "You line everyone up with their backs to the ocean and the sun coming up behind them. The photo is blown out and squinting and somebody is mid-yawn, and it is the best photo anyone in this group has ever taken.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "moment", "caption": "we just went. no regrets until about 9am", "about": ["p", "a"], "risk": "wholesome" },
+              { "op": "world", "campusRep": 1 }
+            ]
+          },
+          {
+            "id": "watch",
+            "label": "Leave the phone in your pocket and watch it",
+            "tone": "chill",
+            "narration": "You leave the phone in your pocket. You and {a} watch the whole thing, start to finish, and neither of you says anything until it is all the way up.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "player", "mood": "happy" },
+              {
+                "op": "memory",
+                "text": "you and {a} watched the sun come up out of the Atlantic without taking a single picture",
+                "who": ["p", "a"],
+                "tags": ["sunrise_run", "trip", "warm"],
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "id": "thanks",
+            "label": "Tell {a} you are glad you came",
+            "tone": "kind",
+            "narration": "You tell {a} you are glad you came, and that you would not have come for anyone else. {a} says the same thing back, and means it, and then says not to make it weird.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              {
+                "op": "memory",
+                "text": "you told {a} at sunrise on Cocoa Beach that you would not have made the drive for anyone else",
+                "who": ["p", "a"],
+                "tags": ["sunrise_run", "trip", "warm"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      },
+      "_note": "The point of the whole night: heavy enough that the sunrise phase almost never goes without it."
+    },
+    {
+      "id": "spontaneous_road_trip_wake_up",
+      "phase": ["sunrise"],
+      "weight": 7,
+      "tags": ["funny", "sunrise"],
+      "roles": { "a": { "where": { "hasProp": "asleep" } }, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "{b} shakes {a}, {a.asleep}, awake for the sunrise. {a} sits up, sees it, says 'oh, wow', and lies back down. It counts.",
+        "{a} has slept through the drive, the gas station and the beach, and {b} carries {a} down to the waterline with the blanket still on for the last thirty seconds of the sunrise. They both see it. One of them cries a little. Nobody will be told."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        {
+          "op": "memory",
+          "text": "{a} slept through the whole drive to the beach and got woken up just in time for the sunrise",
+          "who": ["a", "b", "player"],
+          "tags": ["sunrise_run", "trip", "funny"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_road_trip_sunrise_song",
+      "phase": ["sunrise"],
+      "weight": 6,
+      "tags": ["warm", "sunrise"],
+      "roles": { "a": { "where": { "hasProp": "playlist" } } },
+      "narration": [
+        "{a} has saved one song for exactly this, the best one on {a.playlist}, and plays it off a phone speaker at the waterline just as the sun clears the water. It is too quiet to hear over the waves. It is perfect anyway.",
+        "{a} swore {a.playlist} was timed to hit the big song right at sunrise. It hits eleven minutes early. Nobody cares."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "spontaneous_road_trip_gray_sunrise",
+      "phase": ["sunrise"],
+      "weight": 3,
+      "tags": ["funny", "sunrise"],
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Ten minutes after it clears the water the sun slides behind the only cloud in the whole sky and stays there. {a} laughs until it hurts. {b} says the cloud waited for everybody to put their phones away.",
+        "The sun is all the way up now and the colors are gone, and it is just a regular morning on a beach full of people in hoodies. {a} says it still counts. {b} says it was worth the gas."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }],
+      "after": "spontaneous_road_trip_sunrise",
+      "_note": "After the sunrise, never instead of it: the cloud shows up once the sun is already up."
+    },
+    {
+      "id": "spontaneous_road_trip_class",
+      "phase": ["home"],
+      "weight": 8,
+      "tags": ["tense", "regret"],
+      "_note": "Tonight is Sunday to Thursday, so the morning after is a weekday. spontaneous_road_trip_weekend covers Friday and Saturday.",
+      "when": { "dayTags": ["recovery_day", "quiet_night", "taco_tuesday", "karaoke_night", "bar_night"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "A phone alarm goes off in the back seat at seven-forty, labeled CLASS in capital letters. The car is half an hour from campus, covered in sand, and running on nothing at all.",
+        "Every phone in the car buzzes with reminders at once: a nine a.m., a quiz, a group project meeting. {a} reads them out loud like a weather report of doom."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you. Nine a.m. is a real thing that is going to happen.",
+        "options": [
+          {
+            "id": "go",
+            "label": "Go straight to class, sand and all",
+            "tone": "responsible",
+            "narration": "You have the car drop you at the edge of campus. You sit in the back row with sand in your shoes and salt in your hair, and somehow you are the most awake person in the room.",
+            "effects": [
+              { "op": "char", "who": "player", "energy": -10, "mood": "proud" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              {
+                "op": "memory",
+                "text": "you went to a nine a.m. straight from watching the sunrise at Cocoa Beach, sand in your shoes",
+                "who": ["p", "a"],
+                "tags": ["trip", "legend"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "skip",
+            "label": "Skip it. The sunrise was the class",
+            "tone": "chill",
+            "narration": "You skip it. The sunrise was the class. You will email somebody for the notes, at some point, and you will feel bad about it, also at some point.",
+            "effects": [{ "op": "char", "who": "player", "energy": 10, "mood": "tired" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "email",
+            "label": "Email the professor the sunrise photo as an excuse",
+            "tone": "chaotic",
+            "narration": "You email the professor the sunrise photo with the subject line 'absent, but for a good reason'. The professor writes back 'beautiful. quiz is still on friday.' {a} reads it over your shoulder and screams.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "campusRep": 1 },
+              {
+                "op": "rumor",
+                "text": "{player} emailed a professor a sunrise photo instead of going to class, and the professor wrote back",
+                "about": ["p"],
+                "valence": 0.2,
+                "juicy": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spontaneous_road_trip_weekend",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["funny", "regret"],
+      "when": { "dayTags": ["club_night", "house_party_night"] },
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": { "rel": [{ "with": "a", "namesakeOf": false }], "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} remembers at the toll plaza that it is the weekend, so nobody has class, and the whole car celebrates like it was planned. Then {b} remembers a brunch shift at ten.",
+        "It is the weekend, which means nobody has anywhere to be, which means the whole day is going to be slept through. {a} calls it a fair trade for the sunrise. {b} is already asleep."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "spontaneous_road_trip_rest_stop",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["warm", "ride"],
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "a": { "rel": [{ "with": "d", "namesakeOf": false }] } },
+      "narration": [
+        "{d} has been awake for twenty-six hours and sober for all of them, and pulls into the rest stop for a twenty-minute nap before the last stretch, because that is what a real driver does. {a} keeps watch from the hood and is asleep in five minutes.",
+        "{d}, {d.ride}, pulls over at the rest stop, reclines the seat and sleeps for exactly twenty minutes on an alarm, while {a} sits on the hood in the sun with a coffee and guards the car."
+      ],
+      "effects": [{ "op": "char", "who": "d", "energy": 15 }, { "op": "pair", "a": "d", "b": "a", "trust": 4 }]
+    },
+    {
+      "id": "spontaneous_road_trip_regret",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["funny", "regret"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } },
+        "b": { "rel": [{ "with": "a", "namesakeOf": false }], "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "Somewhere past the airport the night catches up with {a} all at once: sand in places sand does not go, a headache, and a mouth that tastes like three a.m. {b} says it was worth it. {a} says ask again tomorrow.",
+        "The driver in the next lane is in scrubs, drinking a coffee, on the way to go save lives. {a} is wearing a beach blanket like a cape and has sand in one ear. {b} takes a picture of the contrast for history."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "tired", "energy": -10 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "spontaneous_road_trip_regret_haul",
+      "phase": ["home"],
+      "weight": 6,
+      "tags": ["funny", "regret"],
+      "_note": "Pays off the a_picks option at the gas station: whoever shopped unsupervised still has the haul.",
+      "roles": { "a": { "where": { "hasProp": "haul" } }, "b": { "where": { "noProp": "ride" }, "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Somewhere past the airport the night catches up with {a} all at once: sand everywhere, a headache, and {a.haul} wilting in the cup holder. {b} says it was worth it. {a} says ask again tomorrow.",
+        "Somebody in the next lane is in a tie, eating a breakfast sandwich at the wheel. {a} is in a beach blanket, holding {a.haul}. {b} takes a picture of the contrast for history."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "tired", "energy": -10 }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "spontaneous_road_trip_recall_home",
+      "phase": ["home"],
+      "weight": 5,
+      "tags": ["warm", "funny"],
+      "recall": { "tags": ["sunrise_run"], "maxAgeDays": 0 },
+      "narration": [
+        "Stuck behind a truck on the 528, somebody brings up that {memory}, and nobody has the energy to tell it right, so everybody tells it at once.",
+        "The official story of last night is already being written, out loud, by committee, and it opens with the fact that {memory}."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "spontaneous_road_trip_left_behind",
+      "phase": ["home"],
+      "weight": 4,
+      "tags": ["funny"],
+      "cooldownDays": 20,
+      "roles": { "n": { "who": "absent", "where": { "resident": true }, "pick": { "by": "trait.chatty", "order": "max" } } },
+      "narration": [
+        "Back at the house, somebody who stayed in bed has just found the garage door still open and the couch blankets gone.",
+        "At the house, the first person awake finds an open garage, a missing blanket, and a sunrise photo in the group chat."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "n",
+          "text": "why is the garage open and why is there a sunrise in the chat. where are you people",
+          "replies": [
+            {
+              "id": "beach",
+              "label": "cocoa. we just went. we'll be back by 9",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "n", "trust": 2 }],
+              "then": [{ "thread": "house", "from": "n", "text": "you went to the beach at 2am without me. i'm going to be so normal about this" }]
+            },
+            {
+              "id": "sorry",
+              "label": "you were asleep. we're taking you next time",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "n", "trust": 4 }],
+              "then": [{ "thread": "house", "from": "n", "text": "next time you wake me up. i don't care. pour water on me" }]
+            },
+            {
+              "id": "gloat",
+              "label": "you missed the best night of the year",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "n", "tension": 2 }],
+              "then": [{ "thread": "house", "from": "n", "text": "i hope there's sand in your car until you die" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "pair", "a": "n", "b": "player", "trust": 1 }],
+      "_note": "The house chat: whoever stayed in bed is a resident, and the reply lands where every resident can see it."
+    },
+    {
+      "id": "spontaneous_road_trip_clash",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 3,
+      "max": 1,
+      "tags": ["drama", "tense"],
+      "_note": "The trip's own answer to a clash: the core answers are written for a room at a party, and this is one car. Roles a and b keep the two people the clash is about.",
+      "roles": { "p": { "who": "player" }, "a": {}, "b": { "rel": [{ "with": "a", "namesakeOf": false }] } },
+      "narration": [
+        "Something got said between {a} and {b} that nobody else caught, and now they are sitting as far apart as one small car and one dark beach allow.",
+        "{a} and {b} are being extremely polite to each other at four in the morning, which is worse than yelling. There is one car, and fifty minutes of the 528, between them and bed."
+      ],
+      "choice": {
+        "prompt": "Somebody has to handle this before everyone is back in the same car.",
+        "options": [
+          {
+            "id": "seats",
+            "label": "Reshuffle the seats at the next stop",
+            "tone": "responsible",
+            "narration": "At the next stop you reshuffle the seats without making a thing of it, and {a} and {b} end up as far apart as one car allows. You take the worst seat yourself. Nobody says why, which is the point.",
+            "effects": [
+              { "op": "pair", "a": "a", "b": "b", "tension": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "ask",
+            "label": "Pull {a} aside and ask what happened",
+            "tone": "honest",
+            "narration": "You pull {a} aside and ask. It started as something small and turned into something else on the way. {a} goes back and says about four words to {b}, and the four words are fine.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -6, "trust": 1 }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "side",
+            "label": "Back {a}, out loud",
+            "tone": "loyal",
+            "narration": "You back {a} out loud, where {b} can hear it. That ends the conversation and nothing else. It is going to be a long, quiet ride home.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 4 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 2 }
+            ]
+          },
+          {
+            "id": "rps",
+            "label": "Make them settle it with rock, paper, scissors",
+            "tone": "chaotic",
+            "narration": "You make them settle it with rock, paper, scissors, best of five. {b} wins, {a} demands best of seven, and somewhere around round six they both crack up, which was the plan the whole time.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4, "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}

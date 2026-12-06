@@ -1,0 +1,1242 @@
+{
+  "_notes": [
+    "Graduation weekend: the last party of the year at the house. Parents were in town for the day and are on their way back to the hotels; dinner clothes are still on; some people are leaving Orlando and some are staying; and the last garage circle of the year runs until the sky goes gray.",
+    "This pack is where a year of memories pays off. Most recall beats have a plain twin that sets the same flag, so a save with no memories still gets a full night and a save with a year of them gets its own year back.",
+    "Recalled tags: legend, funny, warm, embarrassing, pool, roof, trip, halloween, dating, spirit_splash, welcome_week, garage_wall, last_day. Who is leaving and who is staying are props (leaving, staying) read again in the circle."
+  ],
+  "id": "graduation_weekend",
+  "title": "Graduation weekend",
+  "kind": "party",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "grad weekend 🎓",
+  "offer": {
+    "tags": ["graduation_weekend"],
+    "weight": 6,
+    "blurbs": [
+      "The parents are back at their hotels. The dinner clothes are still on. One more party at the house before people start leaving.",
+      "Caps on the kitchen island, cheesecake in the fridge, and the last garage circle of the year.",
+      "Some people are leaving Orlando in a month. Tonight nobody is leaving before sunrise."
+    ]
+  },
+  "cast": { "base": "residents", "size": [12, 24], "crossGroup": 0.5, "pet": true },
+  "start": 1200,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "after_dinner",
+      "label": "After dinner",
+      "beats": [5, 6],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Eight o'clock. The graduation dinners are over and the house fills back up with people in their good clothes, holding to-go boxes.",
+        "Ties come off on the porch, heels come off at the door, and the garage door goes up. Somebody puts the leftover sheet cake on the island with a knife stuck in it."
+      ]
+    },
+    {
+      "id": "party",
+      "label": "The last party",
+      "beats": [5, 6],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The house is full, every light is on, and every room has somebody in it saying 'this is the last time' about something.",
+        "The last party of the year. The music is louder than it needs to be, which is how it should be."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [3, 4],
+      "minutesPerBeat": 35,
+      "narration": [
+        "Past midnight the party spreads out to the pool deck, the firepit and the stairs up to the movie room, and everybody is having a different conversation about the same thing.",
+        "It is late, and the air has cooled down to merely warm. The pool light is on. Nobody is in a hurry."
+      ]
+    },
+    {
+      "id": "last_circle",
+      "label": "The last circle",
+      "at": { "dayOffset": 0, "minutes": 1620 },
+      "beats": [5, 7],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The last garage circle of the year. Camp chairs, the door at half, the box fan, and everybody who is going to stay until the end.",
+        "Garage. Three in the morning. Nobody says it is the last one, and everybody knows."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "gw_intro",
+    "_note": "Queues the two openers. One plays: the shot maker's round, or the champagne somebody's parents left behind.",
+    "narration": [
+      "The parents are gone until brunch. The dinner clothes are still on. The house has one more party in it before people start leaving, and everybody knows it.",
+      "Graduation weekend. Caps on the kitchen island, to-go boxes in the fridge, and a house full of people who have been polite to each other's parents all day and are ready to stop."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "gw_sober_driver", "in": 1 },
+      { "op": "queue", "beat": "gw_shots", "in": 1 },
+      { "op": "queue", "beat": "gw_champagne", "in": 1 },
+      { "op": "world", "mess": 4, "partyEnergy": 6 }
+    ]
+  },
+  "outro": {
+    "id": "gw_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The sun is up over the backyard. The chairs stay where they are; nobody folds them. On the kitchen island, under a cheesecake box, somebody has started a list of everybody's new addresses.",
+      "Morning. The garage door is all the way up and the circle is still out on the concrete, empty, facing itself. Nobody wanted to be the one to fold the first chair."
+    ],
+    "effects": [{ "op": "world", "mess": 6 }]
+  },
+  "beats": [
+    {
+      "id": "gw_shots",
+      "phase": ["after_dinner"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "when": { "notFlags": ["gw_shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker", "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{s} lines up a round on the kitchen island in the shape of a mortarboard, which is a square, which {s} says counts. {b} takes a corner.",
+        "{s} pours the last round of the year without a word, level by eye, and slides the first glass down the island to {b}. Nobody is wearing the right clothes for this. Everybody drinks."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "last round of the year. kitchen" }],
+      "effects": [
+        { "op": "flag", "set": "gw_shots_up" },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "char", "who": "s", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 }
+      ]
+    },
+    {
+      "id": "gw_champagne",
+      "phase": ["after_dinner"],
+      "weight": 3,
+      "tags": ["hype", "kitchen"],
+      "when": { "notFlags": ["gw_shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [30, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} opens a bottle of champagne somebody's parents left behind and sprays the first third of it across the kitchen like a podium finish. {b} gets most of it and does not mind at all."
+      ],
+      "effects": [
+        { "op": "flag", "set": "gw_shots_up" },
+        { "op": "world", "partyEnergy": 8, "mess": 4 },
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "moment", "caption": "podium finish, kitchen edition", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "gw_sober_driver",
+      "phase": ["after_dinner"],
+      "weight": 9,
+      "tags": ["ride", "warm"],
+      "roles": { "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } } },
+      "narration": [
+        "{d} drove the parents back to the hotels on International Drive and is not drinking tonight either: somebody has to get the last people home at two, and {d} has made peace with it."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "i'm sober tonight and i've got the car. last ride run at 2. nobody drives after this party but me" }],
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the car" }]
+    },
+    {
+      "id": "gw_dinner_clothes",
+      "phase": ["after_dinner"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "noProp": "ride" } }, "b": {} },
+      "narration": [
+        "{a} is still in the clothes from the graduation dinner, sleeves rolled, collar open, holding a beer in the hand that shook a dean's hand nine hours ago.",
+        "{a} and {b} are still dressed for the restaurant and standing at the kitchen island like two people who wandered in from somebody else's wedding."
+      ]
+    },
+    {
+      "id": "gw_to_go_boxes",
+      "phase": ["after_dinner"],
+      "weight": 4,
+      "tags": ["funny", "kitchen"],
+      "roles": { "a": {} },
+      "narration": [
+        "The kitchen island is covered in to-go boxes from three different family dinners: half a steak, a pasta nobody can identify, and a whole cheesecake no parent wanted to carry back to a hotel. {a} is eating the cheesecake with a serving spoon."
+      ],
+      "effects": [{ "op": "world", "mess": 3 }]
+    },
+    {
+      "id": "gw_parents_tour",
+      "phase": ["after_dinner"],
+      "weight": 8,
+      "tags": ["funny", "warm"],
+      "_note": "The parents were in town for the day. This is the last of them, early in the night.",
+      "when": { "clock": [1200, 1320] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a's} parents stopped by on the way back to the hotel 'just to see the house,' and are still here twenty minutes later, standing in the living room in their good clothes."
+      ],
+      "choice": {
+        "prompt": "{a} is mouthing 'help' at you from behind them.",
+        "options": [
+          {
+            "id": "tour",
+            "label": "Give the tour and skip the garage",
+            "tone": "responsible",
+            "narration": "You give the full tour: the kitchen island, the movie room, the pool deck at its most innocent. You walk them past the garage door like it is a closet. They leave charmed.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you gave {a's} parents a tour of the house on graduation weekend and walked them right past the garage", "who": ["p", "a"], "tags": ["graduation", "funny", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "garage",
+            "label": "Show them the garage, beer pong table and all",
+            "tone": "chaotic",
+            "narration": "You show them everything, the garage included: the table, the chairs, the list on the wall. {a's} parents study it like a museum exhibit. One of them asks for the rules.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "{a's} parents saw the garage on graduation weekend and asked for the beer pong rules", "who": ["p", "a"], "tags": ["graduation", "funny", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "hint",
+            "label": "Tell them, kindly, it's about to get loud",
+            "tone": "honest",
+            "narration": "You tell them, kindly, that the party is about to get loud and the hotel has a lovely bar. They take the hint and hug everyone on the way out. {a} mouths 'thank you' and means it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_fridge_photos",
+      "phase": ["after_dinner", "party"],
+      "weight": 6,
+      "tags": ["funny", "kitchen"],
+      "when": { "notFlags": ["gw_fridge"] },
+      "recall": { "tags": ["legend", "funny", "embarrassing", "warm"], "minAgeDays": 14 },
+      "roles": { "a": {} },
+      "narration": [
+        "Somebody's parents stop at the fridge on the way out and point at one of the photos stuck to it, and {a} has to explain, with a straight face, the time that {memory}."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_fridge" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "gw_fridge_photos_plain",
+      "phase": ["after_dinner", "party"],
+      "weight": 2,
+      "tags": ["dog", "funny", "kitchen"],
+      "when": { "notFlags": ["gw_fridge"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Somebody's parents stop at the fridge on the way out and study the photos stuck to it for a long, quiet minute. Then they ask {a} whose dog is in every single one."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_fridge" }]
+    },
+    {
+      "id": "gw_cap",
+      "phase": ["after_dinner", "party"],
+      "weight": 5,
+      "tags": ["warm", "kitchen"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a's} cap is on the kitchen island, upside down, full of ice and three beers. The top still says, in gold glitter: THANKS FOR THE GARAGE."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "thanks for the garage", "about": ["a"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a's} graduation cap said 'thanks for the garage' in gold glitter", "who": ["a"], "tags": ["graduation", "warm", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "gw_as_a_graduate",
+      "phase": ["after_dinner", "party"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} walked this morning and has started every sentence since with 'As a graduate.' 'As a graduate, where is the ice.' 'As a graduate, that is my seat.'"
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "gw_walks_tomorrow",
+      "phase": ["after_dinner", "party"],
+      "weight": 6,
+      "tags": ["funny"],
+      "_note": "The setup for gw_walker: the prop marks the person with a ceremony in the morning.",
+      "roles": { "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} walks tomorrow at nine and has promised everybody, the parents included, to be in bed by one. The house has heard promises before."
+      ],
+      "effects": [{ "op": "prop", "who": "a", "key": "walks", "value": "tomorrow at nine" }]
+    },
+    {
+      "id": "gw_leaving",
+      "phase": ["party", "late"],
+      "weight": 6,
+      "max": 2,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "noProp": "leaving", "notTag": "traveler" } } },
+      "_note": "Hands out the prop leaving, a place, read again in the circle (gw_circle_leaver, gw_circle_stayer).",
+      "narration": [
+        "{a} is leaving. A month from now {a} will be {a.leaving}, and every time {a} says it out loud it sounds like somebody else's news.",
+        "Somebody asks {a} the question of the weekend, and this time there is an answer: a new job and an apartment {a.leaving}. {a} keeps saying it like practice."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "leaving", "oneOf": ["in Atlanta", "up in Gainesville", "back home", "in Tampa", "in Denver", "in Austin", "in New York", "in Charlotte"] },
+        { "op": "char", "who": "a", "mood": "sad" },
+        { "op": "memory", "text": "{a} told the kitchen on graduation weekend about the new life {a.leaving}", "who": ["a"], "tags": ["graduation", "warm"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "gw_backpack",
+      "phase": ["party", "late"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": { "a": { "where": { "tagsAny": ["traveler", "adventurer"], "noProp": "leaving" } } },
+      "narration": [
+        "{a} is not moving anywhere in particular: a one-way ticket, one backpack, and a plan to figure out the rest from wherever the bus stops. It is the most {a} plan anybody has ever heard."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "leaving", "value": "out there somewhere with a backpack" },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "gw_staying",
+      "phase": ["party", "late"],
+      "weight": 5,
+      "max": 2,
+      "tags": ["funny", "warm"],
+      "roles": { "a": { "where": { "noProp": ["leaving", "ride"] } } },
+      "narration": [
+        "{a} is {a.staying}, is getting roasted for it by everybody who is leaving, and does not care even a little.",
+        "Every time somebody says they are leaving, {a} raises a cup and says, 'Not me.' {a} is {a.staying}."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "staying", "oneOf": ["staying in Orlando", "staying for grad school at UCF", "staying, with a job twenty minutes away", "staying because the lease says so", "staying, with no plan and no regrets"] },
+        { "op": "char", "who": "a", "mood": "happy" }
+      ]
+    },
+    {
+      "id": "gw_whats_next",
+      "phase": ["party"],
+      "weight": 8,
+      "tags": ["warm"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} turns the question of the weekend around and points it straight at you: so what's next?"
+      ],
+      "choice": {
+        "prompt": "Everybody at the kitchen island is suddenly listening.",
+        "options": [
+          {
+            "id": "staying",
+            "label": "Staying. Somebody has to keep the garage warm",
+            "tone": "loyal",
+            "narration": "You say you are staying: somebody has to keep the garage warm. The kitchen cheers like you scored. {a} looks relieved and tries to hide it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you told everybody on graduation weekend that you were staying, to keep the garage warm", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "leaving",
+            "label": "Say out loud that you're leaving",
+            "tone": "honest",
+            "narration": "You say it out loud for the first time: you are leaving. It lands harder than you expected. {a} hugs you before you can finish the sentence.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "world", "drama": 2 },
+              { "op": "memory", "text": "you said out loud for the first time, on graduation weekend, that you were leaving", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "no_idea",
+            "label": "No idea, and at peace with it",
+            "tone": "chill",
+            "narration": "You say you have no idea and that you are completely fine about it. {a} says that is the most adult thing anyone has said all night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "char", "who": "p", "mood": "chill" }]
+          },
+          {
+            "id": "turn",
+            "label": "Turn it around on {a}",
+            "tone": "deflect",
+            "narration": "You turn it around and ask about {a's} plans. {a} talks for twenty minutes and never notices you did not answer.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_last_pong",
+      "phase": ["party", "late"],
+      "weight": 6,
+      "tags": ["hype", "garage"],
+      "roles": { "p": { "who": "player" }, "mate": { "pick": { "by": "trust:p", "order": "max" }, "where": { "noProp": "ride" } }, "o1": { "where": { "notTag": "quiet", "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }}, "o2": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The last beer pong game of the year, in the garage. The table has a year of rings on it, one leg held on with a zip tie, and the names of every champion written along one edge. {o1} and {o2} are defending."
+      ],
+      "choice": {
+        "prompt": "{mate} holds up two balls and raises an eyebrow at you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Play the last game with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the far end for the last game of the year. {o2} makes a speech before the first throw. Nobody listens. Everybody claps.",
+            "effects": [
+              { "op": "mini", "game": "beer_pong", "with": ["mate", "o1", "o2"] },
+              { "op": "pair", "a": "p", "b": "mate", "trust": 5 },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 4 },
+              { "op": "memory", "text": "you played the last beer pong game of the year with {mate}", "who": ["p", "mate"], "tags": ["graduation", "beer_pong", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "sign",
+            "label": "Sign the table instead",
+            "tone": "kind",
+            "narration": "You find a marker and sign the edge of the table, next to every other name. {mate} writes the date under it. The table is officially an heirloom.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "mate", "trust": 4 },
+              { "op": "memory", "text": "you signed the beer pong table on graduation weekend", "who": ["p", "mate"], "tags": ["graduation", "legend", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "heckle",
+            "label": "Heckle, for old times' sake",
+            "tone": "petty",
+            "narration": "You heckle from the cooler for old times' sake. {o1} misses, turns around, and says it is going to miss you heckling. Then misses again.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o1", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_slideshow",
+      "phase": ["party", "late"],
+      "weight": 7,
+      "tags": ["warm", "movie_room"],
+      "when": { "notFlags": ["gw_slideshow"] },
+      "recall": { "tags": ["legend", "funny", "warm", "pool", "halloween", "spirit_splash", "welcome_week", "last_day", "trip", "roof"], "minAgeDays": 14 },
+      "roles": { "a": {} },
+      "narration": [
+        "Upstairs, {a} has the projector running a slideshow of the whole year. The movie room floor is packed, and the loudest cheer is for the photo from the time that {memory}.",
+        "{a} made a slideshow of the year and it is playing on the movie room wall on a loop. Every time it gets to the one from the time that {memory}, the whole room yells."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_slideshow" }, { "op": "world", "partyEnergy": 6 }]
+    },
+    {
+      "id": "gw_slideshow_plain",
+      "phase": ["party", "late"],
+      "weight": 3,
+      "tags": ["warm", "movie_room"],
+      "when": { "notFlags": ["gw_slideshow"] },
+      "roles": { "a": {} },
+      "narration": [
+        "Upstairs, {a} has the projector running a slideshow of the whole year: four hundred photos, eleven of them in focus, and {pet} in roughly half."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_slideshow" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "gw_toast",
+      "phase": ["party"],
+      "weight": 7,
+      "tags": ["warm", "host"],
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} climbs up on a kitchen chair and taps a bottle with a fork until the house goes quiet. 'Somebody say something.' Everybody finds the floor very interesting. {h} looks at you."
+      ],
+      "choice": {
+        "prompt": "{h} hands you the bottle and steps down.",
+        "options": [
+          {
+            "id": "house",
+            "label": "Toast the house",
+            "tone": "kind",
+            "narration": "You toast the house: the island, the garage, the pool with no cage, every couch that ever came through that door. The whole party drinks to a building.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "h", "trust": 5 },
+              { "op": "world", "partyEnergy": 6, "houseHeat": 3 },
+              { "op": "memory", "text": "you gave the toast to the house on graduation weekend", "who": ["p", "h"], "tags": ["graduation", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "leavers",
+            "label": "Toast everybody who's leaving",
+            "tone": "honest",
+            "narration": "You toast the people who are leaving, by name, one at a time. By the fourth name nobody in the kitchen is pretending to be fine.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "h", "trust": 4 },
+              { "op": "world", "drama": -3 },
+              { "op": "memory", "text": "you toasted everybody who was leaving, by name, at the graduation party", "who": ["p", "h"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "roast",
+            "label": "Roast the whole room in one sentence",
+            "tone": "petty",
+            "narration": "You roast the entire room in one sentence and land it. It gets the biggest laugh of the year, and {h} has to sit down.",
+            "effects": [
+              { "op": "world", "partyEnergy": 8, "houseHeat": 4 },
+              { "op": "memory", "text": "you roasted the whole house in one sentence at the graduation toast", "who": ["p", "h"], "tags": ["graduation", "funny", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Toast the dog",
+            "tone": "chaotic",
+            "narration": "You raise the bottle to {pet}, the only one here who never skipped a single party. The house roars. {pet} barks once, on cue, and nobody will ever believe it.",
+            "effects": [
+              { "op": "world", "partyEnergy": 7, "houseHeat": 3 },
+              { "op": "pair", "a": "p", "b": "pet", "trust": 4 },
+              { "op": "memory", "text": "you gave the graduation toast to {pet} and {pet} barked on cue", "who": ["p", "h"], "tags": ["graduation", "dog", "legend", "funny"], "weight": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_neighbor_card",
+      "phase": ["party"],
+      "weight": 4,
+      "tags": ["warm", "host"],
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "The neighbor from next door knocks at nine-thirty, not to complain: with a card and a plate of brownies 'for the graduates,' and a polite request to keep the music off the patio after one. {h} accepts all three."
+      ],
+      "effects": [{ "op": "world", "houseHeat": -6 }, { "op": "char", "who": "h", "mood": "happy" }]
+    },
+    {
+      "id": "gw_bridge",
+      "phase": ["party"],
+      "weight": 5,
+      "tags": ["warm", "crossover"],
+      "roles": {
+        "b": { "who": "bridge", "where": { "present": true } },
+        "x": { "who": "absent", "where": { "group": "dustin_crew" } },
+        "y": { "who": "absent", "where": { "group": "dustin_crew" } }
+      },
+      "narration": [
+        "{b} brings the other crew over: {x} and {y} walk in carrying a giant card that everybody has to sign, already signed by people nobody here has ever met."
+      ],
+      "effects": [{ "op": "arrive", "who": "x" }, { "op": "arrive", "who": "y" }, { "op": "world", "partyEnergy": 5 }]
+    },
+    {
+      "id": "gw_siblings",
+      "phase": ["party", "late"],
+      "weight": 6,
+      "tags": ["funny", "warm"],
+      "roles": { "a": {}, "b": { "rel": [{ "with": "a", "family": true }] } },
+      "narration": [
+        "{a} and {b} have been taking turns crying and making fun of each other for crying since eight o'clock. It is a very efficient system."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "gw_cry_tally",
+      "phase": ["party", "late"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} keeps a tally on the fridge whiteboard of who has cried tonight. {b} is on it three times and disputes two of them."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 1 }]
+    },
+    {
+      "id": "gw_singalong",
+      "phase": ["party"],
+      "weight": 5,
+      "tags": ["hype", "living_room"],
+      "roles": { "a": {} },
+      "narration": [
+        "Somebody puts on the song from the first party of the year and the whole living room sings it, badly, arms around each other, {a} standing on the couch conducting."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 10, "houseHeat": 6 }]
+    },
+    {
+      "id": "gw_card_shelf",
+      "phase": ["party", "late"],
+      "weight": 3,
+      "tags": ["warm"],
+      "roles": { "a": {} },
+      "narration": [
+        "Every graduation card that came into the house today is standing open on the living room shelf, and {a} is reading all of them, including the ones addressed to other people, out loud, in a voice."
+      ]
+    },
+    {
+      "id": "gw_pool_gown",
+      "phase": ["late"],
+      "weight": 5,
+      "tags": ["chaos", "pool_deck"],
+      "roles": { "a": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} goes into the pool in a graduation gown. It fills with air and floats around {a} like a black jellyfish, and the whole pool deck applauds."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8, "houseHeat": 5, "mess": 3 },
+        { "op": "moment", "caption": "{a} in the pool, gown and all", "about": ["a"], "risk": "hype" },
+        { "op": "memory", "text": "{a} went into the pool in a graduation gown and floated like a jellyfish", "who": ["a"], "tags": ["graduation", "pool", "legend", "funny"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "gw_walker",
+      "phase": ["party", "late"],
+      "weight": 12,
+      "tags": ["funny"],
+      "_note": "The payoff for gw_walks_tomorrow.",
+      "when": { "clock": [1390, 2400] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "walks", "noProp": "ride" } } },
+      "narration": [
+        "It is getting late, and {a} walks across a stage at nine tomorrow morning. {a} is reaching for another drink with the confidence of somebody who has done the math wrong."
+      ],
+      "choice": {
+        "prompt": "{a} catches your eye, cup halfway up.",
+        "options": [
+          {
+            "id": "bed",
+            "label": "Walk {a} upstairs to bed",
+            "tone": "responsible",
+            "narration": "You take the cup, take {a} by the shoulders and steer up the stairs. {a} argues the whole way and is asleep before you find the light switch.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "leave", "who": "a" },
+              { "op": "memory", "text": "you put {a} to bed the night before walking at graduation, and {a} made the ceremony", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Swap it for a water while {a} isn't looking",
+            "tone": "kind",
+            "narration": "You swap the drink for a water while {a} is mid-story. {a} drinks the whole thing and says it is the best vodka soda of the night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "char", "who": "a", "drunk": -10 }]
+          },
+          {
+            "id": "one_more",
+            "label": "One more. It's graduation",
+            "tone": "chaotic",
+            "narration": "You clink cups. It is graduation. Tomorrow's problem belongs to tomorrow's {a}.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "char", "who": "a", "drunk": 10 },
+              { "op": "memory", "text": "you talked {a} into one more drink the night before walking at graduation", "who": ["p", "a"], "tags": ["graduation", "funny"], "weight": 2 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_real_talk_recall",
+      "phase": ["late"],
+      "weight": 9,
+      "tags": ["warm", "pool_deck"],
+      "_note": "The recall twin of gw_real_talk. It needs a memory with the person the player trusts most, so on a new save the plain one plays.",
+      "when": { "notFlags": ["gw_talk"] },
+      "recall": { "role": "a", "tags": ["warm", "legend", "roof", "pool", "trip", "funny"], "minAgeDays": 14 },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} sits down at the edge of the pool next to you, both feet in the water, and says the best part of the whole year, no contest, was the time that {memory}."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_talk" }],
+      "choice": {
+        "prompt": "{a} is waiting to see if you agree.",
+        "options": [
+          {
+            "id": "agree",
+            "label": "Agree. No contest",
+            "tone": "loyal",
+            "narration": "You agree, no contest. {a} nods like that settles something bigger, and the two of you sit with your feet in the water and do not say much for a while.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "memory", "text": "you and {a} agreed on the best night of the year with your feet in the pool on graduation weekend", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "argue",
+            "label": "Argue for a different night",
+            "tone": "petty",
+            "narration": "You argue for a different night entirely. {a} argues back. It goes on for forty minutes, and by the end you have both named every night of the year at least once.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "tonight",
+            "label": "Say there's still tonight",
+            "tone": "kind",
+            "narration": "You say the year is not over, there is still tonight. {a} looks at the house, all the lights on, and says, 'Yeah. Okay. Yeah.'",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "mood": "happy" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_real_talk",
+      "phase": ["late"],
+      "weight": 5,
+      "tags": ["warm", "pool_deck"],
+      "when": { "notFlags": ["gw_talk"] },
+      "roles": { "p": { "who": "player" }, "a": { "pick": { "by": "trust:p", "order": "max" }, "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} finds you on the pool deck with two beers and sits down on the edge with both feet in the water. 'Can I say something weird.'"
+      ],
+      "effects": [{ "op": "flag", "set": "gw_talk" }],
+      "choice": {
+        "prompt": "{a} is looking at the water, not at you.",
+        "options": [
+          {
+            "id": "listen",
+            "label": "Say yes, and just listen",
+            "tone": "kind",
+            "narration": "You say yes and then you do not say anything. {a} says this was the best year, and that it is scary to have had the best one already. You sit with it.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "memory", "text": "you sat on the pool deck with {a} on graduation weekend and talked about having the best year already", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "weirder",
+            "label": "'Weirder than usual?'",
+            "tone": "deflect",
+            "narration": "You ask whether it will be weirder than usual. {a} laughs, says never mind, and then says it anyway, which was the point.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "first",
+            "label": "Say it first: you're going to miss this",
+            "tone": "honest",
+            "narration": "You beat {a} to it: you are going to miss this, and {a}, and the stupid garage. {a} puts an arm around you and does not say anything for a long time.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 9 },
+              { "op": "memory", "text": "you told {a} on graduation weekend that you were going to miss the stupid garage, and {a}", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_roof_again",
+      "phase": ["late", "last_circle"],
+      "weight": 4,
+      "tags": ["late", "roof"],
+      "_note": "Only on a save where the player has been on the roof before. gw_roof is the first-time version.",
+      "when": { "notFlags": ["gw_roof_asked"], "clock": [1440, 2400] },
+      "recall": { "role": "p", "tags": ["roof"], "minAgeDays": 7 },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "trait": { "reckless": [40, 100] } }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} is at the upstairs hallway window again, holding it open. 'One more time,' {a} says, 'for the night that {memory}.'"
+      ],
+      "effects": [{ "op": "flag", "set": "gw_roof_asked" }],
+      "choice": {
+        "prompt": "The roof over the garage is still warm from the day.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb out one more time",
+            "tone": "chaotic",
+            "narration": "You climb out. The same shingles, the same flat orange sky over East Orlando, the same three stars. {a} lies down next to you and names them wrong, the same way as last time.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "memory", "text": "you went back out on the roof with {a} on graduation weekend, one more time", "who": ["p", "a"], "tags": ["graduation", "roof", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "window",
+            "label": "Sit on the windowsill with one leg out",
+            "tone": "chill",
+            "narration": "You sit on the windowsill with one leg out on the roof and one in the house. {a} says that is the most accurate way anybody has ever graduated.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_roof",
+      "phase": ["late", "last_circle"],
+      "weight": 1.5,
+      "tags": ["late", "roof"],
+      "when": { "notFlags": ["gw_roof_asked"], "clock": [1440, 2400] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "trait": { "reckless": [40, 100] } }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} says the house deserves one last look from the top, and the upstairs hallway window is already open onto the low roof over the garage."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_roof_asked" }],
+      "choice": {
+        "prompt": "{a} holds the window up for you.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb out",
+            "tone": "chaotic",
+            "narration": "You climb out. The shingles are still warm. From up here the whole neighborhood is asleep except this one house, every light on, music coming out of the garage.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "memory", "text": "you climbed onto the roof with {a} on graduation weekend for one last look at the house", "who": ["p", "a"], "tags": ["graduation", "roof", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "lookout",
+            "label": "Keep lookout at the window",
+            "tone": "loyal",
+            "narration": "You stay at the window and keep lookout. Every few minutes {a} passes your drink back in through the gap, like a toll.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "no",
+            "label": "Say nobody breaks an ankle on graduation weekend",
+            "tone": "responsible",
+            "narration": "You say nobody is breaking an ankle on graduation weekend. {a} thinks about it and shuts the window. Somebody else opens it twenty minutes later.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_last_chance",
+      "phase": ["late"],
+      "weight": 6,
+      "tags": ["romance", "pool_deck"],
+      "_note": "Only for two people already into each other, so 'all year' is true of the save.",
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true, "attraction": [40, 100], "attractionBack": [40, 100] }] }
+      },
+      "narration": [
+        "{a} and {b} have been circling each other for months, and one of them is leaving in a few weeks. Tonight, at the far end of the pool deck, they stop circling. Around two they go upstairs and do not come back down."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8 },
+        { "op": "memory", "text": "{a} and {b} finally stopped circling each other on graduation weekend and went upstairs together", "who": ["a", "b"], "tags": ["hookup", "romance", "graduation"], "weight": 3 },
+        { "op": "rumor", "text": "{a} and {b} finally went upstairs together at the graduation party", "about": ["a", "b"], "valence": 0.3, "juicy": 3 }
+      ]
+    },
+    {
+      "id": "gw_slow_dance",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["romance", "pool_deck"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true }] }
+      },
+      "narration": [
+        "{a} and {b} are slow dancing on the pool deck to a song that is not slow. Nobody tells them. Somebody turns the pool light off, which is either a kindness or a dare."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6 },
+        { "op": "rumor", "text": "{a} and {b} slow danced on the pool deck at the graduation party", "about": ["a", "b"], "valence": 0.2, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "gw_movie_room_loop",
+      "phase": ["late", "last_circle"],
+      "weight": 3,
+      "tags": ["warm", "movie_room"],
+      "when": { "flags": ["gw_slideshow"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "In the movie room the slideshow is on its third loop. {a} and {b} are on the floor in front of it, watching the same year go by again, not talking."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }]
+    },
+    {
+      "id": "gw_ride_run",
+      "phase": ["late", "last_circle"],
+      "weight": 6,
+      "tags": ["ride", "warm"],
+      "roles": { "d": { "where": { "hasProp": "ride" } }, "a": { "where": { "resident": false, "noProp": "ride" } } },
+      "narration": [
+        "{d} does the two o'clock ride run, sober, as promised, with {a} in the back seat holding a to-go box of cheesecake like an infant."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "d", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "gw_rideshare",
+      "phase": ["late", "last_circle"],
+      "weight": 3,
+      "tags": ["ride", "funny"],
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} orders a rideshare and cancels it twice, because every time it gets close somebody starts another story. The third one, {a} actually gets in."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "gw_circle_opens",
+      "phase": ["last_circle"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "Sets gw_circle. Every circle beat asks for it. gw_circle_after_shutdown is the version for a night the house shut down.",
+      "when": { "notFlags": ["gw_circle", "shutdown"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The camp chairs come out for the last circle of the year. {a} sets them up the way they have been set up all year, and {b} counts them and does not say the number out loud.",
+        "The garage door comes down to half for the last time this year. {a} drags the cooler to the middle and {b} turns the speaker down until the box fan can be heard, the way it has always been done."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_circle" }, { "op": "world", "partyEnergy": -4, "houseHeat": -4 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "gw_circle_after_shutdown",
+      "phase": ["last_circle"],
+      "weight": 40,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "flags": ["shutdown"], "notFlags": ["gw_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The party got called early, the way parties at this house sometimes do, and somehow that makes the circle feel more like the circle: door down, voices low, {a} whispering 'last one' like a promise."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_circle" }, { "op": "world", "houseHeat": -6 }]
+    },
+    {
+      "id": "gw_circle_remember",
+      "phase": ["last_circle"],
+      "weight": 7,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_remembered"] },
+      "recall": { "tags": ["legend", "funny", "embarrassing"], "minAgeDays": 21 },
+      "roles": { "a": {} },
+      "narration": [
+        "The circle gets to 'remember when' and lands on the time that {memory}. It takes twenty minutes to tell, because everybody remembers it differently and {a} has a version nobody else agrees with."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_remembered" }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "gw_circle_remember_plain",
+      "phase": ["last_circle"],
+      "weight": 2,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_remembered"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The circle tries to put the whole year in order and cannot agree on what month anything happened. {a} says it was all one long night with naps in it, and nobody can disprove that."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_remembered" }]
+    },
+    {
+      "id": "gw_circle_you",
+      "phase": ["last_circle"],
+      "weight": 9,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_your_story"] },
+      "recall": { "role": "p", "tags": ["legend", "warm", "funny", "roof", "pool", "trip", "spirit_splash", "welcome_week", "last_day", "halloween"], "minAgeDays": 14 },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Then {a} brings up the time that {memory}, and every chair in the circle turns toward you."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_your_story" }],
+      "choice": {
+        "prompt": "They want your version.",
+        "options": [
+          {
+            "id": "straight",
+            "label": "Tell it straight",
+            "tone": "honest",
+            "narration": "You tell it straight, no extras. It turns out the true version was always the funniest one.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "bigger",
+            "label": "Tell it bigger than it was",
+            "tone": "chaotic",
+            "narration": "You tell it bigger: more people, higher stakes, a cop who was definitely not there. {a} corrects every detail, and the circle loves both versions.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 6 }]
+          },
+          {
+            "id": "knew",
+            "label": "Say that was when you knew these were your people",
+            "tone": "kind",
+            "narration": "You say that was when you knew these were your people. The circle does not have a joke ready for that, which is how you know it landed.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you told the last garage circle of the year which night you knew they were your people", "who": ["p", "a"], "tags": ["graduation", "warm", "legend"], "weight": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_circle_you_plain",
+      "phase": ["last_circle"],
+      "weight": 4,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_your_story"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} says the circle has to go around and everybody says one thing they are going to miss. It starts with {a} and it ends with you."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_your_story" }],
+      "choice": {
+        "prompt": "Your turn.",
+        "options": [
+          {
+            "id": "garage",
+            "label": "The garage. Obviously",
+            "tone": "honest",
+            "narration": "You say the garage, obviously, and then you keep going: the box fan, the chair with the broken arm, the sound of the door at half. Nobody interrupts.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "you told the last circle of the year that you would miss the garage, the box fan and the chair with the broken arm", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "The dog. Say the dog to be safe",
+            "tone": "deflect",
+            "narration": "You say {pet}, to be safe. {pet} lifts one ear. The circle accepts the answer and does not let it go for the rest of the night.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "everyone",
+            "label": "Look around the circle and say 'this'",
+            "tone": "kind",
+            "narration": "You look around the circle and say, 'This.' Just that. Somebody has to go inside for a minute.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "world", "drama": -3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_circle_splash",
+      "phase": ["last_circle"],
+      "weight": 6,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "recall": { "tags": ["spirit_splash"], "minAgeDays": 30 },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} still has a rubber duck from Spirit Splash on a keychain, and that is all it takes: the circle is back in the Reflecting Pond, on the day that {memory}."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gw_circle_wall",
+      "phase": ["last_circle"],
+      "weight": 8,
+      "tags": ["warm", "circle", "garage"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_wall"] },
+      "recall": { "tags": ["garage_wall"], "minAgeDays": 30 },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} shines a phone light on the garage wall. The list from the first night back is still up there, marker under a year of scuffs, and the circle reads it out loud line by line until it stops on one: the night that {memory}."
+      ],
+      "effects": [{ "op": "flag", "set": "gw_wall" }, { "op": "world", "drama": -2 }]
+    },
+    {
+      "id": "gw_circle_wall_plain",
+      "phase": ["last_circle"],
+      "weight": 2,
+      "tags": ["funny", "circle", "garage"],
+      "when": { "flags": ["gw_circle"], "notFlags": ["gw_wall"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} takes a marker to the garage wall and starts a new list titled NEXT YEAR. It is three lines long and all three lines say 'the roof.'"
+      ],
+      "effects": [{ "op": "flag", "set": "gw_wall" }]
+    },
+    {
+      "id": "gw_circle_halloween",
+      "phase": ["last_circle"],
+      "weight": 5,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "recall": { "tags": ["halloween"], "minAgeDays": 30 },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} brings up Halloween, and the circle relitigates the night that {memory}. The verdict still stands. The appeal is ongoing."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gw_circle_trip",
+      "phase": ["last_circle"],
+      "weight": 5,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "recall": { "tags": ["trip"], "minAgeDays": 14 },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} says the best night of the year was not a night at all, it was a morning: the one when {memory}."
+      ]
+    },
+    {
+      "id": "gw_circle_couple",
+      "phase": ["last_circle"],
+      "weight": 4,
+      "tags": ["romance", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "recall": { "tags": ["dating"], "minAgeDays": 14 },
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} brings up the night that {memory}, and the circle demands the full story, start to finish, with a level of detail nobody is getting."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "gw_circle_last_day",
+      "phase": ["last_circle"],
+      "weight": 4,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "recall": { "tags": ["last_day"], "minAgeDays": 7 },
+      "roles": { "a": {} },
+      "narration": [
+        "{a} brings up the last day of classes, the time that {memory}, and the circle agrees that it was the best academic decision anybody here made all year."
+      ]
+    },
+    {
+      "id": "gw_circle_leaver",
+      "phase": ["last_circle"],
+      "weight": 8,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "leaving" } } },
+      "narration": [
+        "{a} goes quiet for a while, memorizing the garage: the box fan, the stained table, the chairs. A month from now {a} will be {a.leaving}."
+      ],
+      "choice": {
+        "prompt": "{a} catches you looking.",
+        "options": [
+          {
+            "id": "visit",
+            "label": "Promise to visit",
+            "tone": "loyal",
+            "narration": "You promise to visit, and you say a month, out loud, so it counts. {a} says to bring the box fan.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "you promised to visit {a} {a.leaving}", "who": ["p", "a"], "tags": ["graduation", "warm"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "go",
+            "label": "Tell {a} to go and not look back",
+            "tone": "honest",
+            "narration": "You tell {a} to go and not look back, and then you look away first. {a} says, 'Shut up,' which means thank you.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }]
+          },
+          {
+            "id": "orlando",
+            "label": "Say Orlando will be here when it falls apart",
+            "tone": "petty",
+            "narration": "You say Orlando will be right here when it all falls apart. {a} laughs so hard the chair tips over. That was the point.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "hug",
+            "label": "Get up and hug {a}",
+            "tone": "kind",
+            "narration": "You get up and hug {a} in the middle of the circle, in front of everybody. Somebody says 'aww' sarcastically and then has to go inside for a minute.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 7 }, { "op": "world", "drama": -2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_circle_stayer",
+      "phase": ["last_circle"],
+      "weight": 5,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "a": { "where": { "hasProp": "staying" } }, "b": { "where": { "hasProp": "leaving" } } },
+      "narration": [
+        "{a}, who is staying, promises {b}, who is not, to keep the chairs in the same order. {b} says to save the good one. {a} says they are all the good one."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 6 },
+        { "op": "memory", "text": "{a} promised {b} to keep the garage chairs in the same order after {b} moved", "who": ["a", "b"], "tags": ["graduation", "warm"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "gw_circle_dog",
+      "phase": ["last_circle"],
+      "weight": 4,
+      "tags": ["pet", "dog", "warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} lies down in the middle of the circle on the cool concrete, in the same spot as every other night this year, and sighs. {a} says the dog knows. Everybody agrees the dog knows."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 3 }]
+    },
+    {
+      "id": "gw_circle_same_time",
+      "phase": ["last_circle"],
+      "weight": 6,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} says, 'Same time next year,' and then everybody in the circle has to decide whether that was a joke."
+      ],
+      "choice": {
+        "prompt": "The circle looks at you to decide.",
+        "options": [
+          {
+            "id": "promise",
+            "label": "Say it back like a promise",
+            "tone": "loyal",
+            "narration": "You say it back like a promise: same time next year. One by one the whole circle says it, and it stops being a joke somewhere around the fourth chair.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "memory", "text": "the whole last circle of the year promised 'same time next year' after you said it first", "who": ["p", "a"], "tags": ["graduation", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "invite",
+            "label": "Put it in everybody's calendar, right now",
+            "tone": "responsible",
+            "narration": "You make a calendar invite on the spot: next May, the garage, all day. Fourteen phones buzz at once. Nobody declines.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you sent the whole circle a calendar invite for next May in the garage, and nobody declined", "who": ["p", "a"], "tags": ["graduation", "warm", "funny"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "joke",
+            "label": "Say it back like a joke",
+            "tone": "deflect",
+            "narration": "You say it back like a joke, and everybody laughs, and then nobody says anything for a while, because it was not one.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gw_circle_photo",
+      "phase": ["last_circle"],
+      "weight": 5,
+      "tags": ["warm", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} props a phone on the cooler with a timer and everybody squeezes in, chairs and all, the dog in the middle. It takes four tries. The fourth one is the one that ends up framed."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "the last circle of the year", "about": ["a"], "risk": "wholesome" },
+        { "op": "memory", "text": "the whole circle took a timer photo in the garage on the last night of the year", "who": ["p", "a"], "tags": ["graduation", "warm", "legend"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "gw_circle_lighter",
+      "phase": ["last_circle"],
+      "weight": 4,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["gw_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The lighter that has gone around this circle all year finally dies in {a's} hand, mid-flick. {a} holds it up like a relic and puts it in a pocket to keep."
+      ]
+    },
+    {
+      "id": "gw_circle_dawn",
+      "phase": ["last_circle"],
+      "weight": 8,
+      "tags": ["warm", "circle", "late"],
+      "when": { "flags": ["gw_circle"], "clock": [1740, 2400] },
+      "roles": { "a": {} },
+      "narration": [
+        "The garage door is all the way up now and the sky over the backyard is going gray. The birds start. Nobody gets up. {a} says, 'Okay. One more,' and nobody asks one more what."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": -3 }]
+    }
+  ]
+}

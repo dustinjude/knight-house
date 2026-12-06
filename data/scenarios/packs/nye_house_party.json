@@ -1,0 +1,4845 @@
+{
+  "_notes": [
+    "New Year's Eve at the house: dressed up for once, the ride settled early, resolutions in the crew chat, the year in review, the countdown on the living room TV, fireworks from the pool deck, the roof, and promises in the garage circle at three.",
+    "Midnight is pinned: the countdown phase starts at 11:30 (at.minutes 1410), so its second beat lands at 12:00. The 11:45 beats (nye_flutes, nye_positioning) queue every midnight variant for that slot; the midnight beats also have no phase and a heavy weight in the window, in case an overlay beat took 11:45. Only one plays (flag midnight_done). Which one depends on the player: half of the protected couple, talking to or dating someone who is here, single, or anyone else. A kiss is only ever an option the player picks.",
+    "Three small things from early in the night come back late: the shaken champagne (prop bottle), the resolution in the crew chat (prop resolution, then a memory tagged nye_resolution read out in the circle), and the ride decided before the first drink (flags dd_car, sleepover, rideshare, rides_open, each paid off by one ride beat that sets home_ride).",
+    "The year in review recalls memories at least a day old, so it only plays on a save with a year behind it. nye_review_months and nye_review_awards carry the review on a save that starts tonight.",
+    "Nobody is named in this file. People act like themselves through tags, traits and links in data/cast_seed.json, and every tag beat is a bonus on a night that is full without it."
+  ],
+  "id": "nye_house_party",
+  "title": "New Year's Eve at the house",
+  "kind": "holiday",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "nye at the house 🎆",
+  "offer": {
+    "tags": [
+      "new_years_eve"
+    ],
+    "weight": 9,
+    "blurbs": [
+      "Somebody bought a case of cheap champagne and one bottle of the good stuff, and hid the good one. New Year's is at {venue}.",
+      "The house chat has been arguing about a dress code since Christmas. The ruling: dress up, for once, and no sweatpants before midnight.",
+      "The plastic new year glasses are already on the kitchen island. Last party of the year is at {venue}.",
+      "{pet} has a sparkly bow tie for tonight and already looks betrayed by it."
+    ]
+  },
+  "cast": {
+    "base": "residents",
+    "size": [
+      16,
+      26
+    ],
+    "crossGroup": 0.6,
+    "pet": true
+  },
+  "start": 1260,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "getting_ready",
+      "label": "Getting ready",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Every bathroom mirror at {venue} has a line, the house smells like hairspray and firepit smoke, and for once nobody is in a hoodie. It is New Year's Eve.",
+        "It is fifty-four degrees, which in Orlando counts as weather. The kitchen island is plastic flutes, a case of champagne and a bag of party hats, and everybody is dressed up for once."
+      ]
+    },
+    {
+      "id": "party",
+      "label": "The party",
+      "beats": [
+        5,
+        6
+      ],
+      "minutesPerBeat": 15,
+      "narration": [
+        "The house fills up fast. The living room TV has the countdown broadcast on with the sound off, and the aux is fighting a whole year of opinions.",
+        "Every room has its own party, every party has somebody in sequins, and the garage door is up just far enough to let the cold in."
+      ]
+    },
+    {
+      "id": "countdown",
+      "label": "Midnight",
+      "beats": [
+        4,
+        4
+      ],
+      "minutesPerBeat": 15,
+      "at": {
+        "dayOffset": 0,
+        "minutes": 1410
+      },
+      "narration": [
+        "Half an hour to midnight. The whole house drifts toward the living room without anyone saying so, and people start working out, very casually, who they are going to be standing next to.",
+        "Eleven thirty. Somebody turns the TV up for the first time all night, and every flute in the house gets topped off at once."
+      ]
+    },
+    {
+      "id": "fireworks",
+      "label": "Fireworks",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The whole neighborhood is going off at once. The pool deck has no screen and no roof, so it has the best view in East Orlando, and the pool doubles every firework.",
+        "Smoke drifts over the back fence in slow grey sheets, the pool is full of reflected color, and a car alarm three houses down has joined in."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [
+        3,
+        4
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Past one. The fireworks have thinned to the odd straggler, the party has spread out to the firepit and the stairs, and the first sweater of the year is going around on loan.",
+        "The house is on its second wind: shoes off, party hats crushed, and the kitchen island covered in empty flutes and somebody's heels."
+      ]
+    },
+    {
+      "id": "garage_circle",
+      "label": "Garage circle",
+      "beats": [
+        4,
+        5
+      ],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The night ends where it always ends: camp chairs in a circle in the garage, the door half up, the cold coming in under it, and the first day of the year already hours old.",
+        "Garage. A half-open door, a space heater nobody remembers buying, and the people who are staying until the sky goes grey."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "nye_intro",
+    "_note": "Queues the ride question first, while everyone is still sober.",
+    "narration": [
+      "Cars are stacking up along the curb, and people are getting out of them in clothes nobody has worn since a wedding. It is New Year's Eve at {venue}, and for once the dress code is enforced.",
+      "{pet} meets the first guests at the door in a sparkly bow tie that lasts about four seconds. It is New Year's Eve at {venue}."
+    ],
+    "effects": [
+      {
+        "op": "queue",
+        "beat": "nye_ride_plan",
+        "in": 1
+      },
+      {
+        "op": "world",
+        "mess": 6,
+        "houseHeat": 8,
+        "partyEnergy": 5
+      }
+    ]
+  },
+  "outro": {
+    "id": "nye_outro",
+    "_note": "Describes the house, so it is skipped when the player left on a road trip.",
+    "when": {
+      "notFlags": [
+        "left_on_trip"
+      ]
+    },
+    "narration": [
+      "The garage door comes down the last two feet. Out back the pool is full of spent firework casings, the kitchen island is a graveyard of plastic flutes, and {pet} is asleep across the doorway. It is the first morning of the year.",
+      "Somebody kills the space heater. The sky over the backyard goes from black to grey, the whole neighborhood smells like gunpowder, and the house chat goes quiet for the first time since last year."
+    ],
+    "effects": [
+      {
+        "op": "world",
+        "mess": 4
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "nye_ride_plan",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 3,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "_note": "Queued by the intro, so the ride home is settled before anyone drinks. The driver is cast sober (drunk 0-7) and never the shot maker. Each answer sets a flag that one ride beat later pays off: dd_car, sleepover, rideshare or rides_open.",
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "d": {
+          "where": {
+            "resident": false,
+            "noProp": "ride",
+            "notTag": "shot_maker",
+            "drunk": [
+              0,
+              7
+            ]
+          },
+          "pick": {
+            "by": "trait.loyalty",
+            "order": "max"
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Before anyone opens a bottle, {a} brings it up at the kitchen island: New Year's Eve is the worst night of the year to be on the road, the rideshares will be surging by eleven, and half the people coming tonight do not live here.",
+        "{a} holds up a phone with tonight's rideshare estimate on it. There is already a little lightning bolt next to the price. Everyone who does not live here goes quiet at once."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "before anyone pops anything. how is everybody getting home tonight. new years is amateur night on the roads"
+        }
+      ],
+      "choice": {
+        "prompt": "{d} is holding a seltzer. Everyone else in the kitchen is holding an opinion.",
+        "options": [
+          {
+            "id": "nominate",
+            "label": "Nominate {d} as the sober driver",
+            "tone": "honest",
+            "narration": "You point at {d}. {d} looks at the champagne, then at the car keys, and accepts the job with the dignity of someone reporting for jury duty.",
+            "chat": [
+              {
+                "thread": "event",
+                "from": "d",
+                "text": "fine. i'm driving. last car leaves at 2. puke in my car and detailing it is your new years resolution"
+              }
+            ],
+            "effects": [
+              {
+                "op": "prop",
+                "who": "d",
+                "key": "ride",
+                "value": "the sober driver"
+              },
+              {
+                "op": "flag",
+                "set": "dd_car"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "d",
+                "trust": 2,
+                "tension": 1
+              },
+              {
+                "op": "pair",
+                "a": "d",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          },
+          {
+            "id": "hotel",
+            "label": "Declare the living room a hotel: nobody drives tonight",
+            "tone": "loyal",
+            "narration": "You announce that the living room is a hotel tonight and the couches are first come, first served. {a} starts a sign-up sheet on the fridge whiteboard. It has eleven names on it by ten o'clock.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "sleepover"
+              },
+              {
+                "op": "world",
+                "mess": 4
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "schedule",
+            "label": "Make everyone book a ride home now, before the surge",
+            "tone": "responsible",
+            "narration": "You tell everyone who doesn't live here to schedule a ride home right now, while it's cheap. {a} watches four people do it and looks at you like you just paid off a mortgage.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rideshare"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "label": "Say it will sort itself out at midnight",
+            "tone": "chill",
+            "narration": "You say it will sort itself out. {a} says that is what everybody says every year, and writes RIDES?? on the fridge whiteboard in red marker anyway.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "rides_open"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "tension": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_dressed_up",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "dressed_up"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "trait": {
+              "social": [
+                40,
+                100
+              ]
+            }
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} comes down the stairs in a full suit, an actual tie, and shoes that have clearly never been outside. The living room gives it a standing ovation. {b} asks who died.",
+        "{a} has gone all the way: sequins, a jacket with shoulders, and a tiny bag that holds exactly one phone. {b} is in the same jeans as Tuesday and a thrift-store blazer, and calls that matching."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} is dressed like they're about to propose to somebody. at a house party. who are you trying to impress"
+        }
+      ],
+      "feed": [
+        {
+          "from": "a",
+          "kind": "story",
+          "caption": "dressed up for once. don't get used to it",
+          "tags": [
+            "nye",
+            "outfit"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "proud"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        },
+        {
+          "op": "moment",
+          "caption": "{a} on the stairs, dressed up for once in their life",
+          "about": [
+            "a"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "nye_mirror_line",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "upstairs"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                35,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The line for the upstairs bathroom mirror is six deep. {a} is doing {b's} eyeliner on the edge of the tub with the focus of a surgeon, and nobody in line dares to complain.",
+        "{a} is fixing {b's} collar in the hallway mirror upstairs and talking {b} out of changing a fourth time. The third outfit was the right one. It usually is."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "happy"
+        }
+      ]
+    },
+    {
+      "id": "nye_outfit_verdict",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "dressed_up"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} comes out of the downstairs bathroom in two different shoes and holds up a hand before anyone can laugh. One of them is staying. The question is which.",
+        "{a} has changed three times and is now standing in the hallway in a fourth option, holding a sparkly jacket in one hand and a plain black one in the other."
+      ],
+      "choice": {
+        "prompt": "{a} turns to you: 'be honest. too much?'",
+        "options": [
+          {
+            "id": "honest",
+            "label": "Tell {a} the truth: the plain one",
+            "tone": "honest",
+            "narration": "You say the plain one. {a} groans, changes in under a minute, and gets three compliments before reaching the bottom of the stairs.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "more",
+            "label": "Say there is no such thing as too much on New Year's",
+            "tone": "hype",
+            "narration": "You say more is more tonight. {a} goes with the loudest option in the house and wears it like a dare until four in the morning.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "hyped"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "moment",
+                "caption": "{a}: maximum sparkle, zero regrets",
+                "about": [
+                  "a"
+                ],
+                "risk": "hype"
+              }
+            ]
+          },
+          {
+            "id": "roast",
+            "label": "Ask if there is a costume contest you missed",
+            "tone": "petty",
+            "narration": "You ask if there is a costume contest nobody told you about. {a} flips you off with both hands and keeps the outfit on out of pure spite.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_champagne_shake",
+      "phase": [
+        "getting_ready",
+        "party"
+      ],
+      "weight": 5,
+      "tags": [
+        "chaos",
+        "kitchen"
+      ],
+      "_note": "The early half of a chain: the prop bottle marks whoever is shaking it, and nye_champagne_blowout finds the same person after midnight. If the player hides it instead, the player holds the prop and nye_champagne_saved pays it off.",
+      "when": {
+        "clock": [
+          1260,
+          1400
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "noProp": "ride",
+            "trait": {
+              "reckless": [
+                45,
+                100
+              ]
+            }
+          },
+          "pick": {
+            "by": "trait.reckless",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} has claimed a bottle of champagne for midnight and is shaking it every time a song drops, like a maraca. The cork is pointed, every single time, at the living room TV.",
+        "{a} is walking laps of the kitchen island with a bottle of champagne, shaking it a little harder each lap. {b} has started backing out of any room {a} walks into."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} shakes a bottle of champagne every time the beat drops. it's going to go off like a fucking rocket at midnight. stand clear"
+        }
+      ],
+      "choice": {
+        "prompt": "{a} catches you watching and shakes it once more, right at you.",
+        "options": [
+          {
+            "id": "save_it",
+            "label": "Tell {a} to keep going and save it for zero",
+            "tone": "chaotic",
+            "narration": "You tell {a} to keep shaking and save it for midnight. {a} salutes you with the bottle and goes back to work.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "a",
+                "key": "bottle",
+                "value": "the shaken one"
+              },
+              {
+                "op": "flag",
+                "set": "champagne_shaken"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              }
+            ]
+          },
+          {
+            "id": "hide",
+            "label": "Take the bottle and hide it in the garage fridge",
+            "tone": "responsible",
+            "narration": "You lift the bottle out of {a's} hands mid-shake and bury it at the back of the beer fridge in the garage, behind the hard seltzers. {a} calls you a narc and means it fondly.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "p",
+                "key": "bottle",
+                "value": "hidden in the garage fridge"
+              },
+              {
+                "op": "flag",
+                "set": "champagne_saved"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1,
+                "tension": 2
+              }
+            ]
+          },
+          {
+            "id": "swap",
+            "label": "Swap it for the eight-dollar bottle while {a} isn't looking",
+            "tone": "petty",
+            "narration": "You swap it for the cheapest bottle on the island while {a} is watching the TV. {a} never notices, keeps shaking, and is now aiming bottom-shelf sparkling wine at the television. {b} has to leave the room to laugh.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "a",
+                "key": "bottle",
+                "value": "the cheap one"
+              },
+              {
+                "op": "flag",
+                "set": "champagne_shaken"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_pet_bowtie",
+      "phase": [
+        "getting_ready"
+      ],
+      "weight": 3,
+      "tags": [
+        "pet",
+        "funny"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} has spent ten minutes getting {pet} into a sparkly New Year's bow tie. {pet} wears it for one lap of the living room, then lies down in the middle of the rug and chews it off with tremendous dignity.",
+        "{pet} has a light-up collar on for the occasion and is running the length of the house like a very happy airport runway. {a} is following with a phone, trying to get one photo that isn't a blur."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "pet",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        },
+        {
+          "op": "moment",
+          "caption": "{pet}, dressed up for exactly four seconds",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "nye_cold_night",
+      "phase": [
+        "getting_ready",
+        "party"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "firepit"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                30,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "It is fifty-one degrees and Florida has lost its mind. {a} is at the firepit in sequins and a borrowed puffer jacket, feeding it pallet wood, and {b} has dragged two camp chairs as close to the flames as is legally possible.",
+        "The first cold night of the year means the firepit is finally lit. {b} stands so close to it that {a} keeps checking {b's} sleeves for smoke. The only blanket in the house has been claimed by {b} and will not be returned."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_glasses",
+      "phase": [
+        "getting_ready",
+        "party"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "kitchen"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has bought forty pairs of plastic new year glasses at the dollar store and is handing them out at the front door like a bouncer. Nobody can see through them. Everybody wears them anyway.",
+        "{a} is handing out plastic new year glasses at the door. The eyeholes are cut into the numbers, and {b} has spent ten minutes trying to see out of the wrong digit."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "no new year glasses no entry. that's the law. i don't make the rules. i did buy forty of them"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 3,
+          "mess": 2
+        },
+        {
+          "op": "moment",
+          "caption": "the new year glasses: nobody can see, everybody looks great",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "nye_resolutions_chat",
+      "phase": [
+        "getting_ready",
+        "party"
+      ],
+      "weight": 7,
+      "tags": [
+        "funny",
+        "resolutions"
+      ],
+      "_note": "The resolution is a prop, so nye_resolution_broken can catch the same person breaking it before midnight, and the memory (tagged nye_resolution) comes back in the garage circle at three.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} declares that resolutions go in the crew chat before midnight, in writing, so there are witnesses. {a} goes first. {b} screenshots it immediately.",
+        "{a} stands on the step stool by the kitchen island and announces that resolutions are due in the chat by midnight. Phones start lighting up all over the room."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "new year new me. resolution: {a.resolution}. hold me to it you animals",
+          "replies": [
+            {
+              "id": "proud",
+              "label": "proud of you. we're watching",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 3
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "b",
+                  "text": "screenshotted. this is evidence now"
+                }
+              ]
+            },
+            {
+              "id": "doubt",
+              "label": "you'll break that by 12:30",
+              "tone": "petty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "tension": 2
+                },
+                {
+                  "op": "world",
+                  "drama": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "12:30?? have some faith. 1 am minimum"
+                }
+              ]
+            },
+            {
+              "id": "mine",
+              "label": "mine: say yes to more stuff this year",
+              "tone": "hype",
+              "effects": [
+                {
+                  "op": "char",
+                  "who": "player",
+                  "mood": "hyped"
+                },
+                {
+                  "op": "memory",
+                  "text": "you promised the crew chat you would say yes to more stuff this year",
+                  "who": [
+                    "player",
+                    "a"
+                  ],
+                  "tags": [
+                    "nye_resolution",
+                    "funny"
+                  ],
+                  "weight": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "a",
+                  "text": "noted. that's binding. you're coming to everything now"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "resolution",
+          "oneOf": [
+            "stop texting exes",
+            "drink one water for every drink",
+            "stop saying one more",
+            "quit vaping for real this time",
+            "stop leaving the group chat on read",
+            "stop starting sentences with okay so hear me out",
+            "stop drunk online shopping",
+            "stop eating cereal for dinner"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} resolved, in writing, in front of the whole crew chat, to {a.resolution}",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "nye_resolution",
+            "funny"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_resolution_broken",
+      "phase": [
+        "party"
+      ],
+      "weight": 6,
+      "tags": [
+        "funny",
+        "resolutions"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "resolution",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "It is not even midnight and {a} has already broken the resolution. The resolution was to {a.resolution}. {b} has the screenshot up before {a} can argue that it doesn't start until next year.",
+        "{b} reads {a's} resolution out loud to the kitchen, 'to {a.resolution},' at the exact moment {a} breaks it. {a} argues it does not count until midnight. The kitchen rules against {a}."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "{a} broke the resolution before the ball even dropped. new world record"
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2,
+          "tension": 1
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        },
+        {
+          "op": "memory",
+          "text": "{a} broke a New Year's resolution before the new year even started",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "embarrassing",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_review_awards",
+      "phase": [
+        "party"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "year_in_review",
+        "kitchen"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "pick": {
+            "by": "trait.chatty",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "c": {
+          "rel": [
+            {
+              "with": "p",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} has written the year's superlatives on the back of a pizza box in sharpie and is handing them out at the kitchen island: Most Likely To Fall In The Pool, Worst Aux Of The Year, Best Recovery From A Bad Decision. The crowd is merciless.",
+        "{a} is running an awards show for the year. The trophies are empty champagne bottles with sticky notes on them, the stage is the kitchen island, and nobody who wins is happy about it."
+      ],
+      "choice": {
+        "prompt": "{a} hands you the sharpie. The last award is yours to give.",
+        "options": [
+          {
+            "id": "worst",
+            "label": "Worst Decision of the Year: {b}",
+            "tone": "petty",
+            "narration": "You write {b's} name on the sticky note. The kitchen erupts, because everybody knows exactly which decision. {b} accepts the empty bottle and gives a speech about forgiveness.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 1,
+                "tension": 3
+              },
+              {
+                "op": "char",
+                "who": "b",
+                "mood": "amused"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5
+              },
+              {
+                "op": "memory",
+                "text": "{b} won Worst Decision of the Year at the kitchen island awards",
+                "who": [
+                  "b",
+                  "p"
+                ],
+                "tags": [
+                  "funny",
+                  "embarrassing",
+                  "nye_night"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "best",
+            "label": "Best Friend of the Year: {c}",
+            "tone": "kind",
+            "narration": "You give Best Friend of the Year to {c}, and say why, out loud, in front of everyone. {c} goes red and hugs you with the empty bottle still in one hand.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "c",
+                "trust": 7
+              },
+              {
+                "op": "char",
+                "who": "c",
+                "mood": "happy"
+              },
+              {
+                "op": "memory",
+                "text": "you gave {c} Best Friend of the Year in front of the whole kitchen",
+                "who": [
+                  "p",
+                  "c"
+                ],
+                "tags": [
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "self",
+            "label": "Most Improved: yourself",
+            "tone": "chaotic",
+            "narration": "You write your own name on it, accept the bottle from yourself, and give a speech thanking the house, your parents and the beer fridge. {a} plays you off by banging a pot.",
+            "effects": [
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "proud"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              },
+              {
+                "op": "world",
+                "partyEnergy": 6
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "nye_review_toast",
+      "phase": [
+        "party"
+      ],
+      "weight": 5,
+      "tags": [
+        "warm",
+        "year_in_review"
+      ],
+      "recall": {
+        "tags": [
+          "legend",
+          "warm"
+        ],
+        "minAgeDays": 1
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} climbs onto a kitchen chair with a plastic flute and makes a toast nobody asked for: to the year, and especially to the night that {memory}. Every flute in the kitchen goes up.",
+        "{a} taps a fork on a beer can until the kitchen goes quiet, then raises it to the best night of the year: the one where {memory}. Half the room was there. The other half has heard about it enough times to feel like it was."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4,
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "nye_review_camera_roll",
+      "phase": [
+        "party"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "year_in_review",
+        "living_room"
+      ],
+      "recall": {
+        "tags": [
+          "funny",
+          "embarrassing",
+          "legend",
+          "halloween",
+          "pool"
+        ],
+        "minAgeDays": 1
+      },
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.social",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} has the living room TV mirrored to a phone and is scrolling the whole year's camera roll one photo at a time. It stops for a full minute on the one from the night that {memory}. The room demands that it be zoomed in.",
+        "The year in review is {a}, a phone and the living room TV. Most of it is blurry. The one that gets the biggest reaction is from the night that {memory}, and {a} refuses to scroll past it."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4
+        }
+      ]
+    },
+    {
+      "id": "nye_review_romance",
+      "phase": [
+        "party"
+      ],
+      "weight": 4,
+      "tags": [
+        "gossip",
+        "year_in_review"
+      ],
+      "recall": {
+        "tags": [
+          "hookup",
+          "dating",
+          "romance"
+        ],
+        "minAgeDays": 2
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet",
+            "trait": {
+              "petty": [
+                30,
+                100
+              ]
+            }
+          }
+        }
+      },
+      "narration": [
+        "{a} has started a segment called The Year in Romance at the kitchen island, and the lead story is the night that {memory}. Nobody is allowed to object, least of all the people in it.",
+        "{a} reads the year in romance out loud like the evening news. The top story, delivered with a straight face and a plastic microphone, is the night that {memory}."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "drama": 1,
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "nye_review_worst",
+      "phase": [
+        "party"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "year_in_review"
+      ],
+      "recall": {
+        "role": "a",
+        "tags": [
+          "embarrassing"
+        ],
+        "minAgeDays": 1
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          },
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "There is a vote at the kitchen island for the worst moment of the year, and {a} loses it by a landslide: the night that {memory}. {b} reads the result out like an election.",
+        "{b} nominates {a} for Worst Moment of the Year, citing the night that {memory}. The nomination is seconded, thirded and carried. {a} demands a recount."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2,
+          "tension": 1
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "amused"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        }
+      ]
+    },
+    {
+      "id": "nye_review_you",
+      "phase": [
+        "party",
+        "late"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm",
+        "year_in_review"
+      ],
+      "recall": {
+        "role": "p",
+        "tags": [
+          "legend",
+          "warm",
+          "funny",
+          "roof",
+          "pool",
+          "trip"
+        ],
+        "minAgeDays": 1
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} pulls you aside by the stairs, a little drunk and very sincere, to say the best part of the whole year was the time that {memory}. Then {a} gets embarrassed about it and asks if you want a drink.",
+        "In the middle of the kitchen, {a} announces to you and anyone else in earshot that the year peaked when {memory}. Nobody argues."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 5
+        }
+      ]
+    },
+    {
+      "id": "nye_review_months",
+      "phase": [
+        "party"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny",
+        "year_in_review"
+      ],
+      "_note": "The year in review that needs no memories: a save that starts on New Year's Eve has none yet.",
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} tries to go through the whole year month by month and gets stuck on October for ten minutes, because nobody can agree which weekend anything happened. {b} insists half of it was actually last year.",
+        "{a} and {b} are arguing about whether it was a good year. {a} says it was the best year of their lives. {b} says it was a lot of Tuesdays. They settle on both."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_tv_play_by_play",
+      "phase": [
+        "party"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "living_room"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "tag": "sports_fan"
+          }
+        }
+      },
+      "narration": [
+        "The countdown broadcast is on the living room TV with the sound off, so {a} has started calling it like a bowl game: crowd shots, a halftime analysis of the confetti, a slow-motion replay of a host forgetting a name. Three people have pulled up chairs."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "live from times square where the crowd has been standing in a pen for 11 hours with no bathroom. absolute warriors. tough conditions out there"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 3
+        },
+        {
+          "op": "char",
+          "who": "a",
+          "mood": "hyped"
+        }
+      ]
+    },
+    {
+      "id": "nye_tv_muted",
+      "phase": [
+        "party"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny",
+        "living_room"
+      ],
+      "roles": {
+        "a": {},
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "The countdown broadcast is on the living room TV with the sound off and the aux playing over it, so the hosts are lip-syncing to the wrong song. {a} and {b} have started doing their voices, and the voices are getting meaner."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_last_shots",
+      "phase": [
+        "party"
+      ],
+      "weight": 4,
+      "tags": [
+        "hype",
+        "kitchen"
+      ],
+      "_note": "A tag beat: a bonus when someone tagged shot_maker is here. The night is full without it.",
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "shot_maker",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} lines up the last shots of the year down the length of the kitchen island, pouring them level by eye, one for every person in the room. {b} counts the shots, then the people, and gets a different number each time."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "s",
+          "text": "last shots of the year. kitchen"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "shots_up"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 8
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 10
+        },
+        {
+          "op": "char",
+          "who": "s",
+          "mood": "proud",
+          "drunk": 6
+        }
+      ]
+    },
+    {
+      "id": "nye_group_photo",
+      "phase": [
+        "party"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "photo"
+      ],
+      "roles": {
+        "br": {
+          "who": "bridge",
+          "where": {
+            "present": true
+          }
+        },
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{br} herds both crews onto the staircase for one group photo before midnight. It takes twenty minutes, three phones and a step stool. {a} ends up in the front row sitting across two laps and is the only one looking at the camera.",
+        "{br} decides that tonight needs one photo with everybody in it, both crews, dressed up, on the stairs. {a} keeps leaving the frame to get a drink, and the photo that wins is the one where {a} is a blur."
+      ],
+      "effects": [
+        {
+          "op": "moment",
+          "caption": "everybody on the stairs, dressed up for once",
+          "about": [
+            "br",
+            "a"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        },
+        {
+          "op": "pair",
+          "a": "br",
+          "b": "a",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_ex_text",
+      "phase": [
+        "party"
+      ],
+      "weight": 3,
+      "tags": [
+        "drama",
+        "phone"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "single": true
+          },
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} hands you a phone without a word. On the screen, from an ex who has not texted since the spring: 'hey. happy almost new year 🙂'. {a} has been staring at it for four minutes.",
+        "{a} has gone quiet in the corner of the kitchen with a phone held at arm's length, like it might go off. An ex has texted. It says 'happy new year!!' and it is not even midnight."
+      ],
+      "choice": {
+        "prompt": "{a} is hovering over the keyboard: 'do i answer?'",
+        "options": [
+          {
+            "id": "fruit",
+            "label": "Take the phone and bury it in the fruit bowl",
+            "tone": "loyal",
+            "narration": "You confiscate the phone and bury it in the fruit bowl on the kitchen island under two limes and a banana. {a} looks at the fruit bowl, then at you, and laughs for the first time in ten minutes.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "happy"
+              },
+              {
+                "op": "memory",
+                "text": "you buried {a's} phone in the fruit bowl so {a} could not answer an ex on New Year's Eve",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "funny",
+                  "nye_night"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "answer",
+            "label": "Say it's New Year's: answer it",
+            "tone": "chaotic",
+            "narration": "You say rules do not apply on New Year's Eve. {a} types 'happy new year' and nothing else, hits send, and then has to be walked around the backyard twice.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "anxious"
+              },
+              {
+                "op": "world",
+                "drama": 3
+              },
+              {
+                "op": "rumor",
+                "text": "{a} answered an ex at eleven o'clock on New Year's Eve",
+                "about": [
+                  "a"
+                ],
+                "valence": -0.2,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "want",
+            "label": "Ask what {a} actually wants",
+            "tone": "honest",
+            "narration": "You ask what {a} actually wants. {a} thinks about it for a long time and says, 'a grilled cheese.' The phone goes in a pocket and stays there.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "chill"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_mortars",
+      "phase": [
+        "party",
+        "fireworks"
+      ],
+      "weight": 2,
+      "tags": [
+        "funny",
+        "backyard"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Somebody three houses down has been setting off mortars since nine o'clock, a little early and with total commitment. Every time one goes up, {a} yells 'not yet!' over the back fence.",
+        "A firework from somebody's yard comes down in the pool with a hiss and a little green glow. {a} fishes it out with the skimmer net like a lifeguard and holds it up for applause."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2,
+          "houseHeat": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_flutes",
+      "phase": [
+        "countdown"
+      ],
+      "weight": 20,
+      "tags": [
+        "hype",
+        "kitchen"
+      ],
+      "when": {
+        "clock": [
+          1415,
+          1438
+        ],
+        "notFlags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{a} walks the length of the house with a bottle in each hand, topping off every flute in sight, including one that turns out to be a vase. {b} follows with a trash bag full of party hats, handing one to anyone without a hat.",
+        "Fifteen minutes out, the kitchen island turns into a bar. {a} pours, {b} hands out flutes, and anyone holding a seltzer gets a flute of seltzer anyway, because it is about the gesture."
+      ],
+      "effects": [
+        {
+          "op": "char",
+          "who": "a",
+          "drunk": 6
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "drunk": 6
+        },
+        {
+          "op": "world",
+          "partyEnergy": 5
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_partner",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_date",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_single",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_crowd",
+          "in": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_positioning",
+      "phase": [
+        "countdown"
+      ],
+      "weight": 20,
+      "tags": [
+        "romance",
+        "funny"
+      ],
+      "when": {
+        "clock": [
+          1415,
+          1438
+        ],
+        "notFlags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attractionBack": [
+                40,
+                100
+              ]
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} is doing some very casual maths about where to stand at midnight. The maths involves the TV, the snack table and, by total coincidence, wherever {b} is. {w} has noticed and is narrating it under their breath.",
+        "With ten minutes to go, {a} has moved three times to end up next to {b}, and is now pretending to be very interested in the bookshelf {b} is standing in front of. {w} gives it a slow, silent thumbs up from across the room."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 4
+        },
+        {
+          "op": "flag",
+          "set": "positioning"
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_partner",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_date",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_single",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_midnight_crowd",
+          "in": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_single",
+      "weight": 80,
+      "tags": [
+        "romance",
+        "midnight"
+      ],
+      "_note": "Midnight for a player who is single and not talking to anyone. The person next to them is someone who could be into them (canRomance, single), and a kiss is only ever the player's choice. Queued for 12:00 by the 11:45 beats; the weight in the window covers a night where an overlay beat took 11:45. The prop midnight marks who was kissed, so nye_kiss_after reaches the same person.",
+      "when": {
+        "clock": [
+          1440,
+          1470
+        ],
+        "notFlags": [
+          "midnight_done"
+        ],
+        "playerIs": "single",
+        "playerNot": [
+          "talking",
+          "protected"
+        ],
+        "chance": 0.75
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "single": true,
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "p",
+              "canRomance": true,
+              "status": [
+                "none",
+                "crush"
+              ]
+            }
+          ],
+          "pick": {
+            "by": "attraction:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "Somebody turns the TV all the way up. The whole house is crammed into the living room in party hats and plastic glasses, counting down with the crowd in Times Square, and {a} has ended up right next to you, shoulder to shoulder, yelling the numbers.",
+        "Ten. Nine. The living room is packed so tight that nobody can lift a flute without spilling somebody else's, the TV is up all the way, and the person pressed in next to you, counting at the top of their lungs, is {a}."
+      ],
+      "choice": {
+        "prompt": "Three. Two. One. {a} turns to you, grinning.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {a}",
+            "tone": "flirty",
+            "narration": "You kiss {a} at zero, with the whole house screaming around you. It is quick and laughing and it tastes like cheap champagne, and when you pull apart {a} is still grinning.",
+            "effects": [
+              {
+                "op": "prop",
+                "who": "a",
+                "key": "midnight",
+                "value": "your midnight kiss"
+              },
+              {
+                "op": "flag",
+                "set": "p_midnight_kiss"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "attraction": 10,
+                "attractionBack": 8,
+                "trust": 3
+              },
+              {
+                "op": "queue",
+                "beat": "nye_kiss_after",
+                "in": 3
+              },
+              {
+                "op": "memory",
+                "text": "you kissed {a} at midnight on New Year's Eve, in the middle of the living room",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "nye_kiss",
+                  "nye_night"
+                ],
+                "weight": 2
+              },
+              {
+                "op": "rumor",
+                "text": "{a} and {p} kissed at midnight in front of the whole living room",
+                "about": [
+                  "a",
+                  "p"
+                ],
+                "valence": 0.3,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "hug",
+            "label": "Grab {a} in a hug and scream it",
+            "tone": "hype",
+            "narration": "You throw both arms around {a} at zero and scream happy new year directly into each other's ears. The pots and pans start up in the kitchen. Somebody's champagne ends up on the ceiling.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 8,
+                "houseHeat": 6
+              },
+              {
+                "op": "memory",
+                "text": "you rang in the new year screaming in a hug with {a}",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "cheek",
+            "label": "Clink flutes and kiss {a} on the cheek",
+            "tone": "kind",
+            "narration": "You clink flutes with {a} and plant one on {a's} cheek. {a} laughs and does it right back, and it is exactly the right amount for a living room with this many witnesses.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4,
+                "attraction": 3,
+                "attractionBack": 3
+              }
+            ]
+          },
+          {
+            "id": "pile",
+            "label": "Pull {a} and everyone nearby into one big pile",
+            "tone": "loyal",
+            "narration": "You grab {a} and the nearest four people and pull everyone into one sweaty pile in front of the TV. Nobody is sure whose hand is whose. It is perfect.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "happy"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 8
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "flag",
+          "set": "midnight_done"
+        },
+        {
+          "op": "queue",
+          "beat": "nye_fireworks_deck",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_couple_midnight",
+          "in": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_date",
+      "weight": 80,
+      "tags": [
+        "romance",
+        "midnight"
+      ],
+      "_note": "Midnight for a player who is talking to or dating someone who is here. The protected couple has its own beat.",
+      "when": {
+        "clock": [
+          1440,
+          1470
+        ],
+        "notFlags": [
+          "midnight_done"
+        ],
+        "playerNot": "protected"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "p",
+              "status": [
+                "talking",
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The TV is up all the way, the living room is counting down with the crowd in Times Square, and {a} has worked through the whole packed room to get to you with ten seconds left.",
+        "Ten. Nine. {a} finds you in the crush in front of the TV with two flutes and a party hat on sideways, just in time."
+      ],
+      "choice": {
+        "prompt": "One. {a} is right there.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {a}",
+            "tone": "flirty",
+            "narration": "You kiss {a} at zero, and the room goes on screaming without you for a second. When you come up for air, half the living room is cheering at the TV and the other half is cheering at the two of you.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "attraction": 6,
+                "attractionBack": 6,
+                "trust": 4
+              },
+              {
+                "op": "memory",
+                "text": "you kissed {a} at midnight on New Year's Eve",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "nye_kiss",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "official",
+            "label": "Ask {a}, over the noise, to make it official",
+            "tone": "flirty",
+            "when": {
+              "playerIs": "talking"
+            },
+            "narration": "At zero you ask {a}, over the noise, if the two of you are doing this for real this year. {a} has to ask you to repeat it twice, then says yes so loudly that three people turn around.",
+            "effects": [
+              {
+                "op": "status",
+                "a": "p",
+                "b": "a",
+                "set": "dating"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6,
+                "attraction": 6,
+                "attractionBack": 6
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} made it official at midnight on New Year's Eve",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "dating",
+                  "nye_night"
+                ],
+                "weight": 3
+              },
+              {
+                "op": "rumor",
+                "text": "{a} and {p} made it official at midnight on New Year's",
+                "about": [
+                  "a",
+                  "p"
+                ],
+                "valence": 0.6,
+                "juicy": 2
+              }
+            ]
+          },
+          {
+            "id": "pots",
+            "label": "Grab {a} and a pot and run out to the front lawn",
+            "tone": "chaotic",
+            "narration": "You grab {a's} hand, a pot and a wooden spoon, and the two of you ring in the year on the front lawn, banging away at the whole sleeping street. Two houses bang back.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "world",
+                "houseHeat": 10,
+                "partyEnergy": 6
+              },
+              {
+                "op": "memory",
+                "text": "you and {a} banged pots on the front lawn at midnight on New Year's",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "nye_night"
+                ],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "flag",
+          "set": "midnight_done"
+        },
+        {
+          "op": "queue",
+          "beat": "nye_fireworks_deck",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_couple_midnight",
+          "in": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_partner",
+      "weight": 80,
+      "tags": [
+        "romance",
+        "wholesome",
+        "midnight"
+      ],
+      "_note": "Midnight when the player is half of the protected couple: the couple gets its moment, and every option is a good one.",
+      "when": {
+        "clock": [
+          1440,
+          1470
+        ],
+        "notFlags": [
+          "midnight_done"
+        ],
+        "playerIs": "protected"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "p",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "{a} has been working the room all night, and with a minute to go {a} turns up next to you with two flutes like it was planned. It was. The whole living room is counting down with the TV.",
+        "The house crams into the living room for the countdown, and {a} slots in next to you without looking, the way {a} always does. It is the easiest decision anybody in the room makes all night."
+      ],
+      "choice": {
+        "prompt": "Three. Two. One. {a} is already smiling at you.",
+        "options": [
+          {
+            "id": "kiss",
+            "label": "Kiss {a}",
+            "tone": "flirty",
+            "narration": "You kiss {a} at zero. Somebody yells 'get a room' and somebody else yells 'they have one, it's upstairs,' and the whole living room loses it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 4
+              },
+              {
+                "op": "memory",
+                "text": "you kissed {a} at midnight in the middle of a packed living room",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "romance",
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "toast",
+            "label": "Turn around together and toast the whole room",
+            "tone": "kind",
+            "narration": "You and {a} turn around and raise your flutes to the whole room, the house that somehow holds all of these people. The living room toasts you back and spills most of it.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "partyEnergy": 5,
+                "drama": -1
+              }
+            ]
+          },
+          {
+            "id": "deck",
+            "label": "Pull {a} out to the pool deck for the first fireworks",
+            "tone": "chill",
+            "narration": "You pull {a} out through the slider to the pool deck and watch the first fireworks go up over the back fence, just the two of you, before the rest of the house works out where the view is.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "happy"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "flag",
+          "set": "midnight_done"
+        },
+        {
+          "op": "queue",
+          "beat": "nye_fireworks_deck",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_couple_midnight",
+          "in": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_crowd",
+      "weight": 12,
+      "tags": [
+        "hype",
+        "midnight"
+      ],
+      "_note": "Midnight for everyone else (a partner who is not here, or, a quarter of the time, a single player who ends up between friends: nye_midnight_single rolls chance 0.75): the person next to the player is whoever they trust most.",
+      "when": {
+        "clock": [
+          1440,
+          1470
+        ],
+        "notFlags": [
+          "midnight_done"
+        ],
+        "playerNot": "protected"
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "Somebody finds the countdown on the TV with ninety seconds to spare and turns it all the way up. The whole house crams in front of it holding whatever was in reach: flutes, seltzers, a pot and a wooden spoon. {a} is on one side of you, {b} on the other."
+      ],
+      "choice": {
+        "prompt": "Ten. Nine. {a} has an arm around your shoulders, yelling the numbers.",
+        "options": [
+          {
+            "id": "scream",
+            "label": "Scream the last ten with the whole house",
+            "tone": "hype",
+            "narration": "You scream the last ten with the whole house. At zero the pots start, the neighborhood goes off at once, and {a} lifts you clean off the floor.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "world",
+                "partyEnergy": 10,
+                "houseHeat": 6
+              },
+              {
+                "op": "memory",
+                "text": "you rang in the new year screaming in the living room with {a}",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "legend",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "wish",
+            "label": "Squeeze {b's} hand and make a wish",
+            "tone": "kind",
+            "narration": "You grab {b's} hand at zero and make a wish you do not say out loud. {b} squeezes back and doesn't ask what it was.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 5
+              }
+            ]
+          },
+          {
+            "id": "deck",
+            "label": "Slip out to the pool deck for zero",
+            "tone": "chill",
+            "narration": "You slip out to the pool deck for zero and watch the whole neighborhood go off at once, doubled in the pool. {a} finds you a minute later with two flutes.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": 4
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "flag",
+          "set": "midnight_done"
+        },
+        {
+          "op": "queue",
+          "beat": "nye_fireworks_deck",
+          "in": 1
+        },
+        {
+          "op": "queue",
+          "beat": "nye_couple_midnight",
+          "in": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        }
+      ]
+    },
+    {
+      "id": "nye_couple_midnight",
+      "weight": 40,
+      "tags": [
+        "romance",
+        "wholesome",
+        "midnight"
+      ],
+      "_note": "The protected couple gets its moment at midnight, queued by every midnight beat. Only warm, only the two of them (ground rule 4). When the player is one of them, nye_midnight_partner is the moment instead.",
+      "when": {
+        "clock": [
+          1440,
+          1500
+        ],
+        "flags": [
+          "midnight_done"
+        ],
+        "notFlags": [
+          "couple_moment"
+        ],
+        "playerNot": "protected"
+      },
+      "roles": {
+        "x": {
+          "where": {
+            "protected": true
+          }
+        },
+        "y": {
+          "where": {
+            "protected": true
+          },
+          "rel": [
+            {
+              "with": "x",
+              "status": [
+                "dating"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "At zero, across the living room, {x} and {y} kiss like nobody else is in the house, and for a second the whole party forgets the TV and cheers for them instead.",
+        "{x} and {y} miss the actual countdown because {x} was getting ice in the garage. They do their own at 12:03, just the two of them by the beer fridge, counting down from ten in a whisper. Somebody gets a photo through the door."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "couple_moment"
+        },
+        {
+          "op": "pair",
+          "a": "x",
+          "b": "y",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "drama": -2,
+          "partyEnergy": 3
+        },
+        {
+          "op": "moment",
+          "caption": "{x} and {y} at midnight",
+          "about": [
+            "x",
+            "y"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "memory",
+          "text": "{x} and {y} rang in the new year like nobody else was in the house",
+          "who": [
+            "x",
+            "y"
+          ],
+          "tags": [
+            "warm",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_pairs",
+      "weight": 14,
+      "tags": [
+        "romance",
+        "rumor",
+        "midnight"
+      ],
+      "when": {
+        "clock": [
+          1440,
+          1500
+        ],
+        "flags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          }
+        },
+        "b": {
+          "where": {
+            "single": true
+          },
+          "rel": [
+            {
+              "with": "a",
+              "canRomance": true,
+              "attraction": [
+                30,
+                100
+              ],
+              "attractionBack": [
+                30,
+                100
+              ]
+            }
+          ]
+        },
+        "w": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "At zero, {a} and {b} are next to each other in front of the TV, which is either a coincidence or the result of an hour of very careful positioning. They kiss. {w} sees it and drops a flute.",
+        "The countdown hits zero and {a} kisses {b}, or {b} kisses {a}. There are four witnesses and already five versions. {w} is collecting all of them."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "w",
+          "text": "did everybody see {a} and {b} at midnight or did i make that up",
+          "replies": [
+            {
+              "id": "saw",
+              "label": "saw it. about time",
+              "tone": "kind",
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "w",
+                  "text": "about fucking time. i had money on this"
+                }
+              ]
+            },
+            {
+              "id": "made_up",
+              "label": "you made it up. drink some water",
+              "tone": "deflect",
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "w",
+                  "text": "i was RIGHT THERE. i have a witness. the witness is me"
+                }
+              ]
+            },
+            {
+              "id": "leave_it",
+              "label": "leave them alone, it's new years",
+              "tone": "loyal",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 2
+                },
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "b",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "crew",
+                  "from": "w",
+                  "text": "fine. but i'm bringing it up at brunch"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "attraction": 8,
+          "attractionBack": 8,
+          "trust": 3
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} kissed at midnight on New Year's Eve",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": 0.2,
+          "juicy": 2,
+          "witnesses": [
+            "w"
+          ]
+        },
+        {
+          "op": "memory",
+          "text": "{a} and {b} kissed at midnight on New Year's Eve",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "romance",
+            "nye_kiss",
+            "nye_night"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_exes",
+      "weight": 25,
+      "tags": [
+        "drama",
+        "funny",
+        "midnight"
+      ],
+      "when": {
+        "clock": [
+          1440,
+          1500
+        ],
+        "flags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "protected": false
+          }
+        },
+        "b": {
+          "where": {
+            "protected": false
+          },
+          "rel": [
+            {
+              "with": "a",
+              "status": [
+                "exes"
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The room shuffles for the countdown and leaves {a} and {b} shoulder to shoulder in front of the TV, the worst possible place for two exes to be at midnight. They both stare straight ahead and count very loudly.",
+        "{a} and {b}, who used to date and now very much do not, get pushed together by the crowd for the last ten seconds. At zero they shake hands. Everybody who sees it will be talking about the handshake for a week."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "tension": 3,
+          "trust": 1
+        },
+        {
+          "op": "world",
+          "drama": 2
+        },
+        {
+          "op": "rumor",
+          "text": "{a} and {b} shook hands at midnight like two lawyers",
+          "about": [
+            "a",
+            "b"
+          ],
+          "valence": -0.1,
+          "juicy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_midnight_pet",
+      "weight": 10,
+      "tags": [
+        "pet",
+        "funny",
+        "midnight"
+      ],
+      "when": {
+        "clock": [
+          1440,
+          1500
+        ],
+        "flags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "single": true
+          },
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} has nobody to kiss at midnight and makes that everybody's problem, right up until {pet} wanders into the living room at exactly zero. {a} kisses {pet} square on the head. {pet} sneezes.",
+        "Nobody told {pet} about midnight, so the {pet.kind} spends the countdown under the kitchen island, and so does {a}, giving {pet} a New Year's kiss on the nose while everybody else screams."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "pet",
+          "trust": 5
+        },
+        {
+          "op": "world",
+          "drama": -1
+        },
+        {
+          "op": "moment",
+          "caption": "{a}'s midnight kiss went to {pet}",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "nye_champagne_blowout",
+      "weight": 30,
+      "tags": [
+        "chaos",
+        "funny",
+        "living_room"
+      ],
+      "_note": "The payoff of nye_champagne_shake: the same person, found by the prop bottle.",
+      "when": {
+        "clock": [
+          1440,
+          1560
+        ],
+        "flags": [
+          "champagne_shaken",
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "hasProp": "bottle",
+            "noProp": "ride"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} finally pops the bottle that has been shaken all night. The cork hits the ceiling fan, the ceiling fan sends it down the hallway, and the champagne goes everywhere except into a glass. {b} is soaked from the collar down and screaming happy new year anyway.",
+        "All that shaking comes due at once. {a} thumbs the cork and the whole bottle leaves in one white rope, straight across the living room and onto {b}, the TV, and a framed photo of the house from last year."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "b",
+          "text": "i am wearing {a's} entire bottle of champagne. happy new year i guess"
+        }
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "mess": 8,
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "amused"
+        },
+        {
+          "op": "moment",
+          "caption": "{a} vs the champagne, 12:01",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        },
+        {
+          "op": "memory",
+          "text": "{a} shook a bottle of champagne all night and sprayed the whole living room at midnight",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "legend",
+            "nye_night"
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_champagne_saved",
+      "weight": 30,
+      "tags": [
+        "warm",
+        "kitchen"
+      ],
+      "_note": "The other end of nye_champagne_shake: the player hid the bottle, so the player holds the prop.",
+      "when": {
+        "clock": [
+          1440,
+          1560
+        ],
+        "flags": [
+          "champagne_saved",
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player",
+          "where": {
+            "hasProp": "bottle"
+          }
+        },
+        "a": {
+          "where": {
+            "noProp": "ride"
+          },
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} goes out to the garage for the bottle hidden behind the hard seltzers. It comes out of the beer fridge ice cold, opens with a polite little pop, and for the first time all night everyone in the kitchen gets a real glass of something."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "a",
+          "trust": 4
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        },
+        {
+          "op": "memory",
+          "text": "you saved a bottle of champagne from being shaken to death, and the kitchen drank it cold at midnight",
+          "who": [
+            "p",
+            "a"
+          ],
+          "tags": [
+            "warm",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_kiss_after",
+      "phase": [
+        "fireworks",
+        "late",
+        "garage_circle"
+      ],
+      "weight": 2,
+      "tags": [
+        "romance",
+        "phone"
+      ],
+      "_note": "Queued by the kiss at midnight. The prop midnight finds the same person, so a draw cannot reach anyone else.",
+      "when": {
+        "flags": [
+          "p_midnight_kiss"
+        ],
+        "notFlags": [
+          "kiss_after_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "hasProp": "midnight"
+          }
+        }
+      },
+      "narration": [
+        "Somewhere between the fireworks and the firepit, your phone buzzes. It is {a}, texting from across the yard."
+      ],
+      "chat": [
+        {
+          "thread": "dm:a",
+          "from": "a",
+          "text": "so. midnight. that happened 🙂",
+          "replies": [
+            {
+              "id": "happened",
+              "label": "it did. happy new year 🙂",
+              "tone": "flirty",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "attraction": 6,
+                  "attractionBack": 5
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "happy new year. come find me before you go to sleep"
+                }
+              ]
+            },
+            {
+              "id": "champagne",
+              "label": "blame the champagne",
+              "tone": "deflect",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "attractionBack": -5,
+                  "trust": 1
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "ok. the champagne is a great kisser then. noted"
+                }
+              ]
+            },
+            {
+              "id": "talking",
+              "label": "so are we talking now or what",
+              "tone": "flirty",
+              "effects": [
+                {
+                  "op": "status",
+                  "a": "player",
+                  "b": "a",
+                  "set": "talking"
+                },
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "attraction": 5,
+                  "attractionBack": 6
+                }
+              ],
+              "then": [
+                {
+                  "thread": "dm:a",
+                  "from": "a",
+                  "text": "we've been talking since 11:58. keep up"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "kiss_after_done"
+        }
+      ]
+    },
+    {
+      "id": "nye_fireworks_deck",
+      "phase": [
+        "fireworks"
+      ],
+      "weight": 10,
+      "tags": [
+        "warm",
+        "pool"
+      ],
+      "_note": "Queued by every midnight beat. The pool deck has no screen cage, so it is the best view at the house.",
+      "when": {
+        "flags": [
+          "midnight_done"
+        ],
+        "notFlags": [
+          "fireworks_done"
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Everybody spills out through the slider onto the pool deck. There is no screen and no roof out here, just the whole of East Orlando going off at once, every firework doubled in the pool. {a} and {b} lie back on the loungers to watch it upside down.",
+        "The pool deck is the best seat in the neighborhood: open sky, the neighbors' mortars going up on three sides, and the whole show reflected in the water. {a} calls every one like a golf announcer, and {b} rates them out of ten."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "fireworks_done"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 6
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "the whole sky going off over the pool",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "memory",
+          "text": "the whole house watched the New Year's fireworks from the pool deck, doubled in the water",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "warm",
+            "pool",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_fireworks_dog",
+      "phase": [
+        "countdown",
+        "fireworks"
+      ],
+      "weight": 8,
+      "tags": [
+        "pet",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "midnight_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:pet",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{pet} hates every single firework. The {pet.kind} has gone from the back door to the laundry room to the gap behind the couch, shaking, and {a} is lying on the living room floor with one hand on {pet's} back.",
+        "The first mortar goes off over the back fence and {pet} is gone: up the stairs and under the nearest bed, ninety pounds of {pet.kind} trying very hard to be small."
+      ],
+      "choice": {
+        "prompt": "The whole house is out on the pool deck. {pet} is not.",
+        "options": [
+          {
+            "id": "sit",
+            "label": "Go sit with {pet} until it stops",
+            "tone": "kind",
+            "narration": "You miss the fireworks. You sit on the floor next to {pet} with a blanket and the TV turned up loud, and by the end the {pet.kind} has a head in your lap and has stopped shaking.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "pet",
+                "trust": 8
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "mood": "happy"
+              },
+              {
+                "op": "memory",
+                "text": "you spent the New Year's fireworks on the floor with {pet}",
+                "who": [
+                  "p"
+                ],
+                "tags": [
+                  "warm",
+                  "pet",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "music",
+            "label": "Put calm music on the projector, shut the door, go back out",
+            "tone": "chill",
+            "narration": "You find three hours of calm piano for dogs, put it on the movie room projector, close the door and go back out. Through the door it sounds like a very sad spa.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "pet",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": 2
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "Leave it to {a}, who has it handled",
+            "tone": "chill",
+            "narration": "{a} waves you back outside: 'go. we're good.' Through the slider you can see the two of them on the floor, {a} talking quietly the whole time.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "a",
+                "b": "pet",
+                "trust": 6
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 2
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "world",
+          "mess": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_sparklers",
+      "phase": [
+        "fireworks",
+        "late"
+      ],
+      "weight": 4,
+      "tags": [
+        "wholesome",
+        "backyard"
+      ],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "{a} finds a box of sparklers left over from the Fourth and hands them out on the back lawn. Six people try to write their names in the air for a long-exposure photo. Every single name comes out as a squiggle.",
+        "{a} and {b} are writing the new year in the air with sparklers while somebody holds a phone on a long exposure. It takes eleven tries. The best one has last year's number in it, which nobody notices until later."
+      ],
+      "effects": [
+        {
+          "op": "moment",
+          "caption": "sparkler names on the back lawn, all illegible",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "world",
+          "partyEnergy": 3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_first_house_text",
+      "phase": [
+        "fireworks",
+        "late"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "house"
+      ],
+      "_note": "House chat: only ever played for a player who lives here.",
+      "roles": {
+        "a": {
+          "who": "resident"
+        },
+        "b": {
+          "who": "resident"
+        }
+      },
+      "chat": [
+        {
+          "thread": "house",
+          "from": "a",
+          "text": "first house chat of the year. whoever put a sparkler in the pool, it's still lit. how",
+          "replies": [
+            {
+              "id": "miracle",
+              "label": "it's a new year miracle",
+              "tone": "chill",
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "b",
+                  "text": "it's a fire hazard is what it is"
+                }
+              ]
+            },
+            {
+              "id": "me",
+              "label": "it was me. no regrets",
+              "tone": "chaotic",
+              "effects": [
+                {
+                  "op": "world",
+                  "mess": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "a",
+                  "text": "knew it. you're on skimmer duty tomorrow"
+                }
+              ]
+            },
+            {
+              "id": "love",
+              "label": "happy new year to the best house in east orlando",
+              "tone": "kind",
+              "effects": [
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "a",
+                  "trust": 2
+                },
+                {
+                  "op": "pair",
+                  "a": "player",
+                  "b": "b",
+                  "trust": 2
+                }
+              ],
+              "then": [
+                {
+                  "thread": "house",
+                  "from": "a",
+                  "text": "ok that was sweet. still finding out who did the sparkler"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nye_roof",
+      "phase": [
+        "late"
+      ],
+      "weight": 3,
+      "tags": [
+        "late",
+        "roof"
+      ],
+      "_note": "The two beats it queues only happen when the player goes along with it.",
+      "when": {
+        "clock": [
+          1490,
+          2400
+        ],
+        "notFlags": [
+          "shutdown"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "trait": {
+              "reckless": [
+                45,
+                100
+              ]
+            }
+          },
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} finds you and says only, 'Come see.' Upstairs the hallway window is open, and past it the low roof over the garage is already holding three people in party hats, watching the last fireworks go up all over Orlando."
+      ],
+      "choice": {
+        "prompt": "{a} is holding the window up for you. It is cold out there.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb out",
+            "tone": "chaotic",
+            "narration": "You climb out onto the shingles in your good clothes. In every direction, as far as you can see, somebody is still setting off fireworks, and off to the southwest the theme parks are doing it professionally.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "on_roof"
+              },
+              {
+                "op": "flag",
+                "set": "roof_open"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 8
+              },
+              {
+                "op": "world",
+                "houseHeat": 3
+              },
+              {
+                "op": "queue",
+                "beat": "nye_roof_view",
+                "in": 1
+              },
+              {
+                "op": "queue",
+                "beat": "nye_roof_host",
+                "in": 2
+              },
+              {
+                "op": "memory",
+                "text": "you climbed out onto the roof with {a} to watch the New Year's fireworks over Orlando",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "roof",
+                  "legend",
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "id": "blankets",
+            "label": "Hand out every blanket from the movie room first",
+            "tone": "kind",
+            "narration": "You strip the movie room of every blanket and pass them out the window one at a time. The roof turns into a nest. You climb into it last.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "on_roof"
+              },
+              {
+                "op": "flag",
+                "set": "roof_open"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -3
+              },
+              {
+                "op": "queue",
+                "beat": "nye_roof_view",
+                "in": 1
+              },
+              {
+                "op": "queue",
+                "beat": "nye_roof_host",
+                "in": 2
+              },
+              {
+                "op": "memory",
+                "text": "you built a blanket nest on the roof with {a} on New Year's",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "roof",
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "no",
+            "label": "Stay in: the roof is not for these shoes",
+            "tone": "responsible",
+            "narration": "You point at your shoes and stay inside. {a} climbs out alone, and every few minutes taps on the glass to show you a firework you are missing.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_roof_view",
+      "weight": 1,
+      "tags": [
+        "wholesome",
+        "roof",
+        "late"
+      ],
+      "after": "nye_roof",
+      "when": {
+        "flags": [
+          "on_roof"
+        ],
+        "notFlags": [
+          "roof_done"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "On the roof nobody talks for a while. Next to you, {a} counts fireworks out loud and loses track at forty. {b} says this is the best seat in Orlando, and nobody argues.",
+        "The roof holds five people in party hats lying flat with their heads together, and you are one of them. Smoke from the whole neighborhood drifts over in a slow grey river. {b} says it smells like the Fourth of July and a barbecue had a baby."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "roof_done"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "pair",
+          "a": "p",
+          "b": "b",
+          "trust": 4
+        },
+        {
+          "op": "moment",
+          "caption": "new year's from the roof, everybody looking up",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "wholesome"
+        },
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "nye_roof_host",
+      "weight": 1,
+      "tags": [
+        "funny",
+        "roof"
+      ],
+      "after": "nye_roof",
+      "when": {
+        "flags": [
+          "roof_open"
+        ],
+        "notFlags": [
+          "roof_host_done"
+        ]
+      },
+      "roles": {
+        "h": {
+          "who": "host",
+          "where": {
+            "present": true
+          }
+        }
+      },
+      "narration": [
+        "{h} steps out onto the back lawn, looks up, and counts the people on the roof out loud. 'Five. Happy new year. Anybody who falls off is uninvited from next year.'",
+        "{h} comes out with a flashlight, finds the roof full of party hats, and just sighs. Ten minutes later a tray of grilled cheese gets passed up through the window."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "roof_host_done"
+        },
+        {
+          "op": "world",
+          "houseHeat": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_bathroom_cry",
+      "phase": [
+        "late"
+      ],
+      "weight": 3,
+      "tags": [
+        "drama",
+        "warm",
+        "upstairs"
+      ],
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "drunk": [
+              20,
+              100
+            ]
+          },
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        }
+      },
+      "narration": [
+        "{a} is sitting on the edge of the tub in the upstairs bathroom with the door wide open and a party hat still on, crying the specific kind of crying that only happens at one in the morning on New Year's. It is not about anything. It is about the whole year."
+      ],
+      "choice": {
+        "prompt": "{a} sees you in the doorway and laughs, wetly. 'i'm fine. it's a new year. i'm fine.'",
+        "options": [
+          {
+            "id": "stay",
+            "label": "Sit down on the bath mat and stay",
+            "tone": "kind",
+            "narration": "You sit down on the bath mat and stay. It takes twenty minutes and half a roll of toilet paper, and at the end of it {a} says it was a good year, actually, just a long one.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 9
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "chill"
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -5
+              },
+              {
+                "op": "memory",
+                "text": "you sat on the bathroom floor with {a} at one in the morning on New Year's until the crying stopped",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "nye_night"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "cheese",
+            "label": "Come back with water and a grilled cheese",
+            "tone": "responsible",
+            "narration": "You come back with a glass of water and a grilled cheese cut into triangles. {a} eats the whole thing in silence, then hugs you with crumbs on both hands.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "drunk": -10,
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "drag",
+            "label": "Tell {a} crying is a last-year activity and drag {a} back down",
+            "tone": "hype",
+            "narration": "You tell {a} that crying is a last-year activity and pull {a} back downstairs by the hand. It works, mostly. {a} is dancing within ten minutes and only cries once more, happily.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "a",
+                "mood": "hyped"
+              },
+              {
+                "op": "world",
+                "partyEnergy": 3
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "world",
+          "drama": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_grilled_cheese",
+      "phase": [
+        "late",
+        "garage_circle"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm",
+        "kitchen",
+        "late"
+      ],
+      "roles": {
+        "a": {
+          "pick": {
+            "by": "trait.chill",
+            "order": "max"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "{a} has started a grilled cheese assembly line on the stove at half past one, and the kitchen has gone quiet with reverence. {b} is on butter. Nobody asked for the job. It was assigned by the universe.",
+        "Somebody finds the leftover party sub in the fridge, and {a} cuts it into twenty pieces with a bread knife and total confidence. {b} gets an end piece and takes it as a personal insult."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "mess": 3,
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_last_song",
+      "phase": [
+        "late"
+      ],
+      "weight": 3,
+      "tags": [
+        "hype",
+        "living_room",
+        "late"
+      ],
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {}
+      },
+      "narration": [
+        "By half past one the living room is down to eight people and one song everybody knows every word to. {a} and {b} are performing it to each other at full volume like it is the last song at a wedding.",
+        "{a} has the aux and is playing nothing but songs from middle school, and the eight people left in the living room know every word. {b} does the whole dance from one of them, flawlessly, and has clearly been waiting years for this."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 4,
+          "houseHeat": 3
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "moment",
+          "caption": "the last eight people in the living room, every word",
+          "about": [
+            "a",
+            "b"
+          ],
+          "risk": "hype"
+        }
+      ]
+    },
+    {
+      "id": "nye_driver_roundup",
+      "phase": [
+        "late",
+        "garage_circle"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride",
+        "warm"
+      ],
+      "when": {
+        "flags": [
+          "dd_car"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "d": {
+          "where": {
+            "hasProp": "ride",
+            "drunk": [
+              0,
+              7
+            ]
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false,
+            "noProp": "ride"
+          }
+        },
+        "c": {
+          "where": {
+            "resident": false,
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{d}, {d.ride}, has been on seltzer since nine for exactly this moment. Keys out, coat on, {d} is herding {b} and {c} toward the car while they each try to say goodbye to everyone a third time."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "d",
+          "text": "car leaves in five. {b} {c} if you're not in it you live here now. happy new year"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "b",
+          "b": "d",
+          "trust": 4
+        },
+        {
+          "op": "pair",
+          "a": "c",
+          "b": "d",
+          "trust": 4
+        },
+        {
+          "op": "memory",
+          "text": "{d} stayed sober on New Year's Eve and drove everybody home",
+          "who": [
+            "d",
+            "b"
+          ],
+          "tags": [
+            "warm"
+          ],
+          "weight": 1
+        },
+        {
+          "op": "leave",
+          "who": "b"
+        },
+        {
+          "op": "leave",
+          "who": "c"
+        },
+        {
+          "op": "leave",
+          "who": "d"
+        }
+      ]
+    },
+    {
+      "id": "nye_living_room_hotel",
+      "phase": [
+        "late",
+        "garage_circle"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride",
+        "funny"
+      ],
+      "when": {
+        "flags": [
+          "sleepover"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "resident": false
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "The living room hotel is open for business. {a} has claimed the good couch with a party hat for a pillow, {b} is on the floor in a nest of movie room blankets, and the fridge whiteboard has a waitlist.",
+        "Nobody who is staying is driving, and the living room shows it: {a} asleep sitting up on the couch, {b} on the rug under a beach towel, and somebody's heels lined up neatly by the door like they are checking out in the morning."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "world",
+          "mess": 4
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 3
+        }
+      ]
+    },
+    {
+      "id": "nye_rides_arrive",
+      "phase": [
+        "late",
+        "garage_circle"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride"
+      ],
+      "when": {
+        "flags": [
+          "rideshare"
+        ],
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "resident": false,
+            "notTag": "quiet"
+          }
+        },
+        "b": {
+          "where": {
+            "resident": false
+          }
+        }
+      },
+      "narration": [
+        "The rides everybody scheduled at nine start pulling up at once, a line of hazard lights down the whole street. {a} reads the drivers' names off like a roll call and loads {b} into the first one."
+      ],
+      "chat": [
+        {
+          "thread": "event",
+          "from": "a",
+          "text": "scheduled rides are here. surge is 4x right now. whoever made us book at 9 i love you"
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "leave",
+          "who": "a"
+        },
+        {
+          "op": "leave",
+          "who": "b"
+        }
+      ]
+    },
+    {
+      "id": "nye_surge",
+      "phase": [
+        "late",
+        "garage_circle"
+      ],
+      "weight": 40,
+      "tags": [
+        "ride",
+        "money"
+      ],
+      "when": {
+        "notFlags": [
+          "dd_car",
+          "sleepover",
+          "rideshare",
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "where": {
+            "resident": false,
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} opens the rideshare app on the front steps and holds it up: 4.8 times surge, thirty-one minutes away, and a little banner wishing everyone a happy new year. Nobody who doesn't live here is getting home cheap tonight."
+      ],
+      "choice": {
+        "prompt": "{a} looks at you: 'is the couch an option'",
+        "options": [
+          {
+            "id": "couch",
+            "label": "Offer the couch: nobody pays that",
+            "tone": "kind",
+            "narration": "You say the couch is free and the floor is cheaper than surge. {a} is asleep under a party hat within twenty minutes.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "home_ride"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 6
+              },
+              {
+                "op": "world",
+                "mess": 3
+              }
+            ]
+          },
+          {
+            "id": "split",
+            "label": "Split the surge with {a}",
+            "tone": "loyal",
+            "narration": "You send {a} half the fare before you can think about it. The car shows up at two, and {a} texts you a photo of the receipt with eleven crying faces.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "home_ride"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "leave",
+                "who": "a"
+              }
+            ]
+          },
+          {
+            "id": "wait",
+            "label": "Wait it out at the firepit",
+            "tone": "chill",
+            "narration": "You say to wait it out at the firepit. By three the surge is down to one and a half and {a} has made two new friends and forgotten about going home at all.",
+            "effects": [
+              {
+                "op": "flag",
+                "set": "home_ride"
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "char",
+                "who": "p",
+                "energy": -4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_ride_fallback",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 4,
+      "tags": [
+        "ride"
+      ],
+      "_note": "The rides home when the beat that should have paid off the ride plan could not be cast in the late phase (the driver gone, nobody left to load into a car). Its text holds for any plan.",
+      "when": {
+        "notFlags": [
+          "home_ride"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The rides home get sorted on the front steps the usual way: loudly, by whoever still has battery, and with the one rule nobody breaks. Whoever is behind a wheel tonight has not had a drop. {a} counts the cars twice."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "home_ride"
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_opens",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 60,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "when": {
+        "notFlags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "{a} hits the button and the garage door rattles up halfway and stops. Camp chairs come off the wall, the space heater gets dragged in from the laundry room, and the circle forms around it on its own.",
+        "The garage at three in the morning on the first day of the year: the door half up, the cold coming in under it, a box of crushed party hats in the corner, and everyone still in their good clothes in camp chairs."
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "set": "circle"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -5
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_promises",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 12,
+      "tags": [
+        "warm",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "p": {
+          "who": "player"
+        },
+        "a": {
+          "pick": {
+            "by": "trust:p",
+            "order": "max"
+          }
+        },
+        "b": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "Somewhere around three, {b} says the circle has to make promises for the year, real ones, out loud. They count more than resolutions, because there are witnesses and it is three in the morning. It goes around the circle slowly.",
+        "{b} starts it: one promise each, to the people in this garage, not to yourself. {a} goes, then somebody else, and the space heater ticks, and then every chair turns."
+      ],
+      "choice": {
+        "prompt": "Every chair in the garage is turned toward you.",
+        "options": [
+          {
+            "id": "same",
+            "label": "Promise this circle again next year, same garage, same chairs",
+            "tone": "loyal",
+            "narration": "You promise that whatever happens this year, this circle happens again next New Year's, same garage, same chairs. {a} makes everyone shake on it, and with this many people that takes a while.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 5
+              },
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 3
+              },
+              {
+                "op": "world",
+                "drama": -2
+              },
+              {
+                "op": "memory",
+                "text": "you promised the garage circle the same chairs next New Year's, and everyone shook on it",
+                "who": [
+                  "p",
+                  "a",
+                  "b"
+                ],
+                "tags": [
+                  "warm",
+                  "legend",
+                  "nye_promise"
+                ],
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "id": "trip",
+            "label": "Promise a trip: the whole circle, somewhere, this year",
+            "tone": "hype",
+            "narration": "You promise a trip, a real one, the whole circle, somewhere with a beach and no class. {b} opens a notes file called TRIP, and the circle gives it four different names before agreeing on one.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "b",
+                "trust": 4
+              },
+              {
+                "op": "world",
+                "partyEnergy": 4
+              },
+              {
+                "op": "memory",
+                "text": "you promised the garage circle a trip this year, the whole group, and {b} started the notes file",
+                "who": [
+                  "p",
+                  "b",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "nye_promise"
+                ],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "texts",
+            "label": "Promise to answer texts in under a day",
+            "tone": "honest",
+            "narration": "You promise, in front of witnesses, to answer texts in under a day. The circle laughs, then makes you say it again for the record. {a} calls it the most ambitious promise of the night.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 3
+              },
+              {
+                "op": "memory",
+                "text": "you promised the whole garage circle you would answer texts in under a day this year",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "funny",
+                  "nye_promise"
+                ],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "one",
+            "label": "Make your promise to {a} alone, quietly",
+            "tone": "kind",
+            "narration": "You skip the circle and make your promise to {a} alone, quietly, across the space heater. Nobody else hears it. {a} nods and doesn't say anything for a while.",
+            "effects": [
+              {
+                "op": "pair",
+                "a": "p",
+                "b": "a",
+                "trust": 8
+              },
+              {
+                "op": "memory",
+                "text": "you made {a} a promise across the space heater at three in the morning on New Year's",
+                "who": [
+                  "p",
+                  "a"
+                ],
+                "tags": [
+                  "warm",
+                  "nye_promise"
+                ],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nye_circle_resolutions",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 9,
+      "tags": [
+        "funny",
+        "circle",
+        "resolutions"
+      ],
+      "_note": "Pays off nye_resolutions_chat from the same night.",
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "nye_resolution"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        }
+      },
+      "narration": [
+        "{a} brings up the resolutions from the crew chat, and the circle goes through them one by one like a parole board. The one that gets the longest hearing is that {memory}.",
+        "Three hours into the year, {a} reads the resolutions out of the chat like a court reporter. Most of them are already broken. The circle spends the longest on the fact that {memory}."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_tonight",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 5,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "nye_night"
+        ],
+        "maxAgeDays": 0
+      },
+      "roles": {
+        "a": {},
+        "b": {
+          "rel": [
+            {
+              "with": "a",
+              "trust": [
+                40,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "narration": [
+        "The recap starts in the circle the way it always does, {a} and {b} talking over each other, and it starts with the fact that {memory}. It is funnier at three in the morning than it was when it happened.",
+        "{b} says the first great story of the year is officially that {memory}, and the circle ratifies it. {a} objects and is overruled."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_year",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 5,
+      "tags": [
+        "warm",
+        "circle",
+        "year_in_review"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "recall": {
+        "tags": [
+          "legend",
+          "warm",
+          "roof",
+          "pool",
+          "trip",
+          "halloween"
+        ],
+        "minAgeDays": 1
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The circle gets around to the best night of the whole year. It takes forty minutes and gets heated. The winner, by a nose, is the night that {memory}.",
+        "{a} says the year will be remembered for one thing, and it is the night that {memory}. Nobody can come up with a better one, and several people try."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "drama": -1
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_first_one",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 4,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "_note": "A tag beat with nye_circle_pass as the plain version. Nobody holding the ride prop smokes.",
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "s": {
+          "where": {
+            "tag": "stoner",
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "{s} rolls the first one of the year on the lid of a cooler with the care of a watchmaker and passes it left. {b} declares it the best one of the year so far, which is technically true."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "s",
+          "b": "b",
+          "trust": 3
+        },
+        {
+          "op": "char",
+          "who": "b",
+          "mood": "chill"
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        },
+        {
+          "op": "memory",
+          "text": "{s} rolled the first one of the year in the garage circle",
+          "who": [
+            "s",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_pass",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 2,
+      "tags": [
+        "chill",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "noProp": "ride"
+          }
+        },
+        "b": {
+          "where": {
+            "noProp": "ride"
+          }
+        }
+      },
+      "narration": [
+        "Something gets passed around the circle, slowly, to the left. {a} holds it far too long while telling a story about midnight, and {b} has to clear a throat three times to get it back."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        },
+        {
+          "op": "world",
+          "partyEnergy": -2
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_predictions",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 4,
+      "tags": [
+        "funny",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ]
+      },
+      "roles": {
+        "a": {
+          "where": {
+            "notTag": "quiet"
+          }
+        },
+        "b": {},
+        "c": {}
+      },
+      "narration": [
+        "{a} makes predictions for the year and refuses to be vague about any of them: {b} will get a tattoo nobody approves of, {c} will finally learn to parallel park, and the garage door will finally get fixed. The circle writes them on the garage wall in marker."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        },
+        {
+          "op": "memory",
+          "text": "{a} predicted, in marker on the garage wall, that {b} would get a tattoo nobody approves of this year",
+          "who": [
+            "a",
+            "b"
+          ],
+          "tags": [
+            "funny",
+            "garage_wall",
+            "nye_night"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_dog",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 4,
+      "tags": [
+        "pet",
+        "wholesome",
+        "circle"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ],
+        "clock": [
+          1560,
+          2400
+        ]
+      },
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "The fireworks finally stop, and {pet} comes out of hiding for the first time since midnight, walks straight into the garage circle, and lies down across three people's feet like nothing ever happened. {a} gets the paw."
+      ],
+      "effects": [
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "pet",
+          "trust": 3
+        },
+        {
+          "op": "world",
+          "drama": -2
+        },
+        {
+          "op": "moment",
+          "caption": "{pet}, back from the bunker at 3 am",
+          "about": [
+            "a"
+          ],
+          "risk": "wholesome"
+        }
+      ]
+    },
+    {
+      "id": "nye_circle_last_firework",
+      "phase": [
+        "garage_circle"
+      ],
+      "weight": 3,
+      "tags": [
+        "funny",
+        "circle",
+        "late"
+      ],
+      "when": {
+        "flags": [
+          "circle"
+        ],
+        "clock": [
+          1590,
+          2400
+        ]
+      },
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "At four in the morning somebody in the neighborhood sets off one last firework, alone, for nobody. The whole circle cheers like it was the finale. {a} says happy new year one more time, and {b} says it stops counting after three."
+      ],
+      "effects": [
+        {
+          "op": "world",
+          "partyEnergy": 2
+        },
+        {
+          "op": "pair",
+          "a": "a",
+          "b": "b",
+          "trust": 2
+        }
+      ]
+    }
+  ]
+}

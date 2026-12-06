@@ -1,0 +1,2576 @@
+{
+  "_notes": [
+    "Halloween at the house: the biggest night of the year. The costumes are props. Early beats hand them out (costume, plus mask, disguise and group_costume), the player picks theirs through a choice, and later beats find people by hasProp so the same costume keeps coming back: mix-ups behind masks, a costume losing its key piece, the contest, the recount in the garage, and Lazy Moon the next morning.",
+    "Props that mark a person for a follow-up (decoration, pumpkin, costume_damage, trophy, grievance, disguise, group_costume) are how a later beat finds the same person whether it was queued or drawn.",
+    "Nobody is named. The protected couple appears only in their couples costume and its payoff, both warm. Every tag beat sits inside a night that works without it."
+  ],
+  "id": "halloween_house_party",
+  "title": "Halloween at the house",
+  "kind": "holiday",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "halloween 🎃",
+  "offer": {
+    "tags": ["halloween", "halloweekend"],
+    "weight": 8,
+    "blurbs": [
+      "People have been asking about this one since September. It is tonight, at {venue}.",
+      "The fog machine has been sitting in the garage since the first week of October. Tonight it gets plugged in.",
+      "There is a bag of fun-size candy by the front door, and {pet} knows exactly where it is.",
+      "Somebody's group costume needed five people. Three said yes. The other two are about to hear about it."
+    ]
+  },
+  "cast": { "base": "residents", "size": [20, 30], "crossGroup": 0.8, "pet": true },
+  "start": 1080,
+  "energyStart": 55,
+  "phases": [
+    {
+      "id": "getting_ready",
+      "label": "Getting ready",
+      "beats": [6, 7],
+      "minutesPerBeat": 15,
+      "narration": [
+        "Six o'clock and still eighty-six degrees. The sun is going down behind the backyard, straight into the living room, and the fake cobwebs on the lanai are already sagging in the humidity.",
+        "The living room is a staging area: packing tape, zip ties, a bag of fake spiderweb, and a costume bin that has been filling up since the first Halloween in this house."
+      ]
+    },
+    {
+      "id": "doors",
+      "label": "Doors",
+      "beats": [3, 4],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The porch light is on, the orange lights along the gutter are on, and the doorbell has started ringing every four minutes.",
+        "Doors. Costumes are arriving faster than names, and the front walk is lit by a string of orange lights that has survived three Halloweens and one hurricane."
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "Peak",
+      "beats": [4, 6],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The house is past capacity. There is fog on the stairs, a horror movie on the projector upstairs, and nobody can find anybody because half the party has its face covered.",
+        "Peak Halloween. The kitchen island is a landfill of candy wrappers, the garage is loud, and every room has a vampire in it that nobody can name."
+      ]
+    },
+    {
+      "id": "contest",
+      "label": "Costume contest",
+      "beats": [3, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "The music drops and somebody stands on a chair in the living room. The costume contest is a tradition, which means the rules are made up and the stakes are real.",
+        "Contest time. The trophy is a plastic one spray-painted gold on the driveway this afternoon, and people want it more than they want their grades."
+      ]
+    },
+    {
+      "id": "late",
+      "label": "Late",
+      "beats": [3, 4],
+      "minutesPerBeat": 30,
+      "narration": [
+        "After midnight the costumes start coming apart: a wig on the kitchen island, a cape on the pool fence, one shoe of something on the stairs.",
+        "It is late enough that the masks are pushed up on foreheads and the fog machine is finally out of fluid. The party spreads out to the pool deck and the firepit."
+      ]
+    },
+    {
+      "id": "garage_circle",
+      "label": "Garage circle",
+      "beats": [4, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "The night ends where it always does: camp chairs in a circle in the garage, the door half up, and everybody still in whatever survived of the costume.",
+        "Garage. A box fan, the last of the fog curling out under the door, and a circle of people dressed as things, getting honest."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "hh_intro",
+    "_note": "The night opens on the couples costume (or the player's half of it when the player is one of the couple: exactly one of the two can be cast), then the sober driver while everyone is still sober, then the player's own costume pick, and the shots at the turn into doors. A queued beat that cannot be cast is dropped.",
+    "narration": [
+      "It is Halloween at {venue}, the party people start asking about in September. There is a ladder in the living room, a fog machine still in its box, and {pet} lying on the costume bin like it is guarding treasure.",
+      "Halloween. The orange lights are going up along the gutter, the candy bowl is already a third eaten by the people who bought it, and {pet} has worked out that today is different."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "hh_couple_costume", "in": 1 },
+      { "op": "queue", "beat": "hh_couple_costume_yours", "in": 1 },
+      { "op": "queue", "beat": "hh_sober_driver_called", "in": 2 },
+      { "op": "queue", "beat": "hh_costume_player", "in": 3 },
+      { "op": "queue", "beat": "hh_shots_lineup", "in": 7 },
+      { "op": "queue", "beat": "hh_shots_improvised", "in": 7 },
+      { "op": "world", "mess": 4, "houseHeat": 8 }
+    ]
+  },
+  "outro": {
+    "id": "hh_outro",
+    "_note": "Describes the house, so it is not played when the player left on a road trip, or when the night ended with the Lazy Moon morning (the flag hh_lazy_moon): that option already told the morning.",
+    "when": { "notFlags": ["left_on_trip", "hh_lazy_moon"] },
+    "narration": [
+      "The garage door comes down. The fog has settled on the pool like a lid, the candy bowl is empty except for the black licorice, and {pet} is asleep in the living room with a fake cobweb stuck to one ear.",
+      "By the time the last ride pulls off, the sky over the backyard is going grey and the orange lights are still on along the gutter. Somebody's wig is on the kitchen island. Nobody will ever claim it."
+    ],
+    "effects": [{ "op": "world", "mess": 6 }]
+  },
+  "beats": [
+    {
+      "id": "hh_decorate_ladder",
+      "phase": ["getting_ready"],
+      "weight": 14,
+      "tags": ["warm", "funny", "living_room"],
+      "_note": "The prop decoration marks who hung the skeleton, so hh_fan_skeleton finds the same person later.",
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} is on the top step of the ladder, the one with the sticker that says it is not a step, zip-tying a plastic skeleton to the living room ceiling fan by its wrists. {b} holds the ladder with one hand and gives notes with the other.",
+        "{b} holds the ladder while {a} hangs a plastic skeleton from the ceiling fan and arranges it to look like it is waving. Everybody in the room is told, twice, not to touch the fan switch."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "decoration", "value": "the skeleton on the ceiling fan" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 4 },
+        { "op": "world", "partyEnergy": 3, "mess": 2 },
+        { "op": "queue", "beat": "hh_fan_skeleton", "in": 7 }
+      ]
+    },
+    {
+      "id": "hh_fog_test",
+      "phase": ["getting_ready"],
+      "weight": 30,
+      "tags": ["chaos", "funny", "pet"],
+      "_note": "Starts the fog arc. The lanai and full-blast options each queue their own payoff; the baking sheet ends it here.",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} gives the fog machine its test run in the front hallway. Eleven seconds later the smoke detector goes off, and {pet} answers it with every bark in the house.",
+        "{a} plugs in the fog machine to see if it still works. It does: the hallway disappears, the smoke detector starts screaming, and {pet} runs a full lap of the house looking for the fire."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 4 }],
+      "choice": {
+        "prompt": "The detector is still going. {a} is holding the fog machine at arm's length like it might go off again.",
+        "options": [
+          {
+            "id": "fan",
+            "label": "Wave a baking sheet under the detector until it quits",
+            "tone": "responsible",
+            "narration": "You stand on a chair fanning a baking sheet at the ceiling until the detector gives up. {a} carries the fog machine out to the garage like a bomb and promises it stays there until dark.",
+            "effects": [{ "op": "flag", "set": "hh_fog_tamed" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "lanai",
+            "label": "Move the fog machine out to the lanai",
+            "tone": "chill",
+            "narration": "You carry the fog machine out to the lanai and point it at the backyard. It is beautiful: a low white sea rolling toward the fence. It is also rolling toward the fence.",
+            "effects": [{ "op": "flag", "set": "hh_fog_outside" }, { "op": "queue", "beat": "hh_fog_next_door", "in": 6 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "max",
+            "label": "Turn it up. It is Halloween",
+            "tone": "chaotic",
+            "narration": "You turn the dial to the end and open the front door so the fog rolls down the front steps like a movie. The detector keeps going. Nobody can hear it over {a} cheering.",
+            "effects": [
+              { "op": "flag", "set": "hh_fog_max" },
+              { "op": "queue", "beat": "hh_fog_alarm_again", "in": 5 },
+              { "op": "world", "partyEnergy": 6, "houseHeat": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "you turned the fog machine all the way up while the smoke detector was still going", "who": ["p", "a"], "tags": ["funny", "chaos", "halloween"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_costumes_batch",
+      "phase": ["getting_ready"],
+      "weight": 22,
+      "max": 1,
+      "tags": ["funny", "halloween"],
+      "_note": "Costume reveals on the stairs. Roles leave the protected couple out (their costume is their own beat) and leave the player out (the player picks in hh_costume_player). oneOf is picked once and sticks for the night. hh_costumes_mirror is its twin with other text, so two batches in one night never read the same.",
+      "roles": {
+        "a": { "where": { "noProp": "costume", "protected": false } },
+        "b": { "where": { "noProp": "costume", "protected": false } },
+        "c": { "where": { "noProp": "costume", "protected": false } }
+      },
+      "narration": [
+        "Costume reveals happen on the stairs, one at a time. {a} comes down as {a.costume} to real applause. {b} comes down as {b.costume} to a longer silence. {c} comes down as {c.costume} and has to explain it from the landing."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "halloween at the house. {a.costume} reporting for duty", "with": ["b", "c"], "tags": ["halloween"] }],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "costume",
+          "oneOf": [
+            "a pirate",
+            "an astronaut",
+            "a cowboy",
+            "a vampire with a sunburn",
+            "a werewolf in a polo shirt",
+            "a mummy made of one roll of paper towels",
+            "a witch",
+            "a skeleton in a sport coat"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "costume",
+          "oneOf": [
+            "a traffic cone",
+            "an inflatable alligator",
+            "a lawn flamingo",
+            "a mosquito the size of a person",
+            "a hurricane shutter",
+            "a parking ticket",
+            "the I-4 construction",
+            "a toll booth"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "c",
+          "key": "costume",
+          "oneOf": ["a sleep paralysis demon", "a tourist with a sunburn and a lanyard", "a substitute teacher", "a fortune teller", "a scarecrow", "a detective", "a mime", "both halves of a lovebug"]
+        },
+        { "op": "world", "partyEnergy": 6, "houseHeat": 2 }
+      ]
+    },
+    {
+      "id": "hh_costumes_mirror",
+      "phase": ["getting_ready"],
+      "weight": 22,
+      "max": 1,
+      "tags": ["funny", "halloween"],
+      "_note": "The twin of hh_costumes_batch: same costumes, different scene.",
+      "roles": {
+        "a": { "where": { "noProp": "costume", "protected": false } },
+        "b": { "where": { "noProp": "costume", "protected": false } },
+        "c": { "where": { "noProp": "costume", "protected": false } }
+      },
+      "narration": [
+        "The upstairs bathroom mirror has a line. {a} comes out as {a.costume}, {b} as {b.costume}, and {c} as {c.costume}, with the face paint still wet and a hair dryer pointed at it."
+      ],
+      "feed": [{ "from": "b", "kind": "story", "caption": "the line for the upstairs mirror is its own party. {b.costume}, almost ready", "with": ["a", "c"], "tags": ["halloween"] }],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "costume",
+          "oneOf": [
+            "a pirate",
+            "an astronaut",
+            "a cowboy",
+            "a vampire with a sunburn",
+            "a werewolf in a polo shirt",
+            "a mummy made of one roll of paper towels",
+            "a witch",
+            "a skeleton in a sport coat"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "costume",
+          "oneOf": [
+            "a traffic cone",
+            "an inflatable alligator",
+            "a lawn flamingo",
+            "a mosquito the size of a person",
+            "a hurricane shutter",
+            "a parking ticket",
+            "the I-4 construction",
+            "a toll booth"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "c",
+          "key": "costume",
+          "oneOf": ["a sleep paralysis demon", "a tourist with a sunburn and a lanyard", "a substitute teacher", "a fortune teller", "a scarecrow", "a detective", "a mime", "both halves of a lovebug"]
+        },
+        { "op": "world", "partyEnergy": 6, "houseHeat": 2 }
+      ]
+    },
+    {
+      "id": "hh_costume_reveal",
+      "phase": ["doors"],
+      "weight": 18,
+      "tags": ["funny", "halloween"],
+      "roles": { "a": { "where": { "noProp": "costume", "protected": false } }, "b": { "where": { "noProp": "costume", "protected": false } } },
+      "narration": [
+        "{a} has been working on {a.costume} since the first week of October, and it shows from across the room. {b} put on {b.costume} in the car on the way over, and that shows too.",
+        "{a} makes an entrance as {a.costume} and the kitchen actually stops. {b} follows as {b.costume} and asks whether a pun counts as effort. It counts as a pun."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "low effort high concept. that's the costume. next question" }],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "costume",
+          "oneOf": [
+            "a jousting knight on a hobby horse",
+            "a gargoyle in grey body paint",
+            "a deep sea diver with a fishbowl helmet",
+            "a jellyfish made of an umbrella and fairy lights",
+            "a moth that goes to every lamp",
+            "a plague doctor"
+          ]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "costume",
+          "oneOf": ["a cereal killer", "a smart cookie", "a hot mess", "a social butterfly", "a bedsheet ghost in sunglasses", "a pair of pants dressed as a person"]
+        },
+        { "op": "char", "who": "a", "mood": "proud" },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "hh_group_hand",
+      "phase": ["doors"],
+      "weight": 14,
+      "tags": ["funny", "halloween", "group_costume"],
+      "_note": "One group costume a night (the flag hh_group). The prop group_costume marks the three for the payoff photo, which reads the same whichever finger is which.",
+      "when": { "notFlags": ["hh_group"] },
+      "roles": {
+        "a": { "where": { "noProp": "costume", "protected": false } },
+        "b": { "where": { "noProp": "costume", "protected": false }, "rel": [{ "with": "a", "trust": [40, 100] }] },
+        "c": { "where": { "noProp": "costume", "protected": false }, "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a}, {b} and {c} came as a hand. A hand takes five people. Three said yes, so tonight the hand is a thumb, a pointer and a pinky, and it has been explaining the other two since it walked in.",
+        "The group costume was planned in a group chat of five. Three of them showed up in it: {a} is the thumb, {b} is the pointer, {c} is the pinky, and the middle of the hand is two empty spaces and a grudge."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "the ring finger said they were coming. the ring finger is a liar" }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "costume", "value": "the thumb of a five-person hand" },
+        { "op": "prop", "who": "b", "key": "costume", "value": "the pointer finger of a five-person hand" },
+        { "op": "prop", "who": "c", "key": "costume", "value": "the pinky of a five-person hand" },
+        { "op": "prop", "who": "a", "key": "group_costume", "value": "the hand" },
+        { "op": "prop", "who": "b", "key": "group_costume", "value": "the hand" },
+        { "op": "prop", "who": "c", "key": "group_costume", "value": "the hand" },
+        { "op": "flag", "set": "hh_group" },
+        { "op": "flag", "set": "hh_group_hand" },
+        { "op": "queue", "beat": "hh_group_hand_photo", "in": 5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "hh_group_grief",
+      "phase": ["doors"],
+      "weight": 14,
+      "tags": ["funny", "halloween", "group_costume"],
+      "when": { "notFlags": ["hh_group"] },
+      "roles": {
+        "a": { "where": { "noProp": "costume", "protected": false } },
+        "b": { "where": { "noProp": "costume", "protected": false }, "rel": [{ "with": "a", "trust": [40, 100] }] },
+        "c": { "where": { "noProp": "costume", "protected": false }, "rel": [{ "with": "a", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{a}, {b} and {c} came as the five stages of grief. {a} is denial, {b} is bargaining, {c} is acceptance. Anger and depression said they would come and then did not, which everyone agrees is very on theme.",
+        "The five stages of grief arrive at the door with two missing. {a} is denial, {b} is bargaining, and {c}, as acceptance, has already made peace with it and gone looking for the chips."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "anger and depression bailed on the group costume. honestly valid" }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "costume", "value": "denial" },
+        { "op": "prop", "who": "b", "key": "costume", "value": "bargaining" },
+        { "op": "prop", "who": "c", "key": "costume", "value": "acceptance" },
+        { "op": "prop", "who": "a", "key": "group_costume", "value": "the five stages of grief" },
+        { "op": "prop", "who": "b", "key": "group_costume", "value": "the five stages of grief" },
+        { "op": "prop", "who": "c", "key": "group_costume", "value": "the five stages of grief" },
+        { "op": "flag", "set": "hh_group" },
+        { "op": "flag", "set": "hh_group_grief" },
+        { "op": "queue", "beat": "hh_group_grief_meeting", "in": 5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 2 },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "hh_couple_costume",
+      "phase": ["getting_ready"],
+      "weight": 35,
+      "tags": ["warm", "halloween", "couple"],
+      "_note": "The protected couple appears only here and in hh_couple_weather_report: warm, about the two of them. Every other costume role asks protected: false, so they are still free for this one. When the player is one of the two, hh_couple_costume_yours plays instead.",
+      "when": { "notFlags": ["hh_couple_costume"] },
+      "roles": { "a": { "where": { "protected": true, "noProp": "costume" } }, "b": { "where": { "protected": true, "noProp": "costume" }, "rel": [{ "with": "a", "status": ["dating"] }] } },
+      "narration": [
+        "{a} and {b} come downstairs in the couples costume: {a} is a hurricane in a spinning grey tutu with the cone of uncertainty on the back, and {b} is the local weather person tracking it, with a pointer and a very calm voice.",
+        "{b} has been tracking {a} since six o'clock. That is the costume: {a} is the hurricane, {b} is the weather person in a blazer, and every room {a} walks into gets a live update."
+      ],
+      "feed": [{ "from": "b", "kind": "post", "caption": "tracking this one all night. stay safe out there", "with": ["a"], "tags": ["halloween", "couple"] }],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "costume", "value": "a category four hurricane" },
+        { "op": "prop", "who": "b", "key": "costume", "value": "the weather person tracking the hurricane" },
+        { "op": "flag", "set": "hh_couple_costume" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "char", "who": "a", "mood": "happy" },
+        { "op": "char", "who": "b", "mood": "happy" },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "memory", "text": "{a} and {b} went to Halloween as a hurricane and the weather person tracking it", "who": ["a", "b"], "tags": ["warm", "couple", "halloween"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "hh_couple_costume_yours",
+      "phase": ["getting_ready", "doors"],
+      "weight": 25,
+      "tags": ["warm", "halloween", "couple"],
+      "_note": "The same couples costume when the player is one of the protected couple. Wearing it is the player's own pick.",
+      "when": { "playerIs": "protected", "notFlags": ["hh_couple_costume"] },
+      "roles": { "p": { "who": "player", "where": { "noProp": "costume" } }, "t": { "where": { "protected": true, "noProp": "costume" }, "rel": [{ "with": "p", "status": ["dating"] }] } },
+      "narration": [
+        "{t} comes out of the bedroom with a garment bag and a pointer. It is the couples costume. It has been hanging in the closet since August, and it has two halves."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_couple_costume" }],
+      "choice": {
+        "prompt": "{t} unzips the bag: a spinning grey hurricane, and a blazer for the weather person tracking it.",
+        "options": [
+          {
+            "id": "storm",
+            "label": "Be the hurricane",
+            "tone": "hype",
+            "narration": "You put on the hurricane. {t} puts on the blazer, picks up the pointer, and from then on gives a live update every time you walk into a room.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "a category four hurricane" },
+              { "op": "prop", "who": "t", "key": "costume", "value": "the weather person tracking the hurricane" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 4 },
+              { "op": "char", "who": "t", "mood": "happy" },
+              { "op": "memory", "text": "you and {t} went to Halloween as a hurricane and the weather person tracking it", "who": ["p", "t"], "tags": ["warm", "couple", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "weather",
+            "label": "Be the weather person",
+            "tone": "kind",
+            "narration": "You take the blazer and the pointer. {t} spins into the grey tutu, checks the cone of uncertainty in the mirror, and is very pleased about it.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "the weather person tracking the hurricane" },
+              { "op": "prop", "who": "t", "key": "costume", "value": "a category four hurricane" },
+              { "op": "pair", "a": "p", "b": "t", "trust": 4 },
+              { "op": "char", "who": "t", "mood": "happy" },
+              { "op": "memory", "text": "you and {t} went to Halloween as a hurricane and the weather person tracking it", "who": ["p", "t"], "tags": ["warm", "couple", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "own",
+            "label": "Say you had your own idea this year",
+            "tone": "honest",
+            "narration": "You say you had your own idea this year. {t} zips the bag back up, says that is fine, and wears the hurricane alone all night with nobody tracking it.",
+            "effects": [
+              { "op": "prop", "who": "t", "key": "costume", "value": "a lone category four hurricane" },
+              { "op": "pair", "a": "p", "b": "t", "tension": 3 },
+              { "op": "char", "who": "t", "mood": "salty" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_costume_player",
+      "phase": ["getting_ready", "doors"],
+      "weight": 30,
+      "tags": ["halloween"],
+      "_note": "Queued by the intro for the third beat, and drawable after it. The player's costume is only ever set by the player's own pick, and later beats read it with hasProp.",
+      "roles": { "p": { "who": "player", "where": { "noProp": "costume" } }, "a": {} },
+      "narration": [
+        "{a} blocks the hallway with one arm like a bouncer. Nobody gets past tonight without a costume, and the question is for you.",
+        "{a} looks at what you have on, looks at the clock, and asks the only question anybody in this house is asking tonight."
+      ],
+      "choice": {
+        "prompt": "'Well? What are you supposed to be?'",
+        "options": [
+          {
+            "id": "lifeguard",
+            "label": "A very committed lifeguard",
+            "tone": "hype",
+            "narration": "You are a very committed lifeguard: whistle, red shorts, zinc on the nose, a rescue can under one arm. {a} asks if you can actually swim. You blow the whistle instead of answering.",
+            "effects": [{ "op": "prop", "who": "p", "key": "costume", "value": "a very committed lifeguard" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "florida",
+            "label": "The concept of Florida",
+            "tone": "chaotic",
+            "narration": "You are the concept of Florida: flip-flops, a sunburn drawn on in lipstick, a lawn flamingo zip-tied to one shoulder and a hurricane tracking map on the shirt. {a} needs a minute.",
+            "effects": [
+              { "op": "prop", "who": "p", "key": "costume", "value": "the concept of Florida" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 5, "campusRep": 1 }
+            ]
+          },
+          {
+            "id": "referee",
+            "label": "A referee, mainly for the whistle",
+            "tone": "petty",
+            "narration": "You are a referee, which means a whistle and the right to call fouls on anyone for the rest of the night. You call the first one on {a's} costume, right there in the hallway.",
+            "effects": [{ "op": "prop", "who": "p", "key": "costume", "value": "a referee" }, { "op": "pair", "a": "p", "b": "a", "trust": 1, "tension": 2 }, { "op": "world", "partyEnergy": 2 }]
+          },
+          {
+            "id": "cat",
+            "label": "Cat ears and eyeliner. Done",
+            "tone": "chill",
+            "narration": "You are a cat, as of ninety seconds ago. {a} says that is not a costume, that is a Tuesday. You say it is working so far.",
+            "effects": [{ "op": "prop", "who": "p", "key": "costume", "value": "a cat (ears, eyeliner, done)" }, { "op": "char", "who": "p", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_pet_costume",
+      "phase": ["getting_ready", "doors"],
+      "weight": 20,
+      "tags": ["pet", "funny", "halloween"],
+      "_note": "The pet's costume is a prop on the pet role, so the contest, the candy bowl and the garage can find it again with hasProp.",
+      "roles": { "p": { "who": "player" }, "g": { "who": "pet", "where": { "noProp": "costume" } }, "a": {} },
+      "narration": [
+        "{a} bought {g} a costume in August and has finally put {g} in it: {g.costume}. {g} stands in the middle of the living room, not moving, with the eyes of a hostage.",
+        "{g} is wearing {g.costume}. {g} was not consulted about this, and is making sure everyone in the room knows it, mostly by sighing at {a}."
+      ],
+      "effects": [
+        { "op": "prop", "who": "g", "key": "costume", "oneOf": ["a hot dog in a bun", "a lobster", "a bumblebee", "a tiny sheriff", "a pumpkin", "a shark with a fin that keeps flopping over"] },
+        { "op": "world", "partyEnergy": 4 }
+      ],
+      "choice": {
+        "prompt": "{g} looks across the room at you, specifically.",
+        "options": [
+          {
+            "id": "photo",
+            "label": "Get the photo first",
+            "tone": "chaotic",
+            "narration": "You take forty photos from every angle while {g} holds perfectly still out of spite. One of them is the best photo ever taken in this house.",
+            "effects": [
+              { "op": "moment", "caption": "{g} as {g.costume}, under protest", "about": ["g", "a"], "risk": "wholesome" },
+              { "op": "memory", "text": "{g} was put in a Halloween costume and endured it with total dignity", "who": ["a"], "tags": ["dog", "funny", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "free",
+            "label": "Take off the worst part, at least",
+            "tone": "kind",
+            "narration": "You take off the worst part and leave the rest. {g} shakes once, sneezes, and follows you around for the rest of the night like you are the only reasonable person in the house.",
+            "effects": [{ "op": "pair", "a": "p", "b": "g", "trust": 5 }, { "op": "pair", "a": "p", "b": "a", "tension": 1 }]
+          },
+          {
+            "id": "hype",
+            "label": "Tell {g} it looks incredible",
+            "tone": "hype",
+            "narration": "You tell {g} it looks incredible. {g} accepts this, does one lap of the kitchen in the costume, and takes a bowl of chips off the island on the turn.",
+            "effects": [{ "op": "pair", "a": "p", "b": "g", "trust": 2 }, { "op": "world", "mess": 4, "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_pumpkin_carve",
+      "phase": ["getting_ready", "doors"],
+      "weight": 14,
+      "tags": ["warm", "funny", "kitchen"],
+      "_note": "The prop pumpkin marks the carver, so hh_pumpkin_pool can name whose pumpkin ended up in the water.",
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} carves a pumpkin at the kitchen island with a steak knife and the confidence of a surgeon. It is supposed to be a cat. {b} says it looks like a tax form, and it goes out by the pool with a candle in it anyway.",
+        "{a} and {b} carve one pumpkin between them at the kitchen island, disagree about the face, and settle on three eyes. It goes out on the edge of the pool deck with a tea light inside, grinning at the water."
+      ],
+      "effects": [
+        { "op": "prop", "who": "a", "key": "pumpkin", "value": "the pumpkin by the pool" },
+        { "op": "flag", "set": "hh_pumpkin" },
+        { "op": "queue", "beat": "hh_pumpkin_pool", "in": 10 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "world", "mess": 2 }
+      ]
+    },
+    {
+      "id": "hh_sober_driver_called",
+      "phase": ["getting_ready", "doors"],
+      "weight": 10,
+      "tags": ["warm", "ride"],
+      "_note": "Queued by the intro for the second beat, while nearly everyone is still sober. Ground rule 5: the driver is cast at drunk 0-7, the engine keeps whoever holds ride out of the room's drinking, and the one who makes the shots is not the one who stays off them.",
+      "roles": {
+        "d": { "where": { "resident": false, "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } },
+        "b": { "where": { "resident": false } }
+      },
+      "narration": [
+        "{d} is driving tonight and says so at the door: keys on the hook, a case of seltzer under one arm, and a costume with no pockets for anything else. {b} calls shotgun for a ride that is seven hours away.",
+        "{d} announces in the kitchen that tonight is a seltzer night, because somebody has to get {b} and three other people back to campus in one piece. Nobody argues. A line forms for the ride."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "sober driver tonight. four seats, first come first served. put a shot in my hand and it goes in the pumpkin" }],
+      "effects": [{ "op": "flag", "set": "hh_driver" }, { "op": "prop", "who": "d", "key": "ride", "value": "the sober driver" }, { "op": "pair", "a": "d", "b": "b", "trust": 3 }],
+      "when": { "notFlags": ["hh_driver"] }
+    },
+    {
+      "id": "hh_shots_lineup",
+      "phase": ["doors", "peak"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro so it opens the doors when someone tagged shot_maker is in the house. hh_shots_improvised is the understudy.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker" } }, "p": { "who": "player" } },
+      "narration": [
+        "{s} has made something orange for the occasion and is pouring it into a row of plastic skulls along the kitchen island. Nobody asks what is in it. Everybody lines up.",
+        "The party has not started until {s} says so. {s} sets out twenty plastic skull shot glasses on the kitchen island, fills them through the fog by eye, and taps the counter twice."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "shots. kitchen. they're orange don't ask" }],
+      "effects": [{ "op": "flag", "set": "shots_up" }, { "op": "world", "partyEnergy": 12, "houseHeat": 3 }, { "op": "char", "who": "s", "mood": "proud" }],
+      "choice": {
+        "prompt": "One of the plastic skulls stops in front of you.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the shot",
+            "tone": "hype",
+            "narration": "You take it. It tastes like candy corn and regret, in that order. {s} gives you a single nod and moves on to the next skull.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 12, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "s", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          },
+          {
+            "id": "skull",
+            "label": "Take it and keep the skull",
+            "tone": "chaotic",
+            "narration": "You take the shot and put the plastic skull in your pocket. By midnight half the party has a skull in a pocket and {s} is down to six glasses.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 12, "mood": "hyped" }, { "op": "pair", "a": "p", "b": "s", "trust": 4 }, { "op": "world", "partyEnergy": 5, "mess": 3 }]
+          },
+          {
+            "id": "ask",
+            "label": "Ask what is in it",
+            "tone": "deflect",
+            "narration": "{s} thinks about it for a long second and says, 'October.' That is the whole answer, and somehow it is enough.",
+            "effects": [{ "op": "pair", "a": "p", "b": "s", "trust": 1 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it down the island",
+            "tone": "responsible",
+            "narration": "You slide it one skull down. Somebody in a cape was hoping you would.",
+            "effects": [{ "op": "char", "who": "p", "energy": 5 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_shots_improvised",
+      "phase": ["doors"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "_note": "The understudy for hh_shots_lineup: plays when the shot maker is absent, so its text never says nobody here can make a shot.",
+      "when": { "notFlags": ["shots_up"] },
+      "roles": { "a": { "where": { "noProp": "ride", "trait": { "reckless": [40, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "Nobody has poured a thing yet, so {a} makes punch in the plastic cauldron out of everything in the fridge door and a bag of gummy worms. It is the color of a retention pond. {b} drinks it first.",
+        "{a} decides Halloween cannot start without something in the cauldron and empties four nearly finished bottles into it with a ladle and no plan. {b} asks what it is called. {a} says, 'The Cauldron.'"
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} made a cauldron. there are gummy worms in it. it tastes like a dare. get here" }],
+      "effects": [
+        { "op": "flag", "set": "shots_up" },
+        { "op": "world", "partyEnergy": 6, "mess": 5 },
+        { "op": "char", "who": "a", "drunk": 8, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 },
+        { "op": "memory", "text": "{a} made the Halloween cauldron punch out of whatever was in the fridge door", "who": ["a", "b"], "tags": ["funny", "legend", "halloween"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "hh_trick_or_treaters",
+      "phase": ["doors"],
+      "weight": 70,
+      "tags": ["warm", "neighbors"],
+      "_note": "Halloween night itself only (the calendar tag halloween); on the rest of the weekend hh_neighbor_kids plays instead, and the flag hh_kids keeps it to one. Full-size bars set hh_candy_neighbors, and the noise complaint later in the night comes from a softer place (hh_noise_knock_candy).",
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "The first trick-or-treaters of the street come up the driveway in a herd: a tiny astronaut, a dinosaur with the head on backwards, and a parent from two doors down holding a seltzer. {a} is on the porch with the candy bowl and looks at you for a ruling.",
+        "{a} opens the front door to four kids from down the street, a fairy, two ninjas and something that might be broccoli, all staring past {a} at the fog rolling out of the house."
+      ],
+      "choice": {
+        "prompt": "The bowl has fun-size bars. There is also a box of full-size ones on top of the fridge, meant for later.",
+        "options": [
+          {
+            "id": "full",
+            "label": "Break out the full-size bars",
+            "tone": "kind",
+            "narration": "You hand out full-size bars to every kid on the porch. The parent behind them says thank you in a voice that means some of tonight's noise has just been forgiven in advance.",
+            "effects": [
+              { "op": "flag", "set": "hh_candy_neighbors" },
+              { "op": "world", "houseHeat": -6, "campusRep": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you gave the trick-or-treaters on the street full-size candy bars", "who": ["p", "a"], "tags": ["warm", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "trick",
+            "label": "It is trick or treat. Ask for a trick",
+            "tone": "hype",
+            "narration": "You tell them it is trick or treat and the house is owed a trick. The smallest one does a cartwheel on the driveway. The whole porch cheers, and {a} pays out double.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "a trick-or-treater did a cartwheel on the driveway for candy", "who": ["p", "a"], "tags": ["warm", "funny", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "fog",
+            "label": "Let the fog do the talking",
+            "tone": "chaotic",
+            "narration": "You crank the fog at the door and {a} lowers the bowl out of the cloud like it is floating. Two kids scream with joy. One just screams. The parent takes a picture and walks them on.",
+            "effects": [{ "op": "world", "partyEnergy": 4, "houseHeat": 2 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "hand_off",
+            "label": "Leave the bowl with {a}",
+            "tone": "chill",
+            "narration": "You leave {a} on door duty. For the next hour {a} hands out candy with the seriousness of a bank teller and a running count of every costume on the street.",
+            "effects": [{ "op": "char", "who": "a", "mood": "proud" }]
+          }
+        ]
+      },
+      "when": { "dayTags": ["halloween"], "notFlags": ["hh_kids"] },
+      "effects": [{ "op": "flag", "set": "hh_kids" }]
+    },
+    {
+      "id": "hh_neighbor_kids",
+      "phase": ["doors"],
+      "weight": 40,
+      "tags": ["warm", "neighbors"],
+      "_note": "The date-proof cousin of hh_trick_or_treaters: it reads right on Halloween and on the night after. The flag hh_kids keeps it to one of the two. Full-size bars set hh_candy_neighbors, as there.",
+      "when": { "notFlags": ["hh_kids"] },
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "Next door has sent over two small ambassadors: a dinosaur and a very small astronaut, in costume, with a parent behind them who says they only wanted to see the fog machine. They are not looking at the fog machine. They are looking at the candy bowl in {a}'s hands.",
+        "The doorbell goes, and it is next door's kids, still in costume, holding plastic pumpkin buckets and the absolute confidence of people who know this house has candy. {a} holds the bowl and looks at you."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_kids" }],
+      "choice": {
+        "prompt": "The bowl has fun-size bars. There is also a box of full-size ones on top of the fridge, meant for later.",
+        "options": [
+          {
+            "id": "full",
+            "label": "Break out the full-size bars",
+            "tone": "kind",
+            "narration": "You go get the full-size box off the fridge. Both kids go silent with respect. The parent says thank you in a voice that means some of tonight's noise has just been forgiven in advance.",
+            "effects": [
+              { "op": "flag", "set": "hh_candy_neighbors" },
+              { "op": "world", "houseHeat": -6, "campusRep": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you gave next door's kids full-size candy bars at the Halloween party", "who": ["p", "a"], "tags": ["warm", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "trick",
+            "label": "Make them earn it. Ask for a trick",
+            "tone": "hype",
+            "narration": "You tell them the house is owed a trick. The dinosaur does a cartwheel on the front walk, tail and all. The whole porch cheers, and {a} pays out double.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "memory", "text": "next door's kid did a cartwheel in a dinosaur costume for candy", "who": ["p", "a"], "tags": ["warm", "funny", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "fog",
+            "label": "Give them the fog machine show",
+            "tone": "chaotic",
+            "narration": "You crank the fog at the door and {a} lowers the bowl out of the cloud like it is floating. The astronaut screams with joy. The dinosaur just screams. The parent takes a picture and steers them home.",
+            "effects": [{ "op": "world", "partyEnergy": 4, "houseHeat": 2 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "hand_off",
+            "label": "Leave the bowl with {a}",
+            "tone": "chill",
+            "narration": "You leave {a} on door duty. {a} hands each kid exactly two pieces, with the seriousness of a bank teller, and asks the astronaut detailed questions about the moon.",
+            "effects": [{ "op": "char", "who": "a", "mood": "proud" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_candy_bowl_pet",
+      "phase": ["doors", "peak"],
+      "weight": 9,
+      "tags": ["pet", "funny"],
+      "roles": { "p": { "who": "player" }, "g": { "who": "pet" }, "a": {} },
+      "narration": [
+        "The candy bowl is on a stool by the front door. {g} has been lying beside it for twenty minutes, perfectly still, like an alligator at the edge of a retention pond.",
+        "{a} sets the candy bowl down on the bottom stair to answer the door. {g} has been waiting for this exact moment since the bowl was filled."
+      ],
+      "choice": {
+        "prompt": "{g} is one nose-length from the bowl and looking right at you.",
+        "options": [
+          {
+            "id": "shelf",
+            "label": "Move the bowl up to the bookshelf",
+            "tone": "responsible",
+            "narration": "You put the bowl on the top shelf by the door. {g} sits underneath it, looking up, for the rest of the doorbell part of the evening.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          },
+          {
+            "id": "guard",
+            "label": "Make {a} the bowl guard",
+            "tone": "chill",
+            "narration": "You appoint {a} bowl guard. {a} takes it seriously for eleven minutes, turns around for one conversation, and turns back to {g} with the bowl on the floor and a mouthful of wrappers. {a} gets every chocolate one back out. {g} keeps a lollipop and no regrets.",
+            "effects": [
+              { "op": "world", "mess": 5, "partyEnergy": 3 },
+              { "op": "memory", "text": "{g} raided the Halloween candy bowl on {a's} watch", "who": ["a"], "tags": ["dog", "funny", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "treat",
+            "label": "Throw a dog treat down the hallway",
+            "tone": "kind",
+            "narration": "You throw a treat down the hallway and {g} goes after it at full gallop on the tile, all four legs going in different directions. The bowl survives. {g} comes back for another one and gets it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "g", "trust": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_mask_bin",
+      "phase": ["doors", "peak"],
+      "weight": 14,
+      "tags": ["funny", "halloween", "masks"],
+      "_note": "Hands out the prop mask. hh_mask_mixup finds whoever is wearing one.",
+      "when": { "notFlags": ["hh_masks"] },
+      "roles": { "a": { "where": { "noProp": "mask" } }, "b": { "where": { "noProp": "mask" } }, "c": { "where": { "noProp": "mask" } } },
+      "narration": [
+        "Somebody has left a bin of rubber masks by the front door with a sign on it: TAKE ONE. {a} takes {a.mask}, {b} takes {b.mask}, {c} takes {c.mask}, and from then on nobody at this party is entirely sure who anybody is.",
+        "{a} brought a garbage bag of masks from a clearance aisle and is handing them out at the door. {a} goes with {a.mask}. {b} gets {b.mask} and walks straight into the lanai door. {c} gets {c.mask} and will not take it off."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "free masks by the front door. take one. you're anonymous now, act like it" }],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "a",
+          "key": "mask",
+          "oneOf": ["a rubber gorilla mask", "a plastic skull mask", "a horse head", "a silver masquerade mask", "a rubber grandparent mask", "a werewolf mask"]
+        },
+        {
+          "op": "prop",
+          "who": "b",
+          "key": "mask",
+          "oneOf": ["a rubber pumpkin head", "a plastic skull mask", "a rubber frog mask", "a silver masquerade mask", "a rubber alien mask", "a paper bag with eyeholes"]
+        },
+        { "op": "prop", "who": "c", "key": "mask", "oneOf": ["a rubber shark head", "a welding mask", "a rubber chicken mask", "a raccoon mask", "a rubber zombie mask", "a full-face clown mask"] },
+        { "op": "flag", "set": "hh_masks" },
+        { "op": "world", "partyEnergy": 4 }
+      ]
+    },
+    {
+      "id": "hh_masked_stranger",
+      "phase": ["doors", "peak"],
+      "weight": 10,
+      "tags": ["drama", "mystery", "halloween"],
+      "_note": "Someone who came tonight slips out and comes back in disguise, and the narration never names them: the prop disguise is set and named, the person is not, until hh_masked_reveal or hh_masked_reveal_cousin. (It is not an arrive: arriving posts the newcomer's name in tonight's chat.) Honours invite_only anyway.",
+      "when": { "notFlags": ["invite_only", "hh_stranger"] },
+      "roles": {
+        "p": { "who": "player" },
+        "x": { "where": { "resident": false, "noProp": ["costume", "mask", "disguise"], "trait": { "social": [30, 100] } } },
+        "w": { "where": { "notTag": "quiet" } }
+      },
+      "narration": [
+        "Somebody in {x.disguise} walks in through the garage, takes a drink off the island and starts talking to people like they have been here all night. Nobody can place them. {w} has asked three people and gotten three different names.",
+        "There is a person at the party in {x.disguise}, and nobody knows who it is. The voice is muffled, the shoes are generic, and they know which drawer the bottle opener is in, which is the part {w} cannot get past."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "who is the person in {x.disguise}. serious question. they knew where the bottle opener was" }],
+      "effects": [
+        {
+          "op": "prop",
+          "who": "x",
+          "key": "disguise",
+          "oneOf": [
+            "a full rubber horse head",
+            "a plague doctor mask and a long black coat",
+            "a gorilla suit with the head on",
+            "a beekeeper suit with the veil down",
+            "a full-face astronaut helmet with a dark visor"
+          ]
+        },
+        { "op": "flag", "set": "hh_stranger" },
+        { "op": "world", "partyEnergy": 3, "houseHeat": 2 }
+      ],
+      "choice": {
+        "prompt": "The mask turns toward you and gives a small, friendly wave.",
+        "options": [
+          {
+            "id": "ask",
+            "label": "Ask who it is",
+            "tone": "honest",
+            "narration": "You ask. The mask says 'a friend' in a voice that is very obviously being done on purpose, pats you on the shoulder, and goes back to the kitchen.",
+            "effects": [{ "op": "queue", "beat": "hh_masked_reveal", "in": 3 }]
+          },
+          {
+            "id": "cousin",
+            "label": "Introduce them around as your cousin",
+            "tone": "chaotic",
+            "narration": "You tell the kitchen it is your cousin, visiting from out of town. The mask goes along with it completely. Within twenty minutes your cousin has a nickname and a beer pong partner.",
+            "effects": [{ "op": "flag", "set": "hh_cousin" }, { "op": "queue", "beat": "hh_masked_reveal_cousin", "in": 3 }, { "op": "world", "partyEnergy": 5 }]
+          },
+          {
+            "id": "watch",
+            "label": "Keep an eye on them",
+            "tone": "responsible",
+            "narration": "You decide to keep an eye on the mask. The mask, it turns out, has decided the same thing about you. It is a long half hour.",
+            "effects": [{ "op": "queue", "beat": "hh_masked_reveal", "in": 3 }, { "op": "world", "drama": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_masked_reveal",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["funny", "mystery", "halloween"],
+      "after": "hh_masked_stranger",
+      "_note": "The payoff. Whoever holds the prop disguise is the stranger, so this finds the same person whether it was queued or drawn.",
+      "when": { "flags": ["hh_stranger"], "notFlags": ["hh_cousin", "hh_revealed"] },
+      "roles": { "x": { "where": { "hasProp": "disguise" } }, "w": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "At the firepit the disguise finally comes off, because it is about a hundred degrees inside {x.disguise}. It is {x}, who has known half this party for years and spent an hour letting everyone introduce themselves anyway.",
+        "{w} gets the disguise off from behind, and inside {x.disguise} is {x}: red, sweating and delighted, having collected everybody's first impressions for an hour."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "it was {x}. the whole time. i told {x} my entire life story" }],
+      "effects": [
+        { "op": "flag", "set": "hh_revealed" },
+        { "op": "pair", "a": "x", "b": "w", "trust": 3 },
+        { "op": "char", "who": "x", "mood": "amused" },
+        { "op": "world", "partyEnergy": 5 },
+        {
+          "op": "memory",
+          "text": "{x} spent an hour at the Halloween party inside {x.disguise} before anyone worked out who it was",
+          "who": ["x", "w"],
+          "tags": ["funny", "legend", "halloween"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "hh_masked_reveal_cousin",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["funny", "mystery", "halloween"],
+      "after": "hh_masked_stranger",
+      "when": { "flags": ["hh_stranger", "hh_cousin"], "notFlags": ["hh_revealed"] },
+      "roles": { "p": { "who": "player" }, "x": { "where": { "hasProp": "disguise" } }, "w": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The disguise comes off at the kitchen island. Your cousin from out of town is {x}, who lives fifteen minutes away and has been doing a voice for an hour. {w} has to sit down.",
+        "Your cousin finally takes off {x.disguise} to eat a slice of pizza, and it is {x}. The kitchen goes quiet, and then very loud."
+      ],
+      "chat": [{ "thread": "event", "from": "w", "text": "{p} your cousin is {x}. how long did you know. HOW LONG" }],
+      "effects": [
+        { "op": "flag", "set": "hh_revealed" },
+        { "op": "pair", "a": "p", "b": "x", "trust": 4 },
+        { "op": "char", "who": "x", "mood": "amused" },
+        { "op": "world", "partyEnergy": 6 },
+        {
+          "op": "memory",
+          "text": "you introduced {x} to the whole party as your cousin before anyone knew who was in the mask",
+          "who": ["p", "x", "w"],
+          "tags": ["funny", "legend", "halloween"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "hh_bridge_crew",
+      "phase": ["doors", "peak"],
+      "weight": 5,
+      "tags": ["warm", "cross_group"],
+      "_note": "The bridge has to be in the room to introduce anyone, so it is a role with present: true.",
+      "roles": {
+        "br": { "who": "bridge", "where": { "present": true } },
+        "a": { "rel": [{ "with": "br", "sameGroup": false }] },
+        "b": { "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55] }] }
+      },
+      "narration": [
+        "{br} walks in with the other half of the guest list, everybody in costume, and does introductions the way {br} always does them: points at {a}, points at {b}, nods once, and goes to get ice.",
+        "{br} introduces {a} to {b} in four words by the cooler and leaves. By the time {br} is back with the ice, the two of them have a plan for the costume contest."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "why has nobody introduced me to {a} before tonight. criminal" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 7 },
+        { "op": "pair", "a": "a", "b": "br", "trust": 2 },
+        { "op": "world", "partyEnergy": 5 },
+        { "op": "memory", "text": "{br} introduced {a} to {b} at Halloween and they did not stop talking for an hour", "who": ["a", "b", "br"], "tags": ["warm", "halloween"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "hh_in_character",
+      "phase": ["doors", "peak"],
+      "weight": 6,
+      "tags": ["funny", "halloween"],
+      "roles": { "a": { "where": { "hasProp": "costume", "notTag": "quiet", "trait": { "social": [45, 100] } } }, "b": {} },
+      "narration": [
+        "{a} has answered the front door as {a.costume} nine times and has not broken character once. {b} is starting to worry {a} has forgotten how.",
+        "{a} has explained {a.costume} to eleven people. On the twelfth, {a} just says 'yes' and walks away, and {b} calls it the best answer of the night."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} has been {a.costume} for two hours straight and won't answer to their own name" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "proud" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "hh_mask_mixup",
+      "phase": ["peak", "late"],
+      "weight": 11,
+      "tags": ["drama", "funny", "masks"],
+      "_note": "Mistaken identity behind a mask: the one being complained about is the one wearing it.",
+      "roles": { "b": { "where": { "hasProp": "mask" } }, "c": { "rel": [{ "with": "b", "trust": [0, 70] }] } },
+      "narration": [
+        "{c} spends ten minutes at the kitchen island venting about {b} to somebody in {b.mask}, on the theory that it is a stranger. The mask comes up. It is {b}.",
+        "In the fog by the lanai door, {c} tells someone in {b.mask} exactly what {c} thinks of {b's} driving. It is {b}. It was always going to be {b}."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "fun fact. masks don't make you deaf" }],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "c", "tension": 7 },
+        { "op": "world", "drama": 2 },
+        { "op": "char", "who": "c", "mood": "anxious" },
+        { "op": "memory", "text": "{c} complained about {b} to {b}, who was wearing a mask at the time", "who": ["b", "c"], "tags": ["embarrassing", "funny", "halloween"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "hh_costume_mixup",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["funny", "warm"],
+      "roles": { "b": { "where": { "hasProp": "costume" } }, "c": { "rel": [{ "with": "b", "trust": [0, 45] }] } },
+      "narration": [
+        "In the fog by the stairs, {c} walks up behind somebody dressed as {b.costume}, says 'finally,' and keeps talking for a full minute. It is {b}, which was not the plan. By the end of the minute it does not matter.",
+        "{c} hands a drink to the person in {b.costume}, says 'the usual,' and walks off. It is {b}. {b} did not order anything, and it is in fact the one {b} likes."
+      ],
+      "effects": [{ "op": "pair", "a": "b", "b": "c", "trust": 6 }, { "op": "char", "who": "c", "mood": "amused" }, { "op": "world", "partyEnergy": 2 }]
+    },
+    {
+      "id": "hh_namesake_costume",
+      "phase": ["peak", "late"],
+      "weight": 14,
+      "tags": ["funny", "namesake"],
+      "_note": "who: namesake and namesakeOf find the two people who share a first name, both here tonight. The rumour uses the bare first name on purpose: it can land on the wrong one.",
+      "roles": {
+        "a": { "who": "namesake", "where": { "hasProp": "costume" } },
+        "b": { "who": "namesake", "rel": [{ "with": "a", "namesakeOf": true }] },
+        "c": { "where": { "notTag": "quiet" }, "pick": { "by": "trait.chatty", "order": "max" } }
+      },
+      "narration": [
+        "{c} was sent to find {b.full} and hand over a phone charger, and hands it to the first {a} in sight: {a.full}, dressed as {a.costume}. {a} says thanks and plugs it in. The other {b} is still at nine percent.",
+        "{c} yells '{a}!' into the fog and two people turn around. {c} goes to the closer one, {a.full}, dressed as {a.costume}, and explains the whole plan for the other one's birthday, at length, to the wrong person."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "ok new rule everybody wears a name tag. which {a} has my charger" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+        { "op": "char", "who": "a", "mood": "amused" },
+        { "op": "rumor", "text": "{a} has been keeping things meant for the other {a} on purpose", "about": ["a"], "valence": -0.2, "juicy": 2, "witnesses": ["c"] },
+        { "op": "world", "drama": 1 }
+      ]
+    },
+    {
+      "id": "hh_namesake_text",
+      "phase": ["doors", "peak"],
+      "weight": 6,
+      "tags": ["funny", "namesake"],
+      "_note": "The other one with that name is talked about, not cast, so this beat is never about the player.",
+      "roles": { "a": { "who": "namesake", "where": { "hasProp": "costume" }, "rel": [{ "with": "player", "namesakeOf": false }] }, "c": { "rel": [{ "with": "a", "trust": [40, 100] }] } },
+      "narration": [
+        "{c} spent all week texting the costume plan to the wrong {a}. {a.full} has shown up as {a.costume}, exactly as instructed, for a plan {a} never agreed to and is now committed to anyway."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "wait. which {a} have i been texting since tuesday" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "amused" }, { "op": "pair", "a": "a", "b": "c", "trust": 2 }]
+    },
+    {
+      "id": "hh_costume_failure",
+      "phase": ["peak", "late"],
+      "weight": 9,
+      "tags": ["chaos", "funny"],
+      "_note": "The prop costume_damage marks whose costume broke, so the search party's payoff finds them. One option renames the costume itself (value replaces), and the contest and the garage read the new name.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume", "noProp": "costume_damage", "protected": false } }, "b": {} },
+      "narration": [
+        "{a's} costume, {a.costume}, loses its most important part somewhere between the garage and the pool deck. Without it {a} is just a person in a strange outfit, explaining.",
+        "Something structural gives out on {a.costume}. {a} stands in the kitchen holding the piece that fell off, and {b} says, very gently, that it was the piece that made it make sense."
+      ],
+      "effects": [{ "op": "prop", "who": "a", "key": "costume_damage", "value": "missing the piece that made it make sense" }],
+      "choice": {
+        "prompt": "{a} turns to you with the face of someone whose whole night depended on one piece of cardboard.",
+        "options": [
+          {
+            "id": "tape",
+            "label": "Rebuild it with duct tape and a paper plate",
+            "tone": "kind",
+            "narration": "You rebuild it at the kitchen island with duct tape, a paper plate and a marker. It is not the costume it was. It is a costume. {a} wears it like a medal.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "a", "mood": "happy" },
+              { "op": "memory", "text": "you rebuilt {a's} Halloween costume with duct tape and a paper plate", "who": ["p", "a"], "tags": ["warm", "halloween"], "weight": 1 }
+            ]
+          },
+          {
+            "id": "rename",
+            "label": "Announce that {a} has changed costumes",
+            "tone": "chaotic",
+            "narration": "You announce to the kitchen that {a} has changed costumes and is now {a.costume}. It gets a round of applause. {a} takes a bow and commits.",
+            "effects": [
+              { "op": "prop", "who": "a", "key": "costume", "value": "a person who lost part of a costume" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 4 }
+            ]
+          },
+          {
+            "id": "search",
+            "label": "Organize a search party",
+            "tone": "loyal",
+            "narration": "You organize a search with phone flashlights: garage, pool deck, the bottom of the cooler. {b} takes the backyard. Nothing turns up, yet.",
+            "effects": [
+              { "op": "flag", "set": "hh_search" },
+              { "op": "queue", "beat": "hh_costume_part_found", "in": 4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 }
+            ]
+          },
+          {
+            "id": "laugh",
+            "label": "Laugh first, help second",
+            "tone": "petty",
+            "narration": "You laugh for a full ten seconds before you help. {a} will remember the ten seconds longer than the help.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1, "tension": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_costume_part_found",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["warm", "funny"],
+      "after": "hh_costume_failure",
+      "when": { "flags": ["hh_search"], "notFlags": ["hh_part_found"] },
+      "roles": { "a": { "where": { "hasProp": "costume_damage" } }, "b": {} },
+      "narration": [
+        "The missing piece of {a's} costume turns up in the pool filter basket next to a frog. {b} carries it back on a paper plate like an organ for transplant.",
+        "The missing piece of {a's} costume turns up in the freezer, between two bags of ice, and nobody can explain it. {b} presents it to {a} in front of the whole kitchen."
+      ],
+      "effects": [
+        { "op": "flag", "set": "hh_part_found" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 5 },
+        { "op": "char", "who": "a", "mood": "happy" },
+        {
+          "op": "memory",
+          "text": "{b} found the missing piece of {a's} Halloween costume hours after the search was called off",
+          "who": ["a", "b"],
+          "tags": ["warm", "funny", "halloween"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hh_pet_costume_shed",
+      "phase": ["peak", "late"],
+      "weight": 5,
+      "tags": ["pet", "funny"],
+      "roles": { "g": { "who": "pet", "where": { "hasProp": "costume" } }, "a": {} },
+      "narration": [
+        "{g} has shed {g.costume} in pieces across the house: one piece on the stairs, one in the pool, and the last one in {g's} mouth, being carried from room to room like a trophy.",
+        "{a} finds the remains of {g.costume} under the lanai table, with {g} lying next to them, looking as innocent as a {pet.kind} can look, which is not very."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "{g} is wearing about 20 percent of the costume now. the other 80 is in the pool" }],
+      "effects": [{ "op": "world", "mess": 4, "partyEnergy": 2 }, { "op": "pair", "a": "a", "b": "g", "trust": 2 }]
+    },
+    {
+      "id": "hh_fan_skeleton",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["chaos", "funny", "living_room"],
+      "after": "hh_decorate_ladder",
+      "_note": "Payoff for hh_decorate_ladder: whoever holds the prop decoration is the one who hung the skeleton.",
+      "when": { "notFlags": ["hh_skeleton_flew"] },
+      "roles": { "a": { "where": { "hasProp": "decoration" } }, "c": {} },
+      "narration": [
+        "Somebody finds the ceiling fan switch. The skeleton {a} hung at six o'clock does three slow laps, picks up speed, and lets go, and the whole living room ducks at once. {c} comes up holding the skull.",
+        "Somebody turns on the ceiling fan. {a's} skeleton spins, rises, and leaves for the kitchen through the fog, and {c} catches a leg out of the air like it was thrown on purpose."
+      ],
+      "chat": [{ "thread": "event", "from": "c", "text": "WHO turned on the fan. the skeleton is in the kitchen. i have a leg" }],
+      "effects": [
+        { "op": "flag", "set": "hh_skeleton_flew" },
+        { "op": "world", "partyEnergy": 6, "mess": 4 },
+        { "op": "moment", "caption": "the skeleton leaving the ceiling fan at full speed", "about": ["a", "c"], "risk": "hype" },
+        { "op": "memory", "text": "the skeleton {a} hung from the ceiling fan flew across the living room on Halloween", "who": ["a", "c"], "tags": ["funny", "legend", "halloween"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "hh_fog_alarm_again",
+      "phase": ["peak"],
+      "weight": 2,
+      "tags": ["chaos", "host"],
+      "after": "hh_fog_test",
+      "_note": "Payoff for turning the fog machine all the way up. The house chat tells on the player, which only residents see.",
+      "when": { "flags": ["hh_fog_max"], "notFlags": ["hh_fog_alarm"] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "The fog has made it up to the second floor, which has its own smoke detector and strong opinions. It goes off in the middle of the loudest song of the night, and {h} stands under it with a pizza box, fanning, staring at you."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "whoever turned the fog machine up to ten at six o'clock. i know it was you. i'm fanning a detector with a pizza box because of you" }],
+      "effects": [{ "op": "flag", "set": "hh_fog_alarm" }, { "op": "world", "houseHeat": 6, "partyEnergy": -3, "drama": 1 }, { "op": "pair", "a": "p", "b": "h", "tension": 3 }]
+    },
+    {
+      "id": "hh_fog_next_door",
+      "phase": ["peak"],
+      "weight": 2,
+      "tags": ["drama", "host", "neighbors"],
+      "after": "hh_fog_test",
+      "_note": "Payoff for moving the fog machine to the lanai.",
+      "when": { "flags": ["hh_fog_outside"], "notFlags": ["hh_fog_neighbor"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "The fog from the lanai has crossed the back fence. Next door is standing in their own backyard in it, up to the knees, phone in hand, not filming, just holding it."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "next door says our fog is in their pool. i didn't know fog could trespass. turn it toward the garage" }],
+      "effects": [{ "op": "flag", "set": "hh_fog_neighbor" }, { "op": "world", "houseHeat": 8, "drama": 1 }]
+    },
+    {
+      "id": "hh_playlist_argument",
+      "phase": ["peak", "late"],
+      "weight": 8,
+      "tags": ["drama", "music", "living_room"],
+      "cooldownDays": 2,
+      "roles": { "p": { "who": "player" }, "a": { "where": { "notTag": "quiet" } }, "b": { "rel": [{ "with": "a", "trust": [0, 75] }] } },
+      "narration": [
+        "The Halloween playlist has been on a loop since six o'clock and {a} is done with it. {b} built that playlist and would like everyone to know it took four hours.",
+        "{a} keeps skipping the spooky songs and {b} keeps putting them back. It is the same three songs about monsters, around and around, and it is war."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "if one more person skips the halloween playlist ON HALLOWEEN i'm unplugging the router" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 4 }, { "op": "world", "drama": 1 }],
+      "choice": {
+        "prompt": "{a} and {b} both turn to you, the nearest neutral party.",
+        "options": [
+          {
+            "id": "spooky",
+            "label": "It is Halloween. The playlist stays",
+            "tone": "loyal",
+            "narration": "You rule for the playlist. {b} turns it up a notch out of pure victory. {a} goes out to the firepit to be right somewhere else.",
+            "effects": [{ "op": "pair", "a": "p", "b": "b", "trust": 4 }, { "op": "pair", "a": "p", "b": "a", "tension": 3 }]
+          },
+          {
+            "id": "treaty",
+            "label": "One spooky song an hour, on the hour",
+            "tone": "responsible",
+            "narration": "You broker a treaty: one spooky song an hour, on the hour. Both of them hate it equally, which is how you know it is fair.",
+            "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": -4 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }, { "op": "pair", "a": "p", "b": "b", "trust": 2 }]
+          },
+          {
+            "id": "aux",
+            "label": "Take the aux yourself",
+            "tone": "hype",
+            "narration": "You unplug both of them and take the aux. The living room turns to see what you are going to do with it. It is your problem now.",
+            "effects": [{ "op": "mini", "game": "dj_booth" }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "storm",
+            "label": "Put on forty minutes of thunderstorm sounds",
+            "tone": "chaotic",
+            "narration": "You put on a forty-minute recording of a thunderstorm at full volume. It is genuinely scary. Eleven minutes in it starts to actually rain outside, which nobody can explain.",
+            "effects": [
+              { "op": "world", "partyEnergy": -3, "houseHeat": -3 },
+              { "op": "pair", "a": "a", "b": "b", "trust": 2 },
+              {
+                "op": "memory",
+                "text": "you played forty minutes of thunderstorm sounds at the Halloween party and it actually started raining",
+                "who": ["p", "a", "b"],
+                "tags": ["funny", "legend", "halloween"],
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_playlist_purist",
+      "phase": ["peak", "late"],
+      "weight": 4,
+      "tags": ["music", "living_room"],
+      "_note": "A tag-leaning bonus. The night has its music argument without it (hh_playlist_argument).",
+      "roles": { "a": { "where": { "tagsAny": ["music_head", "raver", "hip_hop"] } }, "b": {} },
+      "narration": [
+        "{a} has taken one look at the novelty Halloween songs, quietly put on something with an actual bassline, and turned the living room lights purple. {b} was about to complain and is dancing instead.",
+        "{a} refuses to play the spooky playlist on principle, but offers a compromise: everything tonight is in a minor key. {b} has noticed and is impressed against every intention."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 7 }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "char", "who": "a", "mood": "proud" }]
+    },
+    {
+      "id": "hh_beer_pong_costumes",
+      "phase": ["peak", "late"],
+      "weight": 5,
+      "tags": ["hype", "garage"],
+      "_note": "The mini effect hands the table to the beer pong mini-game: the with list is the partner, then the two opponents. Everyone at the table may drink, so nobody at it is tonight's sober driver.",
+      "roles": {
+        "p": { "who": "player" },
+        "mate": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } },
+        "o1": { "where": { "hasProp": "costume", "notTag": "quiet", "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "o2": { "where": { "noProp": "ride" }, "rel": [{ "with": "o1", "trust": [40, 100] }] }
+      },
+      "narration": [
+        "{o1} is holding the beer pong table in the garage dressed as {o1.costume}, which should be a handicap and somehow is not. {o2} re-racks with the calm of someone who has done this in costume before.",
+        "Garage. {o1}, as {o1.costume}, has won three games in a row and refuses to take any of it off now, because it is lucky. {o2} agrees, for the record."
+      ],
+      "chat": [{ "thread": "event", "from": "o1", "text": "garage table's open. bring a partner and a costume you don't mind getting wet" }],
+      "choice": {
+        "prompt": "{mate} is already holding two balls and looking at you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Call next game with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the far end. {o1} bounces a ball off the concrete, in costume, just to make a point.",
+            "effects": [
+              { "op": "mini", "game": "beer_pong", "with": ["mate", "o1", "o2"] },
+              { "op": "flag", "set": "pong_played" },
+              { "op": "pair", "a": "p", "b": "mate", "trust": 4 },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "world", "partyEnergy": 7, "houseHeat": 4 }
+            ]
+          },
+          {
+            "id": "heckle",
+            "label": "Heckle from the cooler",
+            "tone": "petty",
+            "narration": "You take a seat on the cooler and call every miss like a golf announcer, mostly about the costume. {o1} misses twice in a row and blames you by name.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o1", "tension": 4 }, { "op": "world", "partyEnergy": 4, "houseHeat": 2 }]
+          },
+          {
+            "id": "sub",
+            "label": "Send {mate} in without you",
+            "tone": "chill",
+            "narration": "You push {mate} toward the table and go find a drink. The noise from the garage tells you how it went.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_group_hand_photo",
+      "phase": ["peak", "late"],
+      "weight": 3,
+      "tags": ["wholesome", "funny", "group_costume"],
+      "after": "hh_group_hand",
+      "_note": "The three who hold group_costume are the hand. The text reads the same whichever finger is which.",
+      "when": { "flags": ["hh_group_hand"], "notFlags": ["hh_group_paid"] },
+      "roles": { "a": { "where": { "hasProp": "group_costume" } }, "b": { "where": { "hasProp": "group_costume" } }, "c": { "where": { "hasProp": "group_costume" } } },
+      "narration": [
+        "{a}, {b} and {c} line up on the pool deck for the group photo and hold up the hand. With the two middle fingers missing, it is the rock-on sign. They keep it.",
+        "Somebody tells the hand that a thumb, a pointer and a pinky with nothing in between is the rock-on sign. {a}, {b} and {c} look at each other and decide that was the plan all along."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "three fifths of a hand. rock on", "with": ["b", "c"], "tags": ["halloween", "group"] }],
+      "effects": [
+        { "op": "flag", "set": "hh_group_paid" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 3 },
+        { "op": "pair", "a": "b", "b": "c", "trust": 3 },
+        { "op": "moment", "caption": "the hand, two fingers short, throwing up the rock-on sign", "about": ["a", "b", "c"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a}, {b} and {c} went to Halloween as a hand that was missing two fingers", "who": ["a", "b", "c"], "tags": ["funny", "legend", "halloween"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "hh_group_grief_meeting",
+      "phase": ["peak", "late"],
+      "weight": 3,
+      "tags": ["wholesome", "funny", "group_costume"],
+      "after": "hh_group_grief",
+      "when": { "flags": ["hh_group_grief"], "notFlags": ["hh_group_paid"] },
+      "roles": { "a": { "where": { "hasProp": "group_costume" } }, "b": { "where": { "hasProp": "group_costume" } }, "c": { "where": { "hasProp": "group_costume" } } },
+      "narration": [
+        "Three of the five stages of grief hold a meeting at the kitchen island about the two who did not show. {a}, {b} and {c} take minutes on a napkin. Item one: they are all extremely on theme.",
+        "{a}, {b} and {c} pose for the group photo with two empty spaces left in the line, and leave them there. Somebody behind the camera says it is the most honest picture taken all year."
+      ],
+      "feed": [{ "from": "b", "kind": "post", "caption": "three out of five stages. the other two are processing", "with": ["a", "c"], "tags": ["halloween", "group"] }],
+      "effects": [
+        { "op": "flag", "set": "hh_group_paid" },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "pair", "a": "a", "b": "c", "trust": 3 },
+        { "op": "pair", "a": "b", "b": "c", "trust": 3 },
+        { "op": "moment", "caption": "three of the five stages of grief and two empty spaces", "about": ["a", "b", "c"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a}, {b} and {c} went to Halloween as three of the five stages of grief", "who": ["a", "b", "c"], "tags": ["funny", "legend", "halloween"], "weight": 2 }
+      ]
+    },
+    {
+      "id": "hh_couple_weather_report",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["wholesome", "warm", "couple"],
+      "_note": "The protected couple's payoff, warm and about the two of them. Only hh_couple_costume gives the two of them a costume, so hasProp here means the hurricane and the weather person.",
+      "when": { "flags": ["hh_couple_costume"] },
+      "roles": { "a": { "where": { "protected": true, "hasProp": "costume" } }, "b": { "where": { "protected": true, "hasProp": "costume" }, "rel": [{ "with": "a", "status": ["dating"] }] } },
+      "narration": [
+        "{a} and {b} have kept the bit going all night: every time the hurricane moves rooms, the weather person follows with a pointer and a live update. The latest forecast is that the storm has stalled over the couch, and the living room applauds.",
+        "The weather person gives the kitchen a live update on the hurricane, which is now eating chips and is expected to stay there. {a} and {b} have not broken the bit once, and it is the best thing in the house."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "live from the couch: storm has stalled. more at eleven", "tags": ["halloween", "couple"] }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "moment", "caption": "the hurricane and the weather person, live from the couch", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "hh_campus_crowd",
+      "phase": ["peak"],
+      "weight": 6,
+      "tags": ["drama", "host"],
+      "_note": "Honours the planner's flags: strangers need notFlags invite_only, and a posted address needs notFlags posted (and sets it).",
+      "when": { "notFlags": ["posted", "invite_only"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } }, "a": { "where": { "resident": false, "notTag": "quiet" }, "pick": { "by": "trait.social", "order": "max" } } },
+      "narration": [
+        "{a} posts a story from the front yard with the fog, the orange lights and the house number all in frame. Within the hour there are people in the kitchen dressed as things nobody recognizes, and {h} is counting heads.",
+        "{a's} story has the address in it. Half of the Halloween crowd that could not get downtown is now coming up the driveway in costume, and {h} has stopped saying hi to people."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "halloween at the house. pull up", "tags": ["party", "halloween"] }],
+      "chat": [{ "thread": "house", "from": "h", "text": "who posted the address. there are three vampires in my kitchen and i know zero of them" }],
+      "effects": [{ "op": "flag", "set": "posted" }, { "op": "pair", "a": "a", "b": "h", "tension": 5 }, { "op": "world", "houseHeat": 12, "partyEnergy": 6, "drama": 2, "campusRep": 1 }]
+    },
+    {
+      "id": "hh_costume_heat",
+      "phase": ["doors", "peak"],
+      "weight": 5,
+      "tags": ["funny", "florida"],
+      "roles": { "a": { "where": { "hasProp": "costume" } }, "b": {} },
+      "narration": [
+        "It is eighty-one degrees after dark and {a} is inside {a.costume}. {b} has set up the box fan on the lanai pointed straight at {a}, who stands in front of it like a museum exhibit.",
+        "{a} has sweated through {a.costume} in under an hour. {b} brings over a bag of ice from the garage cooler, and {a} holds it to the back of the neck without breaking eye contact."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "char", "who": "a", "energy": -5 }]
+    },
+    {
+      "id": "hh_costume_beef",
+      "phase": ["peak", "late"],
+      "weight": 7,
+      "tags": ["drama", "cross_group"],
+      "_note": "A tension rise of 8 or more across groups raises Event.CrossGroupClash, once a night; ripples_core answers it.",
+      "roles": {
+        "a": { "where": { "hasProp": "costume", "protected": false } },
+        "b": { "where": { "hasProp": "costume", "protected": false }, "rel": [{ "with": "a", "sameGroup": false, "trust": [0, 55] }], "pick": { "by": "tension:a", "order": "max" } }
+      },
+      "narration": [
+        "{b} looks {a} up and down and says that {a.costume} is 'a choice.' {a} says at least it is not {b.costume}. Two friend groups take sides along the kitchen island.",
+        "{a} and {b} get into it by the cooler over whose friend group has the better costumes this year. It started as a joke. It stopped being one when {b} used the words 'store-bought.'"
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "store bought?? i hot glued this for six hours" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "tension": 9 }, { "op": "world", "drama": 3, "partyEnergy": -2 }]
+    },
+    {
+      "id": "hh_front_yard",
+      "phase": ["peak", "late"],
+      "weight": 6,
+      "tags": ["chaos", "neighbors"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume", "notTag": "quiet", "protected": false } }, "b": { "where": { "hasProp": "costume" } } },
+      "narration": [
+        "The party has spilled onto the front yard. {a}, as {a.costume}, is leading a line dance on the grass, {b}, as {b.costume}, is in it, and every porch light on the street is on.",
+        "Somebody carried the speaker out to the front porch. Now {a} and {b}, dressed as {a.costume} and {b.costume}, are teaching a dance to twelve people on the front lawn, in full view of three neighbors and a passing minivan."
+      ],
+      "effects": [{ "op": "world", "houseHeat": 6, "partyEnergy": 5 }],
+      "choice": {
+        "prompt": "{a} waves you down off the porch.",
+        "options": [
+          {
+            "id": "herd",
+            "label": "Herd everyone back inside",
+            "tone": "responsible",
+            "narration": "You round them up, speaker first, and walk the line dance back through the front door one costume at a time. The street goes quiet. {a} keeps dancing in the hallway.",
+            "effects": [{ "op": "world", "houseHeat": -6, "partyEnergy": -3 }, { "op": "pair", "a": "p", "b": "a", "tension": 2 }]
+          },
+          {
+            "id": "join",
+            "label": "Join the line",
+            "tone": "hype",
+            "narration": "You join the line. It gets longer. By the end of the song there are twenty people on the lawn, and a neighbor across the street is filming it from a lawn chair.",
+            "effects": [
+              { "op": "world", "houseHeat": 8, "partyEnergy": 8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              {
+                "op": "memory",
+                "text": "you joined the line dance on the front lawn on Halloween with half the street watching",
+                "who": ["p", "a", "b"],
+                "tags": ["legend", "funny", "halloween"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "film",
+            "label": "Film it from the porch",
+            "tone": "chaotic",
+            "narration": "You film all of it from the porch: the dance, the minivan slowing down to watch, {b} losing a shoe on the turn. It is going to be the video of the night.",
+            "effects": [
+              { "op": "world", "houseHeat": 2 },
+              { "op": "moment", "caption": "{a} and {b} leading a line dance on the front lawn as {a.costume} and {b.costume}", "about": ["a", "b"], "risk": "embarrassing" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_noise_text",
+      "phase": ["peak", "late"],
+      "weight": 14,
+      "tags": ["drama", "host", "noise"],
+      "_note": "Step one of the noise complaint. It queues both knocks; each checks the flag hh_candy_neighbors (full-size bars at the door), so exactly one can play, and a party that turned it down gets neither.",
+      "when": { "notFlags": ["hh_noise_warned"], "clock": [1290, 2400] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "{h} holds up a phone across the living room. Next door has texted a picture of their own bedroom window and no caption.",
+        "{h} reads a text, breathes out slowly through the nose, and looks around for whoever is closest to the speaker. Halloween or not, next door has work in the morning."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "next door texted. halloween or not, they have work at 7. turn it down a notch" }],
+      "effects": [
+        { "op": "flag", "set": "hh_noise_warned" },
+        { "op": "world", "houseHeat": 10, "drama": 1 },
+        { "op": "queue", "beat": "hh_noise_knock", "in": 3 },
+        { "op": "queue", "beat": "hh_noise_knock_candy", "in": 3 }
+      ],
+      "choice": {
+        "prompt": "The person closest to the speaker is you.",
+        "options": [
+          {
+            "id": "down",
+            "label": "Turn it down",
+            "tone": "responsible",
+            "narration": "You bring it down to where people can hear each other. There is a groan from the kitchen, and a nod from {h} that you will be able to cash in later.",
+            "effects": [{ "op": "flag", "set": "hh_quieted" }, { "op": "world", "houseHeat": -8, "partyEnergy": -6 }, { "op": "pair", "a": "p", "b": "h", "trust": 5 }]
+          },
+          {
+            "id": "inside",
+            "label": "Shut the lanai door and move the speaker in",
+            "tone": "chill",
+            "narration": "You close the lanai door, drag the speaker in off the patio and call it a compromise. {h} decides to accept that.",
+            "effects": [{ "op": "world", "houseHeat": -4, "partyEnergy": -2 }, { "op": "pair", "a": "p", "b": "h", "trust": 2 }]
+          },
+          {
+            "id": "one_more",
+            "label": "One more song. Halloween rules",
+            "tone": "chaotic",
+            "narration": "You hold up one finger: one more. It is a long song. {h} watches you for the entire length of it.",
+            "effects": [{ "op": "world", "houseHeat": 10, "partyEnergy": 6 }, { "op": "pair", "a": "p", "b": "h", "tension": 6 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_noise_knock",
+      "phase": ["late"],
+      "weight": 1,
+      "tags": ["drama", "host", "noise"],
+      "after": "hh_noise_text",
+      "when": { "flags": ["hh_noise_warned"], "notFlags": ["hh_quieted", "hh_knocked", "hh_candy_neighbors"] },
+      "roles": { "p": { "who": "player" }, "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "There is a knock at the front door that is not a party knock. Through the fog on the porch: next door, in a robe, arms crossed, very much not in costume. {h} goes very still."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_knocked" }, { "op": "world", "houseHeat": 10, "partyEnergy": -5, "drama": 2 }],
+      "choice": {
+        "prompt": "{h} looks at you. 'Come with me. You look the least like a monster.'",
+        "options": [
+          {
+            "id": "apologize",
+            "label": "Go to the door with {h} and apologize",
+            "tone": "responsible",
+            "narration": "The two of you stand on the porch in the fog and take it. You promise the music is off the patio by one. The robe goes home, and {h} breathes out for the first time in an hour.",
+            "effects": [{ "op": "flag", "set": "hh_quieted" }, { "op": "world", "houseHeat": -12, "partyEnergy": -4 }, { "op": "pair", "a": "p", "b": "h", "trust": 7 }]
+          },
+          {
+            "id": "candy",
+            "label": "Bring a full-size candy bar as a peace offering",
+            "tone": "kind",
+            "narration": "You show up behind {h} holding a full-size bar from the box on the fridge, like a ticket. Next door does not smile. Next door does take the candy bar.",
+            "effects": [{ "op": "flag", "set": "hh_quieted" }, { "op": "world", "houseHeat": -8, "campusRep": 1 }, { "op": "pair", "a": "p", "b": "h", "trust": 4 }]
+          },
+          {
+            "id": "hide",
+            "label": "Kill the lights and play dead",
+            "tone": "chaotic",
+            "narration": "You hit the lights, and a houseful of people in costume drop to the floor giggling, with the bass still shaking the windows. It fools nobody. The knocking stops, which is worse.",
+            "effects": [
+              { "op": "world", "houseHeat": 15, "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "h", "tension": 6 },
+              { "op": "queue", "beat": "hh_noise_cruiser", "in": 2 },
+              {
+                "op": "memory",
+                "text": "the whole Halloween party hid on the floor in costume from the neighbor with the music still going",
+                "who": ["p", "h"],
+                "tags": ["legend", "funny", "halloween"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_noise_knock_candy",
+      "phase": ["late"],
+      "weight": 1,
+      "tags": ["warm", "host", "noise"],
+      "after": "hh_noise_text",
+      "_note": "The knock when the house gave out full-size bars at the door: the early kindness comes back.",
+      "when": { "flags": ["hh_noise_warned", "hh_candy_neighbors"], "notFlags": ["hh_quieted", "hh_knocked"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "There is a knock at the door. It is the neighbor from earlier, holding a kid asleep in costume with a full-size candy bar still in one fist. Not angry, just tired. {h} turns the music down before a word is said."
+      ],
+      "chat": [{ "thread": "house", "from": "h", "text": "next door came over holding the kid we gave the full size bar to. music's down. we owe that kid" }],
+      "effects": [
+        { "op": "flag", "set": "hh_knocked" },
+        { "op": "flag", "set": "hh_quieted" },
+        { "op": "world", "houseHeat": -10, "partyEnergy": -4 },
+        {
+          "op": "memory",
+          "text": "the neighbor whose kid got a full-size candy bar asked nicely, and the Halloween music came down",
+          "who": ["h"],
+          "tags": ["warm", "halloween", "neighbors"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hh_noise_cruiser",
+      "phase": ["late"],
+      "weight": 1,
+      "tags": ["drama", "noise"],
+      "after": "hh_noise_knock",
+      "_note": "Step three, queued only when the knock was ignored. Its heat is what tips the night into the house warning, and past 85 into a shutdown.",
+      "when": { "flags": ["hh_knocked"], "notFlags": ["hh_quieted", "hh_cruiser"] },
+      "roles": { "a": {} },
+      "narration": [
+        "A patrol car rolls down the street at walking speed with the window down and slows at the fog coming off the driveway. Everyone outside remembers something they need inside. {a} carries the speaker in like a sleeping child."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "cop car just did a slow lap of the street. everybody inside, garage door down, and whoever has the joint put it out. now" }],
+      "effects": [{ "op": "flag", "set": "hh_cruiser" }, { "op": "world", "houseHeat": 20, "partyEnergy": -10, "drama": 3 }]
+    },
+    {
+      "id": "hh_owner_toast",
+      "phase": ["peak"],
+      "weight": 10,
+      "tags": ["warm", "host"],
+      "_note": "For the player who owns the house. hh_owner_toast_guest is the same moment when the owner is someone else.",
+      "when": { "playerIs": "owner", "notFlags": ["hh_toast"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false, "notTag": "quiet", "trait": { "social": [50, 100] } } } },
+      "narration": [
+        "{a} climbs onto the coffee table in costume, taps a plastic skull with a fork, and proposes a toast to the house, to Halloween, and to the person whose name is on the mortgage. That is you. Every head turns."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_toast" }],
+      "choice": {
+        "prompt": "Twenty-some people in costume are holding up cups and waiting.",
+        "options": [
+          {
+            "id": "speech",
+            "label": "Give a speech",
+            "tone": "hype",
+            "narration": "You give a speech. It is short and it is good, and it ends with 'and nobody touches the thermostat.' The cheer rattles the lanai door.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 3 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 4, "campusRep": 1 },
+              { "op": "memory", "text": "you gave the Halloween toast from the coffee table", "who": ["p", "a"], "tags": ["warm", "legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "get_down",
+            "label": "Point {a} off the coffee table",
+            "tone": "responsible",
+            "narration": "You raise your cup and point at the floor. {a} climbs down, still toasting. The coffee table has had a long life and you would like it to continue.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "world", "mess": -2 }]
+          },
+          {
+            "id": "dog",
+            "label": "Toast {pet} instead",
+            "tone": "deflect",
+            "narration": "You raise your cup to {pet}, the actual owner of this house, and the whole party toasts the {pet.kind}. {pet} accepts it lying down.",
+            "effects": [{ "op": "world", "partyEnergy": 5 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_owner_toast_guest",
+      "phase": ["peak"],
+      "weight": 6,
+      "tags": ["warm", "host"],
+      "when": { "notFlags": ["hh_toast"] },
+      "roles": { "p": { "who": "player" }, "o": { "who": "owner", "where": { "present": true } }, "a": { "where": { "resident": false, "notTag": "quiet", "trait": { "social": [50, 100] } } } },
+      "narration": [
+        "{a} climbs onto the coffee table in costume, taps a plastic skull with a fork, and proposes a toast to {o}, to the house, and to the fact that this party happens every single year."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_toast" }],
+      "choice": {
+        "prompt": "{o} is pretending to hate it. The room is looking around to see who will make it weirder.",
+        "options": [
+          {
+            "id": "chant",
+            "label": "Start a chant for {o}",
+            "tone": "loyal",
+            "narration": "You start the chant. {o} covers their face with both hands, and the whole house chants anyway, which was the point.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o", "trust": 4 }, { "op": "world", "partyEnergy": 6, "houseHeat": 3 }]
+          },
+          {
+            "id": "roast",
+            "label": "Add a roast",
+            "tone": "petty",
+            "narration": "You add that {o} hides the good candy every year and everybody knows where. {o} points at you across the room: noted. The room loves it.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o", "trust": 1, "tension": 2 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "clink",
+            "label": "Clink your cup and let it be {o's} moment",
+            "tone": "kind",
+            "narration": "You clink and say nothing. {o} catches your eye across the room and nods, once.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_movie_room_scream",
+      "phase": ["peak", "late"],
+      "weight": 5,
+      "tags": ["funny", "warm", "movie_room"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "Upstairs, the projector is running a horror movie across the whole movie room wall for six people on beanbags. At the jump scare {a} throws a full bowl of popcorn straight up, and {b} is still finding it in places an hour later.",
+        "{a} has put on the scariest thing in the movie room's queue and is watching it from behind a pillow, claiming it is for the lighting. {b} narrates the plot from the doorway, wrong, on purpose."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "hh_contest_judge",
+      "phase": ["contest"],
+      "weight": 25,
+      "tags": ["funny", "contest"],
+      "when": { "notFlags": ["hh_contest_done", "hh_judge"] },
+      "roles": { "j": { "where": { "notTag": "quiet", "trait": { "social": [40, 100] } } } },
+      "narration": [
+        "{j} has appointed themselves head judge with a clipboard from the garage and a whistle nobody gave them. The criteria are on the clipboard: 'vibes,' 'effort,' and a third word nobody can read.",
+        "{j} stands on a kitchen chair and announces this year's contest rules, which {j} is clearly making up on the spot. Bribes in candy are allowed, and in fact encouraged."
+      ],
+      "chat": [{ "thread": "event", "from": "j", "text": "costume contest in 10. living room. bribes accepted in full size bars only" }],
+      "effects": [{ "op": "flag", "set": "hh_judge" }, { "op": "char", "who": "j", "mood": "proud" }, { "op": "world", "partyEnergy": 6 }]
+    },
+    {
+      "id": "hh_contest_entry",
+      "phase": ["contest"],
+      "weight": 60,
+      "tags": ["hype", "contest"],
+      "_note": "Only for a player in costume. Working the crowd or bribing the judge makes the player a finalist (hh_contest_player_final); the main contest then does not play.",
+      "when": { "notFlags": ["hh_contest_done", "hh_player_finalist"] },
+      "roles": { "p": { "who": "player", "where": { "hasProp": "costume" } }, "j": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "Entries walk the living room one at a time while {j} takes notes on a paper plate. Then {j} calls out a number, and somebody shoves you forward. It is yours."
+      ],
+      "choice": {
+        "prompt": "The living room is waiting, and {j} has the whistle in.",
+        "options": [
+          {
+            "id": "work",
+            "label": "Work the crowd as {p.costume}",
+            "tone": "hype",
+            "narration": "You give it everything: a slow lap, a turn at the end, a bit nobody saw coming. The living room loses it. {j} writes something down and underlines it twice.",
+            "effects": [{ "op": "flag", "set": "hh_player_finalist" }, { "op": "queue", "beat": "hh_contest_player_final", "in": 1 }, { "op": "world", "partyEnergy": 8 }]
+          },
+          {
+            "id": "bribe",
+            "label": "Slip {j} a full-size candy bar",
+            "tone": "petty",
+            "narration": "You slip {j} a full-size bar on your way past. {j} pockets it without looking down, which is how you know it has happened before tonight.",
+            "effects": [
+              { "op": "flag", "set": "hh_player_finalist" },
+              { "op": "queue", "beat": "hh_contest_player_final", "in": 1 },
+              { "op": "pair", "a": "p", "b": "j", "trust": 2 },
+              { "op": "rumor", "text": "{player} bribed the Halloween costume judge with a full-size candy bar", "about": ["p"], "valence": -0.1, "juicy": 2, "witnesses": ["j"] }
+            ]
+          },
+          {
+            "id": "pet",
+            "label": "Bow out and nominate {pet}",
+            "tone": "kind",
+            "narration": "You bow out and point at {pet}. The room turns, the room sees {pet}, and the contest is over before it started. {j} hands the gold trophy to the {pet.kind}, who carries it off to chew.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "flag", "set": "hh_pet_won" },
+              { "op": "world", "partyEnergy": 8 },
+              { "op": "memory", "text": "{pet} won the Halloween costume contest after you bowed out", "who": ["p", "j"], "tags": ["dog", "funny", "halloween"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_contest_player_final",
+      "phase": ["contest"],
+      "weight": 1,
+      "tags": ["hype", "contest"],
+      "after": "hh_contest_entry",
+      "_note": "Queued by the entry, so the judge is the same person. The prop grievance goes to whoever loses, and hh_circle_recount finds them in the garage. The player's trophy is set by the player's own pick.",
+      "when": { "flags": ["hh_player_finalist"], "notFlags": ["hh_contest_done"] },
+      "roles": {
+        "p": { "who": "player", "where": { "hasProp": "costume" } },
+        "j": { "where": { "notTag": "quiet" } },
+        "a": { "where": { "hasProp": "costume", "noProp": "grievance", "protected": false } }
+      },
+      "narration": [
+        "It comes down to two: you, and {a} as {a.costume}. {j} calls for a scream vote, and the living room splits exactly down the middle.",
+        "Final two, under the string lights: you, and {a} as {a.costume}. {j} holds the gold trophy over both of you and waits for the room to decide. The room cannot."
+      ],
+      "choice": {
+        "prompt": "It is a tie, and the trophy is close enough to grab.",
+        "options": [
+          {
+            "id": "take",
+            "label": "Take the trophy",
+            "tone": "hype",
+            "narration": "You take the trophy and hold it over your head. {a} claps, slowly, in a way that will be discussed later.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "prop", "who": "p", "key": "trophy", "value": "the gold costume trophy" },
+              { "op": "prop", "who": "a", "key": "grievance", "value": "still not over losing the costume contest" },
+              { "op": "queue", "beat": "hh_contest_robbed_you", "in": 1 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 5 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 4 },
+              { "op": "moment", "caption": "{player} holding up the costume trophy, {a} in the background, clapping slowly", "about": ["a"], "risk": "hype" },
+              { "op": "memory", "text": "you won the Halloween costume contest in a tiebreak over {a}", "who": ["p", "a"], "tags": ["legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "give",
+            "label": "Hand it to {a}",
+            "tone": "kind",
+            "narration": "You hand the trophy to {a}. {a} looks at it, then at you, and hugs you so hard that something falls off {a.costume}.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "prop", "who": "a", "key": "trophy", "value": "the gold costume trophy" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "world", "partyEnergy": 6 },
+              {
+                "op": "memory",
+                "text": "{a} won the Halloween costume contest as {a.costume} after you handed over the trophy",
+                "who": ["p", "a"],
+                "tags": ["warm", "legend", "halloween"],
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "id": "dance",
+            "label": "Call for a dance-off",
+            "tone": "chaotic",
+            "narration": "You call for a dance-off. It goes three songs. Nobody wins, everybody sweats through the costumes, and {j} gives the trophy to {pet}.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "flag", "set": "hh_pet_won" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 10, "houseHeat": 5 },
+              {
+                "op": "memory",
+                "text": "the Halloween costume contest ended in a three-song dance-off between you and {a}, and {pet} won",
+                "who": ["p", "a"],
+                "tags": ["legend", "funny", "halloween"],
+                "weight": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_contest_main",
+      "phase": ["contest"],
+      "weight": 70,
+      "tags": ["hype", "contest"],
+      "_note": "The loser gets the prop grievance and the winner the prop trophy, so hh_contest_robbed and hh_circle_recount find the right people. The protected couple is kept out of the finals: the couple are not set against each other, and a sore loser is not a beat about the two of them.",
+      "when": { "notFlags": ["hh_contest_done", "hh_player_finalist"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume", "protected": false } }, "b": { "where": { "hasProp": "costume", "protected": false } } },
+      "narration": [
+        "The contest comes down to {a} as {a.costume} against {b} as {b.costume}, judged by screaming. The living room is split down the middle.",
+        "Final two, under the string lights: {a} as {a.costume}, and {b} as {b.costume}. The judge holds the gold trophy up between them and waits for the room."
+      ],
+      "choice": {
+        "prompt": "The scream vote is tied, and the tiebreaker is whoever is standing closest. That is you.",
+        "options": [
+          {
+            "id": "for_a",
+            "label": "Scream for {a}",
+            "tone": "loyal",
+            "narration": "You scream for {a}, and {a.costume} takes the trophy. {b} demands a recount and is denied.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "prop", "who": "a", "key": "trophy", "value": "the gold costume trophy" },
+              { "op": "prop", "who": "b", "key": "grievance", "value": "still not over losing the costume contest" },
+              { "op": "queue", "beat": "hh_contest_robbed", "in": 1 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 3 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 6 },
+              { "op": "memory", "text": "{a} won the Halloween costume contest as {a.costume}", "who": ["a", "b"], "tags": ["legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "for_b",
+            "label": "Scream for {b}",
+            "tone": "honest",
+            "narration": "You scream for {b}, and {b.costume} takes the trophy. {a} wears the loss badly and the costume worse.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "prop", "who": "b", "key": "trophy", "value": "the gold costume trophy" },
+              { "op": "prop", "who": "a", "key": "grievance", "value": "still not over losing the costume contest" },
+              { "op": "queue", "beat": "hh_contest_robbed", "in": 1 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 },
+              { "op": "world", "partyEnergy": 8, "houseHeat": 6 },
+              { "op": "memory", "text": "{b} won the Halloween costume contest as {b.costume}", "who": ["a", "b"], "tags": ["legend", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "tie",
+            "label": "Call it a tie",
+            "tone": "deflect",
+            "narration": "You call it a tie. Nobody likes a tie. {a} and {b} agree on that much, and settle it by taking turns holding the trophy for the rest of the night.",
+            "effects": [{ "op": "flag", "set": "hh_contest_done" }, { "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "pet",
+            "label": "Nominate {pet}",
+            "tone": "chaotic",
+            "narration": "You point at {pet}, the room turns, and that is the contest. {a} and {b} share the look of two people who just lost to a {pet.kind}.",
+            "effects": [
+              { "op": "flag", "set": "hh_contest_done" },
+              { "op": "flag", "set": "hh_pet_won" },
+              { "op": "prop", "who": "a", "key": "grievance", "value": "still not over losing the costume contest to a dog" },
+              { "op": "prop", "who": "b", "key": "grievance", "value": "still not over losing the costume contest to a dog" },
+              { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+              { "op": "world", "partyEnergy": 10, "houseHeat": 6 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_contest_robbed",
+      "phase": ["contest", "late"],
+      "weight": 2,
+      "tags": ["drama", "contest"],
+      "after": "hh_contest_main",
+      "_note": "Who feels robbed. The props trophy and grievance pick out the winner and the loser.",
+      "when": { "flags": ["hh_contest_done"], "notFlags": ["hh_robbed"] },
+      "roles": { "l": { "where": { "hasProp": "grievance" } }, "w": { "where": { "hasProp": "trophy" } } },
+      "narration": [
+        "{l} has written a formal complaint about the contest on a paper plate and taped it to the fridge. Points one through four are about {w}. Point five just says 'rigged.'",
+        "{l}, still in {l.costume}, is telling anyone in range that {w} only won because of the lighting, and the lighting is a single orange bulb."
+      ],
+      "chat": [{ "thread": "event", "from": "l", "text": "congrats to {w} on winning a rigged contest. i'll be in the garage" }],
+      "effects": [
+        { "op": "flag", "set": "hh_robbed" },
+        { "op": "pair", "a": "l", "b": "w", "tension": 6 },
+        { "op": "char", "who": "l", "mood": "salty" },
+        { "op": "world", "drama": 2 },
+        { "op": "rumor", "text": "{w} only won the costume contest because the judge owed {w} a favor", "about": ["w"], "valence": -0.2, "juicy": 2, "witnesses": ["l"] }
+      ]
+    },
+    {
+      "id": "hh_contest_robbed_you",
+      "phase": ["contest", "late"],
+      "weight": 2,
+      "tags": ["drama", "contest"],
+      "after": "hh_contest_player_final",
+      "when": { "flags": ["hh_contest_done"], "notFlags": ["hh_robbed"] },
+      "roles": { "p": { "who": "player", "where": { "hasProp": "trophy" } }, "l": { "where": { "hasProp": "grievance" } } },
+      "narration": [
+        "{l} has not said a word since the contest, which is louder than anything {l} could have said. Then your phone buzzes."
+      ],
+      "chat": [
+        {
+          "thread": "dm:l",
+          "from": "l",
+          "text": "congrats on the win. enjoy it. i'll be in the garage rebuilding my life",
+          "replies": [
+            {
+              "id": "gloat",
+              "label": "you were robbed and i'd do it again",
+              "tone": "petty",
+              "effects": [{ "op": "pair", "a": "player", "b": "l", "tension": 3 }],
+              "then": [{ "thread": "dm:l", "from": "l", "text": "rematch. next year. same costumes. no candy bars" }]
+            },
+            {
+              "id": "share",
+              "label": "come back inside. i'll share the trophy",
+              "tone": "kind",
+              "effects": [{ "op": "pair", "a": "player", "b": "l", "trust": 4 }],
+              "then": [{ "thread": "dm:l", "from": "l", "text": "...joint custody. i get it weekends" }]
+            },
+            {
+              "id": "hype",
+              "label": "your costume was better. mine was louder",
+              "tone": "honest",
+              "effects": [{ "op": "pair", "a": "player", "b": "l", "trust": 2 }],
+              "then": [{ "thread": "dm:l", "from": "l", "text": "ok that's actually fair. still mad though" }]
+            }
+          ]
+        }
+      ],
+      "effects": [{ "op": "flag", "set": "hh_robbed" }, { "op": "char", "who": "l", "mood": "salty" }, { "op": "world", "drama": 1 }]
+    },
+    {
+      "id": "hh_contest_trophy_lap",
+      "phase": ["contest", "late"],
+      "weight": 10,
+      "tags": ["hype", "contest"],
+      "_note": "After the contest: whoever holds the prop trophy. The player's own win is told in its option, so this is someone else.",
+      "when": { "flags": ["hh_contest_done"], "notFlags": ["hh_trophy_lap"] },
+      "roles": { "w": { "where": { "hasProp": "trophy" } }, "c": {} },
+      "narration": [
+        "{w} does a victory lap of the house with the gold trophy over one shoulder, still dressed as {w.costume}, and makes everyone in the kitchen touch it for luck. {c} touches it twice.",
+        "{w} has put the trophy on the kitchen island under the one good light and is standing next to it, dressed as {w.costume}, taking photos with anyone who asks. {c} asks."
+      ],
+      "feed": [{ "from": "w", "kind": "post", "caption": "costume contest champion. undisputed. (disputed)", "tags": ["halloween"] }],
+      "effects": [{ "op": "flag", "set": "hh_trophy_lap" }, { "op": "char", "who": "w", "mood": "proud" }, { "op": "pair", "a": "w", "b": "c", "trust": 2 }, { "op": "world", "partyEnergy": 4 }]
+    },
+    {
+      "id": "hh_contest_pet_trophy",
+      "phase": ["contest", "late"],
+      "weight": 10,
+      "tags": ["pet", "funny", "contest"],
+      "when": { "flags": ["hh_pet_won"], "notFlags": ["hh_trophy_lap"] },
+      "roles": { "g": { "who": "pet" }, "a": {} },
+      "narration": [
+        "{g} has taken the gold trophy under the dining table and is defending the title. {a} tries to get it back for a photo and is given a look that settles the matter.",
+        "The costume contest champion is asleep on the living room rug with the trophy between both front paws. {a} puts a paper crown on {g} and nobody objects, least of all {g}."
+      ],
+      "effects": [
+        { "op": "flag", "set": "hh_trophy_lap" },
+        { "op": "pair", "a": "a", "b": "g", "trust": 2 },
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "moment", "caption": "{g}, costume contest champion, with the trophy", "about": ["g", "a"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "hh_contest_pet",
+      "phase": ["contest"],
+      "weight": 14,
+      "tags": ["pet", "wholesome", "contest"],
+      "roles": { "g": { "who": "pet", "where": { "hasProp": "costume" } }, "a": {} },
+      "narration": [
+        "{g} wanders into the middle of the contest still wearing most of {g.costume} and gets the loudest scream of the night without trying. {a} has to explain to {g} that it is not a fire drill.",
+        "The contest stops so {g} can do a lap in {g.costume}. It is the only entry all night to get a standing ovation, and {g} spends it eating a dropped chip."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 6 },
+        { "op": "pair", "a": "a", "b": "g", "trust": 2 },
+        { "op": "moment", "caption": "{g} in {g.costume}, the real winner of the costume contest", "about": ["g", "a"], "risk": "wholesome" }
+      ],
+      "when": { "notFlags": ["hh_contest_done"] }
+    },
+    {
+      "id": "hh_masks_off",
+      "phase": ["late"],
+      "weight": 6,
+      "tags": ["funny", "late"],
+      "roles": { "a": { "where": { "hasProp": "costume" } }, "b": {} },
+      "narration": [
+        "Past midnight, {a.costume} is coming apart. {a} has given up on the important half, hung it on the pool fence, and is eating cereal at the kitchen island in what is left.",
+        "{b} finds {a} on the stairs, half out of {a.costume}, explaining to nobody in particular what it was supposed to be."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "tired" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "mess": 2 }]
+    },
+    {
+      "id": "hh_pumpkin_pool",
+      "phase": ["late"],
+      "weight": 4,
+      "tags": ["funny", "pool_deck"],
+      "after": "hh_pumpkin_carve",
+      "_note": "Payoff for hh_pumpkin_carve. Whoever holds the prop pumpkin carved it.",
+      "when": { "flags": ["hh_pumpkin"], "notFlags": ["hh_pumpkin_done"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "pumpkin" } }, "b": {} },
+      "narration": [
+        "{a's} pumpkin is floating in the pool. The candle is out, the face is up, and it is turning slowly in the jets like it has somewhere to be.",
+        "Somebody has knocked {a's} pumpkin off the edge of the pool deck. It bobs in the deep end, face to the sky, and {b} is pointing at it from the steps like it is a body."
+      ],
+      "choice": {
+        "prompt": "{a} looks at the pumpkin, then at you.",
+        "options": [
+          {
+            "id": "skimmer",
+            "label": "Fish it out with the pool skimmer",
+            "tone": "responsible",
+            "narration": "You get the skimmer and bring it in like a rescue. {a} sets it back on the deck and relights the candle, and it grins at the water all the way to sunrise.",
+            "effects": [{ "op": "flag", "set": "hh_pumpkin_done" }, { "op": "pair", "a": "p", "b": "a", "trust": 4 }]
+          },
+          {
+            "id": "jump",
+            "label": "Go in after it",
+            "tone": "chaotic",
+            "narration": "You hand your phone to {b} and go in after it, fully clothed. The pumpkin comes out in your arms like a rescued child, and the pool deck gives you a standing ovation.",
+            "effects": [
+              { "op": "flag", "set": "hh_pumpkin_done" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "world", "houseHeat": 10, "partyEnergy": 10, "mess": 6 },
+              { "op": "moment", "caption": "{player} rescuing the pumpkin from the deep end, fully clothed", "about": ["a", "b"], "risk": "hype" },
+              { "op": "memory", "text": "you jumped into the pool fully clothed to rescue {a's} pumpkin", "who": ["p", "a", "b"], "tags": ["legend", "pool", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "fleet",
+            "label": "Add the porch pumpkins. Make it a fleet",
+            "tone": "hype",
+            "narration": "You and {b} put every pumpkin from the porch into the pool, and within ten minutes it is a fleet. You can see it from next door's upstairs window. Next door is looking.",
+            "effects": [{ "op": "flag", "set": "hh_pumpkin_done" }, { "op": "pair", "a": "p", "b": "b", "trust": 3 }, { "op": "world", "houseHeat": 6, "partyEnergy": 6, "mess": 4 }]
+          },
+          {
+            "id": "float",
+            "label": "Let it float. It looks happy",
+            "tone": "chill",
+            "narration": "You leave it. It drifts into the corner by the steps and stays there, face up, for the rest of the night, like the most relaxed person at the party.",
+            "effects": [{ "op": "flag", "set": "hh_pumpkin_done" }, { "op": "char", "who": "p", "mood": "chill" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_pumpkin_pool_any",
+      "phase": ["late"],
+      "weight": 5,
+      "tags": ["funny", "pool_deck"],
+      "_note": "The pumpkin by the pool on a night the carver is gone or nobody carved: one of the porch pumpkins, nobody's in particular.",
+      "when": { "notFlags": ["hh_pumpkin_done"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "One of the porch pumpkins has ended up floating in the pool, face up, candle out, turning in the jets. {a} wants it rescued. {b} says it has never looked more at peace.",
+        "{a} finds a jack-o'-lantern sitting on the bottom step of the pool with the water up to its eyes, and calls everybody over to look at it like it is a sunset."
+      ],
+      "feed": [{ "from": "a", "kind": "story", "caption": "pumpkin found in the deep end. no further questions", "tags": ["halloween", "pool"] }],
+      "effects": [{ "op": "flag", "set": "hh_pumpkin_done" }, { "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "hh_late_walk_in",
+      "phase": ["peak"],
+      "weight": 4,
+      "tags": ["hype", "late"],
+      "_note": "arrive only works on a role cast with who: absent, and absent also means someone who came and went home, so this asks notFlags hh_left (set by every beat here that sends people home) and plays in peak, before the rides start. The chat comes from someone already here. The walk-in arrived by rideshare and says so.",
+      "when": { "notFlags": ["invite_only", "hh_left"] },
+      "roles": { "x": { "who": "absent", "where": { "trait": { "social": [45, 100] } } }, "b": {} },
+      "narration": [
+        "A rideshare drops {x} at the curb straight from downtown, in half a costume and a wristband, with a full report: Orange Avenue is a wall of people and somebody already threw up on a werewolf. {b} hands over a water before the story is finished.",
+        "{x} arrives late from the crowds downtown by rideshare, in a cape that has clearly been through something, and announces from the doorway that this is the better party."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{x} just walked in from downtown in a cape. the cape has seen things" }],
+      "effects": [{ "op": "arrive", "who": "x" }, { "op": "world", "partyEnergy": 8, "houseHeat": 4 }, { "op": "char", "who": "x", "mood": "hyped" }, { "op": "pair", "a": "x", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "hh_costume_vanish",
+      "phase": ["late"],
+      "weight": 3,
+      "tags": ["romance", "rumor", "movie_room", "late"],
+      "_note": "canRomance is the guard on the pairing, and both are single, so the protected couple is never cast. What happens behind the door stays there; the chat only speculates. The memory tagged hookup is what the morning after reads.",
+      "roles": {
+        "a": { "where": { "single": true, "hasProp": "costume" } },
+        "b": {
+          "where": { "single": true, "hasProp": "costume" },
+          "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush", "talking"] }],
+          "pick": { "by": "attraction:a", "order": "max" }
+        },
+        "w": {}
+      },
+      "narration": [
+        "{w} goes upstairs looking for a bathroom without a line and comes back with news: the movie room door is shut, the projector is off, and {a.costume} and {b.costume} are both missing from the party.",
+        "Somebody notices that {a} and {b}, still dressed as {a.costume} and {b.costume}, left the firepit ten minutes apart, in the same direction. {w} has noticed the movie room door."
+      ],
+      "chat": [
+        {
+          "thread": "dm:w",
+          "from": "w",
+          "text": "don't say anything but the movie room door is shut and {a.costume} and {b.costume} are both unaccounted for",
+          "replies": [
+            {
+              "id": "vault",
+              "label": "i saw nothing, you saw nothing",
+              "tone": "loyal",
+              "effects": [{ "op": "pair", "a": "player", "b": "w", "trust": 2 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "correct. nothing. (it's been forty minutes)" }]
+            },
+            {
+              "id": "who",
+              "label": "who's in the costumes. tell me right now",
+              "tone": "petty",
+              "effects": [{ "op": "world", "drama": 1 }],
+              "then": [{ "thread": "dm:w", "from": "w", "text": "{a} and {b}. you did not hear it from me" }]
+            },
+            { "id": "good", "label": "good for them. it's halloween", "tone": "kind", "then": [{ "thread": "dm:w", "from": "w", "text": "you're no fun. you're right. but you're no fun" }] }
+          ]
+        }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 8, "attractionBack": 8 },
+        { "op": "rumor", "text": "{a} and {b} disappeared into the movie room at Halloween, still in costume", "about": ["a", "b"], "valence": 0.1, "juicy": 3, "witnesses": ["w"] },
+        {
+          "op": "memory",
+          "text": "{a} and {b} disappeared into the movie room together at Halloween, still dressed as {a.costume} and {b.costume}",
+          "who": ["a", "b"],
+          "tags": ["romance", "hookup"],
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "hh_masked_flirt",
+      "phase": ["peak", "late"],
+      "weight": 5,
+      "tags": ["romance", "halloween"],
+      "roles": {
+        "a": { "where": { "single": true, "hasProp": "costume" } },
+        "b": { "where": { "single": true, "hasProp": "costume" }, "rel": [{ "with": "a", "canRomance": true, "status": ["none", "crush"] }] }
+      },
+      "narration": [
+        "{a}, as {a.costume}, has been dancing in the fog with {b}, as {b.costume}, for four songs, and neither of them has broken character once. It seems to be helping. They are standing a lot closer than the costumes need.",
+        "{a} and {b} have been flirting across the kitchen island for an hour as {a.costume} and {b.costume}, entirely in character. Nobody has the heart to tell them the whole kitchen can hear."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 6, "attractionBack": 6 },
+        { "op": "char", "who": "a", "mood": "flirty" },
+        { "op": "char", "who": "b", "mood": "flirty" },
+        {
+          "op": "memory",
+          "text": "{a} and {b} flirted for an hour at Halloween as {a.costume} and {b.costume} without breaking character",
+          "who": ["a", "b"],
+          "tags": ["romance", "halloween"],
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "hh_firepit_ghost_story",
+      "phase": ["late"],
+      "weight": 8,
+      "tags": ["warm", "firepit"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} tells a ghost story at the firepit about the empty lot that was here before the house. It is completely made up and gets better every minute. When it ends, {b} checks behind the fence anyway.",
+        "At the firepit, {a} does the flashlight-under-the-chin thing and tells the one about the sinkhole off Alafaya that swallowed a car with the radio still playing. {b} says it is not true, and also moves a chair closer to the fire."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "char", "who": "b", "mood": "amused" }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "hh_driver_roundup",
+      "phase": ["late"],
+      "weight": 10,
+      "tags": ["warm", "ride", "late"],
+      "_note": "Text that names a prop is only cast on someone who has it. No sober driver tonight, no beat, and hh_rideshare_costumes covers the ride home.",
+      "roles": { "d": { "where": { "hasProp": "ride", "drunk": [0, 7] } }, "b": { "where": { "resident": false } }, "c": { "where": { "resident": false } } },
+      "narration": [
+        "{d}, {d.ride}, has been on seltzer since six o'clock for exactly this moment and is rounding up {b} and {c} like a field trip: shoes on, costumes collected, nobody rides in the trunk.",
+        "{d} jingles the keys by the front door, stone sober in a house full of monsters. {b} and {c} pile into the car still in costume, and {d} counts heads twice before pulling out."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "car leaves in five. {b} {c} if you're not in it you live here now" }],
+      "effects": [
+        { "op": "pair", "a": "b", "b": "d", "trust": 4 },
+        { "op": "pair", "a": "c", "b": "d", "trust": 4 },
+        { "op": "leave", "who": "b" },
+        { "op": "leave", "who": "c" },
+        { "op": "leave", "who": "d" },
+        { "op": "flag", "set": "hh_left" }
+      ]
+    },
+    {
+      "id": "hh_rideshare_costumes",
+      "phase": ["late"],
+      "weight": 4,
+      "tags": ["funny", "ride", "late"],
+      "roles": { "a": { "where": { "resident": false, "hasProp": "costume" } }, "b": { "where": { "resident": false } } },
+      "narration": [
+        "{a} orders a rideshare home and gets in still dressed as {a.costume}. The driver looks in the mirror, takes it in, and turns the radio up without a word. {b} squeezes in beside it.",
+        "{a} and {b} split a ride home and wait at the curb for it, {a} still dressed as {a.costume}. The driver has done four hours of Halloween pickups and does not even look up."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "ride's here. the driver saw my costume and sighed. relatable" }],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }, { "op": "leave", "who": "a" }, { "op": "leave", "who": "b" }, { "op": "flag", "set": "hh_left" }]
+    },
+    {
+      "id": "hh_keys",
+      "phase": ["late"],
+      "weight": 7,
+      "tags": ["drama", "ride", "late"],
+      "_note": "Ground rule 5: nobody drives after drinking or smoking. Every option ends with the keys out of reach.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "resident": false, "drunk": [40, 100], "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } } },
+      "narration": [
+        "{a} is patting down a costume with no pockets, looking for car keys, with a confidence that does not match the last six hours.",
+        "{a} announces that it is time to drive home, in costume, holding a cup, at a volume that suggests otherwise."
+      ],
+      "choice": {
+        "prompt": "The keys are on the kitchen island next to a plastic skull, about a foot from your hand.",
+        "options": [
+          {
+            "id": "ride",
+            "label": "Pocket the keys and order {a} a ride",
+            "tone": "responsible",
+            "narration": "You pocket the keys and have a ride ordered before the argument can start. {a} is annoyed for exactly as long as it takes the car to pull up.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "drama": 1 }, { "op": "leave", "who": "a" }, { "op": "flag", "set": "hh_left" }]
+          },
+          {
+            "id": "couch",
+            "label": "Tell {a} the couch is already made up",
+            "tone": "kind",
+            "narration": "You tell {a} the couch is already made up, which is a lie you fix in ninety seconds with a blanket and a pillow. {a} is asleep, still in costume, before you find a charger.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 6 }, { "op": "char", "who": "a", "energy": 10 }]
+          },
+          {
+            "id": "split",
+            "label": "Split a ride and see {a} to the door",
+            "tone": "loyal",
+            "narration": "You split a ride, see {a} all the way to the front door, and come back alone with the windows down. The keys stay in your pocket until tomorrow.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 7 }, { "op": "char", "who": "p", "energy": -8 }, { "op": "leave", "who": "a" }, { "op": "flag", "set": "hh_left" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_circle_opens",
+      "phase": ["garage_circle"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "This beat and hh_circle_after_shutdown set the flag circle; every other circle beat asks for it, so the chairs come out first.",
+      "when": { "notFlags": ["shutdown"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The camp chairs come out and the garage door comes down to half. {a} sets the fog machine going in the corner one last time for atmosphere, and {b} turns the playlist down until the box fan can be heard over it.",
+        "Somebody drags the cooler into the middle of the garage for a table. {a} and {b} set the chairs in a circle, still in what is left of their costumes, the way it has been done every Halloween in this house."
+      ],
+      "effects": [
+        { "op": "flag", "set": "circle" },
+        { "op": "world", "partyEnergy": -4, "houseHeat": -3 },
+        { "op": "char", "who": "a", "mood": "chill" },
+        { "op": "char", "who": "b", "mood": "chill" }
+      ]
+    },
+    {
+      "id": "hh_circle_after_shutdown",
+      "phase": ["garage_circle"],
+      "weight": 40,
+      "tags": ["host", "garage", "circle"],
+      "_note": "At houseHeat 85 the engine sets the flag shutdown and jumps to the last phase.",
+      "when": { "flags": ["shutdown"] },
+      "roles": { "h": { "who": "host", "where": { "present": true } } },
+      "narration": [
+        "The music is off and the overhead lights are on, and that is Halloween. {h} lets the survivors keep the garage on two conditions: door down, voices down. Costumes optional."
+      ],
+      "chat": [{ "thread": "event", "from": "h", "text": "party's over. garage only, door down. if next door calls one more time every monster in this house is going home" }],
+      "effects": [{ "op": "flag", "set": "circle" }, { "op": "world", "houseHeat": -10, "partyEnergy": -10 }]
+    },
+    {
+      "id": "hh_circle_pass",
+      "phase": ["garage_circle"],
+      "weight": 10,
+      "tags": ["garage", "circle"],
+      "_note": "The one passing the joint smokes, so it is never tonight's sober driver. end in an option is how the player goes to bed: the night stops after this beat and the outro plays.",
+      "when": { "flags": ["circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "The joint comes around the circle. {a}, still in half a costume, holds it out to you without looking, in the middle of a sentence.",
+        "Second lap of the circle. {a}, face paint mostly sweated off, takes a hit, holds it, and passes it your way with one eyebrow up."
+      ],
+      "choice": {
+        "prompt": "It is yours if you want it. Nobody here is keeping score.",
+        "options": [
+          {
+            "id": "hit",
+            "label": "Hit it",
+            "tone": "chill",
+            "narration": "You take the hit and pass it on. The box fan gets louder, the playlist gets better, and the camp chair turns out to be the most comfortable chair ever built.",
+            "effects": [{ "op": "char", "who": "p", "drunk": 8, "mood": "chill" }, { "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "pass",
+            "label": "Pass it along",
+            "tone": "responsible",
+            "narration": "You pass it along untouched. Nobody blinks. {a} goes straight back to the sentence.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "char", "who": "p", "energy": 3 }]
+          },
+          {
+            "id": "prove",
+            "label": "Hit it like you have something to prove",
+            "tone": "chaotic",
+            "narration": "You take a hit like someone with something to prove and cough for a solid minute. {a} pats your back and tells the circle you are fine. The circle is not convinced.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 14 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "world", "partyEnergy": 3 },
+              {
+                "op": "memory",
+                "text": "you coughed for a full minute in the Halloween garage circle while {a} told everyone you were fine",
+                "who": ["p", "a"],
+                "tags": ["embarrassing", "funny"],
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Call it a night",
+            "tone": "responsible",
+            "narration": "You say goodnight to the circle, get a chorus of boos from what is left of everybody's costumes, and go to bed with the box fan still humming through the wall.",
+            "effects": [{ "op": "end" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_circle_recount",
+      "phase": ["garage_circle"],
+      "weight": 12,
+      "tags": ["drama", "funny", "garage", "circle"],
+      "_note": "The contest comes back: whoever holds the prop grievance asks for a recount.",
+      "when": { "flags": ["circle"], "notFlags": ["hh_recount"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "grievance" } } },
+      "narration": [
+        "{a}, {a.grievance}, calls a point of order in the garage circle and asks for a recount of the costume contest, by show of hands.",
+        "Hours later, in a camp chair, {a} is {a.grievance} and has prepared remarks. They are on the back of a paper plate."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_recount" }],
+      "choice": {
+        "prompt": "The circle looks to you to vote first.",
+        "options": [
+          {
+            "id": "hand",
+            "label": "Raise your hand for the recount",
+            "tone": "loyal",
+            "narration": "You raise your hand. Three more go up. The recount is held, and {a} wins it eight to six, in a garage, at four in the morning. It counts.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "a", "mood": "proud" },
+              { "op": "memory", "text": "{a} won the costume contest recount in the garage circle at four in the morning", "who": ["p", "a"], "tags": ["legend", "funny", "halloween"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "fair",
+            "label": "Say the contest was fair",
+            "tone": "honest",
+            "narration": "You say the contest was fair. {a} says 'okay' in a voice that means it is not okay, then laughs, and then actually is okay.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1, "tension": 2 }]
+          },
+          {
+            "id": "rigged",
+            "label": "Say it was rigged and you know who did it",
+            "tone": "chaotic",
+            "narration": "You say it was rigged and you know exactly who did it. You do not. The circle spends forty minutes on the investigation anyway and names three suspects and a dog.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "drama": 2, "partyEnergy": 4 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_circle_lazy_moon",
+      "phase": ["garage_circle"],
+      "weight": 5,
+      "tags": ["funny", "warm", "garage", "circle"],
+      "_note": "The next morning at Lazy Moon. Both ways of ending the night here tell the morning in the option and set hh_lazy_moon, which keeps the outro (the house at dawn) from playing after it. Nobody drives: it is a rideshare.",
+      "when": { "flags": ["circle"], "notFlags": ["hh_lazy_moon_asked"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume" } } },
+      "narration": [
+        "Somewhere in the last hour of the circle, {a}, still dressed as {a.costume}, announces a plan: stay up, and be at Lazy Moon when it opens, in costume, for a slice the size of a hubcap.",
+        "{a} has decided the night is not over until it ends at Lazy Moon. Still in {a.costume}, {a} is taking a head count for pizza at eleven in the morning."
+      ],
+      "effects": [{ "op": "flag", "set": "hh_lazy_moon_asked" }],
+      "choice": {
+        "prompt": "{a} points at you. 'You in?'",
+        "options": [
+          {
+            "id": "go",
+            "label": "Go. In costume",
+            "tone": "hype",
+            "narration": "A rideshare drops the two of you outside Lazy Moon an hour before it opens. By the time the slices the size of hubcaps arrive, {a} is still {a.costume}, the line out the door has taken a picture of it, and you have the best one.",
+            "effects": [
+              { "op": "flag", "set": "hh_lazy_moon" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "moment", "caption": "{a} at Lazy Moon the morning after the Halloween party, still dressed as {a.costume}", "about": ["a"], "risk": "hype" },
+              {
+                "op": "memory",
+                "text": "you went to Lazy Moon the morning after the Halloween party with {a}, who was still dressed as {a.costume}",
+                "who": ["p", "a"],
+                "tags": ["legend", "funny", "halloween"],
+                "weight": 2
+              },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "photos",
+            "label": "Go to bed. Demand photos",
+            "tone": "chill",
+            "narration": "You go to bed. When you wake up there is a picture waiting: {a}, still {a.costume}, at the counter at Lazy Moon with a slice the size of a hubcap and a face that has not slept.",
+            "effects": [
+              { "op": "flag", "set": "hh_lazy_moon" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "moment", "caption": "{a} at the counter at Lazy Moon, still {a.costume}, zero hours of sleep", "about": ["a"], "risk": "embarrassing" },
+              { "op": "end" }
+            ]
+          },
+          {
+            "id": "stay",
+            "label": "Stay in the circle and argue about it",
+            "tone": "deflect",
+            "narration": "You stay in the circle. The Lazy Moon plan gets bigger, then smaller, then becomes a group chat that will be ignored until noon.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_circle_costume_honest",
+      "phase": ["garage_circle"],
+      "weight": 5,
+      "tags": ["wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "costume" }, "rel": [{ "with": "p", "trust": [50, 100] }], "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a}, still dressed as {a.costume}, face paint half gone, says quietly that Halloween is the one night a year it feels fine to take up room.",
+        "In the second hour of the circle, {a}, who came as {a.costume}, takes off the last piece of it and says, not joking, that the costume was easier than the semester has been."
+      ],
+      "choice": {
+        "prompt": "{a} is not looking at you. {a} is looking at the lighter.",
+        "options": [
+          {
+            "id": "listen",
+            "label": "Ask one question and listen",
+            "tone": "kind",
+            "narration": "You do not try to fix it. You ask one question and listen for a long time. When {a} finally looks up, something in the shoulders has come down.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 10 },
+              { "op": "char", "who": "a", "mood": "chill" },
+              { "op": "memory", "text": "you and {a} had a real talk in the garage at the end of Halloween", "who": ["p", "a"], "tags": ["warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "trade",
+            "label": "Tell {a} one of yours",
+            "tone": "honest",
+            "narration": "You tell {a} one of yours, the real one. For a minute it is two people in a garage in half a costume each, being honest, and then somebody across the circle says something stupid and you both laugh too hard.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 12 }, { "op": "world", "drama": -1 }]
+          },
+          {
+            "id": "joke",
+            "label": "Make the joke",
+            "tone": "deflect",
+            "narration": "You make the joke. {a} laughs, and means it, and the moment passes. You will both remember that it was there.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "char", "who": "a", "mood": "amused" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh_circle_pet",
+      "phase": ["garage_circle"],
+      "weight": 4,
+      "tags": ["pet", "wholesome", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "g": { "who": "pet" }, "a": {} },
+      "narration": [
+        "{g} comes into the garage, lies down in the exact middle of the circle, and goes to sleep. Every conversation drops to a whisper without anybody deciding it should.",
+        "{g} has claimed the camp chair nearest the box fan and will not be moved. {a} sits on the concrete next to it instead, which feels correct to everyone."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "g", "trust": 3 }, { "op": "world", "partyEnergy": -2 }]
+    },
+    {
+      "id": "hh_circle_next_year",
+      "phase": ["garage_circle"],
+      "weight": 5,
+      "tags": ["warm", "plans", "garage", "circle"],
+      "when": { "flags": ["circle"] },
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} is already planning next year's group costume in the garage, out loud, in a whiteboard voice. It needs five people. {b} is the first to promise and the least likely to show.",
+        "By the end of the circle, next year's theme is decided and costumes have been assigned to people who already went home. {b} gets the worst one and accepts it. {a} writes it all down so it is legally binding."
+      ],
+      "chat": [{ "thread": "crew", "from": "a", "text": "next year. group costume. five people. FIVE. sign up sheet going around tomorrow" }],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "memory", "text": "{a} started planning next year's Halloween group costume in the garage circle", "who": ["a", "b"], "tags": ["warm", "plans", "halloween"], "weight": 1 }
+      ]
+    }
+  ]
+}

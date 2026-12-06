@@ -1,0 +1,784 @@
+{
+  "_notes": [
+    "The last day of classes: the release valve before finals. It plays on the last Monday of each term, in December and in April, so a few beats ask for the term (fall_term or spring_term) and each has a twin for the other.",
+    "Setups that pay off later the same night: the flashcards (ldc_flashcard_game), the sober driver (ldc_ride_run), and the study pact in the circle. Memories are tagged last_day so graduation weekend can recall them."
+  ],
+  "id": "last_day_of_classes",
+  "title": "Last day of classes",
+  "kind": "party",
+  "venue": "knight_house",
+  "chatName": "classes are over 📚",
+  "offer": {
+    "tags": ["last_day_of_classes"],
+    "weight": 6,
+    "blurbs": [
+      "Classes are over. Finals are not. Tonight is the space in between.",
+      "There is a pile of backpacks by the stairs and nobody is going to pick theirs up until Wednesday.",
+      "Somebody is carrying a stack of notes out to the firepit with a lighter. That is the whole plan."
+    ]
+  },
+  "cast": { "base": "residents", "size": [10, 20], "crossGroup": 0.4, "pet": true },
+  "start": 960,
+  "energyStart": 45,
+  "phases": [
+    {
+      "id": "out_of_class",
+      "label": "Out of class",
+      "beats": [4, 5],
+      "minutesPerBeat": 25,
+      "narration": [
+        "Four in the afternoon on the last day of classes. Backpacks are coming through the front door, hitting the floor, and staying there.",
+        "The last class let out at three. By four the house has the feeling of a school bus on the last day before summer, except everyone can drink."
+      ]
+    },
+    {
+      "id": "golden_hour",
+      "label": "Golden hour",
+      "beats": [3, 4],
+      "minutesPerBeat": 35,
+      "narration": [
+        "The backyard faces west, and as the sun drops behind the fence the whole yard goes orange. The pool deck is full of people who should be making flashcards.",
+        "Golden hour on the pool deck. Somebody has a highlighter behind one ear and a drink in each hand."
+      ]
+    },
+    {
+      "id": "night",
+      "label": "The release",
+      "beats": [4, 6],
+      "minutesPerBeat": 35,
+      "narration": [
+        "Dark now, and loud. Finals are two days away, which tonight is the same as never.",
+        "The house is full, the garage door is up, and the speaker is at the volume of people who have been quiet in a library for fifteen weeks."
+      ]
+    },
+    {
+      "id": "circle",
+      "label": "Garage circle",
+      "beats": [4, 5],
+      "minutesPerBeat": 30,
+      "narration": [
+        "The night ends where it always does: camp chairs in the garage, door at half, a box fan and whoever is left.",
+        "Garage. The cups are empty, the chairs are out, and finals are back in the room, a little."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "ldc_intro",
+    "_note": "Queues the two openers. One plays: the shot maker's round, or the improvised one.",
+    "narration": [
+      "Classes are over. Finals start Wednesday. In between there is tonight, and the house intends to use all of it.",
+      "The last day of classes. Someone has written CLASSES ARE OVER on the fridge whiteboard and, under it, smaller, 'finals are not.'"
+    ],
+    "effects": [
+      { "op": "queue", "beat": "ldc_sober_driver", "in": 1 },
+      { "op": "queue", "beat": "ldc_shots", "in": 2 },
+      { "op": "queue", "beat": "ldc_shots_improvised", "in": 2 },
+      { "op": "world", "partyEnergy": 6 }
+    ]
+  },
+  "outro": {
+    "id": "ldc_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "The garage door comes down a little after two. Upstairs, the projector in the movie room is still playing a lecture at double speed to nobody.",
+      "The circle breaks up one chair at a time. The backpacks are still piled by the stairs. Wednesday is coming either way."
+    ],
+    "effects": [{ "op": "world", "mess": 5 }]
+  },
+  "beats": [
+    {
+      "id": "ldc_backpacks",
+      "phase": ["out_of_class"],
+      "weight": 5,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} comes through the front door, drops a backpack on the pile by the stairs, and says 'never again' to nobody. Twelve minutes later {b} does exactly the same thing, word for word.",
+        "The pile of backpacks by the stairs is up to the second step. {a} adds one, then a laptop bag, then lies down on top of all of it while {b} takes a picture for the archives."
+      ],
+      "effects": [{ "op": "world", "mess": 3, "partyEnergy": 3 }]
+    },
+    {
+      "id": "ldc_study_guide_drop",
+      "phase": ["out_of_class", "golden_hour"],
+      "weight": 4,
+      "tags": ["funny"],
+      "cooldownDays": 20,
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} opens the study guide for a final on a laptop at the kitchen island, scrolls for a long time, closes the laptop very gently, and walks out to the pool without a word."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "my professor posted the study guide at 2:58. it's 31 pages. i'm going in the pool" }],
+      "effects": [{ "op": "char", "who": "a", "mood": "anxious" }]
+    },
+    {
+      "id": "ldc_last_lecture",
+      "phase": ["out_of_class"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": {} },
+      "narration": [
+        "{a} made it to the last lecture of the semester and reports back: the professor got emotional, the class clapped, and somebody in the back asked whether that would be on the final."
+      ]
+    },
+    {
+      "id": "ldc_sober_driver",
+      "phase": ["out_of_class"],
+      "weight": 9,
+      "tags": ["ride", "warm"],
+      "_note": "Cast early, before anyone has been drinking for long. ldc_ride_run finds the same person later.",
+      "roles": { "d": { "where": { "noProp": "ride", "notTag": "shot_maker", "drunk": [0, 7] }, "pick": { "by": "trait.loyalty", "order": "max" } } },
+      "narration": [
+        "{d} has a group project due tomorrow and an eight a.m. final on Wednesday, is not drinking tonight, and has volunteered as the ride for anybody who needs one later. The kitchen treats {d} like a saint for about four minutes."
+      ],
+      "chat": [{ "thread": "event", "from": "d", "text": "8am final wednesday so i'm sober and i'm driving. last ride run leaves at 1. after that it's rideshares" }],
+      "effects": [{ "op": "prop", "who": "d", "key": "ride", "value": "the car" }]
+    },
+    {
+      "id": "ldc_shots",
+      "phase": ["out_of_class", "golden_hour"],
+      "weight": 6,
+      "tags": ["hype", "kitchen"],
+      "_note": "Queued by the intro. The fallback is ldc_shots_improvised.",
+      "when": { "notFlags": ["ldc_shots_up"] },
+      "roles": { "s": { "where": { "tag": "shot_maker", "noProp": "ride" } }, "b": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{s} lines up one shot for every final anybody in the kitchen still has and writes the class on each glass in dry-erase marker. {b} gets Statistics. Nobody wants Statistics.",
+        "There is a row of shots on the kitchen island, each one labeled with a final in marker. {s} stands behind it and waits. {b} picks Organic Chemistry and drinks it like a threat."
+      ],
+      "chat": [{ "thread": "event", "from": "s", "text": "one shot per final. kitchen. pick your enemy" }],
+      "effects": [
+        { "op": "flag", "set": "ldc_shots_up" },
+        { "op": "world", "partyEnergy": 10 },
+        { "op": "char", "who": "s", "drunk": 6, "mood": "proud" },
+        { "op": "char", "who": "b", "drunk": 8 }
+      ]
+    },
+    {
+      "id": "ldc_shots_improvised",
+      "phase": ["out_of_class", "golden_hour"],
+      "weight": 3,
+      "tags": ["funny", "kitchen"],
+      "when": { "notFlags": ["ldc_shots_up"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride", "trait": { "reckless": [35, 100] } }, "pick": { "by": "trait.reckless", "order": "max" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} proposes a shot for every class anybody in the kitchen has finished, and has to stop at nine because the bottle is empty and {b} is lying on the kitchen floor laughing."
+      ],
+      "chat": [{ "thread": "event", "from": "b", "text": "{a} is doing a shot for every class we finished. we're at nine. the bottle is done. i'm on the floor" }],
+      "effects": [
+        { "op": "flag", "set": "ldc_shots_up" },
+        { "op": "world", "partyEnergy": 7, "mess": 3 },
+        { "op": "char", "who": "a", "drunk": 8 },
+        { "op": "char", "who": "b", "drunk": 8 }
+      ]
+    },
+    {
+      "id": "ldc_firepit_notes",
+      "phase": ["out_of_class", "golden_hour"],
+      "weight": 6,
+      "tags": ["chaos", "firepit"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{a} carries a stack of notes out to the firepit with a lighter and the face of somebody about to do something ceremonial."
+      ],
+      "effects": [{ "op": "flag", "set": "ldc_fire" }],
+      "choice": {
+        "prompt": "{a} holds out the lighter. The page on top is for a class that still has a final.",
+        "options": [
+          {
+            "id": "burn",
+            "label": "Burn it all",
+            "tone": "chaotic",
+            "narration": "You light a corner and drop it in. A whole semester goes up in about forty seconds, which feels about right.",
+            "effects": [
+              { "op": "world", "partyEnergy": 6 },
+              { "op": "char", "who": "p", "mood": "hyped" },
+              { "op": "memory", "text": "you burned a semester of notes in the firepit on the last day of classes", "who": ["p", "a"], "tags": ["last_day", "legend", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "save",
+            "label": "Pull out the pages for the final first",
+            "tone": "responsible",
+            "narration": "You make {a} pull out everything that is on the final before anything gets lit. It is most of the stack. The ceremony is smaller than planned.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }]
+          },
+          {
+            "id": "reading",
+            "label": "Read the worst page out loud first",
+            "tone": "hype",
+            "narration": "You read the worst page out loud in a professor voice, footnotes included, then feed it to the fire to applause.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 2 },
+              { "op": "memory", "text": "you gave a dramatic reading of the worst page of notes before it went in the firepit", "who": ["p", "a"], "tags": ["last_day", "funny"], "weight": 1 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_release_ceremony",
+      "phase": ["golden_hour", "night"],
+      "weight": 5,
+      "tags": ["warm", "firepit"],
+      "roles": { "a": { "where": { "tag": "hippie" } }, "b": {} },
+      "narration": [
+        "{a} turns the firepit into a release ceremony: everybody writes the worst moment of the semester on a scrap of paper and gives it to the fire. {a} hums. {b's} scrap just says 'statistics.'"
+      ],
+      "effects": [
+        { "op": "world", "drama": -3 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "memory", "text": "{a} held a release ceremony at the firepit on the last day of classes", "who": ["a", "b"], "tags": ["last_day", "warm"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ldc_syllabus",
+      "phase": ["out_of_class", "golden_hour"],
+      "weight": 3,
+      "tags": ["funny"],
+      "cooldownDays": 20,
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} has read the syllabus twelve times looking for a curve that is not there, and now reads the grading section out loud to the kitchen like a will."
+      ],
+      "chat": [{ "thread": "event", "from": "a", "text": "asked my prof if there's a curve. reply was 'see syllabus.' i have seen the syllabus. there is nothing in the syllabus" }]
+    },
+    {
+      "id": "ldc_pool_cold",
+      "phase": ["golden_hour"],
+      "weight": 5,
+      "tags": ["funny", "pool_deck"],
+      "when": { "dayTags": ["fall_term"] },
+      "roles": { "a": { "pick": { "by": "trait.reckless", "order": "max" } } },
+      "narration": [
+        "The pool is sixty-eight degrees in December and {a} goes in anyway, on principle, and comes back up making a noise like a car alarm."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 4 },
+        { "op": "memory", "text": "{a} jumped in the December pool on the last day of classes and screamed like a car alarm", "who": ["a"], "tags": ["last_day", "pool", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ldc_pool_warm",
+      "phase": ["golden_hour"],
+      "weight": 5,
+      "tags": ["funny", "pool_deck"],
+      "when": { "dayTags": ["spring_term"] },
+      "roles": { "a": {} },
+      "narration": [
+        "The pool has finally warmed up, which means it is almost summer, which means it is almost finals. {a} floats on an inflatable pizza slice with a textbook held above the water, highlighting."
+      ],
+      "effects": [
+        { "op": "moment", "caption": "studying, technically", "about": ["a"], "risk": "wholesome" },
+        { "op": "memory", "text": "{a} studied for finals floating in the pool on an inflatable pizza slice", "who": ["a"], "tags": ["last_day", "pool", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ldc_studying",
+      "phase": ["golden_hour", "night"],
+      "weight": 6,
+      "tags": ["funny", "kitchen"],
+      "_note": "The drinking-game option pays off in ldc_flashcard_game.",
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} has set up at the end of the kitchen island with a laptop, two highlighters and noise-canceling headphones, studying in the middle of the party out of pure spite."
+      ],
+      "choice": {
+        "prompt": "{a} slides a stack of flashcards toward you. 'Ten cards. Then I'll drink.'",
+        "options": [
+          {
+            "id": "game",
+            "label": "Make it a drinking game",
+            "tone": "chaotic",
+            "narration": "You make it a game: wrong answer, drink; right answer, pick who drinks. Twenty minutes later there are eleven people at the island learning about the Krebs cycle.",
+            "effects": [
+              { "op": "flag", "set": "ldc_flashcards" },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "char", "who": "a", "drunk": 8 },
+              { "op": "world", "partyEnergy": 7 }
+            ]
+          },
+          {
+            "id": "quiz",
+            "label": "Quiz {a}, properly",
+            "tone": "kind",
+            "narration": "You quiz {a} properly: ten cards, no hints. Seven right. {a} closes the laptop and accepts a drink like a diploma.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "a", "drunk": 5, "mood": "proud" }]
+          },
+          {
+            "id": "close",
+            "label": "Close the laptop",
+            "tone": "petty",
+            "narration": "You close the laptop. {a} stares at you for a long moment, laughs, and opens it again. You close it again. This goes on.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 2 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_flashcard_game",
+      "phase": ["golden_hour", "night"],
+      "weight": 9,
+      "tags": ["funny", "kitchen"],
+      "when": { "flags": ["ldc_flashcards"] },
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" }, "pick": { "by": "drunk", "order": "max" } }
+      },
+      "narration": [
+        "The flashcard game has a scoreboard now, taped to the fridge. {a} has gotten one card right all night and it was the title card. {b} has gotten every single one right and is somehow the drunkest person in the house."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "drunk": 6 },
+        { "op": "char", "who": "b", "drunk": 6 },
+        { "op": "world", "partyEnergy": 5, "mess": 2 },
+        { "op": "memory", "text": "{a} played the flashcard drinking game on the last day of classes and only got the title card right", "who": ["a", "b"], "tags": ["last_day", "funny"], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ldc_gpa_math",
+      "phase": ["golden_hour", "night"],
+      "weight": 4,
+      "tags": ["funny"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} does GPA math on a napkin: an A on the final means a B in the class. A C on the final also means a B in the class. {a} puts the napkin down and visibly relaxes. {b} asks for a napkin too."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "ldc_dog_study_guide",
+      "phase": ["golden_hour", "night"],
+      "weight": 5,
+      "tags": ["pet", "dog", "funny"],
+      "roles": { "p": { "who": "player" }, "a": {} },
+      "narration": [
+        "{pet} is on the living room rug with {a's} printed study guide, and it is no longer a study guide. It is confetti with a staple in it."
+      ],
+      "choice": {
+        "prompt": "{a} looks at the dog, then at you.",
+        "options": [
+          {
+            "id": "copy",
+            "label": "Promise {a} a copy of yours",
+            "tone": "kind",
+            "narration": "You promise {a} a copy of yours. {a} hugs you, then hugs {pet}, who is not sorry and has part of page nine stuck to one ear.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "memory", "text": "{pet} ate {a's} study guide on the last day of classes", "who": ["p", "a"], "tags": ["last_day", "dog", "funny"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "email",
+            "label": "Help {a} email the professor the truth",
+            "tone": "chaotic",
+            "narration": "You help {a} write it: 'The dog actually ate my study guide,' with a photo attached as evidence. The professor replies in four minutes with a picture of their own dog.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "world", "partyEnergy": 4 },
+              { "op": "memory", "text": "{a} emailed a professor that the dog ate the study guide and got a dog picture back", "who": ["p", "a"], "tags": ["last_day", "dog", "funny", "legend"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Take the dog's side",
+            "tone": "petty",
+            "narration": "You say {pet} did {a} a favor. {a} says that is not how studying works. {pet} wags, which is a vote.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "tension": 1 }, { "op": "pair", "a": "p", "b": "pet", "trust": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_gamer",
+      "phase": ["golden_hour", "night"],
+      "weight": 3,
+      "tags": ["funny", "living_room"],
+      "roles": { "a": { "where": { "tag": "gamer" } } },
+      "narration": [
+        "{a} said one more ranked match before the party and is still on it two hours later, headset on, losing to somebody who sounds twelve. The party moves around {a} like water around a rock."
+      ]
+    },
+    {
+      "id": "ldc_west_yard",
+      "phase": ["golden_hour"],
+      "weight": 4,
+      "tags": ["warm"],
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "When the sun drops behind the back fence the whole west-facing yard goes orange. {a} and {b} stop mid-sentence and just watch it, which nobody in the house has had time to do all semester."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 4 }, { "op": "world", "drama": -2 }]
+    },
+    {
+      "id": "ldc_fence_kid",
+      "phase": ["golden_hour", "night"],
+      "weight": 3,
+      "tags": ["funny"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "The neighbor's kid is on the other side of the fence yelling 'what's everybody celebrating,' and {a} yells back 'freedom!' and then, quieter, 'temporarily.'"
+      ]
+    },
+    {
+      "id": "ldc_pong",
+      "phase": ["night"],
+      "weight": 6,
+      "tags": ["hype", "garage"],
+      "roles": { "p": { "who": "player" }, "mate": { "pick": { "by": "trust:p", "order": "max" }, "where": { "noProp": "ride" } }, "o1": { "where": { "notTag": "quiet", "noProp": "ride" }, "pick": { "by": "trait.reckless", "order": "max" }}, "o2": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "The garage table is up and every cup has the name of a final on it in marker. Sinking one is supposed to be good luck. {o1} and {o2} have been sinking Statistics all night."
+      ],
+      "choice": {
+        "prompt": "{mate} is holding two balls and looking at you.",
+        "options": [
+          {
+            "id": "play",
+            "label": "Call next with {mate}",
+            "tone": "hype",
+            "narration": "You and {mate} take the far end. {o1} calls the first cup 'your Wednesday' and sinks it.",
+            "effects": [
+              { "op": "mini", "game": "beer_pong", "with": ["mate", "o1", "o2"] },
+              { "op": "pair", "a": "p", "b": "mate", "trust": 4 },
+              { "op": "char", "who": "p", "drunk": 8 },
+              { "op": "world", "partyEnergy": 7 }
+            ]
+          },
+          {
+            "id": "heckle",
+            "label": "Heckle from the cooler",
+            "tone": "petty",
+            "narration": "You sit on the cooler and narrate every miss like it is a grade being posted. {o1} misses twice in a row and blames you by name.",
+            "effects": [{ "op": "pair", "a": "p", "b": "o1", "tension": 3 }, { "op": "world", "partyEnergy": 4 }]
+          },
+          {
+            "id": "sub",
+            "label": "Send {mate} in without you",
+            "tone": "chill",
+            "narration": "You push {mate} at the table and go find a drink. From the noise in the garage, Statistics goes down hard.",
+            "effects": [{ "op": "pair", "a": "p", "b": "mate", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_summer_plans",
+      "phase": ["night", "circle"],
+      "weight": 4,
+      "tags": ["warm"],
+      "when": { "dayTags": ["spring_term"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} has the whole summer planned: an internship, a sublet, a road trip in August. {b} has the word 'sleep' and very strong feelings about it."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 2 }]
+    },
+    {
+      "id": "ldc_break_plans",
+      "phase": ["night", "circle"],
+      "weight": 4,
+      "tags": ["funny"],
+      "when": { "dayTags": ["fall_term"] },
+      "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} flies home for the break on the tenth and is rehearsing answers for the dinner table: classes are fine, nobody special, and nobody knows yet what the degree is for. {b} plays a nosy aunt, devastatingly well."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+    },
+    {
+      "id": "ldc_study_partners",
+      "phase": ["night"],
+      "weight": 3,
+      "tags": ["romance"],
+      "roles": {
+        "a": { "where": { "single": true } },
+        "b": { "where": { "single": true }, "rel": [{ "with": "a", "canRomance": true }] }
+      },
+      "narration": [
+        "{a} and {b} agree to be study partners for finals, which both of them know is not about finals. They shake on it. The handshake goes on for a while."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "attraction": 5, "attractionBack": 5 },
+        { "op": "rumor", "text": "{a} and {b} are 'studying together' for finals", "about": ["a", "b"], "valence": 0.2, "juicy": 2 }
+      ]
+    },
+    {
+      "id": "ldc_spiral",
+      "phase": ["night"],
+      "weight": 5,
+      "tags": ["drama", "warm"],
+      "roles": { "p": { "who": "player" }, "a": { "where": { "drunk": [20, 100], "noProp": "ride" } } },
+      "narration": [
+        "{a} goes quiet in the middle of the kitchen and says the thing out loud: if this one final goes badly, it is the whole semester, and maybe the scholarship. The kitchen does not know what to do with that."
+      ],
+      "effects": [{ "op": "char", "who": "a", "mood": "anxious" }],
+      "choice": {
+        "prompt": "{a} is looking at the floor.",
+        "options": [
+          {
+            "id": "lanai",
+            "label": "Take {a} out to the lanai and talk it through",
+            "tone": "kind",
+            "narration": "You take {a} out to the lanai, away from the speaker, and go through it piece by piece until it is a problem with edges instead of a fog. {a} comes back inside a different shape.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "a", "mood": "chill" },
+              { "op": "memory", "text": "you talked {a} down about finals on the lanai on the last day of classes", "who": ["p", "a"], "tags": ["last_day", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "plan",
+            "label": "Make a study plan on a napkin, right now",
+            "tone": "responsible",
+            "narration": "You make a plan on a napkin: what to study, which days, which room. {a} folds it into a wallet like a ticket.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 5 }, { "op": "char", "who": "a", "mood": "proud" }]
+          },
+          {
+            "id": "tonight",
+            "label": "Say the final does not exist tonight",
+            "tone": "honest",
+            "narration": "You tell {a} the final does not exist tonight, and tomorrow it can have {a} back. {a} laughs, a little wet, and takes the drink.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_group_project",
+      "phase": ["night"],
+      "weight": 4,
+      "tags": ["drama"],
+      "roles": { "a": { "where": { "notTag": "quiet" } }, "b": {} },
+      "narration": [
+        "{a} and {b} are in the same group project, due tomorrow, and {b} has not made a single slide. {a} brings this up at the kitchen island, cheerfully, in front of everybody, which is worse."
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "tension": 6 },
+        { "op": "world", "drama": 2 },
+        { "op": "rumor", "text": "{b} has not done one slide of the group project with {a}", "about": ["b"], "valence": -0.3, "juicy": 1 }
+      ]
+    },
+    {
+      "id": "ldc_movie_room",
+      "phase": ["night", "circle"],
+      "weight": 3,
+      "tags": ["funny", "movie_room"],
+      "roles": { "a": {} },
+      "narration": [
+        "Up in the movie room the projector is playing a recorded lecture at double speed to an audience of {a}, who fell asleep holding a highlighter and is now highlighted."
+      ],
+      "effects": [{ "op": "char", "who": "a", "energy": 8 }]
+    },
+    {
+      "id": "ldc_living_room_floor",
+      "phase": ["night"],
+      "weight": 3,
+      "tags": ["hype", "living_room"],
+      "roles": { "a": { "where": { "notTag": "quiet" } } },
+      "narration": [
+        "{a} pushes the couch back and declares the living room a dance floor. For one song it works perfectly. Then somebody puts on something with a key change and it all falls apart."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 6, "mess": 2 }]
+    },
+    {
+      "id": "ldc_roof",
+      "phase": ["night", "circle"],
+      "weight": 1,
+      "tags": ["late", "roof"],
+      "cooldownDays": 6,
+      "when": { "clock": [1380, 2400] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "trait": { "reckless": [55, 100] } }, "pick": { "by": "trust:p", "order": "max" } } },
+      "narration": [
+        "{a} says the semester deserves a better view than the garage, and is already halfway out of the upstairs hallway window onto the low roof over the garage."
+      ],
+      "choice": {
+        "prompt": "{a} holds the window up for you.",
+        "options": [
+          {
+            "id": "climb",
+            "label": "Climb out",
+            "tone": "chaotic",
+            "narration": "You climb out. The shingles are still warm. From up here you can see the glow over campus to the north, and every library window that is still lit.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 },
+              { "op": "memory", "text": "you sat on the roof with {a} on the last day of classes and counted the library windows still lit", "who": ["p", "a"], "tags": ["roof", "last_day", "warm", "legend"], "weight": 3 }
+            ]
+          },
+          {
+            "id": "no",
+            "label": "Say a broken ankle is a bad way to take a final",
+            "tone": "responsible",
+            "narration": "You point out that a broken ankle is a bad way to take a final. {a} considers this and climbs back in. Somebody else opens the window twenty minutes later.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_ride_run",
+      "phase": ["night", "circle"],
+      "weight": 6,
+      "tags": ["ride", "warm"],
+      "when": { "clock": [1380, 2400] },
+      "roles": { "d": { "where": { "hasProp": "ride" } }, "a": { "where": { "resident": false, "noProp": "ride" } } },
+      "narration": [
+        "{d} does the ride run at one o'clock exactly, sober and on time, three people from the other side of Alafaya in the back seat and {a} riding shotgun, already asleep."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }, { "op": "pair", "a": "d", "b": "a", "trust": 3 }]
+    },
+    {
+      "id": "ldc_rideshare",
+      "phase": ["night", "circle"],
+      "weight": 3,
+      "tags": ["ride"],
+      "when": { "clock": [1320, 2400] },
+      "roles": { "a": { "where": { "resident": false } } },
+      "narration": [
+        "{a} orders a rideshare home and waits for it in the driveway, saying goodbye to the same four people three times each."
+      ],
+      "effects": [{ "op": "leave", "who": "a" }]
+    },
+    {
+      "id": "ldc_circle_opens",
+      "phase": ["circle"],
+      "weight": 30,
+      "tags": ["wholesome", "garage", "circle"],
+      "_note": "Sets ldc_circle. Every circle beat asks for it.",
+      "when": { "notFlags": ["ldc_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "The chairs come out and the garage door comes down to half. {a} drags the floor fan in from the living room, and {b} brings out the last of the good stuff, saved for exactly now.",
+        "Camp chairs, the cooler in the middle, the door at half. {a} lights up and passes it to {b} without looking, the way it is always done."
+      ],
+      "effects": [{ "op": "flag", "set": "ldc_circle" }, { "op": "world", "partyEnergy": -4 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "ldc_dread",
+      "phase": ["circle"],
+      "weight": 7,
+      "tags": ["drama", "circle"],
+      "when": { "flags": ["ldc_circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} says it out loud in the circle: the first final is in forty hours. The garage goes quiet, like {a} said a name that is not supposed to be said in front of a mirror."
+      ],
+      "choice": {
+        "prompt": "{a} turns to you. 'Are you ready?'",
+        "options": [
+          {
+            "id": "no",
+            "label": "No. Not even a little",
+            "tone": "honest",
+            "narration": "You say no, not even a little. The whole circle laughs with relief, and suddenly everyone admits it, one chair at a time.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 4 }, { "op": "world", "drama": -2 }]
+          },
+          {
+            "id": "lie",
+            "label": "Completely",
+            "tone": "deflect",
+            "narration": "You say you are completely ready. Nobody believes you, including you. {a} pats your knee like a doctor.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }, { "op": "char", "who": "p", "mood": "anxious" }]
+          },
+          {
+            "id": "rule",
+            "label": "Say finals can't get into the garage",
+            "tone": "chill",
+            "narration": "You say finals cannot get into the garage. It is the one rule of the garage. {a} raises a can to that, and so does everybody else.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 3 }, { "op": "world", "partyEnergy": 3 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_study_pact",
+      "phase": ["circle"],
+      "weight": 6,
+      "tags": ["warm", "funny", "circle"],
+      "when": { "flags": ["ldc_circle"] },
+      "roles": { "p": { "who": "player" }, "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "{a} proposes a study pact: the movie room, every day at ten, phones in a bowl by the door. The circle is very drunk and very sincere about it."
+      ],
+      "choice": {
+        "prompt": "{a} holds out a hand to shake on it.",
+        "options": [
+          {
+            "id": "swear",
+            "label": "Swear on the beer pong table",
+            "tone": "loyal",
+            "narration": "You get up, put a hand on the beer pong table and swear. Five people follow you. It is the most solemn thing that has ever happened in this garage.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 },
+              { "op": "memory", "text": "you swore a study pact on the beer pong table on the last day of classes", "who": ["p", "a"], "tags": ["last_day", "funny", "warm"], "weight": 2 }
+            ]
+          },
+          {
+            "id": "alone",
+            "label": "Say you study better alone",
+            "tone": "honest",
+            "narration": "You say you study better alone, in the dark, with headphones. {a} respects it. The pact goes on without you and lasts until about noon tomorrow.",
+            "effects": [{ "op": "pair", "a": "p", "b": "a", "trust": 1 }]
+          },
+          {
+            "id": "amend",
+            "label": "Move to amend: eleven, not ten",
+            "tone": "chaotic",
+            "narration": "You propose an amendment: eleven, not ten. It passes unanimously. Then somebody moves to noon, and that passes too.",
+            "effects": [{ "op": "world", "partyEnergy": 4 }, { "op": "pair", "a": "p", "b": "a", "trust": 2 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ldc_one_word",
+      "phase": ["circle"],
+      "weight": 4,
+      "tags": ["funny", "circle"],
+      "when": { "flags": ["ldc_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} asks everyone for one word for the semester. The words are 'long,' 'fine,' 'humbling' and, from {b}, after some thought, 'pool.'"
+      ]
+    },
+    {
+      "id": "ldc_circle_dog",
+      "phase": ["circle"],
+      "weight": 4,
+      "tags": ["pet", "dog", "warm", "circle"],
+      "when": { "flags": ["ldc_circle"] },
+      "roles": { "a": {} },
+      "narration": [
+        "{pet} falls asleep in the middle of the circle on top of {a's} hoodie, and now nobody can leave, because that is the rule."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 2 }]
+    },
+    {
+      "id": "ldc_confession",
+      "phase": ["circle"],
+      "weight": 4,
+      "tags": ["drama", "warm", "circle"],
+      "when": { "flags": ["ldc_circle"] },
+      "roles": { "a": {}, "b": {} },
+      "narration": [
+        "{a} admits to the circle that the class everybody assumed was easy is a D right now. The circle takes it seriously for exactly five seconds, and then {b} starts planning a rescue on the back of a pizza box."
+      ],
+      "effects": [{ "op": "pair", "a": "a", "b": "b", "trust": 5 }, { "op": "char", "who": "a", "mood": "chill" }]
+    },
+    {
+      "id": "ldc_tomorrow",
+      "phase": ["circle"],
+      "weight": 4,
+      "tags": ["late", "circle"],
+      "when": { "flags": ["ldc_circle"], "clock": [1440, 2400] },
+      "roles": { "a": { "where": { "noProp": "ride" } } },
+      "narration": [
+        "It is past midnight, which means it is officially tomorrow, which means classes have been over for an entire day. {a} raises a can to that, and the circle drinks to it like it means something."
+      ],
+      "effects": [{ "op": "world", "partyEnergy": 2 }]
+    }
+  ]
+}
