@@ -1522,7 +1522,7 @@
     {
       "id": "cinco_de_mayo_sombrero_lost",
       "phase": ["second_wind"],
-      "weight": 20,
+      "weight": 32,
       "tags": ["crowd", "funny"],
       "when": { "flags": ["sombrero_other"], "notFlags": ["sombrero_gone"] },
       "roles": { "p": { "who": "player" }, "a": { "where": { "hasProp": "sombrero" } } },
@@ -1951,7 +1951,7 @@
     {
       "id": "cinco_de_mayo_garage_recap",
       "phase": ["garage"],
-      "weight": 6,
+      "weight": 16,
       "tags": ["funny", "garage"],
       "recall": { "role": "a", "tags": ["funny", "embarrassing"], "maxAgeDays": 0 },
       "roles": { "a": {}, "b": { "where": { "notTag": "quiet" } } },

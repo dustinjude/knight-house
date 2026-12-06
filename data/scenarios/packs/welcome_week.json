@@ -874,7 +874,7 @@
     {
       "id": "ww_wall_list",
       "phase": ["home"],
-      "weight": 8,
+      "weight": 18,
       "tags": ["warm", "circle", "garage"],
       "_note": "The setup for graduation weekend: the memory is tagged garage_wall.",
       "when": { "flags": ["ww_circle"] },
@@ -932,7 +932,7 @@
     {
       "id": "ww_wall_lines",
       "phase": ["home"],
-      "weight": 6,
+      "weight": 16,
       "tags": ["funny", "circle", "garage"],
       "after": "ww_wall_list",
       "when": { "flags": ["ww_circle"] },

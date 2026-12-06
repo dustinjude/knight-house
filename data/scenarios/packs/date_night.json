@@ -1183,7 +1183,7 @@
       "weight": 12,
       "tags": ["romance", "late", "house"],
       "_note": "The date lives at the house too, so goodnight is a hallway. Not for the protected couple, who have their own beat.",
-      "when": { "clock": [1450, 2400], "playerNot": "protected" },
+      "when": { "clock": [1320, 2400], "playerNot": "protected" },
       "roles": {
         "p": { "who": "player" },
         "d": { "where": { "hasProp": "date_night", "resident": true }, "rel": [{ "with": "p", "status": ["talking", "dating"] }] }

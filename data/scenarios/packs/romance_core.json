@@ -36,6 +36,7 @@
     {
       "id": "rom_gravitate",
       "weight": 2,
+      "when": { "notFlags": ["rom_gravitate_done"] },
       "tags": ["romance", "warm"],
       "roles": {
         "a": { "where": { "single": true }, "pick": { "by": "trait.romantic", "order": "max" } },
@@ -53,7 +54,7 @@
         "{b} laughs at something {a} said, and it was not that funny. Everyone in earshot does the math.",
         "Wherever {a} is standing, {b} is somehow already within arm's reach. A whole crowd to pick from, and it keeps coming out the same."
       ],
-      "effects": [{ "op": "pair", "a": "a", "b": "b", "attraction": 12, "attractionBack": 12, "trust": 3 }]
+      "effects": [{ "op": "flag", "set": "rom_gravitate_done" }, { "op": "pair", "a": "a", "b": "b", "attraction": 12, "attractionBack": 12, "trust": 3 }]
     },
     {
       "id": "rom_flirt_attention",

@@ -608,7 +608,7 @@
       "narration": [
         "{a} institutes a rule: anybody who says 'my bad' drinks. {b} says 'my bad' four times in ten minutes and has to sit down for a bit."
       ],
-      "chat": [{ "thread": "event", "from": "a", "text": "rules are rules. the rules are also hilarious" }],
+      "chat": [{ "thread": "event", "from": "a", "text": "rules are rules. these rules are also dumb as hell" }],
       "effects": [{ "op": "char", "who": "b", "drunk": 10 }, { "op": "char", "who": "a", "drunk": 4 }, { "op": "world", "partyEnergy": 3 }]
     },
     {
