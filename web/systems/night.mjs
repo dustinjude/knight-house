@@ -28,7 +28,7 @@ const METERS = [
 
 const TONE_FAMILY = {
   kind: 'warm', loyal: 'warm', supportive: 'warm', honest: 'warm', wholesome: 'warm', sweet: 'warm', responsible: 'cool', calm: 'cool',
-  flirty: 'hot', bold: 'hot', reckless: 'hot', hype: 'hot', wild: 'hot',
+  flirty: 'hot', bold: 'hot', reckless: 'hot', hype: 'hot', wild: 'hot', chaotic: 'hot',
   petty: 'sharp', savage: 'sharp', cold: 'sharp', mean: 'sharp', blunt: 'sharp', roast: 'sharp',
   deflect: 'plain', chill: 'cool', neutral: 'plain', funny: 'cool',
 };
@@ -42,7 +42,7 @@ const HOUSE_MINIS = [
   { game: 'beer_pong', place: 'Garage', icon: '\u{1F3D3}', idleLabel: 'play beer pong', offerLabel: 'the table is yours', offerTag: 'Your table' },
   { game: 'dj_booth', place: 'Aux', icon: '\u{1F3A7}', idleLabel: 'take the aux console', offerLabel: 'the decks are yours', offerTag: 'Your turn' },
 ];
-const atTheHouse = (sc) => Boolean(sc) && (sc.hosted === true || /(^|_)house$/.test(String(sc.venue?.id ?? '')));
+const atTheHouse = (sc) => Boolean(sc) && (sc.hosted === true || sc.venue?.kind === 'house' || sc.venue?.id === 'knight_house' || sc.venue?.id === 'home');
 const NEXT_SLOT = { morning: 'Skip to the afternoon', afternoon: 'Skip to the evening', evening: 'Skip to tonight', night: 'Sleep till morning' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -228,7 +228,11 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
 
   function venueEmoji(offer) {
     if (offer.hosted) return '\u{1F3E0}';
-    return { bar: '\u{1F37A}', club: '\u{1FA69}', party: '\u{1F389}', tailgate: '\u{1F3C8}', festival: '\u{1F3AA}', beach: '\u{1F3D6}', springs: '\u{1F30A}' }[offer.kind] ?? '\u{1F319}';
+    return {
+      bar: '\u{1F37A}', club: '\u{1FA69}', party: '\u{1F389}', tailgate: '\u{1F3C8}',
+      festival: '\u{1F3AA}', holiday: '\u{1F386}', road_trip: '\u{1F697}', spring_break: '\u{1F3D6}',
+      hangout: '\u{1F6CB}', beach: '\u{1F3D6}', springs: '\u{1F30A}',
+    }[offer.kind] ?? '\u{1F319}';
   }
 
   function partyCard() {
@@ -321,6 +325,7 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
             h('div', { class: 'kn-day-time' }, `${clockTime(d.minutes)} · ${d.slot ?? ''}`)),
           d.special ? h('span', { class: 'kn-special' }, '★ ', d.special) : null),
         dayNotesCard(),
+        recapCard(),
         h('section', { attrs: { 'aria-label': 'Tonight' } },
           h('h3', { class: 'kn-h' }, 'Tonight', offers.length ? h('small', null, plural(offers.length, 'thing', 'things') + ' going on') : null),
           h('div', { class: 'kn-offers' },
@@ -335,7 +340,6 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
         h('section', { attrs: { 'aria-label': 'The house' } },
           h('h3', { class: 'kn-h' }, 'The house'),
           h('div', { class: 'kn-world' }, dayMeters.map((m) => m.el))),
-        recapCard(),
         upcoming(),
       ].filter(Boolean));
     });

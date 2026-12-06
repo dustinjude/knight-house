@@ -405,6 +405,11 @@ document.addEventListener('keydown', (e) => {
   const typing = Boolean(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
   const inPhone = Boolean(t && app.phone?.contains(t));
   if (e.key === 'Escape') {
+    if (typing && inPhone && app.phone?.back()) {
+      t.blur();
+      e.preventDefault();
+      return;
+    }
     if (typing) return;
     if (app.phone?.back()) e.preventDefault();
     else if (app.phoneOpen) {

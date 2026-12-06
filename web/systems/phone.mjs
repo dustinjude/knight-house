@@ -461,7 +461,8 @@ export function createPhone({ client, modules = null, extras = {}, onShow = () =
       h('span', { class: 'kp-note-side' }, h('span', { text: t.last?.t ? clockTime(t.last.t.minutes) : '' }), h('span', { class: 'kp-note-count' }, t.unread > 99 ? '99+' : String(t.unread))));
     });
     if (unreadThreads.length > 4) {
-      nodes.push(h('div', { class: 'kp-quiet' }, `${unreadThreads.length - 4} more chats are waiting in Chat.`));
+      const more = unreadThreads.length - 4;
+      nodes.push(h('div', { class: 'kp-quiet' }, `${more} more ${more === 1 ? 'chat is' : 'chats are'} waiting in Chat.`));
     }
     if (!nodes.length) {
       nodes.push(h('div', { class: 'kp-quiet' }, view ? 'All caught up. Suspiciously quiet for this house.' : 'No signal yet.'));
