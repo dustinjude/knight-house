@@ -130,7 +130,7 @@ export function startScenario(run, scenarioId, opts) {
   state.offers = (state.offers ?? []).filter((offer) => offer.scenarioId !== scenarioId); // taken
   const runId = nextId(state, 'run');
   const thread = openEventThread(run, runId, pack.chatName ?? pack.title, present.filter(eng.cast.isHuman));
-  state.clock.minutes = pack.start ?? SLOT_MINUTES.night;
+  state.clock.minutes = Math.max(state.clock.minutes, pack.start ?? SLOT_MINUTES.night);
   state.world.partyEnergy = clamp100(pack.energyStart ?? 40);
   state.scenario = {
     runId, id: pack.id, venueId: pack.venue, present, attended: [...present],

@@ -293,7 +293,7 @@ button:disabled { cursor: default; }
 .kn-here { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .kn-here-label { flex: 0 0 auto; font-size: 12px; color: var(--kh-dim); white-space: nowrap; }
 .kn-faces { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-height: 72px; overflow: hidden; }
-.kn-faces-all { max-height: none; }
+.kn-faces.kn-faces-all { max-height: none; }
 .kn-face { position: relative; display: inline-grid; padding: 2px; border-radius: 50%; background: conic-gradient(var(--kh-amber) var(--kn-drunk, 0%), rgba(255, 255, 255, 0.08) 0); }
 .kn-face-wasted::after { content: '\1F974'; position: absolute; right: -4px; top: -6px; font-size: 12px; }
 .kn-more { flex: 0 0 auto; min-height: 40px; }

@@ -215,7 +215,13 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
         h('span', { text: going.length ? `${plural(going.length, 'person', 'people')} going` : 'Nobody has said yet' })),
       h('button', {
         class: 'ks-btn ks-btn-primary ks-btn-small', type: 'button', data: { key: `go:${offer.scenarioId}` },
-        on: { click: () => run('start', () => client.start(offer.scenarioId)) },
+        on: {
+          click: () => {
+            const p = view?.party;
+            const isPlannedToday = p?.status === 'planned' && p.plan?.date === view.date.iso && p.plan?.scenarioId === offer.scenarioId;
+            return isPlannedToday ? run('start party', () => client.partyStart()) : run('start', () => client.start(offer.scenarioId));
+          },
+        },
       }, "Let's go")));
     return card;
   }
@@ -296,6 +302,14 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
       }, h('small', null, dateLabel(c.iso)), h('strong', null, c.label)))));
   }
 
+  let dayNotes = [];
+  function dayNotesCard() {
+    if (!dayNotes.length) return null;
+    return h('section', { class: 'kn-recap', attrs: { 'aria-label': 'Just now' } },
+      h('h3', { class: 'kn-h' }, 'Just now'),
+      ...dayNotes.map((text) => h('p', { class: 'kn-line' }, text)));
+  }
+
   function renderDay() {
     const d = view.date;
     const offers = view.tonight ?? [];
@@ -306,6 +320,7 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
             h('h2', { class: 'kn-day-date' }, `${d.weekday}, ${String(d.label).replace(/^\w+,\s*/, '')}`),
             h('div', { class: 'kn-day-time' }, `${clockTime(d.minutes)} · ${d.slot ?? ''}`)),
           d.special ? h('span', { class: 'kn-special' }, '★ ', d.special) : null),
+        dayNotesCard(),
         h('section', { attrs: { 'aria-label': 'Tonight' } },
           h('h3', { class: 'kn-h' }, 'Tonight', offers.length ? h('small', null, plural(offers.length, 'thing', 'things') + ' going on') : null),
           h('div', { class: 'kn-offers' },
@@ -576,7 +591,13 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
           h('span', { class: 'kn-option-label' }, o.label),
           o.tone ? h('span', { class: `kn-tone kn-tone-${TONE_FAMILY[o.tone] ?? 'plain'}` }, o.tone) : null)))) : '');
       });
-      if (c) requestAnimationFrame(() => scrollToEnd(true));
+      if (c) {
+        requestAnimationFrame(() => {
+          const promptEl = choiceBox.querySelector('.kn-choice-prompt');
+          if (promptEl && choiceBox.offsetHeight > logWrap.clientHeight * 0.6) promptEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+          else scrollToEnd(true);
+        });
+      }
     }
     const minis = sc.minis ?? [];
     const home = atTheHouse(sc);
@@ -648,9 +669,16 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
 
   async function choose(option) {
     if (!view?.scenario?.choice || busy) return;
-    pendingYou = { label: option.label, rev: client.rev };
+    const beforeLen = entries.length;
     const answer = await run('choose', () => client.choose(option.id));
-    if (!answer) pendingYou = null;
+    if (answer) {
+      // Only the tab whose choice succeeded shows the 'you' bubble, inserted before this choice's outputs.
+      const insertAt = Math.min(beforeLen, entries.length);
+      entries.splice(insertAt, 0, { kind: 'you', text: option.label });
+      log.replaceChildren();
+      rendered = 0;
+      renderLog({ animate: false });
+    }
   }
 
   function chooseIndex(i) {
@@ -659,7 +687,7 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
     return Boolean(option);
   }
 
-  function endNight() {
+  function endNight(e) {
     if (!view?.scenario || busy) return;
     if (!endArmed) {
       endBtn.classList.add('ks-armed');
@@ -668,6 +696,7 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
       endArmed = later(disarm, 3200);
       return;
     }
+    if (e?.detail > 1) return;
     disarm();
     run('end', () => client.end());
   }
@@ -707,9 +736,12 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
     if (destroyed || !v) return;
     view = v;
     if (v.scenario) {
+      dayNotes = [];
       setMode('night');
       renderNight(outputs);
     } else {
+      const narrs = (outputs ?? []).filter((o) => o?.type === 'narration' && o.text).map((o) => o.text);
+      if (narrs.length) dayNotes = [...dayNotes, ...narrs].slice(-4);
       setMode('day');
       nightId = null;
       entries = [];

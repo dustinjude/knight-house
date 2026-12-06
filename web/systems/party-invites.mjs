@@ -612,8 +612,8 @@ function dramaWords(v, conflicts = 0) {
   if (conflicts > 1) return `Mostly calm. ${conflicts} things to watch, below.`;
   return 'Calm crowd. No obvious landmines.';
 }
-function heatWords(v) {
-  if (v >= 60) return 'The neighbors will notice. So will the owner.';
+function heatWords(v, isOwner = false) {
+  if (v >= 60) return isOwner ? 'The neighbors will definitely notice.' : 'The neighbors will notice. So will the owner.';
   if (v >= 30) return 'Noticeable from the street.';
   return 'Keeps the house out of trouble.';
 }
@@ -1825,6 +1825,7 @@ export const app = {
       const prevParty = lastParty;
       view = next;
       lastParty = view.party ?? null;
+      if (ctx.client?.cast?.ownerId) setRole('ownerId', ctx.client.cast.ownerId);
       markSeen(view);
       learnFromParty(view);
       if (!draft) draft = loadDraft(view);
@@ -1833,7 +1834,13 @@ export const app = {
       // plan kept so it can go out again.
       if (prevParty && !view.party) {
         const started = view.scenario?.hosted && (view.scenario.flags ?? []).some((f) => OPEN_FLAGS.includes(f));
-        if (!started) {
+        if (started) {
+          draft = null;
+          saveDraft();
+          ui.notice = null;
+          ui.forecast = null;
+          ui.step = 'night';
+        } else {
           const toast = (outputs ?? []).filter((o) => o?.type === 'toast').map((o) => o.text).at(-1);
           const back = cleanDraft(prevParty.plan, view);
           draft = { ...back, date: back.date ?? defaultDraft(view).date, scenarioId: back.scenarioId ?? defaultDraft(view).scenarioId };

@@ -152,6 +152,12 @@ function createGame({ director, store, log }) {
   };
 
   // Start from the autosave when it still fits the content.
+  if (store.recoveredFrom) {
+    game.notice = {
+      code: 'save_reset',
+      message: `The saves database was damaged and moved to "${store.recoveredFrom}". A new game is needed.`,
+    };
+  }
   try {
     const auto = store.load(AUTO_SLOT);
     if (auto) {
@@ -172,13 +178,38 @@ function createGame({ director, store, log }) {
 
   const viewOf = () => (game.state ? director.view(game.state) : null);
 
-  const frame = (event, data) => `id: ${game.rev}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  const MAX_STREAM_BUFFER = 2 * 1024 * 1024;
+  const STREAM_HISTORY = 40;
+  const recentFrames = [];
+  let lastUndoCall = null;
+
+  const frame = (event, data, rev = game.rev) => `id: ${rev}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
   function broadcast(outputs, view) {
+    let eventText = '';
+    if (outputs.length) {
+      eventText += frame('outputs', outputs);
+      for (const output of outputs) if (output.type === 'ripple') eventText += frame('ripple', output);
+    }
+    const text = (outputs.length ? eventText : frame('outputs', outputs)) + frame('view', view);
+    if (eventText) {
+      recentFrames.push({ rev: game.rev, text: eventText });
+      if (recentFrames.length > STREAM_HISTORY) recentFrames.splice(0, recentFrames.length - STREAM_HISTORY);
+    }
     if (!clients.size) return;
-    let text = frame('outputs', outputs);
-    for (const output of outputs) if (output.type === 'ripple') text += frame('ripple', output);
-    text += frame('view', view);
-    for (const res of clients) res.write(text);
+    for (const res of [...clients]) {
+      if (res.destroyed || res.writableEnded || res.writableLength > MAX_STREAM_BUFFER) {
+        clients.delete(res);
+        try { res.destroy(); } catch { /* ignore */ }
+        continue;
+      }
+      res.write(text);
+    }
+  }
+
+  function replaySince(lastId) {
+    const n = Number(lastId);
+    if (!Number.isFinite(n)) return '';
+    return recentFrames.filter((entry) => entry.rev > n).map((entry) => entry.text).join('');
   }
 
   function persist(call, args, outputs) {
@@ -205,7 +236,7 @@ function createGame({ director, store, log }) {
   };
 
   // A call into the engine. A call that throws leaves the save exactly as it was.
-  function mutate(call, args, work) {
+  function mutate(call, args, work, { undoable = true, coalesce = false } = {}) {
     return serial(() => {
       if (!game.state) throw notStarted();
       const before = JSON.stringify(game.state);
@@ -216,7 +247,10 @@ function createGame({ director, store, log }) {
         game.state = JSON.parse(before);
         throw error;
       }
-      pushUndo(before);
+      if (undoable) {
+        if (!(coalesce && lastUndoCall === call && game.undo.length > 0)) pushUndo(before);
+        lastUndoCall = call;
+      }
       const { outputs, ...extra } = Array.isArray(result) ? { outputs: result } : result;
       return { ...commit(call, args, outputs), ...extra };
     });
@@ -225,13 +259,14 @@ function createGame({ director, store, log }) {
   // Replaces the whole save (new game, load, undo).
   function replace(call, args, state, { undoable = true } = {}) {
     if (undoable && game.state) pushUndo(JSON.stringify(game.state));
+    lastUndoCall = null;
     game.state = state;
     game.notice = null;
     return commit(call, args, []);
   }
 
   return {
-    game, clients, serial, mutate, replace, viewOf, frame,
+    game, clients, serial, mutate, replace, viewOf, frame, replaySince,
     get started() { return game.state !== null; },
     settled: () => chain,
   };
@@ -278,6 +313,7 @@ export async function startServer({
         isResident: c.isResident(id), isPet: c.isPet(id), eligible: eligible.has(id),
       })),
       playerSelection: c.seed.playerSelection ?? null,
+      ownerId: c.ownerId ?? null,
     };
   })();
 
@@ -334,7 +370,7 @@ export async function startServer({
     return answer;
   };
 
-  const M = (call, work) => (body) => g.mutate(call, body, (state) => work(state, body));
+  const M = (call, work, opts) => (body) => g.mutate(call, body, (state) => work(state, body), opts);
   const routes = {
     '/api/health': { GET: () => ({ ok: true }) },
     '/api/cast': { GET: () => castAnswer },
@@ -366,7 +402,7 @@ export async function startServer({
         threadId: need(b, 'threadId'), messageId: optional(b, 'messageId'), replyId: optional(b, 'replyId'), text: optional(b, 'text'),
       }))),
     },
-    '/api/chat/read': { POST: M('chat/read', (s, b) => director.markRead(s, need(b, 'threadId'))) },
+    '/api/chat/read': { POST: M('chat/read', (s, b) => director.markRead(s, need(b, 'threadId')), { undoable: false }) },
     '/api/feed/like': { POST: M('feed/like', (s, b) => director.feedLike(s, need(b, 'itemId'))) },
     '/api/feed/comment': {
       POST: M('feed/comment', (s, b) => director.feedComment(s, need(b, 'itemId'), defined({ quickId: optional(b, 'quickId'), text: optional(b, 'text') }))),
@@ -375,7 +411,7 @@ export async function startServer({
       POST: M('feed/post-moment', (s, b) => director.postMoment(s, need(b, 'momentId'), defined({ kind: optional(b, 'kind') }))),
     },
     '/api/react': { POST: M('react', (s, b) => reactWithOutputs(director, s, b.event)) },
-    '/api/minigame': { POST: M('minigame', (s, b) => director.miniGame(s, b.event)) },
+    '/api/minigame': { POST: M('minigame', (s, b) => director.miniGame(s, b.event), { coalesce: true }) },
     '/api/party/preview': {
       POST: (body) => g.serial(() => {
         if (!game.state) throw notStarted();
@@ -498,7 +534,9 @@ export async function startServer({
       'X-Accel-Buffering': 'no',
     });
     res.flushHeaders?.();
-    res.write(`retry: 2000\n\n${g.frame('view', g.viewOf())}`);
+    const lastId = req.headers['last-event-id'];
+    const missed = lastId !== undefined ? g.replaySince(lastId) : '';
+    res.write(`retry: 2000\n\n${missed}${g.frame('view', g.viewOf())}`);
     g.clients.add(res);
     const drop = () => g.clients.delete(res);
     res.on('close', drop);
@@ -689,7 +727,7 @@ async function main() {
   } catch (error) {
     if (error instanceof ContentLoadError) console.error(`The content did not load.\n${error.message}`);
     else if (error?.code === 'invalid_content') console.error(`The content has errors. Run node tools/director/validate-content.mjs for the list.\n${error.message}`);
-    else if (error?.code === 'EADDRINUSE') console.error(`Port ${port} is already in use. Pick another with --port.`);
+    else if (error?.code === 'EADDRINUSE') console.error(`Port ${port} is already in use. If Knight House is already running, use it — or pick both --port and a separate --saves folder.`);
     else console.error(error?.message ?? error);
     process.exit(1);
   }

@@ -178,7 +178,7 @@ export const DJ_TUNING = Object.freeze({
 
   // Noise the house owner hears
   noiseLimitEveningDb: 96,
-  noiseLimitLateDb: 88, // after midnight
+  noiseLimitLateDb: 85, // after midnight (matches director LOUD_DB)
   midnightClockMinutes: 360, // minutes since 6 pm
   heatPerDbSec: 0.004,
   heatCool: 0.01,
@@ -1723,6 +1723,16 @@ position:relative;box-sizing:border-box;width:100%;height:100%;min-width:0;min-h
 .kh-dj .kh-dj__slider{--pn:.5;position:relative;flex:1 1 0;min-width:0;height:var(--bh);cursor:pointer;touch-action:none;outline:none}
 .kh-dj .kh-dj__slider::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#0b0d14;border:1px solid var(--line)}
 .kh-dj .kh-dj__slider.has-mid::after{content:"";position:absolute;left:50%;top:22%;bottom:22%;width:1px;background:var(--dim);opacity:.6}
+@media (max-width:560px){
+  .kh-dj{--bh:38px;overflow-x:hidden;overflow-y:auto;grid-template-rows:auto auto auto}
+  .kh-dj .kh-dj__top{flex-wrap:wrap;row-gap:6px}
+  .kh-dj .kh-dj__spacer{display:none}
+  .kh-dj .kh-dj__done{margin-left:auto}
+  .kh-dj .kh-dj__main{grid-template-columns:minmax(0,1fr);overflow:visible}
+  .kh-dj .kh-dj__deck,.kh-dj .kh-dj__mid{overflow:visible}
+  .kh-dj button{padding:0 8px;min-height:38px}
+  .kh-dj .kh-dj__cname{min-width:120px}
+}
 .kh-dj .kh-dj__slider i{position:absolute;top:50%;left:calc(9px + (100% - 18px) * var(--pn));width:18px;height:78%;margin:0 0 0 -9px;transform:translateY(-50%);border-radius:4px;background:var(--dc);box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
 .kh-dj .kh-dj__slider i::after{content:"";position:absolute;left:50%;top:18%;bottom:18%;width:2px;margin-left:-1px;background:#0b0d14;opacity:.7}
 .kh-dj .kh-dj__slider:focus-visible i{outline:2px solid var(--amber)}

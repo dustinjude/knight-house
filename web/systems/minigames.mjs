@@ -180,6 +180,11 @@ export function createDjBridge({ send, now = () => Date.now(), known = () => tru
     if (timer === null) timer = setTimer(() => { timer = null; flushTick(); }, Math.max(0, wait));
   }
 
+  const MAX_WRECKS = 2;
+  const WRECK_GAP_MS = 20000;
+  let wrecks = 0;
+  let lastWreckAt = -Infinity;
+
   function moment(evt) {
     if (evt.kind === 'dead_air') {
       if (clears >= MAX_CLEARS) return;
@@ -189,6 +194,12 @@ export function createDjBridge({ send, now = () => Date.now(), known = () => tru
     }
     const kind = DJ_KINDS[evt.kind];
     if (!kind) return;
+    if (kind === 'trainwreck') {
+      const t = now();
+      if (wrecks >= MAX_WRECKS || t - lastWreckAt < WRECK_GAP_MS) return;
+      wrecks += 1;
+      lastWreckAt = t;
+    }
     const event = { game: 'dj_booth', type: 'moment', kind };
     if ((kind === 'request_played' || kind === 'request_ignored') && evt.requestBy != null && known(evt.requestBy)) event.requesterId = evt.requestBy;
     send(event);
@@ -393,9 +404,18 @@ export async function launchMini(game, withIds = [], { client, getView = () => c
   // What the night made of it.
   const report = { calls: 0, failed: null, outputs: [], reactions: [], world: {}, results: [], setEnd: null, setStats: null };
   let chain = Promise.resolve();
+  const startedScenarioId = view0.scenario?.id ?? null;
   function send(event) {
+    if (startedScenarioId && getView()?.scenario?.id !== startedScenarioId) {
+      report.failed = 'The night ended while you were playing.';
+      return;
+    }
     report.calls += 1;
     chain = chain.then(async () => {
+      if (startedScenarioId && getView()?.scenario?.id !== startedScenarioId) {
+        report.failed = 'The night ended while you were playing.';
+        return;
+      }
       try {
         const answer = await client.miniGame(event);
         for (const o of answer?.outputs ?? []) {
@@ -693,6 +713,8 @@ export async function launchMini(game, withIds = [], { client, getView = () => c
     bridge = createDjBridge({ send, known, setTimer: (fn, ms) => win.setTimeout(fn, ms), clearTimer: (t) => win.clearTimeout(t) });
     gameRoot = h('div');
     stage.prepend(gameRoot);
+    bar.hidden = false;
+    barSub.textContent = `Aux booth · ${clockTime(v.date?.minutes ?? 0)}`;
     try {
       mounted = mod.mount(gameRoot, {
         player: { id: mine.id, name: mine.displayName ?? mine.name ?? 'You' },

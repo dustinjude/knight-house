@@ -59,41 +59,106 @@ export async function loadSqlite() {
   return sqliteModule;
 }
 
+const LOCK_FILE = '.knight-house.lock';
+
+function isPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+
+function acquireLock(dir) {
+  const lockPath = path.join(dir, LOCK_FILE);
+  const tryOpen = () => {
+    const fd = fs.openSync(lockPath, 'wx');
+    try { fs.writeFileSync(fd, JSON.stringify({ pid: process.pid, at: now() }) + '\n'); } finally { fs.closeSync(fd); }
+  };
+  try {
+    tryOpen();
+  } catch (err) {
+    if (err.code !== 'EEXIST') throw err;
+    let holder = null;
+    try { holder = JSON.parse(fs.readFileSync(lockPath, 'utf8')); } catch { /* corrupt lock */ }
+    if (holder && isPidAlive(holder.pid)) {
+      throw new StoreError('store_locked', `Saves folder "${dir}" is already in use by another Knight House server (pid ${holder.pid}). Stop that server or pass a different --saves folder.`);
+    }
+    try { fs.unlinkSync(lockPath); } catch { /* raced */ }
+    tryOpen();
+  }
+  let released = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    process.removeListener('exit', release);
+    try { fs.unlinkSync(lockPath); } catch { /* already gone */ }
+  };
+  process.once('exit', release);
+  return release;
+}
+
 // backend: 'auto' (sqlite when it loads, else json), 'sqlite' (fails when it does not load) or 'json'.
 export async function openStore(dir, { backend = 'auto' } = {}) {
   if (!['auto', 'sqlite', 'json'].includes(backend)) throw new StoreError('bad_backend', `unknown store backend "${backend}"`);
   fs.mkdirSync(dir, { recursive: true });
-  if (backend !== 'json') {
-    const sqlite = await loadSqlite();
-    if (sqlite?.DatabaseSync) return sqliteStore(sqlite.DatabaseSync, dir);
-    if (backend === 'sqlite') throw new StoreError('no_sqlite', 'node:sqlite is not available in this Node');
+  const releaseLock = acquireLock(dir);
+  try {
+    if (backend !== 'json') {
+      const sqlite = await loadSqlite();
+      if (sqlite?.DatabaseSync) return sqliteStore(sqlite.DatabaseSync, dir, releaseLock);
+      if (backend === 'sqlite') throw new StoreError('no_sqlite', 'node:sqlite is not available in this Node');
+    }
+    return jsonStore(dir, releaseLock);
+  } catch (err) {
+    releaseLock();
+    throw err;
   }
-  return jsonStore(dir);
 }
 
 const now = () => new Date().toISOString();
 
-function sqliteStore(DatabaseSync, dir) {
-  const file = path.join(dir, DB_FILE);
+function initSqliteDb(DatabaseSync, file) {
   const db = new DatabaseSync(file);
-  db.exec(`
-    PRAGMA busy_timeout = 3000;
-    PRAGMA synchronous = NORMAL;
-    CREATE TABLE IF NOT EXISTS slots (
-      slot TEXT PRIMARY KEY,
-      state TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS outputs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      at TEXT NOT NULL,
-      call TEXT NOT NULL,
-      args TEXT,
-      outputs TEXT NOT NULL
-    );
-  `);
-  // Append-only while the server runs; the oldest rows go when it opens, so the file stays small.
-  db.prepare('DELETE FROM outputs WHERE id <= (SELECT MAX(id) FROM outputs) - ?').run(KEEP_OUTPUT_ROWS);
+  try {
+    db.exec(`
+      PRAGMA busy_timeout = 3000;
+      PRAGMA synchronous = NORMAL;
+      CREATE TABLE IF NOT EXISTS slots (
+        slot TEXT PRIMARY KEY,
+        state TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS outputs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        at TEXT NOT NULL,
+        call TEXT NOT NULL,
+        args TEXT,
+        outputs TEXT NOT NULL
+      );
+    `);
+    // Append-only while the server runs; the oldest rows go when it opens, so the file stays small.
+    db.prepare('DELETE FROM outputs WHERE id <= (SELECT MAX(id) FROM outputs) - ?').run(KEEP_OUTPUT_ROWS);
+    return db;
+  } catch (err) {
+    try { db.close(); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+function sqliteStore(DatabaseSync, dir, releaseLock) {
+  const file = path.join(dir, DB_FILE);
+  let db;
+  let recoveredFrom = null;
+  try {
+    db = initSqliteDb(DatabaseSync, file);
+  } catch (err) {
+    if (fs.existsSync(file)) {
+      const backupName = `knight-house.corrupt-${Date.now()}.sqlite`;
+      fs.renameSync(file, path.join(dir, backupName));
+      recoveredFrom = backupName;
+      db = initSqliteDb(DatabaseSync, file);
+    } else {
+      throw err;
+    }
+  }
 
   const put = db.prepare(`INSERT INTO slots (slot, state, updated_at) VALUES (?, ?, ?)
     ON CONFLICT(slot) DO UPDATE SET state = excluded.state, updated_at = excluded.updated_at`);
@@ -106,6 +171,7 @@ function sqliteStore(DatabaseSync, dir) {
   return {
     kind: 'sqlite',
     file,
+    recoveredFrom,
     save(slot, state) {
       put.run(checkSlot(slot), typeof state === 'string' ? state : JSON.stringify(state), now());
     },
@@ -130,11 +196,12 @@ function sqliteStore(DatabaseSync, dir) {
     close() {
       if (open) db.close();
       open = false;
+      releaseLock();
     },
   };
 }
 
-function jsonStore(dir) {
+function jsonStore(dir, releaseLock) {
   const slotsDir = path.join(dir, 'slots');
   const logFile = path.join(dir, 'outputs.jsonl');
   fs.mkdirSync(slotsDir, { recursive: true });
@@ -198,6 +265,6 @@ function jsonStore(dir) {
       try { text = fs.readFileSync(logFile, 'utf8'); } catch { return []; }
       return text.split('\n').filter(Boolean).slice(-limit).map((line) => JSON.parse(line));
     },
-    close() {},
+    close() { releaseLock(); },
   };
 }

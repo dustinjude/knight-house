@@ -166,7 +166,7 @@ function showNewGame() {
       : 'Same seed, same choices, same year.';
   }
 
-  async function start() {
+  async function start(e) {
     const who = eligible.find((c) => c.id === selected);
     if (!who) return;
     if (client.started && !armed) {
@@ -174,6 +174,7 @@ function showNewGame() {
       renderStart();
       return;
     }
+    if (client.started && e?.detail > 1) return;
     const raw = seed.value.trim();
     const seedValue = raw === '' ? undefined : /^-?\d{1,15}$/.test(raw) ? Number(raw) : raw;
     startBtn.disabled = true;
@@ -248,15 +249,22 @@ function buildGame() {
     class: 'ks-phone-wrap',
     on: { click: (e) => { if (e.target === wrap) closePhone(); } },
   }, closeBtn, phone.el);
-  const cols = h('main', { class: 'ks-cols' }, h('div', { class: 'ks-night-col' }, night.el), wrap);
+  const nightCol = h('div', { class: 'ks-night-col' }, night.el);
+  const cols = h('main', { class: 'ks-cols' }, nightCol, wrap);
   const el = h('div', { class: 'ks-game' }, topbar, cols);
   document.body.append(phone.pageLayer);
   app.night = night;
   app.phone = phone;
-  app.game = { el, who, when, conn, count, toggle, wrap };
+  app.game = { el, who, when, conn, count, toggle, wrap, topbar, nightCol, closeBtn };
   phone.ready.then(() => { if (client.view && app.screen === 'game') renderTop(client.view); });
   narrowQuery.addEventListener('change', layoutChanged);
   layoutChanged();
+}
+
+function setPhoneBackgroundInert(on) {
+  if (!app.game) return;
+  app.game.topbar.inert = on;
+  app.game.nightCol.inert = on;
 }
 
 function layoutChanged() {
@@ -266,6 +274,7 @@ function layoutChanged() {
   if (!narrow) {
     app.phoneOpen = false;
     app.game.wrap.classList.remove('ks-open');
+    setPhoneBackgroundInert(false);
   }
   app.phone.setVisible(!narrow || app.phoneOpen);
   app.game.toggle.setAttribute('aria-expanded', String(app.phoneOpen));
@@ -277,7 +286,10 @@ function openPhone() {
     app.phoneOpen = true;
     app.game.wrap.classList.add('ks-open');
     app.phone.setVisible(true);
+    setPhoneBackgroundInert(true);
     app.game.toggle.setAttribute('aria-expanded', 'true');
+    const first = app.game.wrap.querySelector('button:not([disabled]), [tabindex="0"]');
+    (first ?? app.game.closeBtn)?.focus({ preventScroll: true });
   }
 }
 
@@ -286,6 +298,7 @@ function closePhone() {
   app.phoneOpen = false;
   app.game.wrap.classList.remove('ks-open');
   app.phone.setVisible(false);
+  setPhoneBackgroundInert(false);
   app.game.toggle.setAttribute('aria-expanded', 'false');
   app.game.toggle.focus({ preventScroll: true });
 }
@@ -340,8 +353,9 @@ function render(view, outputs) {
 
 function onChange(view, outputs) {
   if (app.screen === 'game') {
-    if (!view) showNewGame();
-    else render(view, outputs);
+    if (!view) {
+      Promise.resolve(client.refresh?.()).catch(() => {}).finally(() => showNewGame());
+    } else render(view, outputs);
   } else if (app.game) {
     // Keep the hidden game screen current so Continue shows the latest state.
     if (view) {
@@ -407,7 +421,9 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.ctrlKey || e.metaKey) return;
   if (e.key === ' ' || e.key === 'Enter') {
-    if (t && t.closest('button, a, [role="button"], summary')) return; // the focused control answers it
+    const btn = t?.closest('button, a, [role="button"], summary');
+    const keepFocused = btn && (!app.night?.running || app.phoneOpen || btn.matches('.kn-opt, [data-key="next"], .ks-topbar button, .ks-phone-wrap button'));
+    if (keepFocused) return; // the focused control answers it
     if (app.night?.running && !app.phoneOpen) {
       e.preventDefault();
       app.night.next();
