@@ -246,7 +246,7 @@ describe('every route, in the order a player would use them', () => {
     // Play whole nights (through /api/start) until someone else has posted and a moment is waiting:
     // one or two nights.
     let view = (await srv.get('/api/state')).json.view;
-    for (let night = 0; night < 6; night++) {
+    for (let night = 0; night < 16; night++) {
       const offer = await toNextNight(srv);
       const started = assertMutationAnswer(await srv.post('/api/start', { scenarioId: offer.scenarioId }), 'start');
       assert.equal(started.view.scenario.id, offer.scenarioId);

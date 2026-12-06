@@ -3,7 +3,7 @@ import { AMBIENT_LOW_WATER, SLOT_MINUTES } from './constants.mjs';
 import { DirectorError } from './errors.mjs';
 import { randInt } from './rng.mjs';
 import { logLine } from './run.mjs';
-import { dailyDrift } from './relations.mjs';
+import { dailyDrift, trustOf } from './relations.mjs';
 import { dayIndexOf, dayInfo } from './calendar.mjs';
 import { playAmbient } from './beats.mjs';
 import { gossipRound } from './gossip.mjs';
@@ -16,13 +16,19 @@ function requireIdle(run, what) {
 
 // Moves to 10:00 on a later day, applying the daily drift once per day crossed.
 export function toMorning(run, days = 1) {
-  const { clock } = run.state;
+  const { state, eng: { cast } } = run;
+  const { clock } = state;
   for (let i = 0; i < days; i++) {
     clock.day += 1;
     dailyDrift(run);
   }
   clock.minutes = SLOT_MINUTES.morning;
-  dropExpiredOffers(run.state);
+  if (days > 0) {
+    state.dayTrust = Object.fromEntries(
+      cast.humanIds.filter((id) => id !== state.playerId).map((id) => [id, trustOf(run, state.playerId, id)]),
+    );
+  }
+  dropExpiredOffers(state);
   if (days > 0) logLine(run, 'day', dayInfo(run.eng, clock.day).label);
 }
 

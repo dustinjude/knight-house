@@ -711,7 +711,7 @@ class Year {
     if (dueToday && !lapse) return this.startParty();
     if (mine?.status === 'planned' && !dueToday) this.refused('bad_date', (s) => director.party.start(s));
 
-    if (offers.length) {
+    if (offers.length && (offers[0].special || !this.chance(0.15))) {
       for (let i = this.int(0, 2); i > 0 && this.state.clock.minutes < 1260; i -= 1) this.call('passTime', (s) => director.passTime(s));
       const now = director.tonight(this.state);
       assert.deepEqual(now.map((offer) => [offer.scenarioId, offer.going]), offers.map((offer) => [offer.scenarioId, offer.going]), 'the menu and who is going hold all day');

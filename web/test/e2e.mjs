@@ -528,7 +528,13 @@ async function feedRound(ctx) {
   let v = await view(ctx);
   const me = v.player.id;
   // Like, quick comment and free comment on someone else's post.
-  const post = v.feed.posts.find((p) => !p.liked && p.from !== me);
+  let post = v.feed.posts.find((p) => !p.liked && p.from !== me);
+  for (let i = 0; !post && i < 8; i++) {
+    await page.click('.kn [data-key="pass"]');
+    await verify(ctx, 'pass time, looking for a post in Feed');
+    v = await view(ctx);
+    post = v.feed.posts.find((p) => !p.liked && p.from !== me);
+  }
   expect(post, 'the feed has no post to like');
   await page.click(`.kh-feed [data-like="${post.id}"]`);
   await verify(ctx, 'feed: like');

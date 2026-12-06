@@ -28,10 +28,9 @@
     ]
   },
   "cast": {
-    "base": "main_crew",
+    "base": "small",
     "size": [4, 6],
-    "pet": true,
-    "_note": "The brief asks for base small. With small, attendance() orders people by their trust with the player as it stands right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day' (seen with this pack: the preview for kelsey, seed 11, lost one friend and gained another between two calls on the same day). main_crew at size 4-6 is drawn from a hash of the day, so the preview holds. The date is cast by status, not by who came: date_night_meet_arrives brings them in when they are not in the group. Switch back to small once attendance for small is stable within a day."
+    "pet": true
   },
   "start": 1110,
   "energyStart": 30,

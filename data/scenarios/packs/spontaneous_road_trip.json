@@ -12,8 +12,7 @@
   "venue": "cocoa_beach_pier",
   "chatName": "sunrise run 🌅",
   "offer": {
-    "tags": ["any"],
-    "when": { "chance": 0 },
+    "tags": [],
     "weight": 1,
     "blurbs": [
       "Two in the morning, fifty minutes to {venue}, sunrise in four hours. One sober driver. What if we just went.",
@@ -22,10 +21,9 @@
     ]
   },
   "cast": {
-    "base": "main_crew",
+    "base": "small",
     "size": [4, 5],
-    "crossGroup": 0.35,
-    "_note": "One car: four or five people with the player. The brief and DIRECTOR.md say road trips use base small (the player plus 3-6 close friends). With small, attendance() orders people by their trust with the player as it is right now, so the tonight() preview of who is going changes during the day whenever a reply or a reaction moves trust, and e2e-year.test.mjs fails on 'the menu and who is going hold all day'. main_crew is drawn from a hash of the day, so the preview holds. Switch back to small once attendance for small is stable within a day."
+    "crossGroup": 0.35
   },
   "start": 1560,
   "energyStart": 50,

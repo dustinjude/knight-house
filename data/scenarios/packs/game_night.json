@@ -19,8 +19,7 @@
   "offer": {
     "tags": ["quiet_night", "taco_tuesday"],
     "weight": 1.2,
-    "when": { "chance": 0.5 },
-    "blurbs": [
+        "blurbs": [
       "Game night at {venue}. Bring a snack and your A game. Leave your dignity at the door.",
       "The dining table at {venue} has been cleared and the whiteboard is out. Somebody is losing a friend tonight.",
       "Cards, controllers and the thrift-store trophy. Game night at {venue}."

@@ -22,11 +22,10 @@
     ]
   },
   "cast": {
-    "base": "main_crew",
+    "base": "small",
     "size": [5, 9],
     "crossGroup": 0.3,
-    "pet": false,
-    "_note": "A road trip would use base small, but with small the preview of who is going moves during the day whenever trust moves, and e2e-year.test.mjs fails on 'the menu and who is going hold all day' (see the note in pirate_parade_tampa). main_crew at 5-9 holds all day and fills two cars."
+    "pet": false
   },
   "start": 780,
   "energyStart": 50,

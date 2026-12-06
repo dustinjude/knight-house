@@ -5,7 +5,7 @@ import { emit, logLine, nextId, worldDeltas } from './run.mjs';
 import { DirectorError } from './errors.mjs';
 import { DEFAULT_SIZE, DRINKING_KINDS, RIDE_PROP, RIPPLE, SLOT_MINUTES } from './constants.mjs';
 import { dayInfo } from './calendar.mjs';
-import { pairNames, sweepAll, trustOf } from './relations.mjs';
+import { baselinePair, pairNames, sweepAll, trustOf } from './relations.mjs';
 import { humansPresent, petPresent, propOf } from './people.mjs';
 import { renderText } from './text.mjs';
 import { bumpTone, openEventThread, postChats, postFeeds } from './social.mjs';
@@ -73,7 +73,8 @@ export function attendance(run, pack) {
   const others = cast.humanIds.filter((id) => id !== state.playerId);
   const target = hashInt(lo, hi, ...key, 'size');
   const eager = (id) => 0.6 * hashFloat(...key, id) + 0.4 * (state.chars[id].traits.social / 100);
-  if (base === 'small') addUntil(going, sortedBy(others, (id) => trustOf(run, state.playerId, id)), target);
+  const dayTrust = (id) => state.dayTrust?.[id] ?? (state.clock.day === 0 ? baselinePair(run.eng, state.seed, state.playerId, id).trust : trustOf(run, state.playerId, id));
+  if (base === 'small') addUntil(going, sortedBy(others, dayTrust), target);
   else {
     if (base === 'residents') for (const id of cast.residentIds) going.add(id);
     const home = cast.primaryGroupId;

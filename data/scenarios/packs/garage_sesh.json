@@ -17,7 +17,7 @@
   "offer": {
     "tags": ["any"],
     "weight": 0.5,
-    "when": { "dayTags": ["quiet_night", "taco_tuesday", "karaoke_night", "bar_night", "recovery_day"], "chance": 0.25 },
+    "when": { "dayTags": ["quiet_night", "taco_tuesday", "karaoke_night", "bar_night", "recovery_day"] },
     "blurbs": [
       "The garage door at {venue} is halfway up. The chairs are out. No plans, which is the plan.",
       "A weeknight in the garage at {venue}: box fan, camp chairs, music low.",

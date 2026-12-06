@@ -17,8 +17,7 @@
   "offer": {
     "tags": ["quiet_night", "any"],
     "weight": 0.7,
-    "when": { "chance": 0.2 },
-    "blurbs": [
+        "blurbs": [
       "The projector upstairs at {venue} is free tonight, and so is everybody, apparently.",
       "Movie night in the upstairs room. Bring a blanket and an opinion. Leave the opinion at the door.",
       "{pet} is already on the sectional in the movie room. Everyone else is welcome to negotiate."

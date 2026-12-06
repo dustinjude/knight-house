@@ -149,6 +149,7 @@ state = {
   seq,                                         // counter behind every generated id (messages, rumours, memories, runs)
   cooldowns: { [beatId]: dayUntil },
   clashes?: { "a|b": day },                   // the day gossip last raised Event.CrossGroupClash for a pair (see "Gossip")
+  dayTrust?: { [charId]: trust },              // player's trust at morning rollover, so base=small attendance holds all day
   playerTones: { [tone]: count },
   lastNight: null | { scenarioId, title, highlights: [text], statusChanges: [...], rumorIds: [...], world: {...} },
   log: [{ day, minutes, kind, text }]        // capped at 300

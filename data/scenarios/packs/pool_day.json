@@ -16,7 +16,7 @@
   "offer": {
     "tags": ["recovery_day", "any"],
     "weight": 0.6,
-    "when": { "dayTags": ["fall_term", "spring_term", "graduation_weekend"], "chance": 0.2 },
+    "when": { "dayTags": ["fall_term", "spring_term", "graduation_weekend"] },
     "blurbs": [
       "The pool at {venue} is open, the cooler is full, and the radar is clear until about four.",
       "Floats are out of the garage. {pet} is already in the pool. Nobody gave permission.",

@@ -12,8 +12,6 @@
   "chatName": "knights pub 🍺",
   "offer": {
     "tags": ["bar_night"],
-    "_note": "Only while classes are in session: over winter break the campus bar is not having its busiest night, and two of those Thursdays are Christmas and New Year's Day.",
-    "when": { "dayTags": ["fall_term", "spring_term"] },
     "weight": 3,
     "blurbs": [
       "It is Thursday, which means {venue}, which means somebody has an eight o'clock they are about to ignore.",

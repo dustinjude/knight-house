@@ -155,6 +155,12 @@ test('attendance: everyone and small', () => {
   const lowestGoing = Math.min(...small.filter((id) => id !== 'remy').map((id) => byTrust.find(([o]) => o === id)[1]));
   const highestHome = Math.max(...byTrust.filter(([id]) => !small.includes(id)).map(([, trust]) => trust));
   assert.ok(lowestGoing >= highestHome, 'small is the player\'s closest friends');
+  // Mid-day trust changes do not flip who is going until the next morning.
+  const outsider = others.find((id) => !small.includes(id));
+  state.pairs[[ 'remy', outsider ].sort().join('|')] = { trust: 100, attraction: 0, attractionBack: 0, tension: 0, status: 'friends', sinceDay: 0 };
+  assert.deepEqual(going(d, state, 'diner_run'), small, 'small holds all day after mid-day trust change');
+  d.nextDay(state);
+  assert.ok(going(d, state, 'diner_run').includes(outsider), 'next morning small picks up the new closest friend');
 });
 
 // --- start ------------------------------------------------------------------------------------------

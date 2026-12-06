@@ -17,10 +17,6 @@
       "away_game"
     ],
     "weight": 1,
-    "_note": "A modest offer: on about half the quiet Mondays (and, by the same day hash, on the away game Saturday) it is on the menu at all. Some Mondays are just quiet.",
-    "when": {
-      "chance": 0.55
-    },
     "blurbs": [
       "There is a game on every screen at {venue}, wings are fifty cents, and nobody has to care who wins. Somebody will anyway.",
       "Forty TVs, one game anybody cares about, and a basket of wings that arrives in a cloud of vinegar. {venue}, tonight.",

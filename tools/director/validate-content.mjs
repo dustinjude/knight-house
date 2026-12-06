@@ -666,14 +666,15 @@ export function simulate({ runs, only = null, cast, content, engine, log = null,
 
   // The tags a pack's nights should be seen on, and the days each one can be played.
   function targetsOf(pack) {
-    const offered = (day) => pack.offer.tags.some((tag) => dayTags(day).includes(tag));
+    const offerOnly = !pack.offer.tags.length;
+    const offered = (day) => offerOnly || pack.offer.tags.some((tag) => dayTags(day).includes(tag));
     const days = [];
     for (let day = 0; day <= lastDay; day += 1) if (offered(day)) days.push(day);
     const asked = [pack.intro, pack.outro, ...(pack.beats ?? [])].flatMap((beat) => [].concat(beat?.when?.dayTags ?? []));
-    const tags = [...new Set([...pack.offer.tags, ...asked])];
+    const tags = [...new Set([...(offerOnly ? ['any'] : pack.offer.tags), ...asked])];
     const byTag = Object.fromEntries(tags.map((tag) => [tag, days.filter((day) => dayTags(day).includes(tag))]));
     const reachable = tags.filter((tag) => byTag[tag].length).sort((x, y) => byTag[y].length - byTag[x].length);
-    return { days, byTag, ordinary: reachable[0] ?? null, special: reachable.slice(1), unreachable: tags.filter((tag) => !byTag[tag].length) };
+    return { offerOnly, days, byTag, ordinary: reachable[0] ?? null, special: reachable.slice(1), unreachable: tags.filter((tag) => !byTag[tag].length) };
   }
 
   function playSeasons(pack, packIndex) {
@@ -681,16 +682,28 @@ export function simulate({ runs, only = null, cast, content, engine, log = null,
     const targets = targetsOf(pack);
     mine.unreachable = targets.unreachable;
     if (!targets.days.length) { mine.note = 'none of its offer tags is on the calendar: it was never played'; return; }
-    const seasons = Math.min(runs, players.length);
+    // Count how many non-overlapping plays fit in one school year (multi-day packs advance via phase.at).
+    const maxAt = Math.max(0, ...(pack.phases ?? []).map((p) => p.at ?? 0));
+    const span = Math.max(1, pack.days ?? 1, Math.floor(maxAt / 1440) + 1);
+    let maxPerSeason = 0;
+    let nextFreeDay = -1;
+    for (const d of targets.days) {
+      if (d >= nextFreeDay) { maxPerSeason += 1; nextFreeDay = d + span + 1; }
+    }
+    const minSeasons = Math.ceil(runs / Math.max(1, maxPerSeason));
+    const seasons = Math.min(runs, Math.max(players.length, minSeasons));
     let special = 0;
-    for (let s = 0; s < seasons; s += 1) {
-      const nights = Math.floor(runs / seasons) + (s < runs % seasons ? 1 : 0);
+    for (let s = 0; mine.runs < runs && s < runs * 2; s += 1) {
+      const remaining = runs - mine.runs;
+      const leftSeasons = Math.max(1, seasons - s);
+      const nights = s < seasons ? Math.min(remaining, Math.ceil(remaining / leftSeasons)) : Math.min(remaining, Math.max(1, maxPerSeason));
       const wanted = [];
       for (let n = 0; n < nights; n += 1) {
         const useSpecial = targets.special.length && (mine.runs + wanted.length) % 2 === 1;
         wanted.push(useSpecial ? targets.special[special++ % targets.special.length] : targets.ordinary);
       }
       const state = newSave(players[(s + packIndex) % players.length], seed + packIndex * 100 + s, HABITS[s % HABITS.length]);
+      const beforeRuns = mine.runs;
       while (wanted.length) {
         // The next night is whichever wanted tag comes up first on the calendar.
         const today = state.clock.day;
@@ -701,7 +714,7 @@ export function simulate({ runs, only = null, cast, content, engine, log = null,
         });
         if (!next) {
           const day = targets.days.find((d) => d >= today);
-          if (day === undefined) { mine.note = 'the calendar ran out before every run was played'; break; }
+          if (day === undefined) { if (s >= seasons) mine.note = 'the calendar ran out before every run was played'; break; }
           next = { i: 0, tag: targets.ordinary, day };
         }
         wanted.splice(next.i, 1);
@@ -709,6 +722,7 @@ export function simulate({ runs, only = null, cast, content, engine, log = null,
         if (!playNight(state, pack, { tag: next.tag })) break;
       }
       checkSave(state);
+      if (mine.runs === beforeRuns) break;
     }
   }
 
