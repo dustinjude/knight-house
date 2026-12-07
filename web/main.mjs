@@ -110,9 +110,12 @@ async function boot() {
   }
   try {
     const answer = await fetch('/api/dev/systems', { cache: 'no-store' });
-    app.modules = answer.ok ? (await answer.json()).modules ?? null : null;
+    const sys = answer.ok ? await answer.json() : null;
+    app.modules = sys?.modules ?? null;
+    app.has3d = Boolean(sys?.has3d);
   } catch {
     app.modules = null;
+    app.has3d = false;
   }
   try {
     for (const s of (await client.scenarios()).scenarios ?? []) app.titles.set(s.id, s.title ?? s.id);
@@ -241,8 +244,37 @@ function buildGame() {
     class: 'ks-btn ks-btn-small ks-phone-toggle', type: 'button', attrs: { 'aria-label': 'Phone', 'aria-expanded': 'false' },
     on: { click: () => (app.phoneOpen ? closePhone() : openPhone()) },
   }, h('span', { attrs: { 'aria-hidden': 'true' } }, '\u{1F4F1}'), h('span', { class: 'ks-toggle-word' }, 'Phone'), count);
+  let stage3d = null;
+  const toggle3d = app.has3d ? h('button', {
+    class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'Toggle live 3D WebGL house backdrop (or Ctrl/Cmd+click to open full /3d/)',
+    on: {
+      click: (ev) => {
+        if (ev.metaKey || ev.ctrlKey) { window.open('/3d/', '_blank', 'noopener'); return; }
+        if (!stage3d) {
+          stage3d = h('iframe', {
+            src: '/3d/?clean=1',
+            title: 'Knight House 3D Scene',
+            style: { position: 'fixed', inset: '0', width: '100%', height: '100%', border: '0', zIndex: '0', pointerEvents: 'auto' },
+            on: { load: () => sync3d(client.view, []) },
+          });
+          app.stage3d = stage3d;
+          el.prepend(stage3d);
+          el.classList.add('ks-3d-active');
+          toggle3d.classList.add('ks-btn-primary');
+          toggle3d.classList.remove('ks-btn-ghost');
+        } else {
+          const on = stage3d.hidden;
+          stage3d.hidden = !on;
+          el.classList.toggle('ks-3d-active', on);
+          toggle3d.classList.toggle('ks-btn-primary', on);
+          toggle3d.classList.toggle('ks-btn-ghost', !on);
+          if (on) sync3d(client.view, []);
+        }
+      },
+    },
+  }, '🏠 3D House') : null;
   const menu = h('button', { class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'New game or switch who you play', on: { click: () => showNewGame() } }, 'New game');
-  const topbar = h('header', { class: 'ks-topbar' }, h('div', { class: 'ks-brand' }, 'Knight House'), who, when, h('span', { class: 'ks-spacer' }), conn, toggle, menu);
+  const topbar = h('header', { class: 'ks-topbar' }, h('div', { class: 'ks-brand' }, 'Knight House'), who, when, h('span', { class: 'ks-spacer' }), conn, toggle3d, toggle, menu);
 
   const closeBtn = h('button', { class: 'ks-btn ks-btn-small ks-phone-close', type: 'button', on: { click: () => closePhone() } }, 'Close');
   const wrap = h('div', {
@@ -340,11 +372,24 @@ function renderConnection() {
   app.game.conn.hidden = !(down && Date.now() - app.downSince > 3000);
 }
 
+function sync3d(view, outputs) {
+  const win = app.stage3d?.contentWindow;
+  if (!win || !view) return;
+  try {
+    win.postMessage({ khDirector: 'sync', view, outputs: outputs ?? [] }, location.origin);
+  } catch { /* iframe still booting */ }
+}
+
+window.addEventListener('message', (ev) => {
+  if (ev.origin === location.origin && ev.data?.khDirector === 'ready') sync3d(client.view, []);
+});
+
 function render(view, outputs) {
   if (!view) return;
   renderTop(view);
   app.night.update(view, outputs);
   app.phone.update(view, outputs);
+  sync3d(view, outputs);
   for (const o of outputs ?? []) if (o?.type === 'toast' && o.text) app.phone.toast(o.text);
   // A night that starts from the phone (Invites can start the party) is run by the night panel: on a
   // narrow window, put the phone away so the night is what the player sees.

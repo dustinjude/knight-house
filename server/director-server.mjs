@@ -57,6 +57,7 @@ const CONTENT_TYPES = {
   '.wav': 'audio/wav',
   '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg',
+  '.glb': 'model/gltf-binary',
 };
 
 const LOCAL_HOSTNAMES = new Set(['127.0.0.1', 'localhost']);
@@ -289,6 +290,7 @@ export async function startServer({
   host = '127.0.0.1',
   savesDir = DEFAULT_SAVES_DIR,
   webDir = DEFAULT_WEB_DIR,
+  house3dDir = process.env.KH_3D_DIR ?? path.resolve(REPO_ROOT, '..', '..', '..', 'knight-house', 'web'),
   root,
   storage = 'auto',
   heartbeatMs = HEARTBEAT_MS,
@@ -303,6 +305,9 @@ export async function startServer({
   const web = path.resolve(webDir);
   let realWeb = web;
   try { realWeb = fs.realpathSync(web); } catch { /* served as 404s until it exists */ }
+  const web3d = house3dDir ? path.resolve(house3dDir) : null;
+  let realWeb3d = null;
+  try { if (web3d && fs.existsSync(path.join(web3d, 'index.html'))) realWeb3d = fs.realpathSync(web3d); } catch { /* optional */ }
 
   const castAnswer = (() => {
     const c = director.engine.cast;
@@ -361,7 +366,7 @@ export async function startServer({
         .map((e) => e.name.slice(0, -4))
         .sort();
     } catch { /* no systems folder */ }
-    return { modules: names };
+    return { modules: names, has3d: Boolean(realWeb3d) };
   }
 
   const stateAnswer = () => {
@@ -558,12 +563,20 @@ export async function startServer({
       return notFound();
     }
     if (decoded.includes('\0') || decoded.includes('\\')) return notFound();
-    const segments = decoded.split('/').filter(Boolean);
-    // No "..", no ".", no dotfiles: nothing outside web/ and nothing hidden inside it.
-    if (segments.some((s) => s.startsWith('.') || s.includes(':'))) return notFound();
+    const is3d = realWeb3d && (decoded === '/3d' || decoded.startsWith('/3d/'));
+    const rawSegments = decoded.split('/').filter(Boolean);
+    const segments = is3d ? rawSegments.slice(1) : rawSegments;
+    const baseDir = is3d ? web3d : web;
+    const realBase = is3d ? realWeb3d : realWeb;
+    // No "..", no ".", no dotfiles: nothing outside baseDir and nothing hidden inside it.
+    if (rawSegments.some((s) => s.startsWith('.') || s.includes(':'))) return notFound();
+    if (decoded === '/3d') {
+      res.writeHead(301, { ...baseHeaders, Location: '/3d/' });
+      return res.end();
+    }
     if (decoded.endsWith('/')) segments.push('index.html');
-    const file = path.resolve(web, ...segments);
-    if (file !== web && !file.startsWith(web + path.sep)) return notFound();
+    const file = path.resolve(baseDir, ...segments);
+    if (file !== baseDir && !file.startsWith(baseDir + path.sep)) return notFound();
     let real;
     let stat;
     try {
@@ -572,7 +585,7 @@ export async function startServer({
     } catch {
       return notFound();
     }
-    if (!real.startsWith(realWeb + path.sep)) return notFound();
+    if (!real.startsWith(realBase + path.sep)) return notFound();
     if (stat.isDirectory()) {
       // No listings. A folder with an index page is sent to it with the trailing slash.
       try {
@@ -581,7 +594,7 @@ export async function startServer({
         return notFound();
       }
       // Built from the checked segments, never from the raw path ("//host" would leave the site).
-      res.writeHead(301, { ...baseHeaders, Location: `/${segments.map(encodeURIComponent).join('/')}/` });
+      res.writeHead(301, { ...baseHeaders, Location: `/${rawSegments.map(encodeURIComponent).join('/')}/` });
       return res.end();
     }
     if (!stat.isFile()) return notFound();
