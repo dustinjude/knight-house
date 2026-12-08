@@ -287,7 +287,8 @@ function reactWithOutputs(director, state, event) {
 
 export async function startServer({
   port = DEFAULT_PORT,
-  host = '127.0.0.1',
+  host = process.env.KH_HOST ?? (process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1'),
+  allowPublicHost = Boolean(process.env.K_SERVICE || process.env.KH_PUBLIC === '1'),
   savesDir = DEFAULT_SAVES_DIR,
   webDir = DEFAULT_WEB_DIR,
   house3dDir = process.env.KH_3D_DIR ?? path.resolve(REPO_ROOT, '..', '..', '..', 'knight-house', 'web'),
@@ -522,13 +523,14 @@ export async function startServer({
   // origin's page, so a web page elsewhere cannot drive the save.
   function checkCaller(req) {
     const hostHeader = req.headers.host;
-    if (hostHeader) {
+    if (hostHeader && !allowPublicHost) {
       const hostname = hostHeader.replace(/:\d+$/, '').toLowerCase();
       if (!LOCAL_HOSTNAMES.has(hostname)) throw new HttpError(403, 'forbidden_host', 'this server only answers on 127.0.0.1 and localhost');
     }
     const origin = req.headers.origin;
-    if (origin !== undefined && origin !== `http://${hostHeader}`) {
-      throw new HttpError(403, 'forbidden_origin', 'requests from other origins are refused');
+    if (origin !== undefined) {
+      const allowed = origin === `http://${hostHeader}` || (allowPublicHost && origin === `https://${hostHeader}`);
+      if (!allowed) throw new HttpError(403, 'forbidden_origin', 'requests from other origins are refused');
     }
   }
 
@@ -723,7 +725,7 @@ async function main() {
     console.log(USAGE);
     return;
   }
-  const port = values.port === undefined ? DEFAULT_PORT : Number(values.port);
+  const port = values.port === undefined ? (process.env.PORT ? Number(process.env.PORT) : DEFAULT_PORT) : Number(values.port);
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
     console.error(`--port must be a whole number 0-65535\n\n${USAGE}`);
     process.exit(2);
@@ -756,7 +758,7 @@ async function main() {
   } else {
     console.log('  no game yet: start one from the page');
   }
-  if (!values['no-open']) openBrowser(`${srv.url}/`);
+  if (!values['no-open'] && !process.env.K_SERVICE) openBrowser(`${srv.url}/`);
 
   let stopping = false;
   const stop = async () => {
