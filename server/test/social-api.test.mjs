@@ -10,7 +10,7 @@ test('the director has every documented call', () => {
   const director = makeDirector();
   assert.deepEqual(Object.keys(director), [
     'engine', 'newGame', 'view', 'tonight', 'startScenario', 'advance', 'choose', 'endScenario', 'passTime', 'nextDay', 'jumpTo',
-    'sendChat', 'markRead', 'feedLike', 'feedComment', 'postMoment', 'react', 'miniGame', 'party',
+    'sendChat', 'markRead', 'feedLike', 'feedComment', 'postMoment', 'postSnap', 'react', 'miniGame', 'party',
   ]);
   assert.deepEqual(Object.keys(director.party), ['preview', 'send', 'cancel', 'start']);
   for (const [name, call] of [...Object.entries(director), ...Object.entries(director.party)]) {
@@ -21,7 +21,7 @@ test('the director has every documented call', () => {
 
 test('the run-level functions behind those calls are exported for a host to build on', () => {
   const names = [
-    'view', 'sendChat', 'markRead', 'readFreeText', 'feedLike', 'feedComment', 'postMoment', 'feedUpdate', 'growFeed', 'growItem',
+    'view', 'sendChat', 'markRead', 'readFreeText', 'feedLike', 'feedComment', 'postMoment', 'postSnap', 'feedUpdate', 'growFeed', 'growItem',
     'react', 'reactionRule', 'miniGame', 'checkedPlan', 'previewParty', 'partyForecast', 'sendParty', 'cancelParty', 'startParty',
     'partySlot', 'dropStaleParty', 'lineFits', 'usableLines', 'chooseLine', 'sayLine', 'sayLineByHash', 'speakLine', 'baselineTrait',
   ];

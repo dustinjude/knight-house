@@ -353,6 +353,8 @@ function mountFeed(root, ctx) {
     node.tabIndex = -1;
     const stage = el('div', 'kf-stage');
     const canvas = el('canvas', 'kf-stage-art');
+    const stagePhoto = el('img', 'kf-stage-photo');
+    stagePhoto.hidden = true;
     const shade = el('div', 'kf-stage-shade');
     const bars = el('div', 'kf-bars');
     const head = el('div', 'kf-vhead');
@@ -365,7 +367,7 @@ function mountFeed(root, ctx) {
     const nextBtn = button('kf-zone kf-zone-next', 'Next story');
     const pausedTag = el('div', 'kf-paused', 'Paused');
     pausedTag.hidden = true;
-    stage.append(canvas, shade, prevBtn, nextBtn, bars, head, foot, pausedTag);
+    stage.append(canvas, stagePhoto, shade, prevBtn, nextBtn, bars, head, foot, pausedTag);
     node.append(stage);
     shell.append(node);
     scroll.inert = true;
@@ -395,7 +397,15 @@ function mountFeed(root, ctx) {
       const meta = [withLine(s.with), venue ? `at ${venue}` : ''].filter(Boolean).join(' · ');
       if (meta) foot.append(el('p', 'kf-vmeta', meta));
       node.setAttribute('aria-label', `${p.from === me() ? 'Your story' : nameOf(p.from)}: ${s.caption}`);
-      drawScene(canvas, { id: s.id, scene: s.scene, with: s.with, pets: petsIn(s.with), kind: 'story', width: stage.clientWidth || 390, height: stage.clientHeight || 766 });
+      const safePhoto = typeof s.photo === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s.photo);
+      if (safePhoto) {
+        stagePhoto.src = s.photo;
+        stagePhoto.alt = s.caption;
+        stagePhoto.hidden = false;
+      } else {
+        stagePhoto.hidden = true;
+        drawScene(canvas, { id: s.id, scene: s.scene, with: s.with, pets: petsIn(s.with), kind: 'story', width: stage.clientWidth || 390, height: stage.clientHeight || 766 });
+      }
       renderStories();
     }
 
@@ -672,10 +682,19 @@ function mountFeed(root, ctx) {
     who.append(name, where);
     head.append(avatar(post.from, 38), who);
     const frame = el('div', 'kf-art');
-    const canvas = el('canvas');
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `Picture: ${post.caption}`);
-    frame.append(canvas);
+    const hasPhoto = typeof post.photo === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(post.photo);
+    let artCanvas = null;
+    if (hasPhoto) {
+      const photoEl = el('img', 'kf-photo');
+      photoEl.src = post.photo;
+      photoEl.alt = `Photo: ${post.caption}`;
+      frame.append(photoEl);
+    } else {
+      artCanvas = el('canvas');
+      artCanvas.setAttribute('role', 'img');
+      artCanvas.setAttribute('aria-label', `Picture: ${post.caption}`);
+      frame.append(artCanvas);
+    }
     const actions = el('div', 'kf-actions');
     const like = button('kf-like', 'Like', icon('heart'), el('span', 'kf-like-n'));
     like.dataset.like = post.id;
@@ -705,7 +724,7 @@ function mountFeed(root, ctx) {
     form.append(input, send);
     reply.append(quick, form);
     card.append(head, frame, actions, caption, withP, comments, reply);
-    art(canvas, { id: post.id, scene: post.scene, with: post.with, pets: petsIn(post.with), kind: 'post' });
+    if (artCanvas) art(artCanvas, { id: post.id, scene: post.scene, with: post.with, pets: petsIn(post.with), kind: 'post' });
     return { card, where, like, commentBtn, withP, comments, quick, input, send, sig: {} };
   }
 
@@ -1061,7 +1080,7 @@ const STYLE = `
 .kh-feed .kf-post-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kh-feed .kf-post-where { font-size: 12.5px; color: var(--f-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kh-feed .kf-art { margin: 0 10px; border-radius: 18px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--f-panel-2); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
-.kh-feed .kf-art canvas { width: 100%; height: 100%; display: block; }
+.kh-feed .kf-art canvas, .kh-feed .kf-art img.kf-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .kh-feed .kf-actions { display: flex; align-items: center; gap: 4px; padding: 6px 8px 0; }
 .kh-feed .kf-like, .kh-feed .kf-cbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 22px;
   background: transparent; cursor: pointer; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -1105,7 +1124,7 @@ const STYLE = `
 .kh-feed .kf-viewer { position: absolute; inset: 0; z-index: 20; background: rgba(3, 4, 8, 0.96); display: flex; outline: none; animation: kh-feed-fade 0.18s ease-out; }
 .kh-feed .kf-stage { position: relative; flex: 1 1 auto; overflow: hidden; border-radius: 0; touch-action: none; user-select: none; animation: kh-feed-zoom 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
   transition: transform 0.2s ease; }
-.kh-feed .kf-stage-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kh-feed .kf-stage-art, .kh-feed .kf-stage-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 .kh-feed .kf-stage-shade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 18%, transparent 58%, rgba(0, 0, 0, 0.78)); }
 .kh-feed .kf-zone { position: absolute; top: 70px; bottom: 0; border: 0; background: transparent; padding: 0; cursor: pointer; }

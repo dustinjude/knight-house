@@ -22,6 +22,7 @@ export function baselinePair(eng, seed, a, b) {
   const attr = (id) => (romance ? roll(5, 35, `attr:${id}`) : 0);
   const pair = { trust: 0, tension: roll(0, 12, 'tension'), attr: { [a]: attr(a), [b]: attr(b) }, status: 'none', since: 0 };
   if (cast.isSeedPartner(a, b) || cast.isProtectedPair(a, b)) return { ...pair, trust: 88, attr: { [a]: 90, [b]: 90 }, status: 'dating' };
+  if (cast.isSeedExes(a, b)) return { ...pair, trust: roll(68, 78, 'trust'), attr: { [a]: roll(55, 70, `attr:${a}`), [b]: roll(55, 70, `attr:${b}`) }, status: 'exes' };
   if (cast.isFamily(a, b)) return { ...pair, trust: roll(85, 92, 'trust'), tension: 0 };
   if (cast.isBond(a, b)) return { ...pair, trust: roll(80, 88, 'trust') };
   const housemates = cast.isResident(a) && cast.isResident(b) ? 8 : 0;

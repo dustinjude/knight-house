@@ -207,6 +207,79 @@ button:disabled { cursor: default; }
 .ks-3d-active .kn-log { padding: 10px 18px 6px; gap: 8px; }
 .ks-3d-active .kn-line { font-size: 14.5px; line-height: 1.48; }
 .ks-3d-active .kn-dock { padding: 8px 14px; }
+.ks-3d-active.ks-3d-exploring .kn-logwrap,
+.ks-3d-active.ks-3d-exploring .kn-status { opacity: 0.45; transition: opacity 0.2s; }
+.ks-3d-active.ks-3d-exploring .kn { max-height: 22vh; }
+.ks-3d-actions {
+  display: none; position: fixed; top: calc(var(--ks-topbar) + 52px); left: 16px; right: 16px; z-index: 6;
+  pointer-events: none; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.ks-3d-active .ks-3d-actions { display: flex; }
+.ks-3d-actions[hidden] { display: none; }
+.ks-act-pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px;
+  border-radius: 999px; font-size: 12px; font-weight: 700; color: #f4f7ff;
+  background: rgba(15, 21, 38, 0.78); border: 1px solid rgba(255, 61, 154, 0.44);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); transition: transform 0.14s, border-color 0.14s, background 0.14s;
+}
+.ks-act-pill:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(45, 226, 230, 0.8); background: rgba(24, 34, 60, 0.92); }
+.ks-act-pill:disabled { opacity: 0.55; }
+.ks-cam-snap { border-color: rgba(255, 179, 71, 0.55); background: rgba(255, 179, 71, 0.14); color: #ffdca8; }
+.ks-cam-snap:hover:not(:disabled) { border-color: rgba(255, 179, 71, 0.9); background: rgba(255, 179, 71, 0.25); }
+.ks-react-toast {
+  position: fixed; left: 50%; top: calc(var(--ks-topbar) + 92px); transform: translateX(-50%);
+  width: min(92vw, 440px); padding: 11px 15px; border-radius: 16px; z-index: 64;
+  background: rgba(16, 20, 35, 0.96); border: 1px solid rgba(45, 226, 230, 0.48);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62); display: grid; gap: 6px;
+  backdrop-filter: blur(16px); animation: ks-rise 0.22s ease-out; pointer-events: auto;
+}
+.ks-react-head { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 750; color: var(--kh-teal); text-transform: uppercase; letter-spacing: 0.06em; }
+.ks-react-line { font-size: 14px; font-weight: 600; color: var(--kh-text); line-height: 1.4; }
+.ks-react-by { font-size: 12.5px; color: var(--kh-dim); line-height: 1.35; }
+.ks-react-deltas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ks-react-chip { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #e9ecf5; }
+.ks-react-chip.is-good { color: var(--kh-good); border-color: rgba(91, 227, 139, 0.4); }
+.ks-react-chip.is-bad { color: var(--kh-bad); border-color: rgba(255, 93, 93, 0.4); }
+.ks-social-pop {
+  position: fixed; z-index: 72; width: min(92vw, 316px); padding: 14px; border-radius: 18px;
+  background: rgba(15, 19, 34, 0.97); border: 1px solid rgba(45, 226, 230, 0.55);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.72); display: grid; gap: 11px;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); animation: ks-rise 0.18s ease-out;
+}
+.ks-social-head { display: flex; align-items: center; gap: 10px; }
+.ks-social-meta { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.ks-social-name { font-size: 16px; font-weight: 800; color: var(--kh-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ks-social-sub { font-size: 12px; color: var(--kh-dim); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ks-social-close { min-width: 30px; min-height: 30px; padding: 0; border-radius: 999px; border: 1px solid var(--kh-line); background: transparent; color: var(--kh-dim); font-size: 15px; line-height: 1; }
+.ks-social-close:hover { color: #fff; border-color: var(--kh-teal); }
+.ks-social-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ks-social-bar { display: grid; gap: 3px; font-size: 11px; color: var(--kh-dim); }
+.ks-social-bar b { color: var(--kh-text); font-weight: 700; }
+.ks-social-track { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.ks-social-track i { display: block; height: 100%; border-radius: 3px; }
+.ks-social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ks-social-act { min-height: 34px; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--kh-line); background: rgba(255, 255, 255, 0.04); font-size: 12px; font-weight: 650; text-align: left; color: var(--kh-text); transition: border-color 0.14s, background 0.14s; }
+.ks-social-act:hover:not(:disabled) { border-color: var(--kh-teal); background: rgba(45, 226, 230, 0.14); }
+.ks-social-foot { display: flex; gap: 6px; }
+.ks-snap-modal {
+  position: fixed; inset: 0; z-index: 82; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(5, 7, 13, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.ks-snap-card {
+  width: min(94vw, 440px); padding: 18px; border-radius: 22px; background: var(--kh-panel);
+  border: 1px solid rgba(255, 179, 71, 0.45); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  display: grid; gap: 12px; animation: ks-rise 0.2s ease-out;
+}
+.ks-snap-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ks-snap-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.ks-snap-preview { width: 100%; max-height: 240px; object-fit: cover; border-radius: 14px; border: 1px solid var(--kh-line); background: #070910; }
+.ks-snap-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ks-snap-tag { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; border: 1px solid var(--kh-line); background: transparent; color: var(--kh-dim); }
+.ks-snap-tag.is-on { border-color: var(--kh-teal); background: rgba(45, 226, 230, 0.16); color: #fff; }
+.ks-snap-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kn-face-clickable { border: 0; cursor: pointer; font: inherit; transition: transform 0.14s, filter 0.14s; }
+.kn-face-clickable:hover { transform: scale(1.08); filter: brightness(1.1); }
 .ks-3d-active .ks-phone-wrap {
   position: fixed; top: calc(var(--ks-topbar) + 12px); right: 16px; bottom: 74px; left: auto; width: auto;
   z-index: 45; align-items: center; justify-content: center; padding: 0; background: none; backdrop-filter: none;

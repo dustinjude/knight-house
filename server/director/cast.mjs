@@ -65,6 +65,7 @@ export function buildCast(seed) {
   };
   const withoutBarred = (pairs) => new Set([...pairs].filter((key) => !romanceBarred(key)));
   const seedPartners = withoutBarred(linkSet(seed, 'relationshipLinks', (link) => link.relation === 'partner'));
+  const seedExes = withoutBarred(linkSet(seed, 'relationshipLinks', (link) => link.relation === 'exes'));
   const protectedPairs = withoutBarred(protectedSet(seed, seedPartners, byId));
   const protectedPartner = partnerMap(protectedPairs);
   const namesakes = namesakeMap(humanIds, byId);
@@ -125,6 +126,8 @@ export function buildCast(seed) {
     isBond: (a, b) => bonds.has(pairKey(a, b)),
     isSeedPartner: (a, b) => seedPartners.has(pairKey(a, b)),
     seedPartnerOf: (id) => (byId[id].relationshipLinks ?? []).find((l) => l.relation === 'partner' && byId[l.id])?.id ?? null,
+    isSeedExes: (a, b) => seedExes.has(pairKey(a, b)),
+    exes: [...seedExes].map((key) => key.split('|')),
     couples: [...new Set([...seedPartners, ...protectedPairs])].map((key) => key.split('|')),
     isProtectedPair,
     isProtected: (id) => Boolean(protectedPartner[id]),

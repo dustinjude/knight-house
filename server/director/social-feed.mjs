@@ -138,6 +138,38 @@ export function postMoment(run, momentId, options) {
   if (Object.hasOwn(RISKS, moment.risk)) RISKS[moment.risk](run, item, about);
 }
 
+const DATA_IMAGE_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const MAX_SNAP_PHOTO_LEN = 160000;
+
+export function postSnap(run, { caption, kind = 'post', with: withIds = [], photo = null, risk = 'hype' } = {}) {
+  const { state, eng } = run;
+  const body = typedText(caption);
+  if (!FEED_KINDS.includes(kind)) throw new DirectorError('bad_kind', `a snap goes up as one of: ${FEED_KINDS.join(', ')}`);
+  let safePhoto = null;
+  if (photo !== null && photo !== undefined && photo !== '') {
+    if (typeof photo !== 'string' || photo.length > MAX_SNAP_PHOTO_LEN || !DATA_IMAGE_RE.test(photo)) {
+      throw new DirectorError('bad_photo', 'photo must be a compact base64 JPEG, PNG, or WebP data URL');
+    }
+    safePhoto = photo;
+  }
+  const safeRisk = Object.hasOwn(RISKS, risk) ? risk : 'hype';
+  const player = state.playerId;
+  const about = [...new Set(Array.isArray(withIds) ? withIds : [])]
+    .filter((id) => id !== player && eng.cast.has(id))
+    .slice(0, 6);
+  const venueId = state.scenario?.venueId ?? 'knight_house';
+  const item = postFeed(run, { from: player, kind, caption: body, tags: [safeRisk, 'snap'], with: about, venueId, photo: safePhoto });
+  item.seen = true;
+  logLine(run, 'post', body);
+  if (state.snapRewardDay !== state.clock.day) {
+    state.snapRewardDay = state.clock.day;
+    changeWorld(run, 'campusRep', 2);
+    for (const id of about) changePair(run, player, id, { trust: 1 });
+  }
+  growItem(run, item, 0);
+  return item;
+}
+
 const hostedNight = (run) => Boolean(run.state.scenario) && run.eng.index.scenarios[run.state.scenario.id].pack.hosted === true && atHouse(run);
 
 const RISKS = {

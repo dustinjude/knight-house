@@ -92,11 +92,11 @@ export function validateCast(seed) {
     if (g.bridgeCharacterId && !byId.has(g.bridgeCharacterId)) err(`group ${g.id}: unknown bridgeCharacterId`);
   }
 
-  // Counts from the build brief: 36 total = 29 main-crew humans + 1 dog + 6 in Dustin's crew.
+  // Counts from the build brief: 38 total = 31 main-crew humans + 1 dog + 6 in Dustin's crew.
   const humans = chars.filter((c) => c.rig !== 'quadruped_dog');
   const count = (pred) => chars.filter(pred).length;
-  if (chars.length !== 36) err(`expected 36 characters, found ${chars.length}`);
-  if (count((c) => c.group === 'main_crew' && c.rig !== 'quadruped_dog') !== 29) err('expected 29 main-crew humans');
+  if (chars.length !== 38) err(`expected 38 characters, found ${chars.length}`);
+  if (count((c) => c.group === 'main_crew' && c.rig !== 'quadruped_dog') !== 31) err('expected 31 main-crew humans');
   if (count((c) => c.group === 'dustin_crew') !== 6) err("expected 6 characters in Dustin's crew");
   if (count((c) => c.rig === 'quadruped_dog') !== 1) err('expected exactly 1 dog');
 

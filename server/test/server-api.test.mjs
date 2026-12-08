@@ -270,6 +270,11 @@ describe('every route, in the order a player would use them', () => {
     const posted = assertMutationAnswer(await srv.post('/api/feed/post-moment', { momentId: moment.id, kind: 'post' }), 'feed/post-moment');
     assert.ok(!posted.view.feed.moments.some((m) => m.id === moment.id));
     assert.ok(posted.outputs.some((o) => o.type === 'feed' && o.item.from === view.player.id));
+
+    const tinypng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const snapped = assertMutationAnswer(await srv.post('/api/feed/snap', { caption: '3D snap test', kind: 'post', photo: tinypng, with: [post.from] }), 'feed/snap');
+    assert.equal(snapped.view.feed.posts[0]?.photo, tinypng);
+    assertError(await srv.post('/api/feed/snap', { caption: 'bad', photo: 'http://evil.example/x.png' }), 400, 'bad_photo');
   });
 
   test('POST /api/chat/send with a quick reply', async () => {

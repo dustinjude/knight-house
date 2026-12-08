@@ -1341,6 +1341,48 @@
       ],
       "effects": [{ "op": "pair", "a": "a", "b": "pet", "trust": 3 }],
       "feed": [{ "from": "a", "kind": "post", "caption": "i have been chosen. {pet} has made it official. no further questions", "tags": ["pet"] }]
+    },
+    {
+      "id": "ambient_people_night_recap_post",
+      "weight": 6,
+      "cooldownDays": 6,
+      "tags": ["recap", "wholesome"],
+      "when": { "after": { "kinds": ["party", "hangout", "bar", "club", "holiday", "tailgate"] } },
+      "roles": {
+        "a": { "who": "anyone", "where": { "wasThere": true } },
+        "b": { "who": "anyone", "where": { "wasThere": true } }
+      },
+      "narration": [
+        "{a} scrolls through the camera roll from last night and puts the best shot of {b} up on the feed before anyone else wakes up."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "proof we survived last night (barely)", "tags": ["recap"], "with": ["b"] }]
+    },
+    {
+      "id": "ambient_people_it_crew_post",
+      "weight": 4.5,
+      "cooldownDays": 10,
+      "tags": ["social", "wholesome"],
+      "when": { "slot": ["afternoon", "evening"] },
+      "roles": {
+        "a": { "who": "anyone", "where": { "trait": { "social": [75, 100], "chatty": [65, 100] } } },
+        "b": { "who": "anyone", "rel": [{ "with": "a", "bond": true }] }
+      },
+      "narration": [
+        "{a} and {b} catch golden hour out by the pool with zero plans to go inside anytime soon."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "golden hour at the house with the crew", "tags": ["golden_hour"], "with": ["b"] }]
+    },
+    {
+      "id": "ambient_people_porch_coffee_post",
+      "weight": 3.5,
+      "cooldownDays": 12,
+      "tags": ["house", "wholesome"],
+      "when": { "slot": ["morning", "afternoon"] },
+      "roles": { "a": { "who": "anyone" } },
+      "narration": [
+        "{a} grabs iced coffee on the lanai while the house is still quiet and posts a rare peaceful morning frame."
+      ],
+      "feed": [{ "from": "a", "kind": "post", "caption": "quiet morning by the pool before everyone wakes up", "tags": ["morning"] }]
     }
   ]
 }

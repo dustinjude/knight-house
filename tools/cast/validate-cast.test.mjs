@@ -6,7 +6,7 @@ import { selectablePlayers, validateCast, TRAIT_NAMES, TEXT_STYLES, SOCIAL_KEYS,
 const load = () => JSON.parse(fs.readFileSync(new URL('../../data/cast_seed.json', import.meta.url), 'utf8'));
 const find = (seed, id) => seed.characters.find((c) => c.id === id);
 
-test('shipped seed is valid: 36 characters, 7 residents in 6 bedrooms', () => {
+test('shipped seed is valid: 38 characters, 7 residents in 6 bedrooms', () => {
   const seed = load();
   const r = validateCast(seed);
   assert.deepEqual(r.errors, []);
@@ -21,7 +21,7 @@ test('player picker offers the residents by default, never Grizzly', () => {
   assert.equal(selectablePlayers(seed).length, 7);
   seed.playerSelection.eligible = 'all_humans';
   const all = selectablePlayers(seed).map((c) => c.id);
-  assert.equal(all.length, 35);
+  assert.equal(all.length, 37);
   assert.ok(!all.includes('grizzly') && all.includes('rachel_main') && all.includes('rachel_dustin'));
   seed.playerSelection.eligible = ['dustin', 'grizzly'];
   assert.deepEqual(selectablePlayers(seed).map((c) => c.id), ['dustin']);
@@ -52,9 +52,9 @@ test('relationship links must be mirrored', () => {
 
 // --- Consequence Director additions: lore, tags, traits, textStyle, friendLinks, social, house.petKind (server/DIRECTOR.md) ---
 
-test('shipped seed protects the one seed couple and leaves nobody out of romance', () => {
+test('shipped seed protects the two seed couples and leaves nobody out of romance', () => {
   const seed = load();
-  assert.deepEqual(seed.social, { protectedCouples: [['kelsey', 'taran']], noRomanceIds: [], noRomancePairs: [] });
+  assert.deepEqual(seed.social, { protectedCouples: [['kelsey', 'taran'], ['ryan', 'adriana']], noRomanceIds: [], noRomancePairs: [] });
   const r = validateCast(seed);
   assert.deepEqual(r.errors, []);
   assert.ok(!r.warnings.some((w) => w.includes('social')), 'no social warnings on the shipped seed');
@@ -217,7 +217,7 @@ test('an explicit couple list that leaves out seed partners, or lists non-partne
   seed.social.protectedCouples = [];
   let r = validateCast(seed);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.warnings.filter((w) => w.includes('kelsey + taran are partners but not in social.protectedCouples')).length, 1);
+  assert.equal(r.warnings.filter((w) => w.includes('are partners but not in social.protectedCouples')).length, 2);
 
   seed = load();
   delete seed.social.protectedCouples; // absent: every seed partner link is protected, nothing to warn about
@@ -320,82 +320,202 @@ test('house.petKind is an optional non-empty string', () => {
 const DESCRIBED = {
   trevor: {
     archetype: 'gamer_film_buff', recklessLevel: 68, textStyle: 'caps',
-    lore: 'A gamer, film buff, pot head, with good spirits and high energy but immature.',
+    lore: 'A gamer, film buff, pot head, with good spirits and high energy but immature. Grew up with Taran, Jason, and Chance.',
     tags: ['gamer', 'film_buff', 'stoner', 'high_energy', 'immature'],
-    traits: { reckless: 68, social: 72, chatty: 85, petty: 25, chill: 55 }
+    traits: { reckless: 68, social: 72, chatty: 85, petty: 25, chill: 55 },
+    friendLinks: [
+      { id: 'taran', over: 'grew up together' },
+      { id: 'jason', over: 'grew up together' },
+      { id: 'chance', over: 'grew up together' },
+    ],
   },
   chance: {
     archetype: 'adventurer', recklessLevel: 78,
-    lore: 'An adventurer, world wide traveling backpacker, mountain climber, long distance bike rider. High spirits and free spirit.',
+    lore: 'An adventurer, world wide traveling backpacker, mountain climber, long distance bike rider. High spirits and free spirit. Grew up with Taran, Jason, and Trevor.',
     tags: ['adventurer', 'traveler', 'outdoorsy', 'climber', 'cyclist', 'free_spirit'],
-    traits: { reckless: 78, chill: 70, social: 68, petty: 15 }
+    traits: { reckless: 78, chill: 70, social: 68, petty: 15 },
+    friendLinks: [
+      { id: 'taran', over: 'grew up together' },
+      { id: 'jason', over: 'grew up together' },
+      { id: 'trevor', over: 'grew up together' },
+    ],
   },
   sara: {
     archetype: 'modern_hippie', recklessLevel: 50,
-    lore: 'A modern hippy at spirit.',
+    lore: "A modern hippy at spirit. Kelsey's best friend.",
     tags: ['hippie'],
-    traits: { chill: 82, petty: 18 }
+    traits: { chill: 82, petty: 18 },
+    friendLinks: [{ id: 'kelsey', over: 'best friends' }],
   },
   roddy: {
     archetype: 'nightlife_regular', recklessLevel: 72,
-    lore: 'Always down to go out and is either at a concert or sports bar most nights. Usually out at a rave till 4 in the morning. Connects with Dustin over hip hop and music.',
-    tags: ['always_out', 'concert_goer', 'sports_fan', 'raver', 'hip_hop', 'music_head'],
-    traits: { social: 88, reckless: 72, chatty: 65 },
-    friendLinks: [{ id: 'dustin', over: 'hip hop and music' }]
+    lore: 'Always down to go out, knows everyone, chill and laid back, loves music and concerts, and is either at a concert or sports bar most nights. Usually out at a rave till 4 in the morning. Best friends with Dustin, connects over hip hop and music.',
+    tags: ['always_out', 'concert_goer', 'sports_fan', 'raver', 'hip_hop', 'music_head', 'laid_back', 'easygoing'],
+    traits: { social: 92, reckless: 72, chill: 82, chatty: 65 },
+    friendLinks: [{ id: 'dustin', over: 'best friends, hip hop and music' }],
   },
   johannes: {
     archetype: 'quiet_flirt', recklessLevel: 50, textStyle: 'lower',
-    lore: 'A laid back shy acting play boy flirt.',
+    lore: 'A laid back shy acting play boy flirt. Best friends with Dustin. Dated Lianna in high school and still casually sees her late nights.',
     tags: ['laid_back', 'shy', 'flirt'],
-    traits: { romantic: 90, chill: 80, chatty: 35, social: 58 }
+    traits: { romantic: 90, chill: 80, chatty: 35, social: 58 },
+    friendLinks: [{ id: 'dustin', over: 'best friends' }],
   },
   dustin: {
     archetype: 'social_bridge', recklessLevel: 72, textStyle: 'dry',
-    lore: "A free spirit, gets along with anyone, makes the shots to start the party. Doesn't say much but makes it count when he does. Down to try anything.",
+    lore: "A free spirit, gets along with anyone, makes the shots to start the party. Doesn't say much but makes it count when he does. Down to try anything. Newest to the main crew, best friends with Roddy and Johannes, welcomed into Lianna, Melanie, and Izzy's group.",
     tags: ['free_spirit', 'easygoing', 'shot_maker', 'quiet', 'down_for_anything', 'hip_hop', 'music_head'],
     traits: { social: 85, reckless: 72, chatty: 15, petty: 10, chill: 82 },
-    friendLinks: [{ id: 'roddy', over: 'hip hop and music' }]
+    friendLinks: [
+      { id: 'roddy', over: 'best friends, hip hop and music' },
+      { id: 'johannes', over: 'best friends' },
+      { id: 'lianna', over: 'welcomed into their group' },
+      { id: 'melanie', over: 'welcomed into their group' },
+      { id: 'izzy', over: 'welcomed into their group' },
+    ],
   },
   grizzly: {
     archetype: 'house_dog', recklessLevel: 50,
     lore: 'A high energy Lab.',
-    tags: ['high_energy']
+    tags: ['high_energy'],
   },
   kelsey: {
     archetype: 'homeowner_anchor', recklessLevel: 50,
-    lore: 'Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran.',
+    lore: 'Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran. Best friends with Sara; grew up with Caroline, Camille, and Celeste.',
     tags: ['traveler', 'easygoing'],
-    traits: { social: 80, chill: 75, loyalty: 85, petty: 25 }
+    traits: { social: 80, chill: 75, loyalty: 85, petty: 25 },
+    friendLinks: [
+      { id: 'sara', over: 'best friends' },
+      { id: 'caroline', over: 'grew up together' },
+      { id: 'camille', over: 'grew up together' },
+      { id: 'celeste', over: 'grew up together' },
+    ],
   },
   taran: {
     archetype: 'unassigned', recklessLevel: 50,
-    lore: 'Goofy, carefree, good friend, loves traveling with Kelsey.',
+    lore: 'Goofy, carefree, good friend, dad of the group with Kelsey as mom, loves traveling with Kelsey. Grew up with Jason, Chance, and Trevor.',
     tags: ['traveler', 'easygoing'],
-    traits: { social: 78, chill: 82, loyalty: 84, petty: 20 }
+    traits: { social: 78, chill: 82, loyalty: 84, petty: 20 },
+    friendLinks: [
+      { id: 'jason', over: 'grew up together' },
+      { id: 'chance', over: 'grew up together' },
+      { id: 'trevor', over: 'grew up together' },
+    ],
   },
   jason: {
     archetype: 'unassigned', recklessLevel: 50,
-    lore: 'Manager at T-Mobile, smart with his money, chill and laid back.',
+    lore: 'Manager at T-Mobile, smart with his money, chill and laid back. Grew up with Taran, Chance, and Trevor.',
     tags: ['easygoing'],
-    traits: { chill: 85, petty: 20 }
+    traits: { chill: 85, petty: 20 },
+    friendLinks: [
+      { id: 'taran', over: 'grew up together' },
+      { id: 'chance', over: 'grew up together' },
+      { id: 'trevor', over: 'grew up together' },
+    ],
   },
   julia: {
     archetype: 'unassigned', recklessLevel: 50,
     lore: 'Goofy, best friends with Leah.',
     tags: ['easygoing'],
     traits: { social: 76, chill: 72 },
-    friendLinks: [{ id: 'leah', over: 'best friends' }]
+    friendLinks: [{ id: 'leah', over: 'best friends' }],
   },
   leah: {
     archetype: 'unassigned', recklessLevel: 50,
-    friendLinks: [{ id: 'julia', over: 'best friends' }]
+    friendLinks: [{ id: 'julia', over: 'best friends' }],
   },
   somaya: {
     archetype: 'unassigned', recklessLevel: 50,
-    lore: 'Does not drink, which does not mean she is conservative — down for everything and always in the mix.',
+    lore: 'Does not drink, which does not mean she is conservative — down for everything and always in the mix. Friends with Lisa.',
     tags: ['down_for_anything'],
-    traits: { social: 75, chill: 74, petty: 25 }
-  }
+    traits: { social: 75, chill: 74, petty: 25 },
+    friendLinks: [{ id: 'lisa', over: 'friends' }],
+  },
+  lisa: {
+    archetype: 'unassigned', recklessLevel: 50,
+    lore: 'Friends with Somaya.',
+    friendLinks: [{ id: 'somaya', over: 'friends' }],
+  },
+  ryan: {
+    archetype: 'main_crew_couple', recklessLevel: 50,
+    lore: 'Part of the main crew, dating Adriana.',
+    traits: { loyalty: 75, social: 70 },
+  },
+  adriana: {
+    archetype: 'main_crew_couple', recklessLevel: 50,
+    lore: 'Part of the main crew, dating Ryan.',
+    traits: { loyalty: 75, social: 72 },
+  },
+  caroline: {
+    archetype: 'it_girl', recklessLevel: 50, textStyle: 'emoji',
+    lore: "One of the 'it girls' with Camille and Celeste who grew up with Kelsey; semi famous Instagram type.",
+    tags: ['always_out', 'high_energy'],
+    traits: { social: 90, chatty: 82, petty: 48 },
+    friendLinks: [
+      { id: 'kelsey', over: 'grew up together' },
+      { id: 'camille', over: 'grew up together' },
+      { id: 'celeste', over: 'grew up together' },
+    ],
+  },
+  camille: {
+    archetype: 'it_girl', recklessLevel: 50, textStyle: 'emoji',
+    lore: "One of the 'it girls' with Caroline and Celeste who grew up with Kelsey; semi famous Instagram type.",
+    tags: ['always_out', 'high_energy'],
+    traits: { social: 90, chatty: 82, petty: 48 },
+    friendLinks: [
+      { id: 'kelsey', over: 'grew up together' },
+      { id: 'caroline', over: 'grew up together' },
+      { id: 'celeste', over: 'grew up together' },
+    ],
+  },
+  celeste: {
+    archetype: 'it_girl', recklessLevel: 50, textStyle: 'stretch',
+    lore: "One of the 'it girls' with Caroline and Camille who grew up with Kelsey; semi famous Instagram type.",
+    tags: ['always_out', 'high_energy'],
+    traits: { social: 90, chatty: 82, petty: 48 },
+    friendLinks: [
+      { id: 'kelsey', over: 'grew up together' },
+      { id: 'caroline', over: 'grew up together' },
+      { id: 'camille', over: 'grew up together' },
+    ],
+  },
+  mikey: {
+    archetype: 'downtown_bartender', recklessLevel: 76,
+    lore: 'Bartender downtown and big party guy.',
+    tags: ['always_out', 'shot_maker', 'down_for_anything', 'high_energy'],
+    traits: { reckless: 76, social: 90, chatty: 78, chill: 68 },
+  },
+  melanie: {
+    archetype: 'dustin_crew_anchor', recklessLevel: 50,
+    lore: "Lianna's sister; best friends with Lianna and Izzy, welcomed Dustin into their group.",
+    tags: ['easygoing'],
+    traits: { loyalty: 86, social: 78 },
+    friendLinks: [
+      { id: 'izzy', over: 'best friends' },
+      { id: 'dustin', over: 'welcomed into their group' },
+    ],
+  },
+  lianna: {
+    archetype: 'late_night_flame', recklessLevel: 50,
+    lore: "Melanie's sister; best friends with Melanie and Izzy, welcomed Dustin into their group. Dated Johannes in high school and still casually sees him late nights.",
+    tags: ['flirt', 'easygoing'],
+    traits: { loyalty: 84, social: 78, romantic: 76 },
+    friendLinks: [
+      { id: 'izzy', over: 'best friends' },
+      { id: 'dustin', over: 'welcomed into their group' },
+    ],
+  },
+  izzy: {
+    archetype: 'sweet_wildcard', recklessLevel: 95, textStyle: 'emoji',
+    lore: 'Best friends with Lianna and Melanie, welcomed Dustin into their group. Craziest person in the game, wildcard when drinking, but sweetest nicest person.',
+    tags: ['high_energy', 'down_for_anything', 'free_spirit', 'easygoing'],
+    traits: { reckless: 95, loyalty: 88, social: 90, petty: 5, chill: 62, chatty: 84 },
+    friendLinks: [
+      { id: 'lianna', over: 'best friends' },
+      { id: 'melanie', over: 'best friends' },
+      { id: 'dustin', over: 'welcomed into their group' },
+    ],
+  },
 };
 const DIRECTOR_FIELDS = ['lore', 'tags', 'traits', 'textStyle', 'friendLinks'];
 
@@ -411,7 +531,7 @@ test('shipped seed describes exactly the people the owner has described, in the 
     }
   }
   const others = seed.characters.filter((c) => !(c.id in DESCRIBED));
-  assert.equal(others.length, 23);
+  assert.equal(others.length, 15);
   for (const c of others) {
     for (const field of DIRECTOR_FIELDS) {
       assert.ok(!(field in c), `${c.id} has "${field}". If the owner has now described them, add their words to DESCRIBED above; otherwise take it out`);

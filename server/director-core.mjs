@@ -11,7 +11,7 @@ import { advance, choose, endScenario, startScenario, tonight } from './director
 import { jumpTo, nextDay, passTime } from './director/time.mjs';
 import { view } from './director/view.mjs';
 import { markRead, sendChat } from './director/social-chat.mjs';
-import { feedComment, feedLike, growFeed, postMoment } from './director/social-feed.mjs';
+import { feedComment, feedLike, growFeed, postMoment, postSnap } from './director/social-feed.mjs';
 import { react } from './director/react.mjs';
 import { miniGame } from './director/minigame.mjs';
 import { cancelParty, dropStaleParty, partySlot, previewParty, sendParty, startParty } from './director/party.mjs';
@@ -60,7 +60,7 @@ export { toMorning, passTime, nextDay, jumpTo } from './director/time.mjs';
 export { lineFits, usableLines, chooseLine, sayLine, sayLineByHash, speakLine } from './director/lines.mjs';
 export { view } from './director/view.mjs';
 export { sendChat, markRead, readFreeText } from './director/social-chat.mjs';
-export { feedLike, feedComment, postMoment, feedUpdate, growFeed, growItem } from './director/social-feed.mjs';
+export { feedLike, feedComment, postMoment, postSnap, feedUpdate, growFeed, growItem } from './director/social-feed.mjs';
 export { react, reactionRule } from './director/react.mjs';
 export { miniGame } from './director/minigame.mjs';
 export { checkedPlan, previewParty, partyForecast, sendParty, cancelParty, startParty, partySlot, dropStaleParty } from './director/party.mjs';
@@ -109,6 +109,7 @@ export function createDirector({ cast, content, rewrite = null, onIssue = null }
     feedLike: call(feedLike),
     feedComment: call(feedComment),
     postMoment: call(postMoment),
+    postSnap: call(postSnap),
     react: call(react, { give: (outputs, reaction) => reaction }),
     miniGame: call(miniGame),
     party: {

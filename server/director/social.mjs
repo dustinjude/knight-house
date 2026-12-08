@@ -118,15 +118,18 @@ export function postFeeds(run, entries, ctx) {
 }
 
 // Appends a feed item and emits it. Also how the player's own posts go up.
-export function postFeed(run, { from, kind, caption, tags = [], with: withIds = [], venueId }) {
+export function postFeed(run, { from, kind, caption, tags = [], with: withIds = [], venueId, photo = null }) {
   const { state, eng } = run;
   const venue = eng.index.venues[venueId] ?? venueOf(run);
   const scene = { venueId: venue?.id ?? null, emoji: venue?.emoji ?? null, palette: [...(venue?.palette ?? [])], tags: [...tags] };
   const item = { id: nextId(state, 'f'), from, kind: kind ?? 'post', caption, scene, with: withIds, t: stamp(state), likes: [], comments: [], seen: false };
+  if (photo) item.photo = photo;
   state.feed.push(item);
   trimStart(state.feed, LIMITS.feed);
   const { id, t } = item;
-  emit(run, { type: 'feed', item: { id, from, kind: item.kind, caption, scene, with: withIds, t } });
+  const publicItem = { id, from, kind: item.kind, caption, scene, with: withIds, t };
+  if (photo) publicItem.photo = photo;
+  emit(run, { type: 'feed', item: publicItem });
   return item;
 }
 

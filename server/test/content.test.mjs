@@ -327,16 +327,20 @@ test('romance: the protected couple is only ever in the two warm beats', () => {
   }
   assert.deepEqual(open, []);
 
-  // And played: with the couple in the room, the warm beat casts them and leaves them as they were.
+  // And played: with each protected couple in the room, the warm beat casts a couple and leaves them as they were.
   const { director } = makeDirector();
   const people = director.engine.cast;
-  const couple = people.humanIds.filter((id) => people.isProtected(id));
-  assert.equal(couple.length, 2, 'the seed has one protected couple');
-  const state = startNight(director, { playerId: unattachedPlayer(director), present: [...new Set([...couple, ...people.residentIds, people.petId].filter(Boolean))] });
-  assert.ok(play(director, state, 'rom_house_couple'), 'the warm beat for the couple could not be cast');
-  assert.equal(statusOf(state, couple[0], couple[1]), 'dating');
-  const single = (id) => inRun(director, state, (run) => engine.matchesWhere(run, id, { single: true })).result;
-  assert.deepEqual(couple.map(single), [false, false], 'a protected person never passes single: true');
+  const couples = cast.social?.protectedCouples ?? [];
+  const protectedIds = people.humanIds.filter((id) => people.isProtected(id));
+  assert.ok(couples.length >= 1, 'the seed has at least one protected couple');
+  assert.equal(protectedIds.length, couples.length * 2, 'each protected couple has two distinct people');
+  for (const [a, b] of couples) {
+    const state = startNight(director, { playerId: unattachedPlayer(director), present: [...new Set([a, b, ...people.residentIds, people.petId].filter(Boolean))] });
+    assert.ok(play(director, state, 'rom_house_couple'), 'the warm beat for the couple could not be cast');
+    assert.equal(statusOf(state, a, b), 'dating');
+    const single = (id) => inRun(director, state, (run) => engine.matchesWhere(run, id, { single: true })).result;
+    assert.deepEqual([single(a), single(b)], [false, false], 'a protected person never passes single: true');
+  }
 });
 
 // ------------------------------------------------------------------------------- the house party

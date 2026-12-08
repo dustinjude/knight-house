@@ -113,11 +113,13 @@ function feedView(run) {
   const fresh = (item) => now - minutesOf(item.t) <= DAY;
   return {
     stories: newestFirst.filter((item) => item.kind === 'story' && fresh(item))
-      .map(({ id, from, caption, scene, with: withIds, t, seen }) => ({ id, from, caption, scene, with: withIds, t, seen: seen === true })),
+      .map(({ id, from, caption, scene, with: withIds, t, seen, photo }) => ({
+        id, from, caption, scene, with: withIds, t, seen: seen === true, ...(photo ? { photo } : {}),
+      })),
     posts: newestFirst.filter((item) => item.kind !== 'story').map((item) => {
-      const { id, from, caption, scene, with: withIds, t } = item;
+      const { id, from, caption, scene, with: withIds, t, photo } = item;
       const { likes, liked, comments } = feedUpdate(state, item);
-      return { id, from, caption, scene, with: withIds, t, likes, liked, comments };
+      return { id, from, caption, scene, with: withIds, t, likes, liked, comments, ...(photo ? { photo } : {}) };
     }),
     moments: state.moments.filter((moment) => !moment.posted).map(({ id, caption, about, risk }) => ({ id, caption, about, risk })),
     quickComments: quickIds(eng).map((id) => ({ id, label: quickLabel(run, eng.content.lines.feed.comments[id]) })),
@@ -147,6 +149,7 @@ function couplesView(run) {
     const [a, b] = key.split('|');
     const known = a === player || b === player || pair.seen === true
       || (pair.status === 'dating' && (cast.isSeedPartner(a, b) || cast.isProtectedPair(a, b)))
+      || (pair.status === 'exes' && cast.isSeedExes(a, b))
       || heard.some((rumor) => rumor.about.includes(a) && rumor.about.includes(b));
     if (known) couples.push({ a, b, status: pair.status });
   }

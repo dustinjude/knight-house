@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DirectorError, TRAITS, TEXT_STYLES, MOODS, readPair, baselinePair } from '../director-core.mjs';
+import { DirectorError, TRAITS, TEXT_STYLES, MOODS, readPair, baselinePair, pairKey } from '../director-core.mjs';
 import { makeDirector, inRun, HUMANS, RESIDENTS, EVERYONE } from './fixtures.mjs';
 
 const director = makeDirector();
@@ -190,3 +190,23 @@ test('the standing threads exist from the start', () => {
   assert.deepEqual(outsider.threads.crew.members, ['wren', 'lark', 'sam_dex', 'kit']);
   assert.deepEqual(Object.keys(outsider.threads), ['crew'], 'the house thread is for the people who live there');
 });
+
+test('a seed exes link starts with status exes, warm trust, lingering attraction, and shows in view.couples', () => {
+  const withExes = makeDirector({
+    edit: (content, cast) => {
+      cast.characters.find((c) => c.id === 'ivy').relationshipLinks.push({ id: 'nico', relation: 'exes' });
+      cast.characters.find((c) => c.id === 'nico').relationshipLinks.push({ id: 'ivy', relation: 'exes' });
+    },
+  });
+  assert.equal(withExes.engine.cast.isSeedExes('ivy', 'nico'), true);
+  assert.equal(withExes.engine.cast.isProtectedPair('ivy', 'nico'), false);
+  const state = withExes.newGame({ playerId: 'remy', seed: 4 });
+  const pair = state.pairs[pairKey('ivy', 'nico')];
+  assert.equal(pair.status, 'exes');
+  assert.ok(pair.trust >= 68 && pair.trust <= 78, `trust=${pair.trust}`);
+  assert.ok(pair.attr.ivy >= 55 && pair.attr.ivy <= 70, `attr.ivy=${pair.attr.ivy}`);
+  assert.ok(pair.attr.nico >= 55 && pair.attr.nico <= 70, `attr.nico=${pair.attr.nico}`);
+  const couples = withExes.view(state).couples;
+  assert.ok(couples.some((c) => pairKey(c.a, c.b) === pairKey('ivy', 'nico') && c.status === 'exes'));
+});
+

@@ -416,6 +416,22 @@ export async function startServer({
     '/api/feed/post-moment': {
       POST: M('feed/post-moment', (s, b) => director.postMoment(s, need(b, 'momentId'), defined({ kind: optional(b, 'kind') }))),
     },
+    '/api/feed/snap': {
+      POST: M('feed/snap', (s, b) => {
+        let withIds;
+        if (b.with !== undefined && b.with !== null) {
+          if (!Array.isArray(b.with) || b.with.some((x) => typeof x !== 'string')) throw badRequest('"with" must be an array of strings when given');
+          withIds = b.with;
+        }
+        return director.postSnap(s, defined({
+          caption: need(b, 'caption'),
+          kind: optional(b, 'kind'),
+          with: withIds,
+          photo: optional(b, 'photo'),
+          risk: optional(b, 'risk'),
+        }));
+      }),
+    },
     '/api/react': { POST: M('react', (s, b) => reactWithOutputs(director, s, b.event)) },
     '/api/minigame': { POST: M('minigame', (s, b) => director.miniGame(s, b.event), { coalesce: true }) },
     '/api/party/preview': {

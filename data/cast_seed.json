@@ -2,7 +2,7 @@
   "$schema": "./cast_seed.schema.json",
   "version": 2,
   "_notes": [
-    "Single source of truth for the 36-character cast. Read at runtime by UE5 (UKHCastSubsystem) and by the Node sidecars; edit and restart (or KH.Cast.Reload), no C++ rebuild.",
+    "Single source of truth for the 38-character cast. Read at runtime by UE5 (UKHCastSubsystem) and by the Node sidecars; edit and restart (or KH.Cast.Reload), no C++ rebuild.",
     "The player picks who they play at the start of a new game. playerSelection.eligible is \"residents\", \"all_humans\" or a list of ids. Set playerCharacterId to an id to skip the picker.",
     "Seven people live in the house: Kelsey and Taran share bedroom 1. Only partners may share a bedroom.",
     "recklessLevel and loyaltyBaseline are 0-100. They are neutral 50s (and archetype is \"unassigned\") until you tune them from real-life lore.",
@@ -37,6 +37,10 @@
       [
         "kelsey",
         "taran"
+      ],
+      [
+        "ryan",
+        "adriana"
       ]
     ],
     "noRomanceIds": [],
@@ -65,7 +69,7 @@
       "roles": [
         "house_owner"
       ],
-      "lore": "Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran.",
+      "lore": "Smart, family is from New Orleans like Dustin, server for now and future real estate manager. Fun, carefree, the mom of the group, loves traveling with Taran. Best friends with Sara; grew up with Caroline, Camille, and Celeste.",
       "tags": [
         "traveler",
         "easygoing"
@@ -75,7 +79,25 @@
         "chill": 75,
         "loyalty": 85,
         "petty": 25
-      }
+      },
+      "friendLinks": [
+        {
+          "id": "sara",
+          "over": "best friends"
+        },
+        {
+          "id": "caroline",
+          "over": "grew up together"
+        },
+        {
+          "id": "camille",
+          "over": "grew up together"
+        },
+        {
+          "id": "celeste",
+          "over": "grew up together"
+        }
+      ]
     },
     {
       "id": "grizzly",
@@ -123,7 +145,7 @@
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Taran",
-      "lore": "Goofy, carefree, good friend, loves traveling with Kelsey.",
+      "lore": "Goofy, carefree, good friend, dad of the group with Kelsey as mom, loves traveling with Kelsey. Grew up with Jason, Chance, and Trevor.",
       "tags": [
         "traveler",
         "easygoing"
@@ -133,7 +155,21 @@
         "chill": 82,
         "loyalty": 84,
         "petty": 20
-      }
+      },
+      "friendLinks": [
+        {
+          "id": "jason",
+          "over": "grew up together"
+        },
+        {
+          "id": "chance",
+          "over": "grew up together"
+        },
+        {
+          "id": "trevor",
+          "over": "grew up together"
+        }
+      ]
     },
     {
       "id": "dustin",
@@ -146,7 +182,7 @@
       "archetype": "social_bridge",
       "recklessLevel": 72,
       "loyaltyBaseline": 50,
-      "lore": "A free spirit, gets along with anyone, makes the shots to start the party. Doesn't say much but makes it count when he does. Down to try anything.",
+      "lore": "A free spirit, gets along with anyone, makes the shots to start the party. Doesn't say much but makes it count when he does. Down to try anything. Newest to the main crew, best friends with Roddy and Johannes, welcomed into Lianna, Melanie, and Izzy's group.",
       "tags": [
         "free_spirit",
         "easygoing",
@@ -167,7 +203,23 @@
       "friendLinks": [
         {
           "id": "roddy",
-          "over": "hip hop and music"
+          "over": "best friends, hip hop and music"
+        },
+        {
+          "id": "johannes",
+          "over": "best friends"
+        },
+        {
+          "id": "lianna",
+          "over": "welcomed into their group"
+        },
+        {
+          "id": "melanie",
+          "over": "welcomed into their group"
+        },
+        {
+          "id": "izzy",
+          "over": "welcomed into their group"
         }
       ],
       "rig": "metahuman",
@@ -192,24 +244,27 @@
       "archetype": "nightlife_regular",
       "recklessLevel": 72,
       "loyaltyBaseline": 50,
-      "lore": "Always down to go out and is either at a concert or sports bar most nights. Usually out at a rave till 4 in the morning. Connects with Dustin over hip hop and music.",
+      "lore": "Always down to go out, knows everyone, chill and laid back, loves music and concerts, and is either at a concert or sports bar most nights. Usually out at a rave till 4 in the morning. Best friends with Dustin, connects over hip hop and music.",
       "tags": [
         "always_out",
         "concert_goer",
         "sports_fan",
         "raver",
         "hip_hop",
-        "music_head"
+        "music_head",
+        "laid_back",
+        "easygoing"
       ],
       "traits": {
-        "social": 88,
+        "social": 92,
         "reckless": 72,
+        "chill": 82,
         "chatty": 65
       },
       "friendLinks": [
         {
           "id": "dustin",
-          "over": "hip hop and music"
+          "over": "best friends, hip hop and music"
         }
       ],
       "rig": "metahuman",
@@ -227,7 +282,7 @@
       "archetype": "gamer_film_buff",
       "recklessLevel": 68,
       "loyaltyBaseline": 50,
-      "lore": "A gamer, film buff, pot head, with good spirits and high energy but immature.",
+      "lore": "A gamer, film buff, pot head, with good spirits and high energy but immature. Grew up with Taran, Jason, and Chance.",
       "tags": [
         "gamer",
         "film_buff",
@@ -243,6 +298,20 @@
         "chill": 55
       },
       "textStyle": "caps",
+      "friendLinks": [
+        {
+          "id": "taran",
+          "over": "grew up together"
+        },
+        {
+          "id": "jason",
+          "over": "grew up together"
+        },
+        {
+          "id": "chance",
+          "over": "grew up together"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_03_Trevor"
@@ -261,14 +330,28 @@
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Jason",
-      "lore": "Manager at T-Mobile, smart with his money, chill and laid back.",
+      "lore": "Manager at T-Mobile, smart with his money, chill and laid back. Grew up with Taran, Chance, and Trevor.",
       "tags": [
         "easygoing"
       ],
       "traits": {
         "chill": 85,
         "petty": 20
-      }
+      },
+      "friendLinks": [
+        {
+          "id": "taran",
+          "over": "grew up together"
+        },
+        {
+          "id": "chance",
+          "over": "grew up together"
+        },
+        {
+          "id": "trevor",
+          "over": "grew up together"
+        }
+      ]
     },
     {
       "id": "somaya",
@@ -284,7 +367,7 @@
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Somaya",
-      "lore": "Does not drink, which does not mean she is conservative — down for everything and always in the mix.",
+      "lore": "Does not drink, which does not mean she is conservative — down for everything and always in the mix. Friends with Lisa.",
       "tags": [
         "down_for_anything"
       ],
@@ -292,7 +375,13 @@
         "social": 75,
         "chill": 74,
         "petty": 25
-      }
+      },
+      "friendLinks": [
+        {
+          "id": "lisa",
+          "over": "friends"
+        }
+      ]
     },
     {
       "id": "rachel_main",
@@ -321,6 +410,13 @@
       "archetype": "unassigned",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "Friends with Somaya.",
+      "friendLinks": [
+        {
+          "id": "somaya",
+          "over": "friends"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_05_Lisa"
@@ -332,11 +428,16 @@
       "isResident": false,
       "bedroomNumber": null,
       "familyLinks": [],
-      "relationshipLinks": [],
+      "relationshipLinks": [
+        {
+          "id": "lianna",
+          "relation": "exes"
+        }
+      ],
       "archetype": "quiet_flirt",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
-      "lore": "A laid back shy acting play boy flirt.",
+      "lore": "A laid back shy acting play boy flirt. Best friends with Dustin. Dated Lianna in high school and still casually sees her late nights.",
       "tags": [
         "laid_back",
         "shy",
@@ -349,6 +450,12 @@
         "social": 58
       },
       "textStyle": "lower",
+      "friendLinks": [
+        {
+          "id": "dustin",
+          "over": "best friends"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_06_Johannes"
@@ -364,7 +471,7 @@
       "archetype": "adventurer",
       "recklessLevel": 78,
       "loyaltyBaseline": 50,
-      "lore": "An adventurer, world wide traveling backpacker, mountain climber, long distance bike rider. High spirits and free spirit.",
+      "lore": "An adventurer, world wide traveling backpacker, mountain climber, long distance bike rider. High spirits and free spirit. Grew up with Taran, Jason, and Trevor.",
       "tags": [
         "adventurer",
         "traveler",
@@ -379,6 +486,20 @@
         "social": 68,
         "petty": 15
       },
+      "friendLinks": [
+        {
+          "id": "taran",
+          "over": "grew up together"
+        },
+        {
+          "id": "jason",
+          "over": "grew up together"
+        },
+        {
+          "id": "trevor",
+          "over": "grew up together"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Chance"
@@ -391,9 +512,22 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "downtown_bartender",
+      "recklessLevel": 76,
       "loyaltyBaseline": 50,
+      "lore": "Bartender downtown and big party guy.",
+      "tags": [
+        "always_out",
+        "shot_maker",
+        "down_for_anything",
+        "high_energy"
+      ],
+      "traits": {
+        "reckless": 76,
+        "social": 90,
+        "chatty": 78,
+        "chill": 68
+      },
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_07_Mikey"
@@ -534,7 +668,7 @@
       "archetype": "modern_hippie",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
-      "lore": "A modern hippy at spirit.",
+      "lore": "A modern hippy at spirit. Kelsey's best friend.",
       "tags": [
         "hippie"
       ],
@@ -542,6 +676,12 @@
         "chill": 82,
         "petty": 18
       },
+      "friendLinks": [
+        {
+          "id": "kelsey",
+          "over": "best friends"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "hero",
       "metaHumanPreset": "MH_Hero_Sara"
@@ -569,9 +709,34 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "it_girl",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "One of the 'it girls' with Caroline and Celeste who grew up with Kelsey; semi famous Instagram type.",
+      "tags": [
+        "always_out",
+        "high_energy"
+      ],
+      "traits": {
+        "social": 90,
+        "chatty": 82,
+        "petty": 48
+      },
+      "textStyle": "emoji",
+      "friendLinks": [
+        {
+          "id": "kelsey",
+          "over": "grew up together"
+        },
+        {
+          "id": "caroline",
+          "over": "grew up together"
+        },
+        {
+          "id": "celeste",
+          "over": "grew up together"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_15_Camille"
@@ -584,9 +749,34 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "it_girl",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "One of the 'it girls' with Camille and Celeste who grew up with Kelsey; semi famous Instagram type.",
+      "tags": [
+        "always_out",
+        "high_energy"
+      ],
+      "traits": {
+        "social": 90,
+        "chatty": 82,
+        "petty": 48
+      },
+      "textStyle": "emoji",
+      "friendLinks": [
+        {
+          "id": "kelsey",
+          "over": "grew up together"
+        },
+        {
+          "id": "camille",
+          "over": "grew up together"
+        },
+        {
+          "id": "celeste",
+          "over": "grew up together"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_16_Caroline"
@@ -674,12 +864,87 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "it_girl",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "One of the 'it girls' with Caroline and Camille who grew up with Kelsey; semi famous Instagram type.",
+      "tags": [
+        "always_out",
+        "high_energy"
+      ],
+      "traits": {
+        "social": 90,
+        "chatty": 82,
+        "petty": 48
+      },
+      "textStyle": "stretch",
+      "friendLinks": [
+        {
+          "id": "kelsey",
+          "over": "grew up together"
+        },
+        {
+          "id": "caroline",
+          "over": "grew up together"
+        },
+        {
+          "id": "camille",
+          "over": "grew up together"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_22_Celeste"
+    },
+    {
+      "id": "ryan",
+      "name": "Ryan",
+      "group": "main_crew",
+      "isResident": false,
+      "bedroomNumber": null,
+      "familyLinks": [],
+      "relationshipLinks": [
+        {
+          "id": "adriana",
+          "relation": "partner"
+        }
+      ],
+      "archetype": "main_crew_couple",
+      "recklessLevel": 50,
+      "loyaltyBaseline": 50,
+      "lore": "Part of the main crew, dating Adriana.",
+      "traits": {
+        "loyalty": 75,
+        "social": 70
+      },
+      "rig": "metahuman",
+      "rigTier": "variant",
+      "metaHumanPreset": "MH_Variant_29_Ryan"
+    },
+    {
+      "id": "adriana",
+      "name": "Adriana",
+      "group": "main_crew",
+      "isResident": false,
+      "bedroomNumber": null,
+      "familyLinks": [],
+      "relationshipLinks": [
+        {
+          "id": "ryan",
+          "relation": "partner"
+        }
+      ],
+      "archetype": "main_crew_couple",
+      "recklessLevel": 50,
+      "loyaltyBaseline": 50,
+      "lore": "Part of the main crew, dating Ryan.",
+      "traits": {
+        "loyalty": 75,
+        "social": 72
+      },
+      "rig": "metahuman",
+      "rigTier": "variant",
+      "metaHumanPreset": "MH_Variant_30_Adriana"
     },
     {
       "id": "melanie",
@@ -695,9 +960,27 @@
         }
       ],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "dustin_crew_anchor",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "Lianna's sister; best friends with Lianna and Izzy, welcomed Dustin into their group.",
+      "tags": [
+        "easygoing"
+      ],
+      "traits": {
+        "loyalty": 86,
+        "social": 78
+      },
+      "friendLinks": [
+        {
+          "id": "izzy",
+          "over": "best friends"
+        },
+        {
+          "id": "dustin",
+          "over": "welcomed into their group"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_23_Melanie"
@@ -715,10 +998,35 @@
           "alliance": true
         }
       ],
-      "relationshipLinks": [],
-      "archetype": "unassigned",
+      "relationshipLinks": [
+        {
+          "id": "johannes",
+          "relation": "exes"
+        }
+      ],
+      "archetype": "late_night_flame",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
+      "lore": "Melanie's sister; best friends with Melanie and Izzy, welcomed Dustin into their group. Dated Johannes in high school and still casually sees him late nights.",
+      "tags": [
+        "flirt",
+        "easygoing"
+      ],
+      "traits": {
+        "loyalty": 84,
+        "social": 78,
+        "romantic": 76
+      },
+      "friendLinks": [
+        {
+          "id": "izzy",
+          "over": "best friends"
+        },
+        {
+          "id": "dustin",
+          "over": "welcomed into their group"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_24_Lianna"
@@ -731,9 +1039,39 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "sweet_wildcard",
+      "recklessLevel": 95,
       "loyaltyBaseline": 50,
+      "lore": "Best friends with Lianna and Melanie, welcomed Dustin into their group. Craziest person in the game, wildcard when drinking, but sweetest nicest person.",
+      "tags": [
+        "high_energy",
+        "down_for_anything",
+        "free_spirit",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 95,
+        "loyalty": 88,
+        "social": 90,
+        "petty": 5,
+        "chill": 62,
+        "chatty": 84
+      },
+      "textStyle": "emoji",
+      "friendLinks": [
+        {
+          "id": "lianna",
+          "over": "best friends"
+        },
+        {
+          "id": "melanie",
+          "over": "best friends"
+        },
+        {
+          "id": "dustin",
+          "over": "welcomed into their group"
+        }
+      ],
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_25_Izzy"

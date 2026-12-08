@@ -117,7 +117,7 @@ const logKey = (e) => (e ? `${e.day}|${e.minutes}|${e.kind}|${e.text}` : '');
 const lastLogKey = (view) => logKey(view?.log?.[view.log.length - 1]);
 const looksLikeId = (text) => !/\s/.test(String(text ?? ''));
 
-export function createNight({ client, act = async (_l, fn) => fn(), launchMini = () => {}, openApp = () => {}, undo = () => client.undo(), scenarioTitle = prettyId } = {}) {
+export function createNight({ client, act = async (_l, fn) => fn(), launchMini = () => {}, openApp = () => {}, undo = () => client.undo(), scenarioTitle = prettyId, onPersonClick = null } = {}) {
   let view = null;
   let mode = null; // 'day' | 'night'
   let busy = false;
@@ -571,9 +571,18 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
     faces.replaceChildren(...present.map((p) => {
       const drunk = Math.max(0, Math.min(100, Number(p.drunk) || 0));
       const label = `${p.isPlayer ? 'You' : p.displayName}${p.isPet ? '' : ` · ${drunkWord(drunk)}`}${p.mood ? ` · ${moodEmoji(p.mood)} ${p.mood}` : ''}`;
-      const face = h('span', { class: ['kn-face', drunk >= 70 ? 'kn-face-wasted' : ''], style: { '--kn-drunk': `${drunk}%` }, attrs: { title: label, role: 'img', 'aria-label': label } },
-        avatar(p, { size: 30, title: false }));
-      return face;
+      if (p.isPlayer) {
+        return h('span', { class: ['kn-face', drunk >= 70 ? 'kn-face-wasted' : ''], style: { '--kn-drunk': `${drunk}%` }, attrs: { title: label, role: 'img', 'aria-label': label } },
+          avatar(p, { size: 30, title: false }));
+      }
+      return h('button', {
+        type: 'button',
+        class: ['kn-face', 'kn-face-clickable', drunk >= 70 ? 'kn-face-wasted' : ''],
+        style: { '--kn-drunk': `${drunk}%` },
+        data: { personId: p.id },
+        attrs: { title: `${label} — Click to interact`, 'aria-label': label },
+        on: { click: (ev) => onPersonClick?.(p.id, ev) },
+      }, avatar(p, { size: 30, title: false }));
     }));
     requestAnimationFrame(renderFacesToggle);
   }

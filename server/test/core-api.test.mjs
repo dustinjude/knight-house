@@ -19,7 +19,7 @@ test('the documented imports exist', () => {
 test('a director has every documented call', () => {
   assert.deepEqual(Object.keys(director), [
     'engine', 'newGame', 'view', 'tonight', 'startScenario', 'advance', 'choose', 'endScenario', 'passTime', 'nextDay', 'jumpTo',
-    'sendChat', 'markRead', 'feedLike', 'feedComment', 'postMoment', 'react', 'miniGame', 'party',
+    'sendChat', 'markRead', 'feedLike', 'feedComment', 'postMoment', 'postSnap', 'react', 'miniGame', 'party',
   ]);
   assert.deepEqual(Object.keys(director.party), ['preview', 'send', 'cancel', 'start']);
   for (const [name, value] of Object.entries(director)) if (!['engine', 'party'].includes(name)) assert.equal(typeof value, 'function', name);
@@ -34,6 +34,7 @@ test('the phone and planner surface is built: every call answers, or refuses wit
     feedLike: () => director.feedLike(state, 'f1'),
     feedComment: () => director.feedComment(state, 'f1', { quickId: 'hype' }),
     postMoment: () => director.postMoment(state, 'mo1', { kind: 'story' }),
+    postSnap: () => director.postSnap(state, { kind: 'post', caption: 'hi', photo: 'data:image/jpeg;base64,AA==' }),
     react: () => director.react(state, { type: 'spilled_drink' }),
     miniGame: () => director.miniGame(state, { game: 'beer_pong', type: 'result', won: true }),
     'party.preview': () => director.party.preview(state, {}),

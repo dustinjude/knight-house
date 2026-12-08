@@ -27,8 +27,11 @@ export function newGame(eng, { playerId, seed } = {}) {
     cooldowns: {}, playerTones: {},
     lastNight: null, log: [],
   };
-  // Couples exist from day one: "is this person single" is read from the save.
+  // Couples and seed exes exist from day one: relationship status is read from the save.
   for (const [a, b] of cast.couples) state.pairs[pairKey(a, b)] = baselinePair(eng, s, a, b);
+  for (const [a, b] of cast.exes ?? []) {
+    if (!state.pairs[pairKey(a, b)]) state.pairs[pairKey(a, b)] = baselinePair(eng, s, a, b);
+  }
   return state;
 }
 

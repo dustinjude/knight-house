@@ -1,7 +1,7 @@
 # The Consequence Director
 
 The director is the drama and group-chat engine for Knight House. It keeps the social state of the
-36-character cast (who trusts whom, who is into whom, who heard what), runs a night out as a sequence
+38-character cast (who trusts whom, who is into whom, who heard what), runs a night out as a sequence
 of **beats** drawn from data, and turns every beat into narration, group-chat messages, feed posts,
 choices for the player, and ripple events for the game.
 
@@ -174,7 +174,8 @@ see "Engine notes").
 **Pairs.** `trust` and `tension` are shared by the two. `attr[x]` is how attracted x is to the other.
 Baselines, from `hash32`: a seed friend link trust 80-88; same group trust 48-66, across groups 28-44, the bridge with anyone 50-66,
 two residents +8, family 85-92 with tension 0, a seed partner link trust 88, both `attr` 90, status
-`dating`. Everything else starts at tension 0-12 and `attr` 5-35 (0 where romance is not allowed).
+`dating`, a seed `"exes"` `relationshipLinks` entry trust 68-78, both `attr` 55-70, status `exes`.
+Everything else starts at tension 0-12 and `attr` 5-35 (0 where romance is not allowed).
 Pairs with the pet only have `trust`.
 
 **Status.** One of `none, crush, talking, dating, exes, beef`.
@@ -572,6 +573,7 @@ and `party.preview` only read; `react` returns its Reaction).
 | `director.feedLike(state, itemId)` | Once per item: trust +1 with the poster. Emits `feed_update`. |
 | `director.feedComment(state, itemId, { quickId?, text? })` | Quick comments come from `lines.feed.comments` (`hype, tease, support`, and any other key there); the poster answers. Emits `feed_update`. |
 | `director.postMoment(state, momentId, { kind })` | The player posts a moment as a story (the default) or post. `hype`: `campusRep` up, and at a hosted night `houseHeat` up and a chance of extra arrivals. `wholesome`: trust up with the people in it. `embarrassing`: likes up, tension up with the people in it, a rumour is born. |
+| `director.postSnap(state, { photo?, caption?, kind?, risk?, with? })` | Posts a custom caption and optional compact base64 image data URL (`photo`) directly to the phone feed as a story or post (`kind`). Applies social effects by `risk` and `with`, and emits `feed_update`. |
 | `director.react(state, event)` | Returns one Reaction object (below), applied to state. Not an outputs array. |
 | `director.miniGame(state, event)` | Folds a mini-game event into the night (below). Its outputs carry the reaction, if there was one. |
 | `director.party.preview(state, plan)` | Returns a forecast. No mutation, no dice: the same plan in the same save always gets the same forecast. |
@@ -1011,7 +1013,7 @@ build on (`postMessage`, `postFeed`, `applyReply`, `applyGossipReply`, `changePa
 `finishRun(run)` first answers any ripple raised outside a night and still waiting (as every
 `director.*` call does), then returns the outputs, with the `world` output last. Every `director.*` call is also
 exported in that form, for a host that wants to do several things in one run: `view`, `sendChat`,
-`markRead`, `feedLike`, `feedComment`, `postMoment`, `react`, `miniGame`, `previewParty`,
+`markRead`, `feedLike`, `feedComment`, `postMoment`, `postSnap`, `react`, `miniGame`, `previewParty`,
 `sendParty`, `cancelParty`, `startParty`, with `readFreeText`, `reactionRule`, `partyForecast`,
 `growFeed`, `dropStaleParty`, `baselineTrait` and the line-table helpers (`sayLine`,
 `sayLineByHash`, `speakLine`, `lineFits`) beside them.

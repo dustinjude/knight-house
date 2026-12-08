@@ -206,6 +206,7 @@ export function createClient({ baseUrl = '', fetch: fetchImpl, EventSource: Even
     postMoment(momentId, kind) {
       return post('/api/feed/post-moment', { momentId, kind: kind !== null && typeof kind === 'object' ? kind.kind : kind });
     },
+    postSnap(payload) { return post('/api/feed/snap', payload); },
 
     react(event) { return post('/api/react', { event }); },
     miniGame(event) { return post('/api/minigame', { event }); },
