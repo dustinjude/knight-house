@@ -244,9 +244,56 @@ function buildGame() {
     class: 'ks-btn ks-btn-small ks-phone-toggle', type: 'button', attrs: { 'aria-label': 'Phone', 'aria-expanded': 'false' },
     on: { click: () => (app.phoneOpen ? closePhone() : openPhone()) },
   }, h('span', { attrs: { 'aria-hidden': 'true' } }, '\u{1F4F1}'), h('span', { class: 'ks-toggle-word' }, 'Phone'), count);
+  const camRooms = [
+    ['auto', 'Auto Cam'],
+    ['pool', 'Backyard'],
+    ['firepit', 'Firepit'],
+    ['dj', 'Living / DJ'],
+    ['kitchen', 'Kitchen'],
+    ['pong', 'Garage'],
+    ['balcony', 'Balcony'],
+    ['exterior', 'Front'],
+  ];
+  let activeCam = 'auto';
+  const camButtons = camRooms.map(([room, label]) => h('button', {
+    class: `ks-cam-pill${room === activeCam ? ' is-on' : ''}`,
+    type: 'button',
+    data: { cam: room },
+    on: {
+      click: () => {
+        activeCam = room;
+        for (const b of camButtons) b.classList.toggle('is-on', b.dataset.cam === room);
+        app.stage3d?.contentWindow?.postMessage({ khDirector: 'camera', room }, location.origin);
+      },
+    },
+  }, label));
+  const camGroup = h('div', { class: 'ks-3d-cam-pills' }, camButtons);
+  const venuePill = h('div', { class: 'ks-3d-venue-badge', hidden: true });
+  const expandLogBtn = h('button', {
+    class: 'ks-cam-pill ks-3d-log-btn',
+    type: 'button',
+    title: 'Expand or compact story caption log',
+    on: {
+      click: () => {
+        const expanded = el.classList.toggle('ks-3d-log-expanded');
+        expandLogBtn.classList.toggle('is-on', expanded);
+        expandLogBtn.textContent = expanded ? 'Compact ▾' : 'Full Log ▴';
+      },
+    },
+  }, 'Full Log ▴');
+  const camBar = h('div', { class: 'ks-3d-cam-bar', attrs: { 'aria-label': '3D scene camera and view' } }, camGroup, venuePill, expandLogBtn);
+
+  const fabCount = h('span', { class: 'ks-count', hidden: true });
+  const phoneFab = h('button', {
+    class: 'ks-btn ks-btn-primary ks-3d-phone-fab',
+    type: 'button',
+    attrs: { 'aria-label': 'Toggle Phone' },
+    on: { click: () => (app.phoneOpen ? closePhone() : openPhone()) },
+  }, h('span', { attrs: { 'aria-hidden': 'true' } }, '\u{1F4F1}'), h('span', null, 'Phone'), fabCount);
+
   let stage3d = null;
   const toggle3d = app.has3d ? h('button', {
-    class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'Toggle live 3D WebGL house backdrop (or Ctrl/Cmd+click to open full /3d/)',
+    class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'Toggle 3D Cinematic Mode (or Ctrl/Cmd+click to open full /3d/)',
     on: {
       click: (ev) => {
         if (ev.metaKey || ev.ctrlKey) { window.open('/3d/', '_blank', 'noopener'); return; }
@@ -262,17 +309,19 @@ function buildGame() {
           el.classList.add('ks-3d-active');
           toggle3d.classList.add('ks-btn-primary');
           toggle3d.classList.remove('ks-btn-ghost');
+          layoutChanged();
         } else {
           const on = stage3d.hidden;
           stage3d.hidden = !on;
           el.classList.toggle('ks-3d-active', on);
           toggle3d.classList.toggle('ks-btn-primary', on);
           toggle3d.classList.toggle('ks-btn-ghost', !on);
+          layoutChanged();
           if (on) sync3d(client.view, []);
         }
       },
     },
-  }, '🏠 3D House') : null;
+  }, '🎬 3D View') : null;
   const menu = h('button', { class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'New game or switch who you play', on: { click: () => showNewGame() } }, 'New game');
   const topbar = h('header', { class: 'ks-topbar' }, h('div', { class: 'ks-brand' }, 'Knight House'), who, when, h('span', { class: 'ks-spacer' }), conn, toggle3d, toggle, menu);
 
@@ -283,37 +332,45 @@ function buildGame() {
   }, closeBtn, phone.el);
   const nightCol = h('div', { class: 'ks-night-col' }, night.el);
   const cols = h('main', { class: 'ks-cols' }, nightCol, wrap);
-  const el = h('div', { class: 'ks-game' }, topbar, cols);
+  const el = h('div', { class: 'ks-game' }, topbar, camBar, cols, phoneFab);
   document.body.append(phone.pageLayer);
   app.night = night;
   app.phone = phone;
-  app.game = { el, who, when, conn, count, toggle, wrap, topbar, nightCol, closeBtn };
+  app.game = { el, who, when, conn, count, fabCount, phoneFab, camGroup, venuePill, toggle, wrap, topbar, nightCol, closeBtn };
   phone.ready.then(() => { if (client.view && app.screen === 'game') renderTop(client.view); });
   narrowQuery.addEventListener('change', layoutChanged);
   layoutChanged();
 }
 
+function isDrawerPhoneMode() {
+  return narrowQuery.matches || Boolean(app.game?.el.classList.contains('ks-3d-active'));
+}
+
 function setPhoneBackgroundInert(on) {
   if (!app.game) return;
-  app.game.topbar.inert = on;
-  app.game.nightCol.inert = on;
+  const useInert = on && narrowQuery.matches;
+  app.game.topbar.inert = useInert;
+  app.game.nightCol.inert = useInert;
 }
 
 function layoutChanged() {
-  const narrow = narrowQuery.matches;
+  const drawer = isDrawerPhoneMode();
   if (!app.phone) return;
-  app.phone.setDocked(narrow);
-  if (!narrow) {
+  app.phone.setDocked(drawer);
+  if (!drawer) {
     app.phoneOpen = false;
     app.game.wrap.classList.remove('ks-open');
     setPhoneBackgroundInert(false);
+  } else if (!app.phoneOpen) {
+    app.game.wrap.classList.remove('ks-open');
+    setPhoneBackgroundInert(false);
   }
-  app.phone.setVisible(!narrow || app.phoneOpen);
+  app.phone.setVisible(!drawer || app.phoneOpen);
   app.game.toggle.setAttribute('aria-expanded', String(app.phoneOpen));
 }
 
 function openPhone() {
-  if (!narrowQuery.matches || !app.game) return;
+  if (!isDrawerPhoneMode() || !app.game) return;
   if (!app.phoneOpen) {
     app.phoneOpen = true;
     app.game.wrap.classList.add('ks-open');
@@ -332,7 +389,7 @@ function closePhone() {
   app.phone.setVisible(false);
   setPhoneBackgroundInert(false);
   app.game.toggle.setAttribute('aria-expanded', 'false');
-  app.game.toggle.focus({ preventScroll: true });
+  (narrowQuery.matches ? app.game.toggle : app.game.phoneFab)?.focus({ preventScroll: true });
 }
 
 function showGame() {
@@ -359,8 +416,20 @@ function renderTop(view) {
   const d = view.date;
   g.when.replaceChildren(`${d.label} · ${clockTime(d.minutes)}`, d.special ? h('span', { class: 'ks-when-special' }, ` · ${d.special}`) : '');
   const n = app.phone.unread(view);
+  const badge = n > 99 ? '99+' : String(n);
   g.count.hidden = n <= 0;
-  g.count.textContent = n > 99 ? '99+' : String(n);
+  g.count.textContent = badge;
+  if (g.fabCount) {
+    g.fabCount.hidden = n <= 0;
+    g.fabCount.textContent = badge;
+  }
+  const v = view.scenario?.venue;
+  const offCampus = Boolean(v?.id && v.id !== 'knight_house');
+  if (g.camGroup && g.venuePill) {
+    g.camGroup.hidden = offCampus;
+    g.venuePill.hidden = !offCampus;
+    if (offCampus) g.venuePill.textContent = `${v.emoji ?? '📍'} ${v.name}`;
+  }
   document.title = `Knight House · ${d.label}`;
 }
 
@@ -393,7 +462,7 @@ function render(view, outputs) {
   for (const o of outputs ?? []) if (o?.type === 'toast' && o.text) app.phone.toast(o.text);
   // A night that starts from the phone (Invites can start the party) is run by the night panel: on a
   // narrow window, put the phone away so the night is what the player sees.
-  if (app.phoneOpen && narrowQuery.matches && (outputs ?? []).some((o) => o?.type === 'scenario' && o.event === 'start')) closePhone();
+  if (app.phoneOpen && isDrawerPhoneMode() && (outputs ?? []).some((o) => o?.type === 'scenario' && o.event === 'start')) closePhone();
 }
 
 function onChange(view, outputs) {
