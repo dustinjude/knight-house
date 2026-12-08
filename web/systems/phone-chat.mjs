@@ -17,6 +17,7 @@
 // - Drafts are kept per thread for as long as the page lives, across remounts.
 
 import { personColors, personInitial } from './feed-art.mjs';
+import { portraitUrl } from './ui-kit.mjs';
 
 const MAX_TEXT = 500;
 const drafts = new Map(); // threadId -> half-typed text
@@ -275,6 +276,17 @@ function mountChat(root, ctx) {
       const colors = personColors(id);
       node.style.background = colors.bg;
       node.textContent = personInitial(c?.name ?? id);
+    }
+    const url = portraitUrl(id);
+    if (url) {
+      const img = el('img', 'kh-av-img');
+      img.src = url;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.onerror = () => img.remove();
+      node.append(img);
     }
     return node;
   }

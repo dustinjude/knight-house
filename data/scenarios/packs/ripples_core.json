@@ -886,6 +886,184 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "id": "rip_warning_blue_lights",
+      "ripple": "Event.KelseyHouseWarning",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["drama", "host"],
+      "when": { "chance": 0.45 },
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "who": "host", "where": { "present": true } }
+      },
+      "narration": [
+        "Red and blue light slices across the blinds as a county cruiser slows down in front of the driveway before hitting its alley spotlight. Every cup inside stops mid-air."
+      ],
+      "chat": [
+        {
+          "thread": "house",
+          "from": "h",
+          "text": "patrol car rolling the curb right now. off the grass and shut the garage down half"
+        }
+      ],
+      "choice": {
+        "prompt": "The cruiser pauses at the mailbox. {h} grabs the porch knob.",
+        "options": [
+          {
+            "id": "cool_step_out",
+            "label": "Walk down to the driveway calm and tell everybody inside to kill the sub",
+            "tone": "loyal",
+            "narration": "You step out empty-handed, wave respectfully, and cut the curb chatter before anyone leans out a window. The cruiser rolls on past the corner.",
+            "effects": [
+              { "op": "world", "houseHeat": -16, "campusRep": 4 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 7 }
+            ]
+          },
+          {
+            "id": "blackout_sprint",
+            "label": "Kill the living room lights and stall from the hall",
+            "tone": "chaotic",
+            "narration": "Thirty people drop behind the kitchen island like a movie heist while {h} whispers sharp directions through the dark.",
+            "effects": [
+              { "op": "world", "houseHeat": 4, "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "h", "tension": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rip_surge_rooftop_chant",
+      "ripple": "Event.CrowdSurge",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["chaos", "hype"],
+      "when": { "chance": 0.45 },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "A track switch hits hard enough to rattle drink cans on the ledge while {a} pulls five people onto the bench row, turning the whole space at {venue} into one loud chant."
+      ],
+      "choice": {
+        "prompt": "Nobody is holding back now. Join the ledge or hold the room?",
+        "options": [
+          {
+            "id": "climb_up",
+            "label": "Jump right up beside {a} and lead the chorus",
+            "tone": "hype",
+            "narration": "You grab {a's} shoulder for balance and conduct fifty voices cleanly through the hook. Pure adrenaline.",
+            "effects": [
+              { "op": "world", "partyEnergy": 12, "houseHeat": 8, "campusRep": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 7 },
+              { "op": "char", "who": "p", "mood": "hyped" }
+            ]
+          },
+          {
+            "id": "steady_floor",
+            "label": "Anchor the room from floor level before tables snap",
+            "tone": "responsible",
+            "narration": "You catch {a} on the jump down and keep the night roaring without snapping furniture in half.",
+            "effects": [
+              { "op": "world", "partyEnergy": 5, "houseHeat": -5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rip_drama_receipt_drop",
+      "ripple": "Event.CrossGroupClash",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["drama", "social"],
+      "when": { "chance": 0.45 },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Screen brightness lights up six faces simultaneously at {venue} as a blurry side-angle screenshot hits group stories, putting {a} and {b} squarely in frame."
+      ],
+      "chat": [
+        {
+          "thread": "crew",
+          "from": "a",
+          "text": "somebody delete that story crop before {b} loses it at {venue}"
+        }
+      ],
+      "choice": {
+        "prompt": "Everyone waits to see which side gets backed.",
+        "options": [
+          {
+            "id": "defuse_cross",
+            "label": "Pull {a} and {b} outside before it boils in public",
+            "tone": "honest",
+            "narration": "Two minutes behind the door saves an hour of screaming in front of thirty phones.",
+            "effects": [
+              { "op": "world", "drama": -6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 5 }
+            ]
+          },
+          {
+            "id": "fuel_receipt",
+            "label": "Laugh out loud and ask who cut off the timestamp",
+            "tone": "petty",
+            "narration": "You drop one dry question into the silence and watch both tables ignite all over again.",
+            "effects": [
+              { "op": "world", "drama": 12, "houseHeat": 4 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 8 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rip_grizzly_escape_sprint",
+      "ripple": "Event.GrizzlyChaos",
+      "weight": 4,
+      "cooldownDays": 14,
+      "tags": ["pet", "chaos"],
+      "when": { "chance": 0.45 },
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Someone cracks the side gate for three seconds too long and {pet} streaks past the parked cars like a black missile headed straight down the sidewalk."
+      ],
+      "choice": {
+        "prompt": "{a} yells from the driveway as {pet} clears the first mailbox.",
+        "options": [
+          {
+            "id": "full_sprint",
+            "label": "Sprint barefoot down the asphalt and scoop {pet} mid-stride",
+            "tone": "loyal",
+            "narration": "You vault the planter edge, cut the angle at the corner oak, and wrap both arms around {pet} to roaring cheers from the porch.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 9 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "world", "campusRep": 4 }
+            ]
+          },
+          {
+            "id": "cheese_bait",
+            "label": "Wave {a} back inside with a bag of deli slices",
+            "tone": "chill",
+            "narration": "You crinkle one bag on the front stoop. {pet} pulls a four-paw drift in the grass and trots right back through the door.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "pet", "trust": 6 },
+              { "op": "char", "who": "p", "mood": "amused" }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

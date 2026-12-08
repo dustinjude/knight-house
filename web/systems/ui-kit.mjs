@@ -117,25 +117,43 @@ export function initials(name) {
 
 const PAW = '\u{1F43E}';
 
-// One initial (as Chat and Feed draw them); the pet is a paw on warm brown.
+export const PORTRAIT_IDS = new Set([
+  'sara', 'kelsey', 'taran', 'izzy', 'mikey', 'lianna',
+  'melanie', 'dustin', 'roddy', 'johannes', 'jason', 'chance', 'trevor', 'somaya',
+  'lisa', 'julia', 'caroline', 'camille', 'celeste', 'ryan', 'adriana', 'leah', 'grizzly',
+]);
+
+export function portraitUrl(id) {
+  return PORTRAIT_IDS.has(id) ? `/portraits/${id}.jpg` : null;
+}
+
+// One initial (as Chat and Feed draw them); the pet is a paw on warm brown, upgraded with DSLR portrait when available.
 export function avatar(person, { size = 36, ring = null, title = true } = {}) {
   const p = person ?? {};
   const id = p.id ?? '?';
   const name = p.displayName ?? p.name ?? String(id);
   const letter = ([...String(p.name ?? name).trim()][0] ?? '?').toLocaleUpperCase();
   const inset = 'inset 0 0 0 1px rgba(255,255,255,0.12)';
+  const url = portraitUrl(id);
   return h('span', {
     attrs: { role: 'img', 'aria-label': name, title: title ? name : null },
     data: { person: id },
     style: {
       position: 'relative', display: 'inline-grid', placeItems: 'center', flex: '0 0 auto', boxSizing: 'border-box',
-      width: `${size}px`, height: `${size}px`, borderRadius: '50%', userSelect: 'none', lineHeight: '1',
+      width: `${size}px`, height: `${size}px`, borderRadius: '50%', userSelect: 'none', lineHeight: '1', overflow: 'hidden',
       background: p.isPet ? 'linear-gradient(145deg, #3b2f22, #1f1a14)' : colorsOf(id).bg,
       color: '#fff', fontFamily: 'system-ui, sans-serif', fontWeight: '700', textShadow: '0 1px 2px rgba(0,0,0,0.3)',
       fontSize: `${Math.max(9, Math.round(size * (p.isPet ? 0.5 : 0.44)))}px`,
       boxShadow: ring ? `0 0 0 2px ${ring}, ${inset}` : inset,
     },
-  }, p.isPet ? PAW : letter);
+  },
+  p.isPet ? PAW : letter,
+  url ? h('img', {
+    class: 'kh-av-img',
+    src: url,
+    attrs: { alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' },
+    on: { error: (e) => e.currentTarget.remove() },
+  }) : null);
 }
 
 export function avatarStack(people, { size = 24, max = 5, ring = 'var(--kh-panel, #141826)' } = {}) {

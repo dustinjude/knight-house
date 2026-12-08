@@ -1,0 +1,495 @@
+{
+  "_notes": [
+    "Knight House at five stars of chaos: uninvited caravans, roof jumps, county deputies on the front porch, leaked burner receipts, and blackout crisis control.",
+    "Zero character names and zero gendered words. Obeys all five Director ground rules."
+  ],
+  "id": "after_hours_lockdown",
+  "title": "After-hours lockdown",
+  "kind": "party",
+  "venue": "knight_house",
+  "hosted": true,
+  "chatName": "lockdown 🚨",
+  "offer": {
+    "tags": ["house_party_night", "halloweekend", "welcome_week", "homecoming"],
+    "weight": 2.6,
+    "blurbs": [
+      "Somebody put the pin for {venue} on a public campus story. Three extra cars already pulled onto the lawn.",
+      "The subwoofers are back in the living room of {venue}, and half of next door already shut their blinds.",
+      "After midnight at {venue}: lock the gate or let the night go sideways.",
+      "{pet} knows tonight is trouble before the second cooler clears the garage."
+    ]
+  },
+  "cast": { "base": "residents", "size": [14, 24], "crossGroup": 0.55, "pet": true },
+  "start": 1290,
+  "energyStart": 58,
+  "phases": [
+    {
+      "id": "pregame",
+      "label": "Perimeter watch",
+      "beats": [3, 4],
+      "minutesPerBeat": 18,
+      "narration": [
+        "Curb parking fills two deep along the cul-de-sac before ten even hits.",
+        "Garage doors stand open wide while neon bounce spills halfway across the Bermuda lawn."
+      ]
+    },
+    {
+      "id": "escalation",
+      "label": "Redline",
+      "beats": [5, 6],
+      "minutesPerBeat": 22,
+      "narration": [
+        "Past midnight every speaker in the house is pushed one notch higher than safe.",
+        "Smoke from the backyard firepit mixes with mist off the turquoise pool while sixty people crowd the lanai."
+      ]
+    },
+    {
+      "id": "lockdown",
+      "label": "Blue lights",
+      "beats": [4, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Shutters click shut across the front windows as whispers fly from the driveway to the kitchen.",
+        "Phones flip face-down across the island. Now everybody finds out who keeps a straight face at the door."
+      ]
+    },
+    {
+      "id": "aftermath",
+      "label": "3 AM truce",
+      "beats": [2, 3],
+      "minutesPerBeat": 20,
+      "narration": [
+        "Half the lights stay killed while the survivors sit in the dark living room counting cups and secrets.",
+        "Porch shadows stretch long across the wet grass once the street clears."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "ahl_intro",
+    "narration": [
+      "Headlights sweep the front stucco before anybody inside even finishes opening the coolers. Whoever leaked the address sent half of East Orlando straight to {venue}.",
+      "The bass drops early inside {venue}, rattling the front bay glass while {pet} barks once toward the curb."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "ahl_crasher_caravan", "in": 1 },
+      { "op": "world", "houseHeat": 14, "partyEnergy": 10, "mess": 6 }
+    ]
+  },
+  "outro": {
+    "id": "ahl_outro",
+    "when": { "notFlags": ["left_on_trip"] },
+    "narration": [
+      "Deadbolts finally turn along the front entry. Across the patio, floating cups bob gently in glowing blue water while {pet} curls across the threshold like a furry bouncer off shift.",
+      "Pre-dawn damp settles over the lawn as the final porch speaker clicks silent."
+    ],
+    "effects": [
+      { "op": "world", "mess": 5 }
+    ]
+  },
+  "beats": [
+    {
+      "id": "ahl_crasher_caravan",
+      "phase": ["pregame"],
+      "weight": 6,
+      "tags": ["drama", "chaos"],
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "who": "host", "where": { "present": true } },
+        "a": {}
+      },
+      "narration": [
+        "Four doors swing open on the street apron all at once, spilling ten strangers in varsity jackets carrying plastic handles toward the open garage. {h} grabs the screen door latch and points directly at you."
+      ],
+      "chat": [
+        { "thread": "house", "from": "a", "text": "who invited a whole caravan on the curb?? somebody lock the garage fridge right now" }
+      ],
+      "choice": {
+        "prompt": "{h} is already stressed before beat one. How do you work the driveway?",
+        "options": [
+          {
+            "id": "charge_cover",
+            "label": "Tell them twenty a cup or back up the driveway",
+            "tone": "hype",
+            "narration": "You lean on the fender like a seasoned promoter and name a cover so ridiculous half the caravan turns back to their cars—while the three who pay buy pizza.",
+            "effects": [
+              { "op": "world", "campusRep": 5, "houseHeat": 6, "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 3 }
+            ]
+          },
+          {
+            "id": "turn_back",
+            "label": "Lock the side gate and wave them off cold",
+            "tone": "responsible",
+            "narration": "You step down the walkway holding an empty clipboard look until the lead driver throws it in reverse. {h} lets out a breath through both nostrils.",
+            "effects": [
+              { "op": "world", "houseHeat": -8 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 7 }
+            ]
+          },
+          {
+            "id": "wave_all_in",
+            "label": "Wave the whole caravan through into the backyard",
+            "tone": "chaotic",
+            "narration": "Why stay small when you can go legendary? Eight strangers storm the garage cooler in ten seconds flat while {h} stares at the door lock in disbelief.",
+            "effects": [
+              { "op": "world", "partyEnergy": 14, "houseHeat": 14, "mess": 10 },
+              { "op": "pair", "a": "p", "b": "h", "tension": 7 },
+              { "op": "ripple", "tag": "Event.CrowdSurge" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_roof_jump_dare",
+      "phase": ["escalation"],
+      "weight": 6,
+      "tags": ["chaos", "hype"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": {}
+      },
+      "narration": [
+        "Every phone light in the yard points straight upward at the second-story balcony shingle edge. {a} is perched barefoot two feet from the gutter looking at the glowing pool water below."
+      ],
+      "choice": {
+        "prompt": "Thirty people start counting down from five while {b} holds a lit screen.",
+        "options": [
+          {
+            "id": "talk_down",
+            "label": "Sprint upstairs and haul {a} off the shingles",
+            "tone": "responsible",
+            "narration": "You clear three stairs at a time, lock fingers around {a's} wrist, and drag both feet back behind the railing. The yard groans, then breaks into relieved applause.",
+            "effects": [
+              { "op": "world", "houseHeat": -7, "drama": -4 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 }
+            ]
+          },
+          {
+            "id": "clear_landing",
+            "label": "Shove floats clear and call the deep end lane",
+            "tone": "chaotic",
+            "narration": "You kick every inflatable flamingo out of the splash zone and yell clean clearance. {a} launches cleanly into a cannonball that splashes the slider glass.",
+            "effects": [
+              { "op": "world", "partyEnergy": 16, "houseHeat": 15, "mess": 12 },
+              { "op": "char", "who": "a", "mood": "hyped" },
+              { "op": "moment", "caption": "cleared the pool floats for a second-floor cannonball", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "film_only",
+            "label": "Step back with {b} and refuse to cosign it",
+            "tone": "chill",
+            "narration": "You keep your shoes dry behind the patio bar and let {a} decide whether the grass looks closer than the deep end.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 2 },
+              { "op": "world", "houseHeat": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_deputy_knock",
+      "phase": ["lockdown"],
+      "weight": 8,
+      "tags": ["drama", "host"],
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "who": "host", "where": { "present": true } },
+        "d": { "where": { "hasProp": "ride" } }
+      },
+      "narration": [
+        "Red and blue strobes rake across the living room ceiling blinds. Three crisp knuckles hammer the front door wood—county sheriff noise call—while fifty people freeze mid-breath."
+      ],
+      "chat": [
+        { "thread": "house", "from": "h", "text": "COPS ON THE PORCH. kill the sub right now nobody touch the patio slider" }
+      ],
+      "choice": {
+        "prompt": "Somebody has to step through the front door before the deputy walks around the fence.",
+        "options": [
+          {
+            "id": "porch_bluff",
+            "label": "Step outside with keys in hand, shut the door behind you, and bluff smooth",
+            "tone": "loyal",
+            "narration": "You step onto the concrete stoop sober-voiced, promise it is a small birthday wrap-up winding down in ten minutes, and hand over zero IDs to rattle. The cruiser rolls back to the corner.",
+            "effects": [
+              { "op": "world", "houseHeat": -18, "campusRep": 6 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 10 }
+            ]
+          },
+          {
+            "id": "garage_scatter",
+            "label": "Kill every breaker and send everyone through the back fence",
+            "tone": "chaotic",
+            "narration": "Total darkness drops across the floor plan in half a second. Twenty guests vault the lanai hedge silently while {d} idles down the side street.",
+            "effects": [
+              { "op": "world", "partyEnergy": -12, "houseHeat": -12, "mess": 6 },
+              { "op": "pair", "a": "p", "b": "d", "trust": 4 }
+            ]
+          },
+          {
+            "id": "double_down",
+            "label": "Pretend nobody is home and turn the volume down two clicks",
+            "tone": "deflect",
+            "narration": "The porch flashlight lingers across the sidelight glass for forty agonizing seconds before writing a warning ticket taped straight to the brick mailbox.",
+            "effects": [
+              { "op": "world", "houseHeat": 10, "drama": 8 },
+              { "op": "pair", "a": "p", "b": "h", "tension": 6 },
+              { "op": "ripple", "tag": "Event.KelseyHouseWarning" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_burner_receipt",
+      "phase": ["escalation", "lockdown"],
+      "weight": 5,
+      "tags": ["drama", "social"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "An unnamed campus spam page posts a cropped kitchen video from thirty minutes ago—loud enough audio to expose a private conversation between {a} and {b} right behind the bar."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "whoever recorded the kitchen island clip delete that shit right now" }
+      ],
+      "choice": {
+        "prompt": "{a} is about to confront three innocent people near the hallway stairs.",
+        "options": [
+          {
+            "id": "intercept_phone",
+            "label": "Spot the uploader first and force the delete face-to-face",
+            "tone": "hype",
+            "narration": "You track down the angle from the fridge reflection, back the poster into the laundry hall, and watch the draft hit Recently Deleted in front of {a}.",
+            "effects": [
+              { "op": "world", "drama": -6, "campusRep": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 9 }
+            ]
+          },
+          {
+            "id": "spin_narrative",
+            "label": "Post a funnier clip on your own story so everybody looks elsewhere",
+            "tone": "petty",
+            "narration": "You flip the timeline in four minutes flat by tagging {b} in an absurd garage clip. The rumor never clears, though half the feed moves on.",
+            "effects": [
+              { "op": "world", "drama": 6, "partyEnergy": 4 },
+              { "op": "rumor", "text": "a messy kitchen receipt hit campus stories mid-party before {p} flooded the timeline", "about": ["p", "a"] }
+            ]
+          },
+          {
+            "id": "comfort_a",
+            "label": "Pull {a} out back by the firepit away from every screen",
+            "tone": "kind",
+            "narration": "You step outside with {a}, silence both phones for twenty minutes, and let the night burn past the noise.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 7, "tension": -5 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_breaker_blackout",
+      "phase": ["lockdown"],
+      "weight": 5,
+      "tags": ["chaos"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Too many strobe bars on one outlet trip the garage breaker with a heavy metallic snap. Instant pitch black swallows the living room except for the underwater pool turquoise glow."
+      ],
+      "choice": {
+        "prompt": "Everybody yells all at once while {a} fumbles a flashlight toward the garage panel.",
+        "options": [
+          {
+            "id": "unplug_sub",
+            "label": "Kill one amp at the wall and flip the main cleanly",
+            "tone": "responsible",
+            "narration": "Lights snap back on steady without blowing the house sub again. Nobody trips down the sunken living room step.",
+            "effects": [
+              { "op": "world", "houseHeat": -5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          },
+          {
+            "id": "glow_party",
+            "label": "Leave the overhead lights dead and run off phone flashes",
+            "tone": "hype",
+            "narration": "Twenty flashlights point straight at the ceiling while the battery speaker takes over. The living room instantly feels twice as reckless.",
+            "effects": [
+              { "op": "world", "partyEnergy": 11, "houseHeat": 6 },
+              { "op": "char", "who": "p", "mood": "hyped" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_driveway_deal",
+      "phase": ["aftermath"],
+      "weight": 5,
+      "tags": ["loyalty", "chill"],
+      "roles": {
+        "p": { "who": "player" },
+        "h": { "who": "host", "where": { "present": true } }
+      },
+      "narration": [
+        "Cups crunch underfoot near the kitchen trash bags while {h} checks the front street past the mailbox for lingering headlights."
+      ],
+      "choice": {
+        "prompt": "One trash run now changes how {h} wakes up tomorrow morning.",
+        "options": [
+          {
+            "id": "sweep_yard",
+            "label": "Take a contractor bag across the lawn before daylight hits",
+            "tone": "kind",
+            "narration": "You sweep every bottle off the driveway pavers while the concrete is still cool. {h} grabs the second bag without saying a word.",
+            "effects": [
+              { "op": "world", "mess": -14, "houseHeat": -6 },
+              { "op": "pair", "a": "p", "b": "h", "trust": 8 }
+            ]
+          },
+          {
+            "id": "porch_confession",
+            "label": "Sit on the porch steps and unpack what actually went down tonight",
+            "tone": "honest",
+            "narration": "Both of you lean against the stucco pillars watching sprinklers click on across the street, trading the unedited version of every beat.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "h", "trust": 6 },
+              { "op": "char", "who": "p", "mood": "chill" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahl_gate_dash",
+      "phase": ["escalation", "lockdown"],
+      "weight": 4,
+      "tags": ["pet", "chaos"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Somebody props the vinyl side gate open with a cooler lid and {pet} bolts straight toward the front cul-de-sac before {a} and {b} dive across the driveway.",
+        "{pet} tracks muddy pawprints straight through three sliding-glass rooms while {a} chases a stolen sandal and {b} guards the screen."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "{pet} outran half the hallway before anybody latched the side gate", "tags": ["dog", "party"] }
+      ],
+      "effects": [
+        { "op": "world", "mess": 5, "houseHeat": 4 },
+        { "op": "pair", "a": "a", "b": "pet", "trust": 3 },
+        { "op": "moment", "caption": "{pet} dodging cups across wet patio stone", "about": ["a", "pet"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "ahl_pool_shatter",
+      "phase": ["escalation"],
+      "weight": 4,
+      "tags": ["chaos"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": {}
+      },
+      "narration": [
+        "Plastic coolers slide across wet travertine pavers until {a} catches an airborne beer pong cup one-handed while {b} slips on a melted ice pile.",
+        "{a} climbs onto the hot tub rim to toast the back fence before {b} pulls the bottle away before glass hits the deck."
+      ],
+      "feed": [
+        { "from": "b", "kind": "post", "caption": "if you heard cheering by the hot tub wall, no you didn't", "with": ["a"], "tags": ["pool"] }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 7, "mess": 7, "houseHeat": 5 },
+        { "op": "char", "who": "a", "drunk": 10 },
+        { "op": "moment", "caption": "{a} catching a cup mid-air off the travertine deck", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "ahl_curtain_watch",
+      "phase": ["pregame", "escalation", "lockdown"],
+      "weight": 4,
+      "tags": ["drama"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Across the street, a living-room porch floodlight flicks on twice in a row. {a} drops the blinds by two inches without dropping the drink.",
+        "Every phone inside gets three amber Nextdoor warnings at the exact same second; {a} reads one aloud like a halftime speech."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "curtain check. act normal for ten seconds", "tags": ["party"] }
+      ],
+      "effects": [
+        { "op": "world", "houseHeat": 6, "drama": 4 }
+      ]
+    },
+    {
+      "id": "ahl_garage_barricade",
+      "phase": ["lockdown", "aftermath"],
+      "weight": 4,
+      "tags": ["chaos"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Camping chairs fold shut all at once inside the garage while {a} leans a shoulder against the keypad wall and {b} mutes two speakers simultaneously.",
+        "{a} hides three open pitchers inside a rolling laundry basket before {b} peeks out the narrow garage window."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "speakers muted. nobody breathes till the porch clears", "tags": ["party"] }
+      ],
+      "effects": [
+        { "op": "world", "houseHeat": -5 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "{a} and {b} hiding pitchers inside the rolling laundry basket", "about": ["a", "b"], "risk": "embarrassing" }
+      ]
+    },
+    {
+      "id": "ahl_kitchen_whisper",
+      "phase": ["escalation", "lockdown", "aftermath"],
+      "max": 4,
+      "weight": 3,
+      "tags": ["drama"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Over the ice drawer, {a} murmurs two names from last weekend fast enough that {b} glances toward the hallway before answering.",
+        "Half the kitchen circle freezes mid-pour while {a} opens a chat screenshot and shows {b} under the hood light."
+      ],
+      "effects": [
+        { "op": "world", "drama": 5 },
+        { "op": "pair", "a": "a", "b": "b", "tension": 2 }
+      ]
+    },
+    {
+      "id": "ahl_dark_patio",
+      "phase": ["pregame", "escalation", "lockdown", "aftermath"],
+      "max": 4,
+      "weight": 2,
+      "tags": ["chill"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Crickets take over the backyard hedges for three quiet seconds while {a} catches breath by the outdoor sink.",
+        "Neon blue spills off the water onto the ceiling beam above {a} while a distant siren fades toward University Boulevard."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 2 }
+      ]
+    }
+  ]
+}

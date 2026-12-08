@@ -117,7 +117,7 @@ const logKey = (e) => (e ? `${e.day}|${e.minutes}|${e.kind}|${e.text}` : '');
 const lastLogKey = (view) => logKey(view?.log?.[view.log.length - 1]);
 const looksLikeId = (text) => !/\s/.test(String(text ?? ''));
 
-export function createNight({ client, act = async (_l, fn) => fn(), launchMini = () => {}, openApp = () => {}, undo = () => client.undo(), scenarioTitle = prettyId, onPersonClick = null } = {}) {
+export function createNight({ client, act = async (_l, fn) => fn(), launchMini = () => {}, openApp = () => {}, undo = () => client.undo(), scenarioTitle = prettyId, onPersonClick = null, onHeatCheck = null } = {}) {
   let view = null;
   let mode = null; // 'day' | 'night'
   let busy = false;
@@ -363,8 +363,16 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
   const faces = h('div', { class: 'kn-faces' });
   const hereLabel = h('span', { class: 'kn-here-label' });
   const moreFaces = h('button', { class: 'ks-btn ks-btn-ghost ks-btn-small kn-more', type: 'button', hidden: true, on: { click: () => { faces.classList.toggle('kn-faces-all'); renderFacesToggle(); } } });
+  const quickHeatBtn = onHeatCheck ? h('button', {
+    class: 'kn-heat-btn',
+    type: 'button',
+    hidden: true,
+    data: { action: 'night-heat-check' },
+    on: { click: () => onHeatCheck() },
+  }, '⚡ Heat Check · House Running Hot') : null;
+  const metersRow = h('div', { class: 'kn-meters' }, nightMeters.map((m) => m.el), quickHeatBtn);
   const statusBox = h('div', { class: 'kn-status' },
-    h('div', { class: 'kn-meters' }, nightMeters.map((m) => m.el)),
+    metersRow,
     h('div', { class: 'kn-here' }, hereLabel, faces, moreFaces));
   const log = h('div', { class: 'kn-log', attrs: { role: 'log', 'aria-label': 'What happens tonight', 'aria-live': 'polite' } });
   const choiceBox = h('div', { class: 'kn-choice-slot' });
@@ -667,6 +675,10 @@ export function createNight({ client, act = async (_l, fn) => fn(), launchMini =
     renderVenue();
     const world = view.world ?? {};
     METERS.forEach((m, i) => nightMeters[i].set(world[m.key]));
+    if (quickHeatBtn) {
+      const hot = Number(world.houseHeat ?? 0) >= 30 || Number(world.drama ?? 0) >= 45;
+      quickHeatBtn.hidden = !hot;
+    }
     renderFaces();
     syncLog(outputs);
     renderDock();

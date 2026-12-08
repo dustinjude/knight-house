@@ -683,8 +683,14 @@ class Year {
     const { director } = this;
     const today = this.state.clock.day;
     assert.equal(this.state.clock.minutes, 600, 'every day starts at 10:00');
-    const { view, offers } = this.view();
+    let { view, offers } = this.view();
     this.answerQuestions(1);
+    const afterReplies = director.tonight(this.state);
+    for (const o of offers) {
+      const match = afterReplies.find((n) => n.scenarioId === o.scenarioId);
+      assert.deepEqual(match?.going, o.going, 'morning offers and their going list hold across DM replies');
+    }
+    offers = afterReplies;
     if (this.chance(0.4)) this.freeText();
     this.feed();
     this.moments(0.8);

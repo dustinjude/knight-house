@@ -1,0 +1,502 @@
+{
+  "_notes": [
+    "High-stakes downtown Orlando rooftop night at Chillers: velvet ropes, skyline VIP cutoffs, ex ambushes, aux takeovers, and last-elevator getaways.",
+    "No character names and no gendered words. Built to push tension, drama, and reputation cleanly through choices."
+  ],
+  "id": "rooftop_blowout",
+  "title": "Rooftop blowout",
+  "kind": "club",
+  "venue": "chillers_rooftop",
+  "hosted": false,
+  "chatName": "rooftop ⚡",
+  "offer": {
+    "tags": ["club_night", "bar_night", "home_game", "homecoming", "new_years_eve"],
+    "weight": 3,
+    "blurbs": [
+      "Skyline elevator line is already forty deep at {venue}. Someone claims they know the door host.",
+      "VIP cabana wristbands are floating around {venue} tonight. Half the crew already dressed like trouble.",
+      "Roof bass is shaking Church Street from three blocks out. {venue} is not staying civil past midnight.",
+      "Somebody already opened a tab nobody approved on the third floor at {venue}."
+    ]
+  },
+  "cast": { "base": "everyone", "size": [10, 18], "crossGroup": 0.45, "pet": false },
+  "start": 1350,
+  "energyStart": 62,
+  "phases": [
+    {
+      "id": "arrival",
+      "label": "Velvet rope",
+      "beats": [3, 4],
+      "minutesPerBeat": 18,
+      "narration": [
+        "Church Street neon hits the stairwell at {venue} before the elevator doors even shut.",
+        "Three tiers up above downtown, the skyline breeze smells like citrus vodka and bad decisions."
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "Skyline peak",
+      "beats": [5, 7],
+      "minutesPerBeat": 22,
+      "narration": [
+        "Every LED bar along the glass railing is pulsing red while the deck packs shoulder to shoulder.",
+        "The open-air terrace is at capacity and nobody is checking wrists for wristbands anymore."
+      ]
+    },
+    {
+      "id": "after_midnight",
+      "label": "Last elevator",
+      "beats": [4, 5],
+      "minutesPerBeat": 20,
+      "narration": [
+        "One-thirty hits the skyline. Half the terrace is filming everything; the other half is looking for the freight exit.",
+        "Security radios start barking down the stairwell as downtown closes out around {venue}."
+      ]
+    },
+    {
+      "id": "curb_exit",
+      "label": "Street level",
+      "beats": [2, 3],
+      "minutesPerBeat": 15,
+      "venue": "orange_ave",
+      "narration": [
+        "Every bar on {venue} spills onto the brick crosswalk at once under spinning amber cross-lights.",
+        "The elevator drops everyone out into {venue} humidity with ringing ears and three competing rideshare pins."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "rb_intro",
+    "narration": [
+      "Bouncers at the street elevator of {venue} are turning back anyone without a black stamp while the rooftop subwoofer rattles the awning overhead.",
+      "Three separate circles from campus converge under the glowing stairs of {venue}, nobody willing to leave the street quietly."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "rb_rope_bluff", "in": 1 },
+      { "op": "world", "partyEnergy": 10, "drama": 6 }
+    ]
+  },
+  "outro": {
+    "id": "rb_outro",
+    "narration": [
+      "Floodlights snap on across the rooftop deck, turning two hours of neon haze into blinding fluorescence. Everybody tumbles toward the stairwell still arguing over who started the sprint.",
+      "Down on Church Street, the elevator shuts behind the final group as distant sirens echo off the overpass."
+    ],
+    "effects": [
+      { "op": "world", "campusRep": 3 }
+    ]
+  },
+  "beats": [
+    {
+      "id": "rb_rope_bluff",
+      "phase": ["arrival"],
+      "weight": 6,
+      "tags": ["hype", "bold"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trait.social", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "The velvet rope clip drops one person ahead of your group while the promoter scans the sidewalk line. {a} leans in beside you, whispering that the wristband stack in {a's} pocket only covers two people."
+      ],
+      "chat": [
+        { "thread": "event", "from": "a", "text": "we are ten feet from the roof elevator and security is locking the list. move" }
+      ],
+      "choice": {
+        "prompt": "Seven people from your crew are staring at you behind the chrome stanchion.",
+        "options": [
+          {
+            "id": "promoter_bluff",
+            "label": "Walk straight up and claim the DJ booth guest list",
+            "tone": "hype",
+            "narration": "You step under the rope without breaking stride and drop a promoter name with zero hesitation. The bouncer waves the whole squad up just to keep the stairwell moving.",
+            "effects": [
+              { "op": "world", "campusRep": 6, "partyEnergy": 8 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 },
+              { "op": "flag", "set": "rb_vip_in" }
+            ]
+          },
+          {
+            "id": "bribe_stairs",
+            "label": "Slip past the side fire exit behind {b}",
+            "tone": "chaotic",
+            "narration": "You signal {b} to hold the stairwell door on the bounce and slip all seven up three flights before the door buzzer resets.",
+            "effects": [
+              { "op": "world", "houseHeat": 7, "drama": 5, "partyEnergy": 6 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 4 }
+            ]
+          },
+          {
+            "id": "wait_fair",
+            "label": "Hold the line together until the cover clears",
+            "tone": "loyal",
+            "narration": "Nobody gets left downstairs. It costs twenty minutes and twenty bucks at the podium, and every single friend rides up together.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 },
+              { "op": "char", "who": "p", "energy": -4, "mood": "chill" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_booth_aux",
+      "phase": ["arrival", "peak"],
+      "weight": 5,
+      "tags": ["music", "chaos"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "The third-floor DJ steps away for thirty seconds to swap USB sticks, leaving a flashing pioneer controller wide open beside the rail. {a} locks eyes with the channel fader."
+      ],
+      "choice": {
+        "prompt": "One touch flips the entire rooftop soundtrack.",
+        "options": [
+          {
+            "id": "drop_heater",
+            "label": "Cut the track and drop a downtown warehouse heater",
+            "tone": "hype",
+            "narration": "You slam the crossfader at zero warning. Two hundred roof hands snap overhead in half a second while the bouncer sprints across the booth smiling anyway.",
+            "effects": [
+              { "op": "world", "partyEnergy": 14, "campusRep": 5, "houseHeat": 4 },
+              { "op": "char", "who": "p", "mood": "hyped" },
+              { "op": "moment", "caption": "hijacked the entire third-floor decks before security reached the riser", "about": ["p", "a"], "risk": "hype" }
+            ]
+          },
+          {
+            "id": "let_a_cook",
+            "label": "Screen security while {a} plugs in",
+            "tone": "chaotic",
+            "narration": "You stand squarely between the manager and the booth while {a} queues the loudest hook on campus. Security catches the switch two bars too late.",
+            "effects": [
+              { "op": "world", "partyEnergy": 10, "drama": 6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 }
+            ]
+          },
+          {
+            "id": "leave_decks",
+            "label": "Pull {a} off the riser before you get booted",
+            "tone": "responsible",
+            "narration": "You haul {a} back by the jacket sleeve two seconds before the security supervisor turns the corner. Your wristbands survive the sweep.",
+            "effects": [
+              { "op": "world", "houseHeat": -4 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_top_shelf_spill",
+      "phase": ["peak"],
+      "weight": 5,
+      "tags": ["drama", "bold"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": {}
+      },
+      "narration": [
+        "Glass shatters beside the cabana rail. {a} clips an untouched VIP table tray while trying to squeeze past, drenching a stranger's open jacket in tequila before security turns around."
+      ],
+      "choice": {
+        "prompt": "The VIP table stands up all at once. {a} freezes with lime juice on one sleeve.",
+        "options": [
+          {
+            "id": "back_a_loud",
+            "label": "Step right in front of {a} and own the whole table standoff",
+            "tone": "loyal",
+            "narration": "You step chest-to-chest into the aisle so nobody touches {a}. Three loud seconds later, the promoter steps between both groups and swaps out the tray on house credit.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 10 },
+              { "op": "world", "drama": 8, "campusRep": 4 }
+            ]
+          },
+          {
+            "id": "swap_rounds",
+            "label": "Slap a card down and order replacement pours fast",
+            "tone": "chill",
+            "narration": "You flag the bartender before a single shove lands and turn a shouting match into four fresh shots in thirty seconds.",
+            "effects": [
+              { "op": "world", "drama": -4, "partyEnergy": 5 },
+              { "op": "char", "who": "a", "drunk": 10, "mood": "happy" }
+            ]
+          },
+          {
+            "id": "slip_crowd",
+            "label": "Grab {a} and disappear into the lower deck before the spotlight swings",
+            "tone": "deflect",
+            "narration": "You yank {a} down the middle staircase while the bouncer tries to sort out who knocked the tray.",
+            "effects": [
+              { "op": "world", "houseHeat": 5, "drama": 5 },
+              { "op": "pair", "a": "p", "b": "b", "tension": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_balcony_ambush",
+      "phase": ["peak", "after_midnight"],
+      "weight": 5,
+      "tags": ["drama", "late"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "tension:p", "order": "max" } },
+        "b": {}
+      },
+      "narration": [
+        "Out on the north railing overlooking the skyline garage, {a} blocks your path past the patio heaters with {b} watching from five feet back."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "b", "text": "{p} and {a} just ended up nose to nose by the rooftop rail. everybody hold the drinks" }
+      ],
+      "choice": {
+        "prompt": "The wind carries {a's} voice straight over the bass line.",
+        "options": [
+          {
+            "id": "call_it_out",
+            "label": "Say the quiet part out loud and settle it here",
+            "tone": "honest",
+            "narration": "You skip the politeness and say what everybody in the group chat already guessed. It stings for thirty seconds, then the air above the railing finally clears.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": -6, "trust": 4 },
+              { "op": "world", "drama": 6 }
+            ]
+          },
+          {
+            "id": "roast_hard",
+            "label": "Cut in with a line sharp enough to make {b} gasp",
+            "tone": "petty",
+            "narration": "You deliver a one-liner clean enough that {b} drops both hands over mouth and eyes. {a} spins back toward the bar without another syllable.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "tension": 10 },
+              { "op": "world", "drama": 10 },
+              { "op": "rumor", "text": "on the chillers roof, {p} dropped one sentence on {a} that stopped half the railing cold", "about": ["p", "a"] }
+            ]
+          },
+          {
+            "id": "walk_away",
+            "label": "Leave a half-full cup on the ledge and walk past",
+            "tone": "chill",
+            "narration": "Nothing feeds an ambush faster than an audience. You walk right back into the lights and leave {a} talking to the skyline.",
+            "effects": [
+              { "op": "world", "drama": -3 },
+              { "op": "char", "who": "p", "mood": "chill" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_flashlight_sweep",
+      "phase": ["after_midnight"],
+      "weight": 5,
+      "tags": ["chaos", "late"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Sharp Maglite beams slice across the rooftop tables as two security leads point directly at {a} standing on a leather booth cushion with a phone in the air."
+      ],
+      "choice": {
+        "prompt": "One whistle blow and half your crew gets walked downstairs.",
+        "options": [
+          {
+            "id": "haul_down",
+            "label": "Yank {a} down onto the bench and kill the booth drama",
+            "tone": "responsible",
+            "narration": "You hook {a's} elbow mid-verse, sit both of you down smoothly with empty hands, and let the flashlight sweep right past.",
+            "effects": [
+              { "op": "world", "houseHeat": -6, "partyEnergy": -3 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 5 }
+            ]
+          },
+          {
+            "id": "crowd_shield",
+            "label": "Rally twelve people onto the floor so nobody can pick one target",
+            "tone": "hype",
+            "narration": "You point straight up as the hook drops and pull the surrounding tables into one bouncing wall. Even the bouncer shakes their head and laughs.",
+            "effects": [
+              { "op": "world", "partyEnergy": 10, "houseHeat": 8 },
+              { "op": "ripple", "tag": "Event.CrowdSurge" }
+            ]
+          },
+          {
+            "id": "freight_bolt",
+            "label": "Lead a fast break for the freight stairwell",
+            "tone": "chaotic",
+            "narration": "Zero speeches: you hit the push-bar exit with {a} three inches behind and take every concrete flight two steps at a time.",
+            "effects": [
+              { "op": "world", "campusRep": 4, "drama": 5 },
+              { "op": "char", "who": "p", "energy": -8, "mood": "hyped" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_skyline_truce",
+      "phase": ["after_midnight", "curb_exit"],
+      "weight": 5,
+      "tags": ["loyalty", "chill"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "pick": { "by": "trust:p", "order": "max" } }
+      },
+      "narration": [
+        "At the far corner overlooking Orange Avenue, {a} slides a cold cup of water across the concrete wall while neon reflections smear across windshields below."
+      ],
+      "choice": {
+        "prompt": "No music reaches this corner cleanly. Just traffic noise and {a}.",
+        "options": [
+          {
+            "id": "real_talk",
+            "label": "Admit tonight pushed a line you meant to keep",
+            "tone": "honest",
+            "narration": "For once the night drops its armor. {a} nods without interrupting and stays beside you until the elevator dings for the final descent.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8, "tension": -5 },
+              { "op": "char", "who": "p", "mood": "chill" }
+            ]
+          },
+          {
+            "id": "afterparty_pitch",
+            "label": "Text the group to keep the afterparty rolling back home",
+            "tone": "hype",
+            "narration": "Nobody wants 2 AM to be the finish line. {a} smirks, fires off a pinned location to the thread, and calls the first ride.",
+            "effects": [
+              { "op": "world", "partyEnergy": 8, "houseHeat": 6 },
+              { "op": "char", "who": "p", "mood": "hyped" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rb_cabo_rounds",
+      "phase": ["arrival", "peak"],
+      "weight": 4,
+      "tags": ["drinks", "hype"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} squeezes along the rail balancing four plastic cups against two chasers and refuses to drop a single drop while {b} clears the stairs ahead.",
+        "The second-floor bartender knows {a} by order alone before anyone reaches the mat, pouring fast enough that {b} already has cards on the wood."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 8 },
+        { "op": "char", "who": "a", "drunk": 12, "mood": "hyped" },
+        { "op": "char", "who": "b", "drunk": 10 }
+      ]
+    },
+    {
+      "id": "rb_rail_flash",
+      "phase": ["peak", "after_midnight"],
+      "weight": 4,
+      "tags": ["social", "moment"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Camera flash fires three times off the glass overlooking downtown as {a} and {b} turn the corner of the cabana into an impromptu backstage shoot.",
+        "Somebody hands {a} a disposable camera from nowhere; the flash pops directly in {b's} eyes right as a stranger photobombs behind both shoulders."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "whoever owns the gold camera on third floor, {b} owes you five frames" }
+      ],
+      "feed": [
+        { "from": "a", "kind": "post", "caption": "third-floor camera flash catching everybody before closing", "with": ["b"], "tags": ["party"] }
+      ],
+      "effects": [
+        { "op": "world", "campusRep": 4, "partyEnergy": 5 },
+        { "op": "moment", "caption": "skyline flash above Church Street while the whole roof watched", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "rb_stranger_clique",
+      "phase": ["peak"],
+      "weight": 3,
+      "tags": ["drama", "crossgroup"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Two rival tables collide near the rooftop restroom hallway, leaving {a} translating three overlapping apologies while {b} guards the drinks.",
+        "Half the downtown scene seems to know {a} from separate parties; {b} counts five unfamiliar names getting hugged in thirty seconds."
+      ],
+      "effects": [
+        { "op": "world", "drama": 6 },
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 }
+      ]
+    },
+    {
+      "id": "rb_elevator_jam",
+      "phase": ["after_midnight", "curb_exit"],
+      "weight": 4,
+      "tags": ["chaos"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Twelve people pack an eight-person rooftop elevator while {a} hits every floor button from bottom to top and {b} leads a chorus before the bell rings.",
+        "The mirror fogs inside the service cab while {a} argues with the door sensor and {b} holds everybody's shoes off the sill."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "twelve people inside one elevator is extreme teamwork", "tags": ["club"] }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 5, "houseHeat": 3 },
+        { "op": "char", "who": "a", "energy": -4 },
+        { "op": "moment", "caption": "twelve cramming into the skyline elevator hitting every floor", "about": ["a", "b"], "risk": "embarrassing" }
+      ]
+    },
+    {
+      "id": "rb_late_slice_dash",
+      "phase": ["curb_exit"],
+      "weight": 4,
+      "tags": ["food", "late"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Crosswalk signals blink white along Orange Avenue while {a} tracks down a street-cart vendor selling foil-wrapped dogs and cold soda for five cash.",
+        "{a} anchors the corner bench with extra napkins while half the crew negotiates who gets the front seat on the ride back to campus."
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": 6, "mood": "chill" }
+      ]
+    },
+    {
+      "id": "rb_neon_scroll",
+      "phase": ["arrival", "peak", "after_midnight", "curb_exit"],
+      "max": 4,
+      "weight": 2,
+      "tags": ["chill"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Downtown police lights flicker three blocks south down Orange Avenue, painting the clouds amber above {a} while nobody blinks.",
+        "Bass hums right through the soles of everyone's sneakers as {a} spots three more campus faces stepping off the stairs.",
+        "A breeze off Lake Eola cuts the roof heat for ten clean seconds before the next chorus pulls {a} right back into the center."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "downtown lights off the glass railing right before last elevator", "tags": ["club"] }
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 },
+        { "op": "moment", "caption": "skyline haze glowing past the third-floor glass rail", "about": ["a"], "risk": "wholesome" }
+      ]
+    }
+  ]
+}

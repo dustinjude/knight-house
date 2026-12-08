@@ -18,6 +18,8 @@ import { createClient } from './systems/director-client.mjs';
 import { h, avatar, clockTime, groupLabel, personOf, moodEmoji } from './systems/ui-kit.mjs';
 import { createNight } from './systems/night.mjs';
 import { createPhone } from './systems/phone.mjs';
+import { openHeatCheck as launchHeatCheckOverlay } from './systems/heat-check.mjs';
+import { createCrewIntel, computeHeatStars } from './systems/crew-intel.mjs';
 
 const root = document.querySelector('[data-ks="app"]');
 const narrowQuery = matchMedia('(max-width: 959px)');
@@ -41,6 +43,8 @@ const app = {
   socialPop: null,
   snapModal: null,
   reactToast: null,
+  heatCheckPop: null,
+  crewIntel: null,
 };
 window.__kh = app; // a handle for tests and the console
 
@@ -228,7 +232,52 @@ function showNewGame() {
 
 // ---- the game screen --------------------------------------------------------------------------------
 
+function closeHeatCheck() {
+  if (!app.heatCheckPop) return;
+  app.heatCheckPop.close();
+  app.heatCheckPop = null;
+}
+
+function openHeatCheck(mode = null) {
+  closeSocialPop();
+  closeSnapModal();
+  app.crewIntel?.close();
+  closeHeatCheck();
+  if (!client.view) return;
+  app.heatCheckPop = openHeatCheckModal({
+    client,
+    getView: () => client.view,
+    mode,
+    toast: (msg) => pageToast(msg),
+    postTo3d: (payload) => app.stage3d?.contentWindow?.postMessage(payload, location.origin),
+    onComplete: (res) => {
+      if (res?.outcome === 'win') app.crewIntel?.recordEvent('heat_check_win');
+      else app.crewIntel?.evaluate(client.view);
+    },
+    onClose: () => {
+      app.heatCheckPop = null;
+    },
+  });
+}
+
+function openHeatCheckModal(opts) {
+  return launchHeatCheckOverlay(opts);
+}
+
+function openCrewIntel() {
+  closeSocialPop();
+  closeSnapModal();
+  closeHeatCheck();
+  app.crewIntel?.open();
+}
+
 function buildGame() {
+  app.crewIntel = createCrewIntel({
+    getView: () => client.view,
+    toast: (msg) => pageToast(msg),
+    onPickPerson: (id) => openSocialWheel(id),
+    onLaunchHeatCheck: () => openHeatCheck(),
+  });
   const phone = createPhone({
     client,
     modules: app.modules,
@@ -243,6 +292,7 @@ function buildGame() {
     undo,
     openApp: (id, params) => phone.openApp(id, params),
     scenarioTitle: (id) => app.titles.get(id) ?? String(id ?? 'party').replace(/_/g, ' '),
+    onHeatCheck: () => openHeatCheck(),
     onPersonClick: (id, ev) => {
       const r = ev?.currentTarget?.getBoundingClientRect?.();
       openSocialWheel(id, r ? r.left + r.width / 2 : null, r ? r.top : null);
@@ -251,12 +301,28 @@ function buildGame() {
 
   const who = h('div', { class: 'ks-who' });
   const when = h('div', { class: 'ks-when' });
+  const heatPill = h('button', {
+    class: 'ks-heat-pill',
+    type: 'button',
+    data: { action: 'heat-check', stars: '0' },
+    title: 'Wanted Heat Level — click for a Heat Check encounter',
+    on: { click: () => openHeatCheck() },
+  }, '☆☆☆☆☆');
   const conn = h('span', { class: 'ks-conn', hidden: true, attrs: { role: 'status' } }, 'Reconnecting…');
   const count = h('span', { class: 'ks-count', hidden: true });
   const toggle = h('button', {
     class: 'ks-btn ks-btn-small ks-phone-toggle', type: 'button', attrs: { 'aria-label': 'Phone', 'aria-expanded': 'false' },
     on: { click: () => (app.phoneOpen ? closePhone() : openPhone()) },
   }, h('span', { attrs: { 'aria-hidden': 'true' } }, '\u{1F4F1}'), h('span', { class: 'ks-toggle-word' }, 'Phone'), count);
+  const intelBtn = h('button', {
+    class: 'ks-btn ks-btn-small ks-btn-ghost ks-intel-btn',
+    type: 'button',
+    data: { action: 'crew-intel' },
+    title: 'Crew Intel Dossier, Tension Radar & Side Hustles',
+    on: { click: () => (app.crewIntel?.isOpen() ? app.crewIntel.close() : openCrewIntel()) },
+  }, '🎯 Intel');
+  const intelBadge = h('span', { class: 'ks-chip', style: { padding: '1px 6px', fontSize: '10.5px' } }, '0/6');
+  intelBtn.append(intelBadge);
   const camRooms = [
     ['auto', 'Auto Cam'],
     ['pool', 'Backyard'],
@@ -381,7 +447,7 @@ function buildGame() {
     },
   }, '🎬 3D World') : null;
   const menu = h('button', { class: 'ks-btn ks-btn-small ks-btn-ghost', type: 'button', title: 'New game or switch who you play', on: { click: () => showNewGame() } }, 'New game');
-  const topbar = h('header', { class: 'ks-topbar' }, h('div', { class: 'ks-brand' }, 'Knight House'), who, when, h('span', { class: 'ks-spacer' }), conn, toggle3d, toggle, menu);
+  const topbar = h('header', { class: 'ks-topbar' }, h('div', { class: 'ks-brand' }, 'Knight House'), who, when, heatPill, h('span', { class: 'ks-spacer' }), conn, intelBtn, toggle3d, toggle, menu);
 
   const closeBtn = h('button', { class: 'ks-btn ks-btn-small ks-phone-close', type: 'button', on: { click: () => closePhone() } }, 'Close');
   const wrap = h('div', {
@@ -395,7 +461,7 @@ function buildGame() {
   app.night = night;
   app.phone = phone;
   app.game = {
-    el, who, when, conn, count, fabCount, phoneFab, camGroup, venuePill, actionBar, toggle, wrap, topbar, nightCol, closeBtn,
+    el, who, when, heatPill, intelBtn, intelBadge, conn, count, fabCount, phoneFab, camGroup, venuePill, actionBar, toggle, wrap, topbar, nightCol, closeBtn,
     set3dMode, getActiveCam: () => activeCam, setExplore,
   };
   phone.ready.then(() => { if (client.view && app.screen === 'game') renderTop(client.view); });
@@ -473,8 +539,10 @@ function prefers3dDefault() {
 function getRoomActions(view) {
   const v = view?.scenario?.venue;
   const offCampus = Boolean(v?.id && v.id !== 'knight_house');
+  const hot = Number(view?.world?.houseHeat ?? 0) >= 24 || Number(view?.world?.drama ?? 0) >= 40;
+  let list;
   if (offCampus) {
-    const list = [
+    list = [
       { kind: 'react', reactionType: 'bought_round', label: '🍻 Buy a Round' },
       { kind: 'react', reactionType: 'started_chant', label: '📣 Start a Chant' },
       { kind: 'react', reactionType: 'made_shots', label: '🥃 Order Shots' },
@@ -483,52 +551,62 @@ function getRoomActions(view) {
     if (['downtown_club', 'warehouse_rave', 'concert_venue', 'tinker_field', 'festival_grounds'].includes(v.id)) {
       list.unshift({ kind: 'mini', game: 'dj_booth', label: '🎧 DJ Set' });
     }
+    if (hot) list.push({ kind: 'heat_check', label: '🔥 Heat Check' });
     return list;
   }
   const cam = app.game?.getActiveCam?.() || 'auto';
   switch (cam) {
     case 'kitchen':
-      return [
+      list = [
         { kind: 'react', reactionType: 'made_shots', label: '🥂 Pour Shots' },
         { kind: 'react', reactionType: 'ate_leftovers', targetNeed: 'explicit', label: '🍕 Raid Fridge' },
         { kind: 'react', reactionType: 'cleaned_up', label: '🧹 Tidy Counter' },
       ];
+      break;
     case 'pong':
-      return [
+      list = [
         { kind: 'mini', game: 'beer_pong', label: '🏓 Play Beer Pong' },
         { kind: 'react', reactionType: 'joined_smoke_circle', label: '🌿 Garage Circle' },
         { kind: 'react', reactionType: 'cleaned_up', label: '🧹 Pick Up Cups' },
       ];
+      break;
     case 'dj':
-      return [
+      list = [
         { kind: 'mini', game: 'dj_booth', label: '🎧 Jump on DJ Decks' },
         { kind: 'react', reactionType: 'aux_hijack', label: '🎵 Take the Aux' },
         { kind: 'react', reactionType: 'started_chant', label: '🙌 Start a Chant' },
       ];
+      break;
     case 'firepit':
-      return [
+      list = [
         { kind: 'react', reactionType: 'started_chant', label: '🔥 Rally Firepit' },
         { kind: 'react', reactionType: 'joined_smoke_circle', label: '🌙 Chill Circle' },
         { kind: 'react', reactionType: 'bought_round', label: '🍻 Crack Cooler' },
       ];
+      break;
     case 'balcony':
-      return [
+      list = [
         { kind: 'react', reactionType: 'climbed_on_roof', label: '🪜 Climb to Roof' },
         { kind: 'react', reactionType: 'started_chant', label: '📣 Shout Below' },
       ];
+      break;
     case 'exterior':
-      return [
+      list = [
         { kind: 'react', reactionType: 'suggested_road_trip', label: '🚗 Pitch Road Trip' },
         { kind: 'react', reactionType: 'pet_fed', targetId: 'grizzly', label: '🐾 Call Grizzly' },
       ];
+      break;
     default:
-      return [
+      list = [
         { kind: 'react', reactionType: 'jumped_in_pool', label: '💦 Jump in Pool' },
         { kind: 'react', reactionType: 'bought_round', label: '🧊 Grab Cooler Round' },
         { kind: 'react', reactionType: 'pet_fed', targetId: 'grizzly', label: '🐾 Pet Grizzly' },
         { kind: 'react', reactionType: 'made_shots', label: '🥂 Pour Shots' },
       ];
+      break;
   }
+  if (hot) list.push({ kind: 'heat_check', label: '🔥 Heat Check' });
+  return list;
 }
 
 function renderRoomActions(view) {
@@ -547,6 +625,7 @@ function renderRoomActions(view) {
     on: {
       click: () => {
         if (item.kind === 'mini') launchMini(item.game);
+        else if (item.kind === 'heat_check') openHeatCheck();
         else runWorldReaction(item.reactionType, item.targetId ?? null, item.label, { explicitTarget: item.targetNeed === 'explicit' });
       },
     },
@@ -828,6 +907,7 @@ async function openSnapModal() {
         }));
         if (ans) {
           closeSnapModal();
+          app.crewIntel?.recordEvent('snap_posted');
           pageToast(kind === 'story' ? 'Posted Snap to Stories!' : 'Posted Snap to Feed!');
           openPhone();
           app.phone.openApp('feed');
@@ -885,6 +965,18 @@ function renderTop(view) {
   }
   const d = view.date;
   g.when.replaceChildren(`${d.label} · ${clockTime(d.minutes)}`, d.special ? h('span', { class: 'ks-when-special' }, ` · ${d.special}`) : '');
+  const stars = computeHeatStars(view);
+  if (g.heatPill) {
+    g.heatPill.textContent = `${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}`;
+    g.heatPill.dataset.stars = String(stars);
+    g.heatPill.classList.toggle('is-hot', stars >= 2);
+    g.heatPill.classList.toggle('is-raid', stars >= 3);
+    g.heatPill.title = `Wanted Heat ${Math.round(Number(view.world?.houseHeat ?? 0))}/100 (${stars}★) — click for Heat Check`;
+  }
+  if (g.intelBadge && app.crewIntel) {
+    const summary = app.crewIntel.evaluate(view);
+    g.intelBadge.textContent = summary.badge;
+  }
   const n = app.phone.unread(view);
   const badge = n > 99 ? '99+' : String(n);
   g.count.hidden = n <= 0;
@@ -917,6 +1009,13 @@ function sync3d(view, outputs) {
   if (!win || !view) return;
   try {
     win.postMessage({ khDirector: 'sync', view, outputs: outputs ?? [] }, location.origin);
+    win.postMessage({
+      khDirector: 'heat_level',
+      stars: computeHeatStars(view),
+      houseHeat: Number(view.world?.houseHeat ?? 0),
+      drama: Number(view.world?.drama ?? 0),
+      partyEnergy: Number(view.world?.partyEnergy ?? 0),
+    }, location.origin);
   } catch { /* iframe still booting */ }
 }
 
@@ -952,6 +1051,7 @@ function render(view, outputs) {
   renderTop(view);
   app.night.update(view, outputs);
   app.phone.update(view, outputs);
+  app.crewIntel?.evaluate(view);
   sync3d(view, outputs);
   for (const o of outputs ?? []) if (o?.type === 'toast' && o.text) app.phone.toast(o.text);
   // A night that starts from the phone (Invites can start the party) is run by the night panel: on a
@@ -996,6 +1096,7 @@ async function launchMini(game, withIds = []) {
     if (narrowQuery.matches && app.phoneOpen) closePhone();
     const run = await mod.launchMini(game, [...(withIds ?? [])], { client, getView: () => client.view, host: document.body, toast: pageToast });
     app.mini = run;
+    app.crewIntel?.recordEvent('minigame_played');
     await run.closed;
   } catch (error) {
     console.error('mini-game failed to start', error);
@@ -1013,6 +1114,16 @@ document.addEventListener('keydown', (e) => {
   const typing = Boolean(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
   const inPhone = Boolean(t && app.phone?.contains(t));
   if (e.key === 'Escape') {
+    if (app.heatCheckPop) {
+      e.preventDefault();
+      closeHeatCheck();
+      return;
+    }
+    if (app.crewIntel?.isOpen()) {
+      e.preventDefault();
+      app.crewIntel.close();
+      return;
+    }
     if (app.snapModal) {
       e.preventDefault();
       closeSnapModal();
@@ -1036,7 +1147,7 @@ document.addEventListener('keydown', (e) => {
     }
     return;
   }
-  if (app.snapModal || typing || inPhone || e.altKey) return;
+  if (app.snapModal || app.heatCheckPop || app.crewIntel?.isOpen() || typing || inPhone || e.altKey) return;
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
     e.preventDefault();
     act('undo', () => undo());

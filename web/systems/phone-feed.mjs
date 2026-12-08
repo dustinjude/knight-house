@@ -15,6 +15,7 @@
 // plus moments not yet posted.
 
 import { drawScene, personColors, personInitial } from './feed-art.mjs';
+import { portraitUrl } from './ui-kit.mjs';
 
 const MAX_COMMENT = 280;
 const STORY_MS = 5200;
@@ -223,6 +224,17 @@ function mountFeed(root, ctx) {
     } else {
       node.style.background = personColors(id).bg;
       node.textContent = personInitial(c?.name ?? id);
+    }
+    const url = portraitUrl(id);
+    if (url) {
+      const img = el('img', 'kh-av-img');
+      img.src = url;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.onerror = () => img.remove();
+      node.append(img);
     }
     return node;
   }

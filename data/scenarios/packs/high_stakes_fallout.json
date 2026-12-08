@@ -1,0 +1,440 @@
+{
+  "_notes": [
+    "High-voltage downtown Orlando Wall St Plaza night: rival groups colliding, bartop dares, alley whispers, viral tags, and 2 AM street splits.",
+    "Zero character names and zero gendered words. Obeys all five Director ground rules."
+  ],
+  "id": "high_stakes_fallout",
+  "title": "High-stakes fallout",
+  "kind": "bar",
+  "venue": "wall_st_plaza",
+  "hosted": false,
+  "chatName": "wall st 🔥",
+  "offer": {
+    "tags": ["bar_night", "club_night", "taco_tuesday", "karaoke_night"],
+    "weight": 3,
+    "blurbs": [
+      "Both friend groups just confirmed downtown for {venue}. This will either bond everyone or blow up the group chat.",
+      "Dollar wells are already moving across {venue} courtyard before eleven.",
+      "Somebody already warned {venue} is packed wall to wall across all seven doorways.",
+      "Downtown night at {venue}: half the crew is flirting, half is looking for beef."
+    ]
+  },
+  "cast": { "base": "everyone", "size": [10, 20], "crossGroup": 0.6, "pet": false },
+  "start": 1320,
+  "energyStart": 60,
+  "phases": [
+    {
+      "id": "warmup",
+      "label": "Brick courtyard",
+      "beats": [3, 4],
+      "minutesPerBeat": 18,
+      "narration": [
+        "Wall Street Plaza brick turns slick early with plastic lime wedges and open-air bass bouncing between all seven patios.",
+        "Both groups hit the courtyard arches within five minutes of each other."
+      ]
+    },
+    {
+      "id": "crossfire",
+      "label": "Crossfire",
+      "beats": [5, 7],
+      "minutesPerBeat": 22,
+      "narration": [
+        "Every doorway onto the plaza bottlenecks with overlapping crews, bright phone screens, and rumors traveling faster than drinks.",
+        "Around midnight the courtyard DJ pushes the crowd tight enough that nobody misses anybody's expression."
+      ]
+    },
+    {
+      "id": "last_call",
+      "label": "Last pour",
+      "beats": [3, 4],
+      "minutesPerBeat": 18,
+      "narration": [
+        "House lights wash the brick courtyard at last call while bartenders stack plastic barrels down the rail.",
+        "Everybody starts picking who rides together before Orange Avenue locks down for street sweepers."
+      ]
+    },
+    {
+      "id": "late_tacos",
+      "label": "Curbside tacos",
+      "beats": [2, 3],
+      "minutesPerBeat": 15,
+      "venue": "late_night_tacos",
+      "narration": [
+        "Fluorescent menu boards at {venue} expose every smudged stamp, split lip, and secret smile left from the night.",
+        "Paper boats full of carne asada sit between two tables while everybody decodes three hours of chaos."
+      ]
+    }
+  ],
+  "intro": {
+    "id": "hsf_intro",
+    "narration": [
+      "The iron arch at {venue} glows overhead while both crews drop out of separate cars two blocks apart and meet directly under the courtyard string lights.",
+      "Tonight at {venue} is not staying polite: too many half-settled texts are standing within arms' reach."
+    ],
+    "effects": [
+      { "op": "queue", "beat": "hsf_tab_dare", "in": 1 },
+      { "op": "world", "partyEnergy": 10, "drama": 8 }
+    ]
+  },
+  "outro": {
+    "id": "hsf_outro",
+    "narration": [
+      "Tail lights stretch along Orange Avenue as the last doors slam shut on Wall Street. Phones already hold twelve unread debrief messages for tomorrow morning.",
+      "Street sweepers hiss past the curb while the crew scatters home with half a dozen unasked questions hanging."
+    ],
+    "effects": [
+      { "op": "world", "campusRep": 3 }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hsf_tab_dare",
+      "phase": ["warmup"],
+      "weight": 6,
+      "tags": ["hype", "drinks"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": { "where": { "noProp": "ride" } },
+        "b": {}
+      },
+      "narration": [
+        "Across the outdoor trough bar, {a} drops a challenge loud enough for three tables: loser of the next courtyard bet covers the entire welcome tray for all ten people."
+      ],
+      "choice": {
+        "prompt": "{a} pushes two cards to the wood and waits on your call.",
+        "options": [
+          {
+            "id": "double_round",
+            "label": "Take the bet and slam the round first",
+            "tone": "hype",
+            "narration": "You step straight up, clear the opener without blinking, and leave {a} splitting two bar slips with zero complaints.",
+            "effects": [
+              { "op": "char", "who": "p", "drunk": 12, "mood": "hyped" },
+              { "op": "world", "partyEnergy": 10, "campusRep": 5 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 4 }
+            ]
+          },
+          {
+            "id": "split_smart",
+            "label": "Call splits across {a} and {b} before the night bleeds dry",
+            "tone": "chill",
+            "narration": "You tap every third cup instead of buying the block. {b} nods in quiet gratitude while your balance lives to fight past 1 AM.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 5 },
+              { "op": "char", "who": "p", "drunk": 8 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_booth_wager",
+      "phase": ["warmup", "crossfire"],
+      "weight": 5,
+      "tags": ["music", "bold"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Two doorways down, an open terrace sound system stalls mid-transition while the host yells into a dead mic. {a} nods toward the DJ stand."
+      ],
+      "choice": {
+        "prompt": "If the courtyard drops dead for thirty seconds, half the crowd wanders to Orange Ave.",
+        "options": [
+          {
+            "id": "jump_booth",
+            "label": "Step up, fix the aux feed, and keep the plaza moving",
+            "tone": "hype",
+            "narration": "You trace the loose RCA in four seconds flat and drop a track that pulls the whole alley back toward your patio.",
+            "effects": [
+              { "op": "world", "partyEnergy": 12, "campusRep": 6 },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 }
+            ]
+          },
+          {
+            "id": "roast_dj",
+            "label": "Start an ironic slow clap with {a}",
+            "tone": "petty",
+            "narration": "Thirty strangers join the slow clap before the booth figures out what is unplugged. Mean, loud, unforgettable.",
+            "effects": [
+              { "op": "world", "drama": 7, "partyEnergy": 5 },
+              { "op": "char", "who": "p", "mood": "amused" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_alley_secret",
+      "phase": ["crossfire"],
+      "weight": 6,
+      "tags": ["drama", "social"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Between the painted brick mural and the ice bins behind the patio, {a} drops a truth you were definitely not supposed to hear—except {a} leans right in and tells you about {b}."
+      ],
+      "chat": [
+        { "thread": "crew", "from": "a", "text": "come behind the patio bar right now, {p}, don't let {b} see us step out" }
+      ],
+      "choice": {
+        "prompt": "Hot gossip from {a} burns straight in your pocket.",
+        "options": [
+          {
+            "id": "vault_it",
+            "label": "Lock it down and promise {a} nobody else hears it",
+            "tone": "loyal",
+            "narration": "You keep your voice low and tell {a} it stops with you. Whether {a} realizes it or not, that earns real coin.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 10 }
+            ]
+          },
+          {
+            "id": "tell_b_honest",
+            "label": "Walk straight inside and give {b} the heads up cleanly",
+            "tone": "honest",
+            "narration": "No stabbing behind backs: you pull {b} aside three minutes later and say {a's} talking. {b} eyes {a} across the patio from then on.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 7 },
+              { "op": "pair", "a": "p", "b": "a", "tension": 7 },
+              { "op": "pair", "a": "a", "b": "b", "tension": 8 },
+              { "op": "world", "drama": 10 }
+            ]
+          },
+          {
+            "id": "spill_to_chat",
+            "label": "Drop a cryptic sub-text in the crew chat",
+            "tone": "petty",
+            "narration": "Six words without naming anyone sets four phones vibrating within ninety seconds.",
+            "effects": [
+              { "op": "world", "drama": 12 },
+              { "op": "rumor", "text": "behind the Wall St mural, somebody leaked a secret about {b} that blew up the courtyard", "about": ["a", "b"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_shoulder_check",
+      "phase": ["crossfire"],
+      "weight": 6,
+      "tags": ["chaos", "drama"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Right outside the narrow side doorway, a loud shoulder-check sends {a's} drink across black brick, and the rival crew turns around with chests out while {b} steps back."
+      ],
+      "choice": {
+        "prompt": "One spark turns the courtyard red-lit in five seconds.",
+        "options": [
+          {
+            "id": "stand_tall",
+            "label": "Square up beside {a} without throwing first",
+            "tone": "loyal",
+            "narration": "Nobody breaks eye contact and nobody gives an inch. Seeing four of you move as one wall makes the other group step back toward the bar.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 9 },
+              { "op": "world", "campusRep": 5, "drama": 8, "houseHeat": 6 }
+            ]
+          },
+          {
+            "id": "defuse_smooth",
+            "label": "Cut the heat with a quick handshake and move {a} inside",
+            "tone": "chill",
+            "narration": "You catch {a's} wrist softly and crack a joke sharp enough to break the freeze before wrists even uncross.",
+            "effects": [
+              { "op": "world", "drama": -6, "campusRep": 4 },
+              { "op": "pair", "a": "p", "b": "b", "trust": 4 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_orange_split",
+      "phase": ["last_call"],
+      "weight": 5,
+      "tags": ["late", "drama"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Out on Orange Avenue at last call, half the crew wants to crash at {venue} tacos while {a} insists on finding an underground after-hours spot and {b} wants the keys home."
+      ],
+      "choice": {
+        "prompt": "Two rides, two directions, two totally different mornings.",
+        "options": [
+          {
+            "id": "roll_tacos",
+            "label": "Drag everybody toward late tacos with {b}",
+            "tone": "responsible",
+            "narration": "You settle the sidewalk vote with three words—garlic crema fries—and pull the whole pack into the same warm booth.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "b", "trust": 5 },
+              { "op": "char", "who": "p", "energy": 6 }
+            ]
+          },
+          {
+            "id": "afters_run",
+            "label": "Follow {a} downtown and push past last call",
+            "tone": "chaotic",
+            "narration": "You follow {a} past two locked doors to a hidden backyard set still pounding at two-thirty while everyone else texts asking where you vanished.",
+            "effects": [
+              { "op": "world", "partyEnergy": 10, "houseHeat": 8 },
+              { "op": "char", "who": "p", "energy": -10, "mood": "hyped" },
+              { "op": "pair", "a": "p", "b": "a", "trust": 6 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_taco_debrief",
+      "phase": ["late_tacos"],
+      "weight": 5,
+      "tags": ["chill", "late"],
+      "roles": {
+        "p": { "who": "player" },
+        "a": {}
+      },
+      "narration": [
+        "Under the white menu glow at {venue}, {a} slides hot salsa across the table and raises one eyebrow at your phone lighting up."
+      ],
+      "choice": {
+        "prompt": "Before you hit the front door back at the house—how do you frame tonight?",
+        "options": [
+          {
+            "id": "own_chaos",
+            "label": "Raise a taco: zero regrets, run it back next weekend",
+            "tone": "hype",
+            "narration": "{a} clinks a plastic cup against yours and laughs into the napkins. Tomorrow's group chat is already undefeated.",
+            "effects": [
+              { "op": "world", "campusRep": 4 },
+              { "op": "char", "who": "p", "mood": "happy" }
+            ]
+          },
+          {
+            "id": "peace_pact",
+            "label": "Lock in a pact with {a} to clean up tomorrow's mess early",
+            "tone": "loyal",
+            "narration": "{a} stamps the paper basket like a contract. Whatever fallout hits morning, nobody faces it solo.",
+            "effects": [
+              { "op": "pair", "a": "p", "b": "a", "trust": 8 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsf_courtyard_shots",
+      "phase": ["warmup", "crossfire"],
+      "weight": 4,
+      "tags": ["drinks", "hype"],
+      "roles": {
+        "a": { "where": { "noProp": "ride" } },
+        "b": { "where": { "noProp": "ride" } }
+      },
+      "narration": [
+        "{a} clears two elbows along the courtyard bar rail and flags down three green-tea rounds before {b} even gets cash out.",
+        "Lime rinds fly toward the ice well while {a} and {b} toast over two strangers' shoulders in the neon archway."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 7 },
+        { "op": "char", "who": "a", "drunk": 12 },
+        { "op": "char", "who": "b", "drunk": 10 }
+      ]
+    },
+    {
+      "id": "hsf_collision_buzz",
+      "phase": ["crossfire"],
+      "weight": 4,
+      "tags": ["drama", "crossgroup"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Both groups occupy opposite halves of the same brick corner while {a} floats back and forth carrying two totally incompatible stories.",
+        "Noticeably louder laughter turns {b} straight around across the plaza, realizing {a} has been whispering to people nobody at the house likes."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "both groups standing twenty feet apart on Wall Street pretending it's casual", "tags": ["bar"] }
+      ],
+      "effects": [
+        { "op": "world", "drama": 7 },
+        { "op": "pair", "a": "a", "b": "b", "tension": 4 },
+        { "op": "ripple", "tag": "Event.CrossGroupClash" },
+        { "op": "moment", "caption": "both circles locked in the courtyard arch glare-off", "about": ["a", "b"], "risk": "hype" }
+      ]
+    },
+    {
+      "id": "hsf_phone_drop",
+      "phase": ["crossfire", "last_call"],
+      "weight": 4,
+      "tags": ["chaos"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Cracked screen glass catches street light beside {a's} sneaker until {b} flags three flashlights to rescue the phone intact under a bar stool.",
+        "{a} discovers a dead battery at 1% in the middle of Wall Street and clings to {b} like a portable charger."
+      ],
+      "feed": [
+        { "from": "b", "kind": "post", "caption": "five flashlights under the barstools at one a.m. is real loyalty", "with": ["a"], "tags": ["friends"] }
+      ],
+      "effects": [
+        { "op": "pair", "a": "a", "b": "b", "trust": 3 },
+        { "op": "moment", "caption": "five phone lights scanning wet courtyard brick for one screen", "about": ["a", "b"], "risk": "wholesome" }
+      ]
+    },
+    {
+      "id": "hsf_curb_lineup",
+      "phase": ["last_call", "late_tacos"],
+      "weight": 4,
+      "tags": ["late"],
+      "roles": {
+        "a": {},
+        "b": {}
+      },
+      "narration": [
+        "Streetlights wash the sidewalk pale orange while {a} rounds up three stragglers and {b} reads off rideshare plate numbers over the crowd.",
+        "{a} waves down the corner food truck while {b} counts heads twice before letting the door close."
+      ],
+      "feed": [
+        { "from": "a", "kind": "story", "caption": "last call tacos on Orange Ave still undefeated", "tags": ["food"] }
+      ],
+      "effects": [
+        { "op": "char", "who": "a", "energy": -4 },
+        { "op": "char", "who": "b", "mood": "chill" }
+      ]
+    },
+    {
+      "id": "hsf_courtyard_pulse",
+      "phase": ["warmup", "crossfire", "last_call", "late_tacos"],
+      "max": 4,
+      "weight": 2,
+      "tags": ["chill"],
+      "roles": {
+        "a": {}
+      },
+      "narration": [
+        "Overhead string lights sway over the brick alley while {a} trades quick fist bumps with three people nobody saw walk in.",
+        "Sirens roll past downtown toward the lake while {a} leans against the wrought-iron divider catching five seconds of air.",
+        "Bass bleeds out of seven doorways at once, turning the whole plaza around {a} into one loud mashup."
+      ],
+      "effects": [
+        { "op": "world", "partyEnergy": 3 }
+      ]
+    }
+  ]
+}
