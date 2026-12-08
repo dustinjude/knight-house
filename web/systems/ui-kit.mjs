@@ -121,6 +121,8 @@ export const PORTRAIT_IDS = new Set([
   'sara', 'kelsey', 'taran', 'izzy', 'mikey', 'lianna',
   'melanie', 'dustin', 'roddy', 'johannes', 'jason', 'chance', 'trevor', 'somaya',
   'lisa', 'julia', 'caroline', 'camille', 'celeste', 'ryan', 'adriana', 'leah', 'grizzly',
+  'rachel_main', 'joey', 'amanda', 'alysia', 'brittany', 'jacqueline', 'sean',
+  'michelle', 'jose', 'kathleen', 'kevin', 'sharon', 'rachel_dustin', 'timmy', 'gabe',
 ]);
 
 export function portraitUrl(id) {

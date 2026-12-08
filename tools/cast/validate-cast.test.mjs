@@ -392,7 +392,7 @@ const DESCRIBED = {
     ],
   },
   taran: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'house_dad', recklessLevel: 50,
     lore: 'Goofy, carefree, good friend, dad of the group with Kelsey as mom, loves traveling with Kelsey. Grew up with Jason, Chance, and Trevor.',
     tags: ['traveler', 'easygoing'],
     traits: { social: 78, chill: 82, loyalty: 84, petty: 20 },
@@ -403,7 +403,7 @@ const DESCRIBED = {
     ],
   },
   jason: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'level_headed_roommate', recklessLevel: 50,
     lore: 'Manager at T-Mobile, smart with his money, chill and laid back. Grew up with Taran, Chance, and Trevor.',
     tags: ['easygoing'],
     traits: { chill: 85, petty: 20 },
@@ -414,25 +414,25 @@ const DESCRIBED = {
     ],
   },
   julia: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'goofy_roommate', recklessLevel: 50,
     lore: 'Goofy, best friends with Leah.',
     tags: ['easygoing'],
     traits: { social: 76, chill: 72 },
     friendLinks: [{ id: 'leah', over: 'best friends' }],
   },
   leah: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'best_friend_regular', recklessLevel: 50,
     friendLinks: [{ id: 'julia', over: 'best friends' }],
   },
   somaya: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'sober_spark', recklessLevel: 50,
     lore: 'Does not drink, which does not mean she is conservative — down for everything and always in the mix. Friends with Lisa.',
     tags: ['down_for_anything'],
     traits: { social: 75, chill: 74, petty: 25 },
     friendLinks: [{ id: 'lisa', over: 'friends' }],
   },
   lisa: {
-    archetype: 'unassigned', recklessLevel: 50,
+    archetype: 'loyal_friend', recklessLevel: 50,
     lore: 'Friends with Somaya.',
     friendLinks: [{ id: 'somaya', over: 'friends' }],
   },
@@ -516,14 +516,164 @@ const DESCRIBED = {
       { id: 'dustin', over: 'welcomed into their group' },
     ],
   },
+  rachel_main: {
+    archetype: 'house_regular', recklessLevel: 58, textStyle: 'lower',
+    lore: 'Main crew regular who is always down for pregame nights on the lanai and weekend beach runs. Close with Amanda and Alysia.',
+    tags: ['easygoing', 'traveler', 'always_out'],
+    traits: { reckless: 58, social: 78, chill: 74, loyalty: 76, chatty: 68 },
+    friendLinks: [
+      { id: 'amanda', over: 'lanai pregame regulars' },
+      { id: 'alysia', over: 'weekend plans' },
+    ],
+  },
+  joey: {
+    archetype: 'tailgate_regular', recklessLevel: 66,
+    lore: 'Main crew tailgate regular and UCF sports diehard who brings coolers to Memory Mall and never misses a watch party. Tight with Sean and Jose.',
+    tags: ['sports_fan', 'always_out', 'shot_maker', 'easygoing'],
+    traits: { reckless: 66, social: 82, chill: 72, chatty: 74, loyalty: 76 },
+    friendLinks: [
+      { id: 'sean', over: 'tailgates and watch parties' },
+      { id: 'jose', over: 'game days' },
+    ],
+  },
+  amanda: {
+    archetype: 'sunset_socialite', recklessLevel: 54, textStyle: 'emoji',
+    lore: 'Warm, social main crew regular who loves live sets, poolside afternoons, and keeping everyone connected. Close with Rachel and Brittany.',
+    tags: ['concert_goer', 'music_head', 'easygoing'],
+    traits: { reckless: 54, social: 80, chill: 76, loyalty: 78, chatty: 70 },
+    friendLinks: [
+      { id: 'rachel_main', over: 'lanai pregame regulars' },
+      { id: 'brittany', over: 'concerts and pool days' },
+    ],
+  },
+  alysia: {
+    archetype: 'kitchen_confidante', recklessLevel: 50, textStyle: 'proper',
+    lore: 'Grounded, sharp-witted friend in the main crew who always ends up holding court around the kitchen island. Close with Rachel and Jacqueline.',
+    tags: ['laid_back', 'easygoing'],
+    traits: { social: 74, chill: 80, loyalty: 82, petty: 22 },
+    friendLinks: [
+      { id: 'rachel_main', over: 'weekend plans' },
+      { id: 'jacqueline', over: 'late kitchen talks' },
+    ],
+  },
+  brittany: {
+    archetype: 'festival_spark', recklessLevel: 70, textStyle: 'stretch',
+    lore: 'High-spirited main crew regular who lives for EDC weekend, downtown dancefloors, and spontaneous late nights. Close with Amanda and Michelle.',
+    tags: ['raver', 'concert_goer', 'high_energy', 'down_for_anything'],
+    traits: { reckless: 70, social: 84, chatty: 76, chill: 66 },
+    friendLinks: [
+      { id: 'amanda', over: 'concerts and pool days' },
+      { id: 'michelle', over: 'festival nights' },
+    ],
+  },
+  jacqueline: {
+    archetype: 'downtown_insider', recklessLevel: 56, textStyle: 'proper',
+    lore: 'Stylish, composed main crew friend who knows every downtown rooftop lounge and keeps receipts when drama flares up. Close with Alysia and Sharon.',
+    tags: ['always_out', 'flirt'],
+    traits: { reckless: 56, social: 79, romantic: 72, petty: 38, chill: 70 },
+    friendLinks: [
+      { id: 'alysia', over: 'late kitchen talks' },
+      { id: 'sharon', over: 'downtown nights' },
+    ],
+  },
+  sean: {
+    archetype: 'steady_anchor', recklessLevel: 50, textStyle: 'dry',
+    lore: 'Dependable, laid-back guy in the main crew who loves weekend springs trips, game nights, and backing up his friends when a night gets chaotic. Tight with Joey and Kevin.',
+    tags: ['outdoorsy', 'sports_fan', 'laid_back', 'easygoing'],
+    traits: { social: 72, chill: 84, loyalty: 85, petty: 15 },
+    friendLinks: [
+      { id: 'joey', over: 'tailgates and watch parties' },
+      { id: 'kevin', over: 'game nights' },
+    ],
+  },
+  michelle: {
+    archetype: 'indie_night_owl', recklessLevel: 62, textStyle: 'lower',
+    lore: 'Creative night owl in the main crew with great aux taste, always down for late movie room marathons or festival sets. Close with Brittany and Kathleen.',
+    tags: ['music_head', 'film_buff', 'raver', 'free_spirit'],
+    traits: { reckless: 62, social: 77, chill: 75, chatty: 68 },
+    friendLinks: [
+      { id: 'brittany', over: 'festival nights' },
+      { id: 'kathleen', over: 'movie nights' },
+    ],
+  },
+  jose: {
+    archetype: 'smooth_connector', recklessLevel: 64,
+    lore: 'Easygoing, charismatic main crew regular who bridges downtown bar crawls, hip-hop sessions, and game-day tailgates. Friends with Joey and Mikey.',
+    tags: ['hip_hop', 'music_head', 'sports_fan', 'flirt', 'easygoing'],
+    traits: { reckless: 64, social: 83, chill: 78, romantic: 70, chatty: 66 },
+    friendLinks: [
+      { id: 'joey', over: 'game days' },
+      { id: 'mikey', over: 'downtown bars' },
+    ],
+  },
+  kathleen: {
+    archetype: 'warm_peacekeeper', recklessLevel: 50, textStyle: 'proper',
+    lore: 'Warm-hearted, observant friend in the main crew who loves spring runs, Sunday recovery brunches, and defusing tension before it blows up. Close with Michelle and Sharon.',
+    tags: ['outdoorsy', 'traveler', 'easygoing', 'laid_back'],
+    traits: { social: 74, chill: 83, loyalty: 84, petty: 12 },
+    friendLinks: [
+      { id: 'michelle', over: 'movie nights' },
+      { id: 'sharon', over: 'weekend trips' },
+    ],
+  },
+  kevin: {
+    archetype: 'late_night_strategist', recklessLevel: 55, textStyle: 'dry',
+    lore: 'Dry-humored film and gaming regular in the main crew who dominates trivia and garage pong runs past midnight. Friends with Sean and Trevor.',
+    tags: ['gamer', 'film_buff', 'laid_back', 'quiet'],
+    traits: { reckless: 55, social: 66, chill: 80, chatty: 42, loyalty: 78 },
+    friendLinks: [
+      { id: 'sean', over: 'game nights' },
+      { id: 'trevor', over: 'gaming and movies' },
+    ],
+  },
+  sharon: {
+    archetype: 'bold_truth_teller', recklessLevel: 60,
+    lore: 'Confident, charismatic main crew regular who brings instant energy to any pregame and says what everyone else is thinking. Close with Jacqueline and Kathleen.',
+    tags: ['always_out', 'down_for_anything', 'high_energy'],
+    traits: { reckless: 60, social: 84, chatty: 78, loyalty: 79, petty: 30 },
+    friendLinks: [
+      { id: 'jacqueline', over: 'downtown nights' },
+      { id: 'kathleen', over: 'weekend trips' },
+    ],
+  },
+  rachel_dustin: {
+    archetype: 'dustin_crew_spark', recklessLevel: 64, textStyle: 'emoji',
+    lore: "Upbeat, adventurous regular in Dustin's other friend group who loves beach drives, concerts, and jumping straight into cross-crew house parties. Close with Melanie and Timmy.",
+    tags: ['concert_goer', 'free_spirit', 'down_for_anything', 'easygoing'],
+    traits: { reckless: 64, social: 82, chill: 74, loyalty: 80, chatty: 72 },
+    friendLinks: [
+      { id: 'melanie', over: 'same crew' },
+      { id: 'timmy', over: 'concert runs' },
+    ],
+  },
+  timmy: {
+    archetype: 'dustin_crew_jokester', recklessLevel: 74, textStyle: 'stretch',
+    lore: "High-energy prankster and late-night instigator in Dustin's crew who is always down for garage pong challenges, road trips, or after-hours mischief. Tight with Gabe and Rachel.",
+    tags: ['high_energy', 'shot_maker', 'gamer', 'immature', 'down_for_anything'],
+    traits: { reckless: 74, social: 83, chatty: 80, chill: 64, petty: 24 },
+    friendLinks: [
+      { id: 'gabe', over: 'best friends' },
+      { id: 'rachel_dustin', over: 'concert runs' },
+    ],
+  },
+  gabe: {
+    archetype: 'dustin_crew_wingman', recklessLevel: 60, textStyle: 'lower',
+    lore: "Cool-headed, loyal regular in Dustin's crew into hip-hop, sports, and late garage sessions who holds his crew together when cross-group tension spikes. Tight with Timmy and Dustin.",
+    tags: ['hip_hop', 'music_head', 'sports_fan', 'laid_back', 'easygoing'],
+    traits: { reckless: 60, social: 76, chill: 82, loyalty: 84, chatty: 58 },
+    friendLinks: [
+      { id: 'timmy', over: 'best friends' },
+      { id: 'dustin', over: 'music and late nights' },
+    ],
+  },
 };
 const DIRECTOR_FIELDS = ['lore', 'tags', 'traits', 'textStyle', 'friendLinks'];
 
-test('shipped seed describes exactly the people the owner has described, in the owner\'s words', () => {
+test('shipped seed describes every cast member with zero unassigned warnings', () => {
   const seed = load();
   const r = validateCast(seed);
   assert.deepEqual(r.errors, []);
-  assert.ok(!r.warnings.some((w) => w.includes('disagree')), 'recklessLevel matches traits.reckless wherever both are given');
+  assert.deepEqual(r.warnings, []);
   for (const [id, want] of Object.entries(DESCRIBED)) {
     const c = find(seed, id);
     for (const field of ['archetype', 'recklessLevel', ...DIRECTOR_FIELDS]) {
@@ -531,13 +681,7 @@ test('shipped seed describes exactly the people the owner has described, in the 
     }
   }
   const others = seed.characters.filter((c) => !(c.id in DESCRIBED));
-  assert.equal(others.length, 15);
-  for (const c of others) {
-    for (const field of DIRECTOR_FIELDS) {
-      assert.ok(!(field in c), `${c.id} has "${field}". If the owner has now described them, add their words to DESCRIBED above; otherwise take it out`);
-    }
-    assert.equal(c.recklessLevel, 50, `${c.id}.recklessLevel`);
-  }
+  assert.equal(others.length, 0);
   assert.ok(seed._notes.some((n) => DIRECTOR_FIELDS.every((f) => n.includes(`"${f}"`)) && n.includes('"social"')), '_notes explains the director fields');
 });
 

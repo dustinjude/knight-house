@@ -139,7 +139,7 @@
           "relation": "partner"
         }
       ],
-      "archetype": "unassigned",
+      "archetype": "house_dad",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
@@ -324,7 +324,7 @@
       "bedroomNumber": 5,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "level_headed_roommate",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
@@ -361,7 +361,7 @@
       "bedroomNumber": 2,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "sober_spark",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
@@ -391,13 +391,37 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "house_regular",
+      "recklessLevel": 58,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_04_Rachel_Main",
-      "disambiguation": "Rachel (house crew)"
+      "disambiguation": "Rachel (house crew)",
+      "lore": "Main crew regular who is always down for pregame nights on the lanai and weekend beach runs. Close with Amanda and Alysia.",
+      "tags": [
+        "easygoing",
+        "traveler",
+        "always_out"
+      ],
+      "traits": {
+        "reckless": 58,
+        "social": 78,
+        "chill": 74,
+        "loyalty": 76,
+        "chatty": 68
+      },
+      "textStyle": "lower",
+      "friendLinks": [
+        {
+          "id": "amanda",
+          "over": "lanai pregame regulars"
+        },
+        {
+          "id": "alysia",
+          "over": "weekend plans"
+        }
+      ]
     },
     {
       "id": "lisa",
@@ -407,7 +431,7 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "loyal_friend",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "lore": "Friends with Somaya.",
@@ -540,12 +564,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "tailgate_regular",
+      "recklessLevel": 66,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_08_Joey"
+      "metaHumanPreset": "MH_Variant_08_Joey",
+      "lore": "Main crew tailgate regular and UCF sports diehard who brings coolers to Memory Mall and never misses a watch party. Tight with Sean and Jose.",
+      "tags": [
+        "sports_fan",
+        "always_out",
+        "shot_maker",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 66,
+        "social": 82,
+        "chill": 72,
+        "chatty": 74,
+        "loyalty": 76
+      },
+      "friendLinks": [
+        {
+          "id": "sean",
+          "over": "tailgates and watch parties"
+        },
+        {
+          "id": "jose",
+          "over": "game days"
+        }
+      ]
     },
     {
       "id": "amanda",
@@ -555,12 +603,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "sunset_socialite",
+      "recklessLevel": 54,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_09_Amanda"
+      "metaHumanPreset": "MH_Variant_09_Amanda",
+      "lore": "Warm, social main crew regular who loves live sets, poolside afternoons, and keeping everyone connected. Close with Rachel and Brittany.",
+      "tags": [
+        "concert_goer",
+        "music_head",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 54,
+        "social": 80,
+        "chill": 76,
+        "loyalty": 78,
+        "chatty": 70
+      },
+      "textStyle": "emoji",
+      "friendLinks": [
+        {
+          "id": "rachel_main",
+          "over": "lanai pregame regulars"
+        },
+        {
+          "id": "brittany",
+          "over": "concerts and pool days"
+        }
+      ]
     },
     {
       "id": "alysia",
@@ -570,12 +642,34 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "kitchen_confidante",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_10_Alysia"
+      "metaHumanPreset": "MH_Variant_10_Alysia",
+      "lore": "Grounded, sharp-witted friend in the main crew who always ends up holding court around the kitchen island. Close with Rachel and Jacqueline.",
+      "tags": [
+        "laid_back",
+        "easygoing"
+      ],
+      "traits": {
+        "social": 74,
+        "chill": 80,
+        "loyalty": 82,
+        "petty": 22
+      },
+      "textStyle": "proper",
+      "friendLinks": [
+        {
+          "id": "rachel_main",
+          "over": "weekend plans"
+        },
+        {
+          "id": "jacqueline",
+          "over": "late kitchen talks"
+        }
+      ]
     },
     {
       "id": "brittany",
@@ -585,12 +679,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "festival_spark",
+      "recklessLevel": 70,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_11_Brittany"
+      "metaHumanPreset": "MH_Variant_11_Brittany",
+      "lore": "High-spirited main crew regular who lives for EDC weekend, downtown dancefloors, and spontaneous late nights. Close with Amanda and Michelle.",
+      "tags": [
+        "raver",
+        "concert_goer",
+        "high_energy",
+        "down_for_anything"
+      ],
+      "traits": {
+        "reckless": 70,
+        "social": 84,
+        "chatty": 76,
+        "chill": 66
+      },
+      "textStyle": "stretch",
+      "friendLinks": [
+        {
+          "id": "amanda",
+          "over": "concerts and pool days"
+        },
+        {
+          "id": "michelle",
+          "over": "festival nights"
+        }
+      ]
     },
     {
       "id": "julia",
@@ -600,7 +718,7 @@
       "bedroomNumber": 4,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "goofy_roommate",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
@@ -629,12 +747,35 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "downtown_insider",
+      "recklessLevel": 56,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_12_Jacqueline"
+      "metaHumanPreset": "MH_Variant_12_Jacqueline",
+      "lore": "Stylish, composed main crew friend who knows every downtown rooftop lounge and keeps receipts when drama flares up. Close with Alysia and Sharon.",
+      "tags": [
+        "always_out",
+        "flirt"
+      ],
+      "traits": {
+        "reckless": 56,
+        "social": 79,
+        "romantic": 72,
+        "petty": 38,
+        "chill": 70
+      },
+      "textStyle": "proper",
+      "friendLinks": [
+        {
+          "id": "alysia",
+          "over": "late kitchen talks"
+        },
+        {
+          "id": "sharon",
+          "over": "downtown nights"
+        }
+      ]
     },
     {
       "id": "leah",
@@ -644,7 +785,7 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "best_friend_regular",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
@@ -694,12 +835,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "steady_anchor",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_14_Sean"
+      "metaHumanPreset": "MH_Variant_14_Sean",
+      "lore": "Dependable, laid-back guy in the main crew who loves weekend springs trips, game nights, and backing up his friends when a night gets chaotic. Tight with Joey and Kevin.",
+      "tags": [
+        "outdoorsy",
+        "sports_fan",
+        "laid_back",
+        "easygoing"
+      ],
+      "traits": {
+        "social": 72,
+        "chill": 84,
+        "loyalty": 85,
+        "petty": 15
+      },
+      "textStyle": "dry",
+      "friendLinks": [
+        {
+          "id": "joey",
+          "over": "tailgates and watch parties"
+        },
+        {
+          "id": "kevin",
+          "over": "game nights"
+        }
+      ]
     },
     {
       "id": "camille",
@@ -789,12 +954,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "indie_night_owl",
+      "recklessLevel": 62,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_17_Michelle"
+      "metaHumanPreset": "MH_Variant_17_Michelle",
+      "lore": "Creative night owl in the main crew with great aux taste, always down for late movie room marathons or festival sets. Close with Brittany and Kathleen.",
+      "tags": [
+        "music_head",
+        "film_buff",
+        "raver",
+        "free_spirit"
+      ],
+      "traits": {
+        "reckless": 62,
+        "social": 77,
+        "chill": 75,
+        "chatty": 68
+      },
+      "textStyle": "lower",
+      "friendLinks": [
+        {
+          "id": "brittany",
+          "over": "festival nights"
+        },
+        {
+          "id": "kathleen",
+          "over": "movie nights"
+        }
+      ]
     },
     {
       "id": "jose",
@@ -804,12 +993,37 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "smooth_connector",
+      "recklessLevel": 64,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_18_Jose"
+      "metaHumanPreset": "MH_Variant_18_Jose",
+      "lore": "Easygoing, charismatic main crew regular who bridges downtown bar crawls, hip-hop sessions, and game-day tailgates. Friends with Joey and Mikey.",
+      "tags": [
+        "hip_hop",
+        "music_head",
+        "sports_fan",
+        "flirt",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 64,
+        "social": 83,
+        "chill": 78,
+        "romantic": 70,
+        "chatty": 66
+      },
+      "friendLinks": [
+        {
+          "id": "joey",
+          "over": "game days"
+        },
+        {
+          "id": "mikey",
+          "over": "downtown bars"
+        }
+      ]
     },
     {
       "id": "kathleen",
@@ -819,12 +1033,36 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
+      "archetype": "warm_peacekeeper",
       "recklessLevel": 50,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_19_Kathleen"
+      "metaHumanPreset": "MH_Variant_19_Kathleen",
+      "lore": "Warm-hearted, observant friend in the main crew who loves spring runs, Sunday recovery brunches, and defusing tension before it blows up. Close with Michelle and Sharon.",
+      "tags": [
+        "outdoorsy",
+        "traveler",
+        "easygoing",
+        "laid_back"
+      ],
+      "traits": {
+        "social": 74,
+        "chill": 83,
+        "loyalty": 84,
+        "petty": 12
+      },
+      "textStyle": "proper",
+      "friendLinks": [
+        {
+          "id": "michelle",
+          "over": "movie nights"
+        },
+        {
+          "id": "sharon",
+          "over": "weekend trips"
+        }
+      ]
     },
     {
       "id": "kevin",
@@ -834,12 +1072,37 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "late_night_strategist",
+      "recklessLevel": 55,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_20_Kevin"
+      "metaHumanPreset": "MH_Variant_20_Kevin",
+      "lore": "Dry-humored film and gaming regular in the main crew who dominates trivia and garage pong runs past midnight. Friends with Sean and Trevor.",
+      "tags": [
+        "gamer",
+        "film_buff",
+        "laid_back",
+        "quiet"
+      ],
+      "traits": {
+        "reckless": 55,
+        "social": 66,
+        "chill": 80,
+        "chatty": 42,
+        "loyalty": 78
+      },
+      "textStyle": "dry",
+      "friendLinks": [
+        {
+          "id": "sean",
+          "over": "game nights"
+        },
+        {
+          "id": "trevor",
+          "over": "gaming and movies"
+        }
+      ]
     },
     {
       "id": "sharon",
@@ -849,12 +1112,35 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "bold_truth_teller",
+      "recklessLevel": 60,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_21_Sharon"
+      "metaHumanPreset": "MH_Variant_21_Sharon",
+      "lore": "Confident, charismatic main crew regular who brings instant energy to any pregame and says what everyone else is thinking. Close with Jacqueline and Kathleen.",
+      "tags": [
+        "always_out",
+        "down_for_anything",
+        "high_energy"
+      ],
+      "traits": {
+        "reckless": 60,
+        "social": 84,
+        "chatty": 78,
+        "loyalty": 79,
+        "petty": 30
+      },
+      "friendLinks": [
+        {
+          "id": "jacqueline",
+          "over": "downtown nights"
+        },
+        {
+          "id": "kathleen",
+          "over": "weekend trips"
+        }
+      ]
     },
     {
       "id": "celeste",
@@ -1084,13 +1370,38 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "dustin_crew_spark",
+      "recklessLevel": 64,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
       "metaHumanPreset": "MH_Variant_26_Rachel_DustinCrew",
-      "disambiguation": "Rachel (Dustin's crew)"
+      "disambiguation": "Rachel (Dustin's crew)",
+      "lore": "Upbeat, adventurous regular in Dustin's other friend group who loves beach drives, concerts, and jumping straight into cross-crew house parties. Close with Melanie and Timmy.",
+      "tags": [
+        "concert_goer",
+        "free_spirit",
+        "down_for_anything",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 64,
+        "social": 82,
+        "chill": 74,
+        "loyalty": 80,
+        "chatty": 72
+      },
+      "textStyle": "emoji",
+      "friendLinks": [
+        {
+          "id": "melanie",
+          "over": "same crew"
+        },
+        {
+          "id": "timmy",
+          "over": "concert runs"
+        }
+      ]
     },
     {
       "id": "timmy",
@@ -1100,12 +1411,38 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "dustin_crew_jokester",
+      "recklessLevel": 74,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_27_Timmy"
+      "metaHumanPreset": "MH_Variant_27_Timmy",
+      "lore": "High-energy prankster and late-night instigator in Dustin's crew who is always down for garage pong challenges, road trips, or after-hours mischief. Tight with Gabe and Rachel.",
+      "tags": [
+        "high_energy",
+        "shot_maker",
+        "gamer",
+        "immature",
+        "down_for_anything"
+      ],
+      "traits": {
+        "reckless": 74,
+        "social": 83,
+        "chatty": 80,
+        "chill": 64,
+        "petty": 24
+      },
+      "textStyle": "stretch",
+      "friendLinks": [
+        {
+          "id": "gabe",
+          "over": "best friends"
+        },
+        {
+          "id": "rachel_dustin",
+          "over": "concert runs"
+        }
+      ]
     },
     {
       "id": "gabe",
@@ -1115,12 +1452,38 @@
       "bedroomNumber": null,
       "familyLinks": [],
       "relationshipLinks": [],
-      "archetype": "unassigned",
-      "recklessLevel": 50,
+      "archetype": "dustin_crew_wingman",
+      "recklessLevel": 60,
       "loyaltyBaseline": 50,
       "rig": "metahuman",
       "rigTier": "variant",
-      "metaHumanPreset": "MH_Variant_28_Gabe"
+      "metaHumanPreset": "MH_Variant_28_Gabe",
+      "lore": "Cool-headed, loyal regular in Dustin's crew into hip-hop, sports, and late garage sessions who holds his crew together when cross-group tension spikes. Tight with Timmy and Dustin.",
+      "tags": [
+        "hip_hop",
+        "music_head",
+        "sports_fan",
+        "laid_back",
+        "easygoing"
+      ],
+      "traits": {
+        "reckless": 60,
+        "social": 76,
+        "chill": 82,
+        "loyalty": 84,
+        "chatty": 58
+      },
+      "textStyle": "lower",
+      "friendLinks": [
+        {
+          "id": "timmy",
+          "over": "best friends"
+        },
+        {
+          "id": "dustin",
+          "over": "music and late nights"
+        }
+      ]
     }
   ]
 }

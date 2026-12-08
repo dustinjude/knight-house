@@ -285,13 +285,25 @@ function reactWithOutputs(director, state, event) {
   return { outputs: core.finishRun(run), reaction };
 }
 
+function defaultHouse3dDir() {
+  if (process.env.KH_3D_DIR) return process.env.KH_3D_DIR;
+  for (const candidate of [
+    path.resolve(REPO_ROOT, 'web3d'),
+    path.resolve(REPO_ROOT, '..', 'knight-house-3d', 'web'),
+    path.resolve(REPO_ROOT, '..', '..', '..', 'knight-house', 'web'),
+  ]) {
+    try { if (fs.existsSync(path.join(candidate, 'index.html'))) return candidate; } catch { /* next */ }
+  }
+  return path.resolve(REPO_ROOT, '..', '..', '..', 'knight-house', 'web');
+}
+
 export async function startServer({
   port = DEFAULT_PORT,
   host = process.env.KH_HOST ?? (process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1'),
   allowPublicHost = Boolean(process.env.K_SERVICE || process.env.KH_PUBLIC === '1'),
   savesDir = DEFAULT_SAVES_DIR,
   webDir = DEFAULT_WEB_DIR,
-  house3dDir = process.env.KH_3D_DIR ?? path.resolve(REPO_ROOT, '..', '..', '..', 'knight-house', 'web'),
+  house3dDir = defaultHouse3dDir(),
   root,
   storage = 'auto',
   heartbeatMs = HEARTBEAT_MS,
