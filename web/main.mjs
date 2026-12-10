@@ -349,6 +349,41 @@ function buildGame() {
   }, label));
   const camGroup = h('div', { class: 'ks-3d-cam-pills' }, camButtons);
   const venuePill = h('div', { class: 'ks-3d-venue-badge', hidden: true });
+  let activeVenueStage = 'auto';
+  const venueButtons = [
+    ['chillers_rooftop', '🌆 Chillers 3D'],
+    ['wall_st_plaza', '🧱 Wall St 3D'],
+  ].map(([vid, label]) => h('button', {
+    class: 'ks-cam-pill',
+    type: 'button',
+    data: { venueStage: vid },
+    title: `Switch 3D stage to ${label}`,
+    on: {
+      click: () => {
+        activeVenueStage = activeVenueStage === vid ? 'auto' : vid;
+        for (const b of venueButtons) b.classList.toggle('is-on', b.dataset.venueStage === activeVenueStage);
+        app.stage3d?.contentWindow?.postMessage({ khDirector: 'venue_stage', venue: activeVenueStage }, location.origin);
+      },
+    },
+  }, label));
+  let forensicsOn = false;
+  const forensicsBtn = h('button', {
+    class: 'ks-cam-pill',
+    type: 'button',
+    data: { action: 'toggle-forensics' },
+    title: 'Inspect morning-after 3D clues around the house and clean up before Kelsey notices',
+    on: {
+      click: () => {
+        forensicsOn = !forensicsOn;
+        forensicsBtn.classList.toggle('is-on', forensicsOn);
+        if (forensicsOn) {
+          activeVenueStage = 'auto';
+          for (const b of venueButtons) b.classList.remove('is-on');
+        }
+        app.stage3d?.contentWindow?.postMessage({ khDirector: 'forensics', on: forensicsOn }, location.origin);
+      },
+    },
+  }, '🔍 Forensics');
   const exploreBtn = h('button', {
     class: 'ks-cam-pill',
     type: 'button',
@@ -373,7 +408,7 @@ function buildGame() {
       },
     },
   }, 'Full Log ▴');
-  const camBar = h('div', { class: 'ks-3d-cam-bar', attrs: { 'aria-label': '3D scene camera and view' } }, camGroup, venuePill, exploreBtn, snapBtn, expandLogBtn);
+  const camBar = h('div', { class: 'ks-3d-cam-bar', attrs: { 'aria-label': '3D scene camera and view' } }, camGroup, venuePill, ...venueButtons, forensicsBtn, exploreBtn, snapBtn, expandLogBtn);
   const actionBar = h('div', { class: 'ks-3d-actions', attrs: { 'aria-label': 'Scene actions' } });
 
   const fabCount = h('span', { class: 'ks-count', hidden: true });
@@ -1042,6 +1077,12 @@ window.addEventListener('message', (ev) => {
       runWorldReaction(ev.data.reactionType, ev.data.targetId ?? null, ev.data.label ?? 'Moment', { explicitTarget: ev.data.reactionType === 'ate_leftovers' });
     } else if (ev.data.type === 'launch_minigame' && ev.data.game) {
       launchMini(ev.data.game);
+    } else if (ev.data.type === 'heat_check') {
+      openHeatCheck(ev.data.mode ?? null);
+    } else if (ev.data.type === 'forensic_clue') {
+      const note = ev.data.detail ? `${ev.data.title} — ${ev.data.detail}` : (ev.data.title || 'Forensic clue cleared');
+      pageToast(`🔍 ${note}`);
+      runWorldReaction(ev.data.reactionType || 'cleaned_up', 'kelsey', ev.data.title || 'Morning Forensics');
     }
   }
 });
